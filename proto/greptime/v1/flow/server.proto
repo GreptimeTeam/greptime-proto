@@ -127,6 +127,26 @@ message FlushFlow {
   FlowId flow_id = 1;
 }
 
+// The explicit `NULL` of one typed flow-admin argument: an empty message, so the
+// oneof variant is the whole information and no text can be read as `NULL`.
+message NullArg {}
+
+// One argument of `AdminFlow.args_v2`: a value or an explicit `NULL`, never an
+// absent position.
+message AdminArgV2 {
+  oneof value {
+    string text = 1;
+    NullArg null = 2;
+  }
+}
+
+// The typed arguments of a flow-admin function that must tell an omitted argument
+// from an explicit `NULL`. A function without that distinction keeps using
+// `AdminFlow.args`, which stays the bare-string form.
+message AdminArgsV2 {
+  repeated AdminArgV2 args = 1;
+}
+
 // One generic flow-admin call: the owning flownode runs `function` with the
 // function's own `args` against the flow `catalog`.`flow`.
 //
@@ -140,4 +160,8 @@ message AdminFlow {
   // The flow id the frontend already resolved for routing. The owning
   // flownode must refuse if the name now resolves to another id.
   FlowId flow_id = 5;
+  // The typed form of `args`, set instead of it by a function that has to keep an
+  // omitted argument apart from an explicit `NULL`. Exactly one of the two forms is
+  // accepted per call.
+  AdminArgsV2 args_v2 = 6;
 }
