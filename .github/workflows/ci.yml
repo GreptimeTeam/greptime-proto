@@ -42,12 +42,7 @@ jobs:
           make all
       - name: Check protobuf generation
         run: |
-          if ! git diff --quiet; then
-            git status --short
-            git diff --stat
-            git diff -- src/generated go/greptime/v1/flow | head -400
-            exit 1
-          fi
+          git diff --quiet || (echo "Fail: generated go protobuf in github action is different from pushed ones, please run 'make all'"; exit 1)
 
   proto-fmt:
     name: Protobuf Format
