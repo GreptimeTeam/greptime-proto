@@ -160,21 +160,20 @@ pub struct FlushFlow {
     #[prost(message, optional, tag = "1")]
     pub flow_id: ::core::option::Option<super::FlowId>,
 }
-/// The explicit `NULL` of one typed flow-admin argument: an empty message, so the
-/// oneof variant is the whole information and no text can be read as `NULL`.
+/// The explicit `NULL` of one `AdminArg`: the oneof variant alone carries it, so no
+/// text value can be mistaken for `NULL`.
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct NullArg {}
-/// One argument of `AdminFlow.args_v2`: a value or an explicit `NULL`, never an
-/// absent position.
+/// One argument of `AdminFlow.args`: either a text value, or an explicit `NULL`.
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct AdminArgV2 {
-    #[prost(oneof = "admin_arg_v2::Value", tags = "1, 2")]
-    pub value: ::core::option::Option<admin_arg_v2::Value>,
+pub struct AdminArg {
+    #[prost(oneof = "admin_arg::Value", tags = "1, 2")]
+    pub value: ::core::option::Option<admin_arg::Value>,
 }
-/// Nested message and enum types in `AdminArgV2`.
-pub mod admin_arg_v2 {
+/// Nested message and enum types in `AdminArg`.
+pub mod admin_arg {
     #[allow(clippy::all)]
     #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
     pub enum Value {
@@ -184,20 +183,12 @@ pub mod admin_arg_v2 {
         Null(super::NullArg),
     }
 }
-/// The typed arguments of a flow-admin function that must tell an omitted argument
-/// from an explicit `NULL`. A function without that distinction keeps using
-/// `AdminFlow.args`, which stays the bare-string form.
-#[allow(clippy::all)]
-#[derive(Clone, PartialEq, ::prost::Message)]
-pub struct AdminArgsV2 {
-    #[prost(message, repeated, tag = "1")]
-    pub args: ::prost::alloc::vec::Vec<AdminArgV2>,
-}
 /// One generic flow-admin call: the owning flownode runs `function` with the
 /// function's own `args` against the flow `catalog`.`flow`.
 ///
-/// The route is shared by every flow admin function, so adding one needs no
-/// new request body. `args` are already normalized to strings by the caller.
+/// `args` are passed positionally and already normalized to strings by the caller:
+/// an omitted optional argument is an absent position, while an explicit `NULL` is
+/// a position holding an `AdminArg` whose `null` is set.
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AdminFlow {
@@ -207,17 +198,12 @@ pub struct AdminFlow {
     pub flow: ::prost::alloc::string::String,
     #[prost(string, tag = "3")]
     pub function: ::prost::alloc::string::String,
-    #[prost(string, repeated, tag = "4")]
-    pub args: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(message, repeated, tag = "4")]
+    pub args: ::prost::alloc::vec::Vec<AdminArg>,
     /// The flow id the frontend already resolved for routing. The owning
     /// flownode must refuse if the name now resolves to another id.
     #[prost(message, optional, tag = "5")]
     pub flow_id: ::core::option::Option<super::FlowId>,
-    /// The typed form of `args`, set instead of it by a function that has to keep an
-    /// omitted argument apart from an explicit `NULL`. Exactly one of the two forms is
-    /// accepted per call.
-    #[prost(message, optional, tag = "6")]
-    pub args_v2: ::core::option::Option<AdminArgsV2>,
 }
 /// Generated client implementations.
 pub mod flow_client {

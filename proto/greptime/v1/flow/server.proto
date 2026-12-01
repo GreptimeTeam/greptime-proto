@@ -77,8 +77,7 @@ message InsertRequest {
 }
 
 message FlowRequest {
-  // 4 and 5 were per-function backfill bodies; one flow-admin body carries
-  // every function instead.
+  // 4 and 5 were per-function backfill bodies, replaced by the single `admin` body.
   reserved 4, 5;
   reserved "backfill", "backfill_status";
 
@@ -127,41 +126,30 @@ message FlushFlow {
   FlowId flow_id = 1;
 }
 
-// The explicit `NULL` of one typed flow-admin argument: an empty message, so the
-// oneof variant is the whole information and no text can be read as `NULL`.
+// The explicit `NULL` of one `AdminArg`: the oneof variant alone carries it, so no
+// text value can be mistaken for `NULL`.
 message NullArg {}
 
-// One argument of `AdminFlow.args_v2`: a value or an explicit `NULL`, never an
-// absent position.
-message AdminArgV2 {
+// One argument of `AdminFlow.args`: either a text value, or an explicit `NULL`.
+message AdminArg {
   oneof value {
     string text = 1;
     NullArg null = 2;
   }
 }
 
-// The typed arguments of a flow-admin function that must tell an omitted argument
-// from an explicit `NULL`. A function without that distinction keeps using
-// `AdminFlow.args`, which stays the bare-string form.
-message AdminArgsV2 {
-  repeated AdminArgV2 args = 1;
-}
-
 // One generic flow-admin call: the owning flownode runs `function` with the
 // function's own `args` against the flow `catalog`.`flow`.
 //
-// The route is shared by every flow admin function, so adding one needs no
-// new request body. `args` are already normalized to strings by the caller.
+// `args` are passed positionally and already normalized to strings by the caller:
+// an omitted optional argument is an absent position, while an explicit `NULL` is
+// a position holding an `AdminArg` whose `null` is set.
 message AdminFlow {
   string catalog = 1;
   string flow = 2;
   string function = 3;
-  repeated string args = 4;
+  repeated AdminArg args = 4;
   // The flow id the frontend already resolved for routing. The owning
   // flownode must refuse if the name now resolves to another id.
   FlowId flow_id = 5;
-  // The typed form of `args`, set instead of it by a function that has to keep an
-  // omitted argument apart from an explicit `NULL`. Exactly one of the two forms is
-  // accepted per call.
-  AdminArgsV2 args_v2 = 6;
 }
