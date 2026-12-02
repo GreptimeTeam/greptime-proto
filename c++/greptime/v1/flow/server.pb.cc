@@ -220,22 +220,11 @@ struct FlushFlowDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FlushFlowDefaultTypeInternal _FlushFlow_default_instance_;
-PROTOBUF_CONSTEXPR NullArg::NullArg(
-    ::_pbi::ConstantInitialized) {}
-struct NullArgDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR NullArgDefaultTypeInternal()
-      : _instance(::_pbi::ConstantInitialized{}) {}
-  ~NullArgDefaultTypeInternal() {}
-  union {
-    NullArg _instance;
-  };
-};
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 NullArgDefaultTypeInternal _NullArg_default_instance_;
 PROTOBUF_CONSTEXPR AdminArg::AdminArg(
     ::_pbi::ConstantInitialized): _impl_{
-    /*decltype(_impl_.value_)*/{}
+    /*decltype(_impl_._has_bits_)*/{}
   , /*decltype(_impl_._cached_size_)*/{}
-  , /*decltype(_impl_._oneof_case_)*/{}} {}
+  , /*decltype(_impl_.text_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}} {}
 struct AdminArgDefaultTypeInternal {
   PROTOBUF_CONSTEXPR AdminArgDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -265,7 +254,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace flow
 }  // namespace v1
 }  // namespace greptime
-static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto[17];
+static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto[16];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_greptime_2fv1_2fflow_2fserver_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_greptime_2fv1_2fflow_2fserver_2eproto = nullptr;
 
@@ -400,21 +389,14 @@ const uint32_t TableStruct_greptime_2fv1_2fflow_2fserver_2eproto::offsets[] PROT
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::FlushFlow, _impl_.flow_id_),
-  ~0u,  // no _has_bits_
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::NullArg, _internal_metadata_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::AdminArg, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::AdminArg, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
-  ~0u,  // no _has_bits_
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::AdminArg, _internal_metadata_),
-  ~0u,  // no _extensions_
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::AdminArg, _impl_._oneof_case_[0]),
-  ~0u,  // no _weak_field_map_
-  ~0u,  // no _inlined_string_donated_
-  ::_pbi::kInvalidFieldOffsetTag,
-  ::_pbi::kInvalidFieldOffsetTag,
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::AdminArg, _impl_.value_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::AdminArg, _impl_.text_),
+  0,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::flow::AdminFlow, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -442,9 +424,8 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 100, -1, -1, sizeof(::greptime::v1::flow::CreateRequest)},
   { 116, -1, -1, sizeof(::greptime::v1::flow::DropRequest)},
   { 123, -1, -1, sizeof(::greptime::v1::flow::FlushFlow)},
-  { 130, -1, -1, sizeof(::greptime::v1::flow::NullArg)},
-  { 136, -1, -1, sizeof(::greptime::v1::flow::AdminArg)},
-  { 145, -1, -1, sizeof(::greptime::v1::flow::AdminFlow)},
+  { 130, 137, -1, sizeof(::greptime::v1::flow::AdminArg)},
+  { 138, -1, -1, sizeof(::greptime::v1::flow::AdminFlow)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -462,7 +443,6 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::greptime::v1::flow::_CreateRequest_default_instance_._instance,
   &::greptime::v1::flow::_DropRequest_default_instance_._instance,
   &::greptime::v1::flow::_FlushFlow_default_instance_._instance,
-  &::greptime::v1::flow::_NullArg_default_instance_._instance,
   &::greptime::v1::flow::_AdminArg_default_instance_._instance,
   &::greptime::v1::flow::_AdminFlow_default_instance_._instance,
 };
@@ -487,50 +467,48 @@ const char descriptor_table_protodef_greptime_2fv1_2fflow_2fserver_2eproto[] PRO
   "rtRequest\"\206\001\n\rInsertRequest\022\021\n\tregion_id"
   "\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021.greptime.v1.Rows\022"
   "A\n\026partition_expr_version\030\003 \001(\0132!.grepti"
-  "me.v1.PartitionExprVersion\"\257\002\n\013FlowReque"
+  "me.v1.PartitionExprVersion\"\210\002\n\013FlowReque"
   "st\0223\n\006header\030@ \001(\0132#.greptime.v1.flow.Fl"
   "owRequestHeader\0221\n\006create\030\001 \001(\0132\037.grepti"
   "me.v1.flow.CreateRequestH\000\022-\n\004drop\030\002 \001(\013"
   "2\035.greptime.v1.flow.DropRequestH\000\022,\n\005flu"
   "sh\030\003 \001(\0132\033.greptime.v1.flow.FlushFlowH\000\022"
-  ",\n\005admin\030\006 \001(\0132\033.greptime.v1.flow.AdminF"
-  "lowH\000B\006\n\004bodyJ\004\010\004\020\005J\004\010\005\020\006R\010backfillR\017bac"
-  "kfill_status\"\366\001\n\014FlowResponse\022+\n\006header\030"
-  "\001 \001(\0132\033.greptime.v1.ResponseHeader\022\025\n\raf"
-  "fected_rows\030\002 \001(\004\022+\n\016affected_flows\030\003 \003("
-  "\0132\023.greptime.v1.FlowId\022B\n\nextensions\030\004 \003"
-  "(\0132..greptime.v1.flow.FlowResponse.Exten"
-  "sionsEntry\0321\n\017ExtensionsEntry\022\013\n\003key\030\001 \001"
-  "(\t\022\r\n\005value\030\002 \001(\014:\0028\001\"\304\003\n\rCreateRequest\022"
-  "$\n\007flow_id\030\001 \001(\0132\023.greptime.v1.FlowId\022.\n"
-  "\020source_table_ids\030\002 \003(\0132\024.greptime.v1.Ta"
-  "bleId\022/\n\017sink_table_name\030\003 \001(\0132\026.greptim"
-  "e.v1.TableName\022\034\n\024create_if_not_exists\030\004"
-  " \001(\010\022.\n\014expire_after\030\005 \001(\0132\030.greptime.v1"
-  ".ExpireAfter\0220\n\reval_interval\030\n \001(\0132\031.gr"
-  "eptime.v1.EvalInterval\022\017\n\007comment\030\006 \001(\t\022"
-  "\013\n\003sql\030\007 \001(\t\022F\n\014flow_options\030\010 \003(\01320.gre"
-  "ptime.v1.flow.CreateRequest.FlowOptionsE"
-  "ntry\022\022\n\nor_replace\030\t \001(\010\0322\n\020FlowOptionsE"
-  "ntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"3\n\013"
-  "DropRequest\022$\n\007flow_id\030\001 \001(\0132\023.greptime."
-  "v1.FlowId\"1\n\tFlushFlow\022$\n\007flow_id\030\001 \001(\0132"
-  "\023.greptime.v1.FlowId\"\t\n\007NullArg\"N\n\010Admin"
-  "Arg\022\016\n\004text\030\001 \001(\tH\000\022)\n\004null\030\002 \001(\0132\031.grep"
-  "time.v1.flow.NullArgH\000B\007\n\005value\"\214\001\n\tAdmi"
-  "nFlow\022\017\n\007catalog\030\001 \001(\t\022\014\n\004flow\030\002 \001(\t\022\020\n\010"
-  "function\030\003 \001(\t\022(\n\004args\030\004 \003(\0132\032.greptime."
-  "v1.flow.AdminArg\022$\n\007flow_id\030\005 \001(\0132\023.grep"
-  "time.v1.FlowId2\230\002\n\004Flow\022S\n\022HandleCreateR"
-  "emove\022\035.greptime.v1.flow.FlowRequest\032\036.g"
-  "reptime.v1.flow.FlowResponse\022W\n\023HandleMi"
-  "rrorRequest\022 .greptime.v1.flow.InsertReq"
-  "uests\032\036.greptime.v1.flow.FlowResponse\022b\n"
-  "\031HandleMarkDirtyTimeWindow\022%.greptime.v1"
-  ".flow.DirtyWindowRequests\032\036.greptime.v1."
-  "flow.FlowResponseBY\n\023io.greptime.v1.flow"
-  "B\006ServerZ:github.com/GreptimeTeam/grepti"
-  "me-proto/go/greptime/v1/flowb\006proto3"
+  ",\n\005admin\030\004 \001(\0132\033.greptime.v1.flow.AdminF"
+  "lowH\000B\006\n\004body\"\366\001\n\014FlowResponse\022+\n\006header"
+  "\030\001 \001(\0132\033.greptime.v1.ResponseHeader\022\025\n\ra"
+  "ffected_rows\030\002 \001(\004\022+\n\016affected_flows\030\003 \003"
+  "(\0132\023.greptime.v1.FlowId\022B\n\nextensions\030\004 "
+  "\003(\0132..greptime.v1.flow.FlowResponse.Exte"
+  "nsionsEntry\0321\n\017ExtensionsEntry\022\013\n\003key\030\001 "
+  "\001(\t\022\r\n\005value\030\002 \001(\014:\0028\001\"\304\003\n\rCreateRequest"
+  "\022$\n\007flow_id\030\001 \001(\0132\023.greptime.v1.FlowId\022."
+  "\n\020source_table_ids\030\002 \003(\0132\024.greptime.v1.T"
+  "ableId\022/\n\017sink_table_name\030\003 \001(\0132\026.grepti"
+  "me.v1.TableName\022\034\n\024create_if_not_exists\030"
+  "\004 \001(\010\022.\n\014expire_after\030\005 \001(\0132\030.greptime.v"
+  "1.ExpireAfter\0220\n\reval_interval\030\n \001(\0132\031.g"
+  "reptime.v1.EvalInterval\022\017\n\007comment\030\006 \001(\t"
+  "\022\013\n\003sql\030\007 \001(\t\022F\n\014flow_options\030\010 \003(\01320.gr"
+  "eptime.v1.flow.CreateRequest.FlowOptions"
+  "Entry\022\022\n\nor_replace\030\t \001(\010\0322\n\020FlowOptions"
+  "Entry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"3\n"
+  "\013DropRequest\022$\n\007flow_id\030\001 \001(\0132\023.greptime"
+  ".v1.FlowId\"1\n\tFlushFlow\022$\n\007flow_id\030\001 \001(\013"
+  "2\023.greptime.v1.FlowId\"&\n\010AdminArg\022\021\n\004tex"
+  "t\030\001 \001(\tH\000\210\001\001B\007\n\005_text\"\214\001\n\tAdminFlow\022\017\n\007c"
+  "atalog\030\001 \001(\t\022\014\n\004flow\030\002 \001(\t\022\020\n\010function\030\003"
+  " \001(\t\022(\n\004args\030\004 \003(\0132\032.greptime.v1.flow.Ad"
+  "minArg\022$\n\007flow_id\030\005 \001(\0132\023.greptime.v1.Fl"
+  "owId2\230\002\n\004Flow\022S\n\022HandleCreateRemove\022\035.gr"
+  "eptime.v1.flow.FlowRequest\032\036.greptime.v1"
+  ".flow.FlowResponse\022W\n\023HandleMirrorReques"
+  "t\022 .greptime.v1.flow.InsertRequests\032\036.gr"
+  "eptime.v1.flow.FlowResponse\022b\n\031HandleMar"
+  "kDirtyTimeWindow\022%.greptime.v1.flow.Dirt"
+  "yWindowRequests\032\036.greptime.v1.flow.FlowR"
+  "esponseBY\n\023io.greptime.v1.flowB\006ServerZ:"
+  "github.com/GreptimeTeam/greptime-proto/g"
+  "o/greptime/v1/flowb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_deps[3] = {
   &::descriptor_table_greptime_2fv1_2fcommon_2eproto,
@@ -539,9 +517,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fflo
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto = {
-    false, false, 2516, descriptor_table_protodef_greptime_2fv1_2fflow_2fserver_2eproto,
+    false, false, 2426, descriptor_table_protodef_greptime_2fv1_2fflow_2fserver_2eproto,
     "greptime/v1/flow/server.proto",
-    &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_once, descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_deps, 3, 17,
+    &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_once, descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_deps, 3, 16,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fflow_2fserver_2eproto::offsets,
     file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto, file_level_enum_descriptors_greptime_2fv1_2fflow_2fserver_2eproto,
     file_level_service_descriptors_greptime_2fv1_2fflow_2fserver_2eproto,
@@ -2201,9 +2179,9 @@ const char* FlowRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext* c
         } else
           goto handle_unusual;
         continue;
-      // .greptime.v1.flow.AdminFlow admin = 6;
-      case 6:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+      // .greptime.v1.flow.AdminFlow admin = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
           ptr = ctx->ParseMessage(_internal_mutable_admin(), ptr);
           CHK_(ptr);
         } else
@@ -2267,10 +2245,10 @@ uint8_t* FlowRequest::_InternalSerialize(
         _Internal::flush(this).GetCachedSize(), target, stream);
   }
 
-  // .greptime.v1.flow.AdminFlow admin = 6;
+  // .greptime.v1.flow.AdminFlow admin = 4;
   if (_internal_has_admin()) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(6, _Internal::admin(this),
+      InternalWriteMessage(4, _Internal::admin(this),
         _Internal::admin(this).GetCachedSize(), target, stream);
   }
 
@@ -2326,7 +2304,7 @@ size_t FlowRequest::ByteSizeLong() const {
           *_impl_.body_.flush_);
       break;
     }
-    // .greptime.v1.flow.AdminFlow admin = 6;
+    // .greptime.v1.flow.AdminFlow admin = 4;
     case kAdmin: {
       total_size += 1 +
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
@@ -3777,70 +3755,14 @@ void FlushFlow::InternalSwap(FlushFlow* other) {
 
 // ===================================================================
 
-class NullArg::_Internal {
- public:
-};
-
-NullArg::NullArg(::PROTOBUF_NAMESPACE_ID::Arena* arena,
-                         bool is_message_owned)
-  : ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase(arena, is_message_owned) {
-  // @@protoc_insertion_point(arena_constructor:greptime.v1.flow.NullArg)
-}
-NullArg::NullArg(const NullArg& from)
-  : ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase() {
-  NullArg* const _this = this; (void)_this;
-  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  // @@protoc_insertion_point(copy_constructor:greptime.v1.flow.NullArg)
-}
-
-
-
-
-
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData NullArg::_class_data_ = {
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::CopyImpl,
-    ::PROTOBUF_NAMESPACE_ID::internal::ZeroFieldsBase::MergeImpl,
-};
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*NullArg::GetClassData() const { return &_class_data_; }
-
-
-
-
-
-
-
-::PROTOBUF_NAMESPACE_ID::Metadata NullArg::GetMetadata() const {
-  return ::_pbi::AssignDescriptors(
-      &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto[14]);
-}
-
-// ===================================================================
-
 class AdminArg::_Internal {
  public:
-  static const ::greptime::v1::flow::NullArg& null(const AdminArg* msg);
+  using HasBits = decltype(std::declval<AdminArg>()._impl_._has_bits_);
+  static void set_has_text(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
 };
 
-const ::greptime::v1::flow::NullArg&
-AdminArg::_Internal::null(const AdminArg* msg) {
-  return *msg->_impl_.value_.null_;
-}
-void AdminArg::set_allocated_null(::greptime::v1::flow::NullArg* null) {
-  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
-  clear_value();
-  if (null) {
-    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
-      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(null);
-    if (message_arena != submessage_arena) {
-      null = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
-          message_arena, null, submessage_arena);
-    }
-    set_has_null();
-    _impl_.value_.null_ = null;
-  }
-  // @@protoc_insertion_point(field_set_allocated:greptime.v1.flow.AdminArg.null)
-}
 AdminArg::AdminArg(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -3851,25 +3773,18 @@ AdminArg::AdminArg(const AdminArg& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   AdminArg* const _this = this; (void)_this;
   new (&_impl_) Impl_{
-      decltype(_impl_.value_){}
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
     , /*decltype(_impl_._cached_size_)*/{}
-    , /*decltype(_impl_._oneof_case_)*/{}};
+    , decltype(_impl_.text_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  clear_has_value();
-  switch (from.value_case()) {
-    case kText: {
-      _this->_internal_set_text(from._internal_text());
-      break;
-    }
-    case kNull: {
-      _this->_internal_mutable_null()->::greptime::v1::flow::NullArg::MergeFrom(
-          from._internal_null());
-      break;
-    }
-    case VALUE_NOT_SET: {
-      break;
-    }
+  _impl_.text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.text_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (from._internal_has_text()) {
+    _this->_impl_.text_.Set(from._internal_text(), 
+      _this->GetArenaForAllocation());
   }
   // @@protoc_insertion_point(copy_constructor:greptime.v1.flow.AdminArg)
 }
@@ -3879,11 +3794,14 @@ inline void AdminArg::SharedCtor(
   (void)arena;
   (void)is_message_owned;
   new (&_impl_) Impl_{
-      decltype(_impl_.value_){}
+      decltype(_impl_._has_bits_){}
     , /*decltype(_impl_._cached_size_)*/{}
-    , /*decltype(_impl_._oneof_case_)*/{}
+    , decltype(_impl_.text_){}
   };
-  clear_has_value();
+  _impl_.text_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.text_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 }
 
 AdminArg::~AdminArg() {
@@ -3897,35 +3815,12 @@ AdminArg::~AdminArg() {
 
 inline void AdminArg::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
-  if (has_value()) {
-    clear_value();
-  }
+  _impl_.text_.Destroy();
 }
 
 void AdminArg::SetCachedSize(int size) const {
   _impl_._cached_size_.Set(size);
 }
-
-void AdminArg::clear_value() {
-// @@protoc_insertion_point(one_of_clear_start:greptime.v1.flow.AdminArg)
-  switch (value_case()) {
-    case kText: {
-      _impl_.value_.text_.Destroy();
-      break;
-    }
-    case kNull: {
-      if (GetArenaForAllocation() == nullptr) {
-        delete _impl_.value_.null_;
-      }
-      break;
-    }
-    case VALUE_NOT_SET: {
-      break;
-    }
-  }
-  _impl_._oneof_case_[0] = VALUE_NOT_SET;
-}
-
 
 void AdminArg::Clear() {
 // @@protoc_insertion_point(message_clear_start:greptime.v1.flow.AdminArg)
@@ -3933,31 +3828,28 @@ void AdminArg::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  clear_value();
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    _impl_.text_.ClearNonDefaultToEmpty();
+  }
+  _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
 const char* AdminArg::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
   while (!ctx->Done(&ptr)) {
     uint32_t tag;
     ptr = ::_pbi::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // string text = 1;
+      // optional string text = 1;
       case 1:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
           auto str = _internal_mutable_text();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
           CHK_(::_pbi::VerifyUTF8(str, "greptime.v1.flow.AdminArg.text"));
-        } else
-          goto handle_unusual;
-        continue;
-      // .greptime.v1.flow.NullArg null = 2;
-      case 2:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
-          ptr = ctx->ParseMessage(_internal_mutable_null(), ptr);
-          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -3977,6 +3869,7 @@ const char* AdminArg::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx)
     CHK_(ptr != nullptr);
   }  // while
 message_done:
+  _impl_._has_bits_.Or(has_bits);
   return ptr;
 failure:
   ptr = nullptr;
@@ -3990,7 +3883,7 @@ uint8_t* AdminArg::_InternalSerialize(
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // string text = 1;
+  // optional string text = 1;
   if (_internal_has_text()) {
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
       this->_internal_text().data(), static_cast<int>(this->_internal_text().length()),
@@ -3998,13 +3891,6 @@ uint8_t* AdminArg::_InternalSerialize(
       "greptime.v1.flow.AdminArg.text");
     target = stream->WriteStringMaybeAliased(
         1, this->_internal_text(), target);
-  }
-
-  // .greptime.v1.flow.NullArg null = 2;
-  if (_internal_has_null()) {
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(2, _Internal::null(this),
-        _Internal::null(this).GetCachedSize(), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -4023,25 +3909,14 @@ size_t AdminArg::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  switch (value_case()) {
-    // string text = 1;
-    case kText: {
-      total_size += 1 +
-        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-          this->_internal_text());
-      break;
-    }
-    // .greptime.v1.flow.NullArg null = 2;
-    case kNull: {
-      total_size += 1 +
-        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
-          *_impl_.value_.null_);
-      break;
-    }
-    case VALUE_NOT_SET: {
-      break;
-    }
+  // optional string text = 1;
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_text());
   }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -4060,19 +3935,8 @@ void AdminArg::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTO
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  switch (from.value_case()) {
-    case kText: {
-      _this->_internal_set_text(from._internal_text());
-      break;
-    }
-    case kNull: {
-      _this->_internal_mutable_null()->::greptime::v1::flow::NullArg::MergeFrom(
-          from._internal_null());
-      break;
-    }
-    case VALUE_NOT_SET: {
-      break;
-    }
+  if (from._internal_has_text()) {
+    _this->_internal_set_text(from._internal_text());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -4090,15 +3954,20 @@ bool AdminArg::IsInitialized() const {
 
 void AdminArg::InternalSwap(AdminArg* other) {
   using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(_impl_.value_, other->_impl_.value_);
-  swap(_impl_._oneof_case_[0], other->_impl_._oneof_case_[0]);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.text_, lhs_arena,
+      &other->_impl_.text_, rhs_arena
+  );
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata AdminArg::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto[15]);
+      file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto[14]);
 }
 
 // ===================================================================
@@ -4483,7 +4352,7 @@ void AdminFlow::InternalSwap(AdminFlow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AdminFlow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fflow_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto[16]);
+      file_level_metadata_greptime_2fv1_2fflow_2fserver_2eproto[15]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -4546,10 +4415,6 @@ Arena::CreateMaybeMessage< ::greptime::v1::flow::DropRequest >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::greptime::v1::flow::FlushFlow*
 Arena::CreateMaybeMessage< ::greptime::v1::flow::FlushFlow >(Arena* arena) {
   return Arena::CreateMessageInternal< ::greptime::v1::flow::FlushFlow >(arena);
-}
-template<> PROTOBUF_NOINLINE ::greptime::v1::flow::NullArg*
-Arena::CreateMaybeMessage< ::greptime::v1::flow::NullArg >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::greptime::v1::flow::NullArg >(arena);
 }
 template<> PROTOBUF_NOINLINE ::greptime::v1::flow::AdminArg*
 Arena::CreateMaybeMessage< ::greptime::v1::flow::AdminArg >(Arena* arena) {

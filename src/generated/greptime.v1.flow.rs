@@ -80,7 +80,7 @@ pub struct InsertRequest {
 pub struct FlowRequest {
     #[prost(message, optional, tag = "64")]
     pub header: ::core::option::Option<FlowRequestHeader>,
-    #[prost(oneof = "flow_request::Body", tags = "1, 2, 3, 6")]
+    #[prost(oneof = "flow_request::Body", tags = "1, 2, 3, 4")]
     pub body: ::core::option::Option<flow_request::Body>,
 }
 /// Nested message and enum types in `FlowRequest`.
@@ -95,7 +95,7 @@ pub mod flow_request {
         #[prost(message, tag = "3")]
         Flush(super::FlushFlow),
         /// One generic admin call: the flownode routes `function` over `args`.
-        #[prost(message, tag = "6")]
+        #[prost(message, tag = "4")]
         Admin(super::AdminFlow),
     }
 }
@@ -160,35 +160,20 @@ pub struct FlushFlow {
     #[prost(message, optional, tag = "1")]
     pub flow_id: ::core::option::Option<super::FlowId>,
 }
-/// The explicit `NULL` of one `AdminArg`: the oneof variant alone carries it, so no
+/// One argument of `AdminFlow.args`: an unset `text` is an explicit `NULL`, so no
 /// text value can be mistaken for `NULL`.
-#[allow(clippy::all)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct NullArg {}
-/// One argument of `AdminFlow.args`: either a text value, or an explicit `NULL`.
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AdminArg {
-    #[prost(oneof = "admin_arg::Value", tags = "1, 2")]
-    pub value: ::core::option::Option<admin_arg::Value>,
-}
-/// Nested message and enum types in `AdminArg`.
-pub mod admin_arg {
-    #[allow(clippy::all)]
-    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
-    pub enum Value {
-        #[prost(string, tag = "1")]
-        Text(::prost::alloc::string::String),
-        #[prost(message, tag = "2")]
-        Null(super::NullArg),
-    }
+    #[prost(string, optional, tag = "1")]
+    pub text: ::core::option::Option<::prost::alloc::string::String>,
 }
 /// One generic flow-admin call: the owning flownode runs `function` with the
 /// function's own `args` against the flow `catalog`.`flow`.
 ///
 /// `args` are passed positionally and already normalized to strings by the caller:
 /// an omitted optional argument is an absent position, while an explicit `NULL` is
-/// a position holding an `AdminArg` whose `null` is set.
+/// a position holding an `AdminArg` whose `text` is unset.
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AdminFlow {

@@ -77,17 +77,13 @@ message InsertRequest {
 }
 
 message FlowRequest {
-  // 4 and 5 were per-function backfill bodies, replaced by the single `admin` body.
-  reserved 4, 5;
-  reserved "backfill", "backfill_status";
-
   FlowRequestHeader header = 64;
   oneof body {
     CreateRequest create = 1;
     DropRequest drop = 2;
     FlushFlow flush = 3;
     // One generic admin call: the flownode routes `function` over `args`.
-    AdminFlow admin = 6;
+    AdminFlow admin = 4;
   }
 }
 
@@ -126,16 +122,10 @@ message FlushFlow {
   FlowId flow_id = 1;
 }
 
-// The explicit `NULL` of one `AdminArg`: the oneof variant alone carries it, so no
+// One argument of `AdminFlow.args`: an unset `text` is an explicit `NULL`, so no
 // text value can be mistaken for `NULL`.
-message NullArg {}
-
-// One argument of `AdminFlow.args`: either a text value, or an explicit `NULL`.
 message AdminArg {
-  oneof value {
-    string text = 1;
-    NullArg null = 2;
-  }
+  optional string text = 1;
 }
 
 // One generic flow-admin call: the owning flownode runs `function` with the
@@ -143,7 +133,7 @@ message AdminArg {
 //
 // `args` are passed positionally and already normalized to strings by the caller:
 // an omitted optional argument is an absent position, while an explicit `NULL` is
-// a position holding an `AdminArg` whose `null` is set.
+// a position holding an `AdminArg` whose `text` is unset.
 message AdminFlow {
   string catalog = 1;
   string flow = 2;
