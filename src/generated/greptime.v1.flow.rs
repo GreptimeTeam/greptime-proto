@@ -80,7 +80,7 @@ pub struct InsertRequest {
 pub struct FlowRequest {
     #[prost(message, optional, tag = "64")]
     pub header: ::core::option::Option<FlowRequestHeader>,
-    #[prost(oneof = "flow_request::Body", tags = "1, 2, 3")]
+    #[prost(oneof = "flow_request::Body", tags = "1, 2, 3, 4")]
     pub body: ::core::option::Option<flow_request::Body>,
 }
 /// Nested message and enum types in `FlowRequest`.
@@ -94,6 +94,8 @@ pub mod flow_request {
         Drop(super::DropRequest),
         #[prost(message, tag = "3")]
         Flush(super::FlushFlow),
+        #[prost(message, tag = "4")]
+        Admin(super::AdminFlow),
     }
 }
 #[allow(clippy::all)]
@@ -155,6 +157,33 @@ pub struct DropRequest {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct FlushFlow {
     #[prost(message, optional, tag = "1")]
+    pub flow_id: ::core::option::Option<super::FlowId>,
+}
+/// One argument of `AdminFlow.args`: an unset `text` is an explicit `NULL`, so no
+/// text value can be mistaken for `NULL`.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct AdminArg {
+    #[prost(string, optional, tag = "1")]
+    pub text: ::core::option::Option<::prost::alloc::string::String>,
+}
+/// `args` are passed positionally and already normalized to strings by the caller:
+/// an omitted optional argument is an absent position, while an explicit `NULL` is
+/// a position holding an `AdminArg` whose `text` is unset.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct AdminFlow {
+    #[prost(string, tag = "1")]
+    pub catalog: ::prost::alloc::string::String,
+    #[prost(string, tag = "2")]
+    pub flow: ::prost::alloc::string::String,
+    #[prost(string, tag = "3")]
+    pub function: ::prost::alloc::string::String,
+    #[prost(message, repeated, tag = "4")]
+    pub args: ::prost::alloc::vec::Vec<AdminArg>,
+    /// The flow id the frontend already resolved for routing. The owning
+    /// flownode must refuse if the name now resolves to another id.
+    #[prost(message, optional, tag = "5")]
     pub flow_id: ::core::option::Option<super::FlowId>,
 }
 /// Generated client implementations.

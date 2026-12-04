@@ -82,6 +82,7 @@ message FlowRequest {
     CreateRequest create = 1;
     DropRequest drop = 2;
     FlushFlow flush = 3;
+    AdminFlow admin = 4;
   }
 }
 
@@ -118,4 +119,23 @@ message DropRequest {
 
 message FlushFlow {
   FlowId flow_id = 1;
+}
+
+// One argument of `AdminFlow.args`: an unset `text` is an explicit `NULL`, so no
+// text value can be mistaken for `NULL`.
+message AdminArg {
+  optional string text = 1;
+}
+
+// `args` are passed positionally and already normalized to strings by the caller:
+// an omitted optional argument is an absent position, while an explicit `NULL` is
+// a position holding an `AdminArg` whose `text` is unset.
+message AdminFlow {
+  string catalog = 1;
+  string flow = 2;
+  string function = 3;
+  repeated AdminArg args = 4;
+  // The flow id the frontend already resolved for routing. The owning
+  // flownode must refuse if the name now resolves to another id.
+  FlowId flow_id = 5;
 }

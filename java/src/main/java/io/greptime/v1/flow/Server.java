@@ -5660,6 +5660,21 @@ java.lang.String defaultValue);
      */
     io.greptime.v1.flow.Server.FlushFlowOrBuilder getFlushOrBuilder();
 
+    /**
+     * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+     * @return Whether the admin field is set.
+     */
+    boolean hasAdmin();
+    /**
+     * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+     * @return The admin.
+     */
+    io.greptime.v1.flow.Server.AdminFlow getAdmin();
+    /**
+     * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+     */
+    io.greptime.v1.flow.Server.AdminFlowOrBuilder getAdminOrBuilder();
+
     public io.greptime.v1.flow.Server.FlowRequest.BodyCase getBodyCase();
   }
   /**
@@ -5749,6 +5764,20 @@ java.lang.String defaultValue);
               bodyCase_ = 3;
               break;
             }
+            case 34: {
+              io.greptime.v1.flow.Server.AdminFlow.Builder subBuilder = null;
+              if (bodyCase_ == 4) {
+                subBuilder = ((io.greptime.v1.flow.Server.AdminFlow) body_).toBuilder();
+              }
+              body_ =
+                  input.readMessage(io.greptime.v1.flow.Server.AdminFlow.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((io.greptime.v1.flow.Server.AdminFlow) body_);
+                body_ = subBuilder.buildPartial();
+              }
+              bodyCase_ = 4;
+              break;
+            }
             case 514: {
               io.greptime.v1.flow.Server.FlowRequestHeader.Builder subBuilder = null;
               if (header_ != null) {
@@ -5804,6 +5833,7 @@ java.lang.String defaultValue);
       CREATE(1),
       DROP(2),
       FLUSH(3),
+      ADMIN(4),
       BODY_NOT_SET(0);
       private final int value;
       private BodyCase(int value) {
@@ -5824,6 +5854,7 @@ java.lang.String defaultValue);
           case 1: return CREATE;
           case 2: return DROP;
           case 3: return FLUSH;
+          case 4: return ADMIN;
           case 0: return BODY_NOT_SET;
           default: return null;
         }
@@ -5958,6 +5989,37 @@ java.lang.String defaultValue);
       return io.greptime.v1.flow.Server.FlushFlow.getDefaultInstance();
     }
 
+    public static final int ADMIN_FIELD_NUMBER = 4;
+    /**
+     * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+     * @return Whether the admin field is set.
+     */
+    @java.lang.Override
+    public boolean hasAdmin() {
+      return bodyCase_ == 4;
+    }
+    /**
+     * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+     * @return The admin.
+     */
+    @java.lang.Override
+    public io.greptime.v1.flow.Server.AdminFlow getAdmin() {
+      if (bodyCase_ == 4) {
+         return (io.greptime.v1.flow.Server.AdminFlow) body_;
+      }
+      return io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
+    }
+    /**
+     * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.flow.Server.AdminFlowOrBuilder getAdminOrBuilder() {
+      if (bodyCase_ == 4) {
+         return (io.greptime.v1.flow.Server.AdminFlow) body_;
+      }
+      return io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -5980,6 +6042,9 @@ java.lang.String defaultValue);
       }
       if (bodyCase_ == 3) {
         output.writeMessage(3, (io.greptime.v1.flow.Server.FlushFlow) body_);
+      }
+      if (bodyCase_ == 4) {
+        output.writeMessage(4, (io.greptime.v1.flow.Server.AdminFlow) body_);
       }
       if (header_ != null) {
         output.writeMessage(64, getHeader());
@@ -6004,6 +6069,10 @@ java.lang.String defaultValue);
       if (bodyCase_ == 3) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, (io.greptime.v1.flow.Server.FlushFlow) body_);
+      }
+      if (bodyCase_ == 4) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, (io.greptime.v1.flow.Server.AdminFlow) body_);
       }
       if (header_ != null) {
         size += com.google.protobuf.CodedOutputStream
@@ -6043,6 +6112,10 @@ java.lang.String defaultValue);
           if (!getFlush()
               .equals(other.getFlush())) return false;
           break;
+        case 4:
+          if (!getAdmin()
+              .equals(other.getAdmin())) return false;
+          break;
         case 0:
         default:
       }
@@ -6073,6 +6146,10 @@ java.lang.String defaultValue);
         case 3:
           hash = (37 * hash) + FLUSH_FIELD_NUMBER;
           hash = (53 * hash) + getFlush().hashCode();
+          break;
+        case 4:
+          hash = (37 * hash) + ADMIN_FIELD_NUMBER;
+          hash = (53 * hash) + getAdmin().hashCode();
           break;
         case 0:
         default:
@@ -6270,6 +6347,13 @@ java.lang.String defaultValue);
             result.body_ = flushBuilder_.build();
           }
         }
+        if (bodyCase_ == 4) {
+          if (adminBuilder_ == null) {
+            result.body_ = body_;
+          } else {
+            result.body_ = adminBuilder_.build();
+          }
+        }
         result.bodyCase_ = bodyCase_;
         onBuilt();
         return result;
@@ -6333,6 +6417,10 @@ java.lang.String defaultValue);
           }
           case FLUSH: {
             mergeFlush(other.getFlush());
+            break;
+          }
+          case ADMIN: {
+            mergeAdmin(other.getAdmin());
             break;
           }
           case BODY_NOT_SET: {
@@ -6926,6 +7014,148 @@ java.lang.String defaultValue);
         bodyCase_ = 3;
         onChanged();;
         return flushBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.flow.Server.AdminFlow, io.greptime.v1.flow.Server.AdminFlow.Builder, io.greptime.v1.flow.Server.AdminFlowOrBuilder> adminBuilder_;
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       * @return Whether the admin field is set.
+       */
+      @java.lang.Override
+      public boolean hasAdmin() {
+        return bodyCase_ == 4;
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       * @return The admin.
+       */
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminFlow getAdmin() {
+        if (adminBuilder_ == null) {
+          if (bodyCase_ == 4) {
+            return (io.greptime.v1.flow.Server.AdminFlow) body_;
+          }
+          return io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
+        } else {
+          if (bodyCase_ == 4) {
+            return adminBuilder_.getMessage();
+          }
+          return io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       */
+      public Builder setAdmin(io.greptime.v1.flow.Server.AdminFlow value) {
+        if (adminBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          body_ = value;
+          onChanged();
+        } else {
+          adminBuilder_.setMessage(value);
+        }
+        bodyCase_ = 4;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       */
+      public Builder setAdmin(
+          io.greptime.v1.flow.Server.AdminFlow.Builder builderForValue) {
+        if (adminBuilder_ == null) {
+          body_ = builderForValue.build();
+          onChanged();
+        } else {
+          adminBuilder_.setMessage(builderForValue.build());
+        }
+        bodyCase_ = 4;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       */
+      public Builder mergeAdmin(io.greptime.v1.flow.Server.AdminFlow value) {
+        if (adminBuilder_ == null) {
+          if (bodyCase_ == 4 &&
+              body_ != io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance()) {
+            body_ = io.greptime.v1.flow.Server.AdminFlow.newBuilder((io.greptime.v1.flow.Server.AdminFlow) body_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            body_ = value;
+          }
+          onChanged();
+        } else {
+          if (bodyCase_ == 4) {
+            adminBuilder_.mergeFrom(value);
+          } else {
+            adminBuilder_.setMessage(value);
+          }
+        }
+        bodyCase_ = 4;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       */
+      public Builder clearAdmin() {
+        if (adminBuilder_ == null) {
+          if (bodyCase_ == 4) {
+            bodyCase_ = 0;
+            body_ = null;
+            onChanged();
+          }
+        } else {
+          if (bodyCase_ == 4) {
+            bodyCase_ = 0;
+            body_ = null;
+          }
+          adminBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       */
+      public io.greptime.v1.flow.Server.AdminFlow.Builder getAdminBuilder() {
+        return getAdminFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       */
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminFlowOrBuilder getAdminOrBuilder() {
+        if ((bodyCase_ == 4) && (adminBuilder_ != null)) {
+          return adminBuilder_.getMessageOrBuilder();
+        } else {
+          if (bodyCase_ == 4) {
+            return (io.greptime.v1.flow.Server.AdminFlow) body_;
+          }
+          return io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.flow.Server.AdminFlow, io.greptime.v1.flow.Server.AdminFlow.Builder, io.greptime.v1.flow.Server.AdminFlowOrBuilder> 
+          getAdminFieldBuilder() {
+        if (adminBuilder_ == null) {
+          if (!(bodyCase_ == 4)) {
+            body_ = io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
+          }
+          adminBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.flow.Server.AdminFlow, io.greptime.v1.flow.Server.AdminFlow.Builder, io.greptime.v1.flow.Server.AdminFlowOrBuilder>(
+                  (io.greptime.v1.flow.Server.AdminFlow) body_,
+                  getParentForChildren(),
+                  isClean());
+          body_ = null;
+        }
+        bodyCase_ = 4;
+        onChanged();;
+        return adminBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -12192,6 +12422,2156 @@ java.lang.String defaultValue);
 
   }
 
+  public interface AdminArgOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.flow.AdminArg)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional string text = 1;</code>
+     * @return Whether the text field is set.
+     */
+    boolean hasText();
+    /**
+     * <code>optional string text = 1;</code>
+     * @return The text.
+     */
+    java.lang.String getText();
+    /**
+     * <code>optional string text = 1;</code>
+     * @return The bytes for text.
+     */
+    com.google.protobuf.ByteString
+        getTextBytes();
+  }
+  /**
+   * <pre>
+   * One argument of `AdminFlow.args`: an unset `text` is an explicit `NULL`, so no
+   * text value can be mistaken for `NULL`.
+   * </pre>
+   *
+   * Protobuf type {@code greptime.v1.flow.AdminArg}
+   */
+  public static final class AdminArg extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.flow.AdminArg)
+      AdminArgOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use AdminArg.newBuilder() to construct.
+    private AdminArg(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private AdminArg() {
+      text_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new AdminArg();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private AdminArg(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+              bitField0_ |= 0x00000001;
+              text_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminArg_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminArg_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.flow.Server.AdminArg.class, io.greptime.v1.flow.Server.AdminArg.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int TEXT_FIELD_NUMBER = 1;
+    private volatile java.lang.Object text_;
+    /**
+     * <code>optional string text = 1;</code>
+     * @return Whether the text field is set.
+     */
+    @java.lang.Override
+    public boolean hasText() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional string text = 1;</code>
+     * @return The text.
+     */
+    @java.lang.Override
+    public java.lang.String getText() {
+      java.lang.Object ref = text_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        text_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>optional string text = 1;</code>
+     * @return The bytes for text.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getTextBytes() {
+      java.lang.Object ref = text_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        text_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, text_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, text_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.flow.Server.AdminArg)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.flow.Server.AdminArg other = (io.greptime.v1.flow.Server.AdminArg) obj;
+
+      if (hasText() != other.hasText()) return false;
+      if (hasText()) {
+        if (!getText()
+            .equals(other.getText())) return false;
+      }
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasText()) {
+        hash = (37 * hash) + TEXT_FIELD_NUMBER;
+        hash = (53 * hash) + getText().hashCode();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.flow.Server.AdminArg parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.flow.Server.AdminArg prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * One argument of `AdminFlow.args`: an unset `text` is an explicit `NULL`, so no
+     * text value can be mistaken for `NULL`.
+     * </pre>
+     *
+     * Protobuf type {@code greptime.v1.flow.AdminArg}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.flow.AdminArg)
+        io.greptime.v1.flow.Server.AdminArgOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminArg_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminArg_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.flow.Server.AdminArg.class, io.greptime.v1.flow.Server.AdminArg.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.flow.Server.AdminArg.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        text_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminArg_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminArg getDefaultInstanceForType() {
+        return io.greptime.v1.flow.Server.AdminArg.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminArg build() {
+        io.greptime.v1.flow.Server.AdminArg result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminArg buildPartial() {
+        io.greptime.v1.flow.Server.AdminArg result = new io.greptime.v1.flow.Server.AdminArg(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.text_ = text_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.flow.Server.AdminArg) {
+          return mergeFrom((io.greptime.v1.flow.Server.AdminArg)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.flow.Server.AdminArg other) {
+        if (other == io.greptime.v1.flow.Server.AdminArg.getDefaultInstance()) return this;
+        if (other.hasText()) {
+          bitField0_ |= 0x00000001;
+          text_ = other.text_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.flow.Server.AdminArg parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.flow.Server.AdminArg) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object text_ = "";
+      /**
+       * <code>optional string text = 1;</code>
+       * @return Whether the text field is set.
+       */
+      public boolean hasText() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>optional string text = 1;</code>
+       * @return The text.
+       */
+      public java.lang.String getText() {
+        java.lang.Object ref = text_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          text_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string text = 1;</code>
+       * @return The bytes for text.
+       */
+      public com.google.protobuf.ByteString
+          getTextBytes() {
+        java.lang.Object ref = text_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          text_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string text = 1;</code>
+       * @param value The text to set.
+       * @return This builder for chaining.
+       */
+      public Builder setText(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        text_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string text = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearText() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        text_ = getDefaultInstance().getText();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string text = 1;</code>
+       * @param value The bytes for text to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTextBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        bitField0_ |= 0x00000001;
+        text_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.flow.AdminArg)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.flow.AdminArg)
+    private static final io.greptime.v1.flow.Server.AdminArg DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.flow.Server.AdminArg();
+    }
+
+    public static io.greptime.v1.flow.Server.AdminArg getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<AdminArg>
+        PARSER = new com.google.protobuf.AbstractParser<AdminArg>() {
+      @java.lang.Override
+      public AdminArg parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new AdminArg(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<AdminArg> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<AdminArg> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.flow.Server.AdminArg getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface AdminFlowOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.flow.AdminFlow)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string catalog = 1;</code>
+     * @return The catalog.
+     */
+    java.lang.String getCatalog();
+    /**
+     * <code>string catalog = 1;</code>
+     * @return The bytes for catalog.
+     */
+    com.google.protobuf.ByteString
+        getCatalogBytes();
+
+    /**
+     * <code>string flow = 2;</code>
+     * @return The flow.
+     */
+    java.lang.String getFlow();
+    /**
+     * <code>string flow = 2;</code>
+     * @return The bytes for flow.
+     */
+    com.google.protobuf.ByteString
+        getFlowBytes();
+
+    /**
+     * <code>string function = 3;</code>
+     * @return The function.
+     */
+    java.lang.String getFunction();
+    /**
+     * <code>string function = 3;</code>
+     * @return The bytes for function.
+     */
+    com.google.protobuf.ByteString
+        getFunctionBytes();
+
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    java.util.List<io.greptime.v1.flow.Server.AdminArg> 
+        getArgsList();
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    io.greptime.v1.flow.Server.AdminArg getArgs(int index);
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    int getArgsCount();
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    java.util.List<? extends io.greptime.v1.flow.Server.AdminArgOrBuilder> 
+        getArgsOrBuilderList();
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    io.greptime.v1.flow.Server.AdminArgOrBuilder getArgsOrBuilder(
+        int index);
+
+    /**
+     * <pre>
+     * The flow id the frontend already resolved for routing. The owning
+     * flownode must refuse if the name now resolves to another id.
+     * </pre>
+     *
+     * <code>.greptime.v1.FlowId flow_id = 5;</code>
+     * @return Whether the flowId field is set.
+     */
+    boolean hasFlowId();
+    /**
+     * <pre>
+     * The flow id the frontend already resolved for routing. The owning
+     * flownode must refuse if the name now resolves to another id.
+     * </pre>
+     *
+     * <code>.greptime.v1.FlowId flow_id = 5;</code>
+     * @return The flowId.
+     */
+    io.greptime.v1.Ddl.FlowId getFlowId();
+    /**
+     * <pre>
+     * The flow id the frontend already resolved for routing. The owning
+     * flownode must refuse if the name now resolves to another id.
+     * </pre>
+     *
+     * <code>.greptime.v1.FlowId flow_id = 5;</code>
+     */
+    io.greptime.v1.Ddl.FlowIdOrBuilder getFlowIdOrBuilder();
+  }
+  /**
+   * <pre>
+   * `args` are passed positionally and already normalized to strings by the caller:
+   * an omitted optional argument is an absent position, while an explicit `NULL` is
+   * a position holding an `AdminArg` whose `text` is unset.
+   * </pre>
+   *
+   * Protobuf type {@code greptime.v1.flow.AdminFlow}
+   */
+  public static final class AdminFlow extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.flow.AdminFlow)
+      AdminFlowOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use AdminFlow.newBuilder() to construct.
+    private AdminFlow(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private AdminFlow() {
+      catalog_ = "";
+      flow_ = "";
+      function_ = "";
+      args_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new AdminFlow();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private AdminFlow(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              catalog_ = s;
+              break;
+            }
+            case 18: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              flow_ = s;
+              break;
+            }
+            case 26: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              function_ = s;
+              break;
+            }
+            case 34: {
+              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
+                args_ = new java.util.ArrayList<io.greptime.v1.flow.Server.AdminArg>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              args_.add(
+                  input.readMessage(io.greptime.v1.flow.Server.AdminArg.parser(), extensionRegistry));
+              break;
+            }
+            case 42: {
+              io.greptime.v1.Ddl.FlowId.Builder subBuilder = null;
+              if (flowId_ != null) {
+                subBuilder = flowId_.toBuilder();
+              }
+              flowId_ = input.readMessage(io.greptime.v1.Ddl.FlowId.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(flowId_);
+                flowId_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) != 0)) {
+          args_ = java.util.Collections.unmodifiableList(args_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminFlow_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminFlow_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.flow.Server.AdminFlow.class, io.greptime.v1.flow.Server.AdminFlow.Builder.class);
+    }
+
+    public static final int CATALOG_FIELD_NUMBER = 1;
+    private volatile java.lang.Object catalog_;
+    /**
+     * <code>string catalog = 1;</code>
+     * @return The catalog.
+     */
+    @java.lang.Override
+    public java.lang.String getCatalog() {
+      java.lang.Object ref = catalog_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        catalog_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string catalog = 1;</code>
+     * @return The bytes for catalog.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCatalogBytes() {
+      java.lang.Object ref = catalog_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        catalog_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int FLOW_FIELD_NUMBER = 2;
+    private volatile java.lang.Object flow_;
+    /**
+     * <code>string flow = 2;</code>
+     * @return The flow.
+     */
+    @java.lang.Override
+    public java.lang.String getFlow() {
+      java.lang.Object ref = flow_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        flow_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string flow = 2;</code>
+     * @return The bytes for flow.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getFlowBytes() {
+      java.lang.Object ref = flow_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        flow_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int FUNCTION_FIELD_NUMBER = 3;
+    private volatile java.lang.Object function_;
+    /**
+     * <code>string function = 3;</code>
+     * @return The function.
+     */
+    @java.lang.Override
+    public java.lang.String getFunction() {
+      java.lang.Object ref = function_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        function_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string function = 3;</code>
+     * @return The bytes for function.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getFunctionBytes() {
+      java.lang.Object ref = function_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        function_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int ARGS_FIELD_NUMBER = 4;
+    private java.util.List<io.greptime.v1.flow.Server.AdminArg> args_;
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    @java.lang.Override
+    public java.util.List<io.greptime.v1.flow.Server.AdminArg> getArgsList() {
+      return args_;
+    }
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends io.greptime.v1.flow.Server.AdminArgOrBuilder> 
+        getArgsOrBuilderList() {
+      return args_;
+    }
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    @java.lang.Override
+    public int getArgsCount() {
+      return args_.size();
+    }
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.flow.Server.AdminArg getArgs(int index) {
+      return args_.get(index);
+    }
+    /**
+     * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.flow.Server.AdminArgOrBuilder getArgsOrBuilder(
+        int index) {
+      return args_.get(index);
+    }
+
+    public static final int FLOW_ID_FIELD_NUMBER = 5;
+    private io.greptime.v1.Ddl.FlowId flowId_;
+    /**
+     * <pre>
+     * The flow id the frontend already resolved for routing. The owning
+     * flownode must refuse if the name now resolves to another id.
+     * </pre>
+     *
+     * <code>.greptime.v1.FlowId flow_id = 5;</code>
+     * @return Whether the flowId field is set.
+     */
+    @java.lang.Override
+    public boolean hasFlowId() {
+      return flowId_ != null;
+    }
+    /**
+     * <pre>
+     * The flow id the frontend already resolved for routing. The owning
+     * flownode must refuse if the name now resolves to another id.
+     * </pre>
+     *
+     * <code>.greptime.v1.FlowId flow_id = 5;</code>
+     * @return The flowId.
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.FlowId getFlowId() {
+      return flowId_ == null ? io.greptime.v1.Ddl.FlowId.getDefaultInstance() : flowId_;
+    }
+    /**
+     * <pre>
+     * The flow id the frontend already resolved for routing. The owning
+     * flownode must refuse if the name now resolves to another id.
+     * </pre>
+     *
+     * <code>.greptime.v1.FlowId flow_id = 5;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.FlowIdOrBuilder getFlowIdOrBuilder() {
+      return getFlowId();
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(catalog_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, catalog_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(flow_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, flow_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(function_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 3, function_);
+      }
+      for (int i = 0; i < args_.size(); i++) {
+        output.writeMessage(4, args_.get(i));
+      }
+      if (flowId_ != null) {
+        output.writeMessage(5, getFlowId());
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(catalog_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, catalog_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(flow_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, flow_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(function_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, function_);
+      }
+      for (int i = 0; i < args_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, args_.get(i));
+      }
+      if (flowId_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, getFlowId());
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.flow.Server.AdminFlow)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.flow.Server.AdminFlow other = (io.greptime.v1.flow.Server.AdminFlow) obj;
+
+      if (!getCatalog()
+          .equals(other.getCatalog())) return false;
+      if (!getFlow()
+          .equals(other.getFlow())) return false;
+      if (!getFunction()
+          .equals(other.getFunction())) return false;
+      if (!getArgsList()
+          .equals(other.getArgsList())) return false;
+      if (hasFlowId() != other.hasFlowId()) return false;
+      if (hasFlowId()) {
+        if (!getFlowId()
+            .equals(other.getFlowId())) return false;
+      }
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CATALOG_FIELD_NUMBER;
+      hash = (53 * hash) + getCatalog().hashCode();
+      hash = (37 * hash) + FLOW_FIELD_NUMBER;
+      hash = (53 * hash) + getFlow().hashCode();
+      hash = (37 * hash) + FUNCTION_FIELD_NUMBER;
+      hash = (53 * hash) + getFunction().hashCode();
+      if (getArgsCount() > 0) {
+        hash = (37 * hash) + ARGS_FIELD_NUMBER;
+        hash = (53 * hash) + getArgsList().hashCode();
+      }
+      if (hasFlowId()) {
+        hash = (37 * hash) + FLOW_ID_FIELD_NUMBER;
+        hash = (53 * hash) + getFlowId().hashCode();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.flow.Server.AdminFlow parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.flow.Server.AdminFlow prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * `args` are passed positionally and already normalized to strings by the caller:
+     * an omitted optional argument is an absent position, while an explicit `NULL` is
+     * a position holding an `AdminArg` whose `text` is unset.
+     * </pre>
+     *
+     * Protobuf type {@code greptime.v1.flow.AdminFlow}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.flow.AdminFlow)
+        io.greptime.v1.flow.Server.AdminFlowOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminFlow_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminFlow_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.flow.Server.AdminFlow.class, io.greptime.v1.flow.Server.AdminFlow.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.flow.Server.AdminFlow.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+          getArgsFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        catalog_ = "";
+
+        flow_ = "";
+
+        function_ = "";
+
+        if (argsBuilder_ == null) {
+          args_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+        } else {
+          argsBuilder_.clear();
+        }
+        if (flowIdBuilder_ == null) {
+          flowId_ = null;
+        } else {
+          flowId_ = null;
+          flowIdBuilder_ = null;
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.flow.Server.internal_static_greptime_v1_flow_AdminFlow_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminFlow getDefaultInstanceForType() {
+        return io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminFlow build() {
+        io.greptime.v1.flow.Server.AdminFlow result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.flow.Server.AdminFlow buildPartial() {
+        io.greptime.v1.flow.Server.AdminFlow result = new io.greptime.v1.flow.Server.AdminFlow(this);
+        int from_bitField0_ = bitField0_;
+        result.catalog_ = catalog_;
+        result.flow_ = flow_;
+        result.function_ = function_;
+        if (argsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            args_ = java.util.Collections.unmodifiableList(args_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.args_ = args_;
+        } else {
+          result.args_ = argsBuilder_.build();
+        }
+        if (flowIdBuilder_ == null) {
+          result.flowId_ = flowId_;
+        } else {
+          result.flowId_ = flowIdBuilder_.build();
+        }
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.flow.Server.AdminFlow) {
+          return mergeFrom((io.greptime.v1.flow.Server.AdminFlow)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.flow.Server.AdminFlow other) {
+        if (other == io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance()) return this;
+        if (!other.getCatalog().isEmpty()) {
+          catalog_ = other.catalog_;
+          onChanged();
+        }
+        if (!other.getFlow().isEmpty()) {
+          flow_ = other.flow_;
+          onChanged();
+        }
+        if (!other.getFunction().isEmpty()) {
+          function_ = other.function_;
+          onChanged();
+        }
+        if (argsBuilder_ == null) {
+          if (!other.args_.isEmpty()) {
+            if (args_.isEmpty()) {
+              args_ = other.args_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureArgsIsMutable();
+              args_.addAll(other.args_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.args_.isEmpty()) {
+            if (argsBuilder_.isEmpty()) {
+              argsBuilder_.dispose();
+              argsBuilder_ = null;
+              args_ = other.args_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              argsBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getArgsFieldBuilder() : null;
+            } else {
+              argsBuilder_.addAllMessages(other.args_);
+            }
+          }
+        }
+        if (other.hasFlowId()) {
+          mergeFlowId(other.getFlowId());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.flow.Server.AdminFlow parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.flow.Server.AdminFlow) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object catalog_ = "";
+      /**
+       * <code>string catalog = 1;</code>
+       * @return The catalog.
+       */
+      public java.lang.String getCatalog() {
+        java.lang.Object ref = catalog_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          catalog_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string catalog = 1;</code>
+       * @return The bytes for catalog.
+       */
+      public com.google.protobuf.ByteString
+          getCatalogBytes() {
+        java.lang.Object ref = catalog_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          catalog_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string catalog = 1;</code>
+       * @param value The catalog to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCatalog(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        catalog_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string catalog = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCatalog() {
+        
+        catalog_ = getDefaultInstance().getCatalog();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string catalog = 1;</code>
+       * @param value The bytes for catalog to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCatalogBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        catalog_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object flow_ = "";
+      /**
+       * <code>string flow = 2;</code>
+       * @return The flow.
+       */
+      public java.lang.String getFlow() {
+        java.lang.Object ref = flow_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          flow_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string flow = 2;</code>
+       * @return The bytes for flow.
+       */
+      public com.google.protobuf.ByteString
+          getFlowBytes() {
+        java.lang.Object ref = flow_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          flow_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string flow = 2;</code>
+       * @param value The flow to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFlow(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        flow_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string flow = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFlow() {
+        
+        flow_ = getDefaultInstance().getFlow();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string flow = 2;</code>
+       * @param value The bytes for flow to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFlowBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        flow_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object function_ = "";
+      /**
+       * <code>string function = 3;</code>
+       * @return The function.
+       */
+      public java.lang.String getFunction() {
+        java.lang.Object ref = function_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          function_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string function = 3;</code>
+       * @return The bytes for function.
+       */
+      public com.google.protobuf.ByteString
+          getFunctionBytes() {
+        java.lang.Object ref = function_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          function_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string function = 3;</code>
+       * @param value The function to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFunction(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        function_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string function = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFunction() {
+        
+        function_ = getDefaultInstance().getFunction();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string function = 3;</code>
+       * @param value The bytes for function to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFunctionBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        function_ = value;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<io.greptime.v1.flow.Server.AdminArg> args_ =
+        java.util.Collections.emptyList();
+      private void ensureArgsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          args_ = new java.util.ArrayList<io.greptime.v1.flow.Server.AdminArg>(args_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.flow.Server.AdminArg, io.greptime.v1.flow.Server.AdminArg.Builder, io.greptime.v1.flow.Server.AdminArgOrBuilder> argsBuilder_;
+
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public java.util.List<io.greptime.v1.flow.Server.AdminArg> getArgsList() {
+        if (argsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(args_);
+        } else {
+          return argsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public int getArgsCount() {
+        if (argsBuilder_ == null) {
+          return args_.size();
+        } else {
+          return argsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public io.greptime.v1.flow.Server.AdminArg getArgs(int index) {
+        if (argsBuilder_ == null) {
+          return args_.get(index);
+        } else {
+          return argsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder setArgs(
+          int index, io.greptime.v1.flow.Server.AdminArg value) {
+        if (argsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureArgsIsMutable();
+          args_.set(index, value);
+          onChanged();
+        } else {
+          argsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder setArgs(
+          int index, io.greptime.v1.flow.Server.AdminArg.Builder builderForValue) {
+        if (argsBuilder_ == null) {
+          ensureArgsIsMutable();
+          args_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          argsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder addArgs(io.greptime.v1.flow.Server.AdminArg value) {
+        if (argsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureArgsIsMutable();
+          args_.add(value);
+          onChanged();
+        } else {
+          argsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder addArgs(
+          int index, io.greptime.v1.flow.Server.AdminArg value) {
+        if (argsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureArgsIsMutable();
+          args_.add(index, value);
+          onChanged();
+        } else {
+          argsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder addArgs(
+          io.greptime.v1.flow.Server.AdminArg.Builder builderForValue) {
+        if (argsBuilder_ == null) {
+          ensureArgsIsMutable();
+          args_.add(builderForValue.build());
+          onChanged();
+        } else {
+          argsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder addArgs(
+          int index, io.greptime.v1.flow.Server.AdminArg.Builder builderForValue) {
+        if (argsBuilder_ == null) {
+          ensureArgsIsMutable();
+          args_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          argsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder addAllArgs(
+          java.lang.Iterable<? extends io.greptime.v1.flow.Server.AdminArg> values) {
+        if (argsBuilder_ == null) {
+          ensureArgsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, args_);
+          onChanged();
+        } else {
+          argsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder clearArgs() {
+        if (argsBuilder_ == null) {
+          args_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          argsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public Builder removeArgs(int index) {
+        if (argsBuilder_ == null) {
+          ensureArgsIsMutable();
+          args_.remove(index);
+          onChanged();
+        } else {
+          argsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public io.greptime.v1.flow.Server.AdminArg.Builder getArgsBuilder(
+          int index) {
+        return getArgsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public io.greptime.v1.flow.Server.AdminArgOrBuilder getArgsOrBuilder(
+          int index) {
+        if (argsBuilder_ == null) {
+          return args_.get(index);  } else {
+          return argsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public java.util.List<? extends io.greptime.v1.flow.Server.AdminArgOrBuilder> 
+           getArgsOrBuilderList() {
+        if (argsBuilder_ != null) {
+          return argsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(args_);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public io.greptime.v1.flow.Server.AdminArg.Builder addArgsBuilder() {
+        return getArgsFieldBuilder().addBuilder(
+            io.greptime.v1.flow.Server.AdminArg.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public io.greptime.v1.flow.Server.AdminArg.Builder addArgsBuilder(
+          int index) {
+        return getArgsFieldBuilder().addBuilder(
+            index, io.greptime.v1.flow.Server.AdminArg.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .greptime.v1.flow.AdminArg args = 4;</code>
+       */
+      public java.util.List<io.greptime.v1.flow.Server.AdminArg.Builder> 
+           getArgsBuilderList() {
+        return getArgsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.flow.Server.AdminArg, io.greptime.v1.flow.Server.AdminArg.Builder, io.greptime.v1.flow.Server.AdminArgOrBuilder> 
+          getArgsFieldBuilder() {
+        if (argsBuilder_ == null) {
+          argsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              io.greptime.v1.flow.Server.AdminArg, io.greptime.v1.flow.Server.AdminArg.Builder, io.greptime.v1.flow.Server.AdminArgOrBuilder>(
+                  args_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          args_ = null;
+        }
+        return argsBuilder_;
+      }
+
+      private io.greptime.v1.Ddl.FlowId flowId_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.FlowId, io.greptime.v1.Ddl.FlowId.Builder, io.greptime.v1.Ddl.FlowIdOrBuilder> flowIdBuilder_;
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       * @return Whether the flowId field is set.
+       */
+      public boolean hasFlowId() {
+        return flowIdBuilder_ != null || flowId_ != null;
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       * @return The flowId.
+       */
+      public io.greptime.v1.Ddl.FlowId getFlowId() {
+        if (flowIdBuilder_ == null) {
+          return flowId_ == null ? io.greptime.v1.Ddl.FlowId.getDefaultInstance() : flowId_;
+        } else {
+          return flowIdBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       */
+      public Builder setFlowId(io.greptime.v1.Ddl.FlowId value) {
+        if (flowIdBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          flowId_ = value;
+          onChanged();
+        } else {
+          flowIdBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       */
+      public Builder setFlowId(
+          io.greptime.v1.Ddl.FlowId.Builder builderForValue) {
+        if (flowIdBuilder_ == null) {
+          flowId_ = builderForValue.build();
+          onChanged();
+        } else {
+          flowIdBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       */
+      public Builder mergeFlowId(io.greptime.v1.Ddl.FlowId value) {
+        if (flowIdBuilder_ == null) {
+          if (flowId_ != null) {
+            flowId_ =
+              io.greptime.v1.Ddl.FlowId.newBuilder(flowId_).mergeFrom(value).buildPartial();
+          } else {
+            flowId_ = value;
+          }
+          onChanged();
+        } else {
+          flowIdBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       */
+      public Builder clearFlowId() {
+        if (flowIdBuilder_ == null) {
+          flowId_ = null;
+          onChanged();
+        } else {
+          flowId_ = null;
+          flowIdBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       */
+      public io.greptime.v1.Ddl.FlowId.Builder getFlowIdBuilder() {
+        
+        onChanged();
+        return getFlowIdFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       */
+      public io.greptime.v1.Ddl.FlowIdOrBuilder getFlowIdOrBuilder() {
+        if (flowIdBuilder_ != null) {
+          return flowIdBuilder_.getMessageOrBuilder();
+        } else {
+          return flowId_ == null ?
+              io.greptime.v1.Ddl.FlowId.getDefaultInstance() : flowId_;
+        }
+      }
+      /**
+       * <pre>
+       * The flow id the frontend already resolved for routing. The owning
+       * flownode must refuse if the name now resolves to another id.
+       * </pre>
+       *
+       * <code>.greptime.v1.FlowId flow_id = 5;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.FlowId, io.greptime.v1.Ddl.FlowId.Builder, io.greptime.v1.Ddl.FlowIdOrBuilder> 
+          getFlowIdFieldBuilder() {
+        if (flowIdBuilder_ == null) {
+          flowIdBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.Ddl.FlowId, io.greptime.v1.Ddl.FlowId.Builder, io.greptime.v1.Ddl.FlowIdOrBuilder>(
+                  getFlowId(),
+                  getParentForChildren(),
+                  isClean());
+          flowId_ = null;
+        }
+        return flowIdBuilder_;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.flow.AdminFlow)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.flow.AdminFlow)
+    private static final io.greptime.v1.flow.Server.AdminFlow DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.flow.Server.AdminFlow();
+    }
+
+    public static io.greptime.v1.flow.Server.AdminFlow getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<AdminFlow>
+        PARSER = new com.google.protobuf.AbstractParser<AdminFlow>() {
+      @java.lang.Override
+      public AdminFlow parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new AdminFlow(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<AdminFlow> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<AdminFlow> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.flow.Server.AdminFlow getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_greptime_v1_flow_DirtyWindowRequests_descriptor;
   private static final 
@@ -12262,6 +14642,16 @@ java.lang.String defaultValue);
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_greptime_v1_flow_FlushFlow_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_flow_AdminArg_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_flow_AdminArg_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_flow_AdminFlow_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_flow_AdminFlow_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -12290,42 +14680,48 @@ java.lang.String defaultValue);
       "rtRequest\"\206\001\n\rInsertRequest\022\021\n\tregion_id" +
       "\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021.greptime.v1.Rows\022" +
       "A\n\026partition_expr_version\030\003 \001(\0132!.grepti" +
-      "me.v1.PartitionExprVersion\"\332\001\n\013FlowReque" +
+      "me.v1.PartitionExprVersion\"\210\002\n\013FlowReque" +
       "st\0223\n\006header\030@ \001(\0132#.greptime.v1.flow.Fl" +
       "owRequestHeader\0221\n\006create\030\001 \001(\0132\037.grepti" +
       "me.v1.flow.CreateRequestH\000\022-\n\004drop\030\002 \001(\013" +
       "2\035.greptime.v1.flow.DropRequestH\000\022,\n\005flu" +
-      "sh\030\003 \001(\0132\033.greptime.v1.flow.FlushFlowH\000B" +
-      "\006\n\004body\"\366\001\n\014FlowResponse\022+\n\006header\030\001 \001(\013" +
-      "2\033.greptime.v1.ResponseHeader\022\025\n\raffecte" +
-      "d_rows\030\002 \001(\004\022+\n\016affected_flows\030\003 \003(\0132\023.g" +
-      "reptime.v1.FlowId\022B\n\nextensions\030\004 \003(\0132.." +
-      "greptime.v1.flow.FlowResponse.Extensions" +
-      "Entry\0321\n\017ExtensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n" +
-      "\005value\030\002 \001(\014:\0028\001\"\304\003\n\rCreateRequest\022$\n\007fl" +
-      "ow_id\030\001 \001(\0132\023.greptime.v1.FlowId\022.\n\020sour" +
-      "ce_table_ids\030\002 \003(\0132\024.greptime.v1.TableId" +
-      "\022/\n\017sink_table_name\030\003 \001(\0132\026.greptime.v1." +
-      "TableName\022\034\n\024create_if_not_exists\030\004 \001(\010\022" +
-      ".\n\014expire_after\030\005 \001(\0132\030.greptime.v1.Expi" +
-      "reAfter\0220\n\reval_interval\030\n \001(\0132\031.greptim" +
-      "e.v1.EvalInterval\022\017\n\007comment\030\006 \001(\t\022\013\n\003sq" +
-      "l\030\007 \001(\t\022F\n\014flow_options\030\010 \003(\01320.greptime" +
-      ".v1.flow.CreateRequest.FlowOptionsEntry\022" +
-      "\022\n\nor_replace\030\t \001(\010\0322\n\020FlowOptionsEntry\022" +
-      "\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"3\n\013DropR" +
-      "equest\022$\n\007flow_id\030\001 \001(\0132\023.greptime.v1.Fl" +
-      "owId\"1\n\tFlushFlow\022$\n\007flow_id\030\001 \001(\0132\023.gre" +
-      "ptime.v1.FlowId2\230\002\n\004Flow\022S\n\022HandleCreate" +
-      "Remove\022\035.greptime.v1.flow.FlowRequest\032\036." +
-      "greptime.v1.flow.FlowResponse\022W\n\023HandleM" +
-      "irrorRequest\022 .greptime.v1.flow.InsertRe" +
-      "quests\032\036.greptime.v1.flow.FlowResponse\022b" +
-      "\n\031HandleMarkDirtyTimeWindow\022%.greptime.v" +
-      "1.flow.DirtyWindowRequests\032\036.greptime.v1" +
-      ".flow.FlowResponseBY\n\023io.greptime.v1.flo" +
-      "wB\006ServerZ:github.com/GreptimeTeam/grept" +
-      "ime-proto/go/greptime/v1/flowb\006proto3"
+      "sh\030\003 \001(\0132\033.greptime.v1.flow.FlushFlowH\000\022" +
+      ",\n\005admin\030\004 \001(\0132\033.greptime.v1.flow.AdminF" +
+      "lowH\000B\006\n\004body\"\366\001\n\014FlowResponse\022+\n\006header" +
+      "\030\001 \001(\0132\033.greptime.v1.ResponseHeader\022\025\n\ra" +
+      "ffected_rows\030\002 \001(\004\022+\n\016affected_flows\030\003 \003" +
+      "(\0132\023.greptime.v1.FlowId\022B\n\nextensions\030\004 " +
+      "\003(\0132..greptime.v1.flow.FlowResponse.Exte" +
+      "nsionsEntry\0321\n\017ExtensionsEntry\022\013\n\003key\030\001 " +
+      "\001(\t\022\r\n\005value\030\002 \001(\014:\0028\001\"\304\003\n\rCreateRequest" +
+      "\022$\n\007flow_id\030\001 \001(\0132\023.greptime.v1.FlowId\022." +
+      "\n\020source_table_ids\030\002 \003(\0132\024.greptime.v1.T" +
+      "ableId\022/\n\017sink_table_name\030\003 \001(\0132\026.grepti" +
+      "me.v1.TableName\022\034\n\024create_if_not_exists\030" +
+      "\004 \001(\010\022.\n\014expire_after\030\005 \001(\0132\030.greptime.v" +
+      "1.ExpireAfter\0220\n\reval_interval\030\n \001(\0132\031.g" +
+      "reptime.v1.EvalInterval\022\017\n\007comment\030\006 \001(\t" +
+      "\022\013\n\003sql\030\007 \001(\t\022F\n\014flow_options\030\010 \003(\01320.gr" +
+      "eptime.v1.flow.CreateRequest.FlowOptions" +
+      "Entry\022\022\n\nor_replace\030\t \001(\010\0322\n\020FlowOptions" +
+      "Entry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"3\n" +
+      "\013DropRequest\022$\n\007flow_id\030\001 \001(\0132\023.greptime" +
+      ".v1.FlowId\"1\n\tFlushFlow\022$\n\007flow_id\030\001 \001(\013" +
+      "2\023.greptime.v1.FlowId\"&\n\010AdminArg\022\021\n\004tex" +
+      "t\030\001 \001(\tH\000\210\001\001B\007\n\005_text\"\214\001\n\tAdminFlow\022\017\n\007c" +
+      "atalog\030\001 \001(\t\022\014\n\004flow\030\002 \001(\t\022\020\n\010function\030\003" +
+      " \001(\t\022(\n\004args\030\004 \003(\0132\032.greptime.v1.flow.Ad" +
+      "minArg\022$\n\007flow_id\030\005 \001(\0132\023.greptime.v1.Fl" +
+      "owId2\230\002\n\004Flow\022S\n\022HandleCreateRemove\022\035.gr" +
+      "eptime.v1.flow.FlowRequest\032\036.greptime.v1" +
+      ".flow.FlowResponse\022W\n\023HandleMirrorReques" +
+      "t\022 .greptime.v1.flow.InsertRequests\032\036.gr" +
+      "eptime.v1.flow.FlowResponse\022b\n\031HandleMar" +
+      "kDirtyTimeWindow\022%.greptime.v1.flow.Dirt" +
+      "yWindowRequests\032\036.greptime.v1.flow.FlowR" +
+      "esponseBY\n\023io.greptime.v1.flowB\006ServerZ:" +
+      "github.com/GreptimeTeam/greptime-proto/g" +
+      "o/greptime/v1/flowb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -12381,7 +14777,7 @@ java.lang.String defaultValue);
     internal_static_greptime_v1_flow_FlowRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_flow_FlowRequest_descriptor,
-        new java.lang.String[] { "Header", "Create", "Drop", "Flush", "Body", });
+        new java.lang.String[] { "Header", "Create", "Drop", "Flush", "Admin", "Body", });
     internal_static_greptime_v1_flow_FlowResponse_descriptor =
       getDescriptor().getMessageTypes().get(7);
     internal_static_greptime_v1_flow_FlowResponse_fieldAccessorTable = new
@@ -12418,6 +14814,18 @@ java.lang.String defaultValue);
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_flow_FlushFlow_descriptor,
         new java.lang.String[] { "FlowId", });
+    internal_static_greptime_v1_flow_AdminArg_descriptor =
+      getDescriptor().getMessageTypes().get(11);
+    internal_static_greptime_v1_flow_AdminArg_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_flow_AdminArg_descriptor,
+        new java.lang.String[] { "Text", "Text", });
+    internal_static_greptime_v1_flow_AdminFlow_descriptor =
+      getDescriptor().getMessageTypes().get(12);
+    internal_static_greptime_v1_flow_AdminFlow_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_flow_AdminFlow_descriptor,
+        new java.lang.String[] { "Catalog", "Flow", "Function", "Args", "FlowId", });
     io.greptime.v1.Common.getDescriptor();
     io.greptime.v1.Ddl.getDescriptor();
     io.greptime.v1.RowData.getDescriptor();
