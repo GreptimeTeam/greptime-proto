@@ -5661,28 +5661,16 @@ java.lang.String defaultValue);
     io.greptime.v1.flow.Server.FlushFlowOrBuilder getFlushOrBuilder();
 
     /**
-     * <pre>
-     * One generic admin call: the flownode routes `function` over `args`.
-     * </pre>
-     *
      * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
      * @return Whether the admin field is set.
      */
     boolean hasAdmin();
     /**
-     * <pre>
-     * One generic admin call: the flownode routes `function` over `args`.
-     * </pre>
-     *
      * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
      * @return The admin.
      */
     io.greptime.v1.flow.Server.AdminFlow getAdmin();
     /**
-     * <pre>
-     * One generic admin call: the flownode routes `function` over `args`.
-     * </pre>
-     *
      * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
      */
     io.greptime.v1.flow.Server.AdminFlowOrBuilder getAdminOrBuilder();
@@ -6003,10 +5991,6 @@ java.lang.String defaultValue);
 
     public static final int ADMIN_FIELD_NUMBER = 4;
     /**
-     * <pre>
-     * One generic admin call: the flownode routes `function` over `args`.
-     * </pre>
-     *
      * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
      * @return Whether the admin field is set.
      */
@@ -6015,10 +5999,6 @@ java.lang.String defaultValue);
       return bodyCase_ == 4;
     }
     /**
-     * <pre>
-     * One generic admin call: the flownode routes `function` over `args`.
-     * </pre>
-     *
      * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
      * @return The admin.
      */
@@ -6030,10 +6010,6 @@ java.lang.String defaultValue);
       return io.greptime.v1.flow.Server.AdminFlow.getDefaultInstance();
     }
     /**
-     * <pre>
-     * One generic admin call: the flownode routes `function` over `args`.
-     * </pre>
-     *
      * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
      */
     @java.lang.Override
@@ -7043,10 +7019,6 @@ java.lang.String defaultValue);
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.flow.Server.AdminFlow, io.greptime.v1.flow.Server.AdminFlow.Builder, io.greptime.v1.flow.Server.AdminFlowOrBuilder> adminBuilder_;
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        * @return Whether the admin field is set.
        */
@@ -7055,10 +7027,6 @@ java.lang.String defaultValue);
         return bodyCase_ == 4;
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        * @return The admin.
        */
@@ -7077,10 +7045,6 @@ java.lang.String defaultValue);
         }
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        */
       public Builder setAdmin(io.greptime.v1.flow.Server.AdminFlow value) {
@@ -7097,10 +7061,6 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        */
       public Builder setAdmin(
@@ -7115,10 +7075,6 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        */
       public Builder mergeAdmin(io.greptime.v1.flow.Server.AdminFlow value) {
@@ -7142,10 +7098,6 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        */
       public Builder clearAdmin() {
@@ -7165,20 +7117,12 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        */
       public io.greptime.v1.flow.Server.AdminFlow.Builder getAdminBuilder() {
         return getAdminFieldBuilder().getBuilder();
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        */
       @java.lang.Override
@@ -7193,10 +7137,6 @@ java.lang.String defaultValue);
         }
       }
       /**
-       * <pre>
-       * One generic admin call: the flownode routes `function` over `args`.
-       * </pre>
-       *
        * <code>.greptime.v1.flow.AdminFlow admin = 4;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
@@ -13193,8 +13133,6 @@ java.lang.String defaultValue);
   }
   /**
    * <pre>
-   * One generic flow-admin call: the owning flownode runs `function` with the
-   * function's own `args` against the flow `catalog`.`flow`.
    * `args` are passed positionally and already normalized to strings by the caller:
    * an omitted optional argument is an absent position, while an explicit `NULL` is
    * a position holding an `AdminArg` whose `text` is unset.
@@ -13726,8 +13664,6 @@ java.lang.String defaultValue);
     }
     /**
      * <pre>
-     * One generic flow-admin call: the owning flownode runs `function` with the
-     * function's own `args` against the flow `catalog`.`flow`.
      * `args` are passed positionally and already normalized to strings by the caller:
      * an omitted optional argument is an absent position, while an explicit `NULL` is
      * a position holding an `AdminArg` whose `text` is unset.

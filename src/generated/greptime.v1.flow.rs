@@ -94,7 +94,6 @@ pub mod flow_request {
         Drop(super::DropRequest),
         #[prost(message, tag = "3")]
         Flush(super::FlushFlow),
-        /// One generic admin call: the flownode routes `function` over `args`.
         #[prost(message, tag = "4")]
         Admin(super::AdminFlow),
     }
@@ -168,9 +167,6 @@ pub struct AdminArg {
     #[prost(string, optional, tag = "1")]
     pub text: ::core::option::Option<::prost::alloc::string::String>,
 }
-/// One generic flow-admin call: the owning flownode runs `function` with the
-/// function's own `args` against the flow `catalog`.`flow`.
-///
 /// `args` are passed positionally and already normalized to strings by the caller:
 /// an omitted optional argument is an absent position, while an explicit `NULL` is
 /// a position holding an `AdminArg` whose `text` is unset.

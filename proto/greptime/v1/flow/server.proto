@@ -82,7 +82,6 @@ message FlowRequest {
     CreateRequest create = 1;
     DropRequest drop = 2;
     FlushFlow flush = 3;
-    // One generic admin call: the flownode routes `function` over `args`.
     AdminFlow admin = 4;
   }
 }
@@ -128,9 +127,6 @@ message AdminArg {
   optional string text = 1;
 }
 
-// One generic flow-admin call: the owning flownode runs `function` with the
-// function's own `args` against the flow `catalog`.`flow`.
-//
 // `args` are passed positionally and already normalized to strings by the caller:
 // an omitted optional argument is an absent position, while an explicit `NULL` is
 // a position holding an `AdminArg` whose `text` is unset.

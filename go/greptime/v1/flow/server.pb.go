@@ -482,7 +482,6 @@ type FlowRequest_Flush struct {
 }
 
 type FlowRequest_Admin struct {
-	// One generic admin call: the flownode routes `function` over `args`.
 	Admin *AdminFlow `protobuf:"bytes,4,opt,name=admin,proto3,oneof"`
 }
 
@@ -834,9 +833,6 @@ func (x *AdminArg) GetText() string {
 	return ""
 }
 
-// One generic flow-admin call: the owning flownode runs `function` with the
-// function's own `args` against the flow `catalog`.`flow`.
-//
 // `args` are passed positionally and already normalized to strings by the caller:
 // an omitted optional argument is an absent position, while an explicit `NULL` is
 // a position holding an `AdminArg` whose `text` is unset.
