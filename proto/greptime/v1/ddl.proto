@@ -151,6 +151,7 @@ message SetIndex {
     SetFulltext fulltext = 1;
     SetInverted inverted = 2;
     SetSkipping skipping = 3;
+    SetSketch sketch = 4;
   }
 }
 
@@ -159,6 +160,7 @@ message UnsetIndex {
     UnsetFulltext fulltext = 1;
     UnsetInverted inverted = 2;
     UnsetSkipping skipping = 3;
+    UnsetSketch sketch = 4;
   }
 }
 
@@ -385,6 +387,29 @@ message SetSkipping {
 message UnsetSkipping {
   string column_name = 1;
 }
+
+// Configures one sketch without changing other indexes on the column.
+message SetSketch {
+  string column_name = 1;
+  oneof options {
+    uint32 hll_precision = 2;
+    uint32 kll_capacity = 3;
+    uint32 mg_capacity = 4;
+  }
+}
+
+message UnsetSketch {
+  enum Kind {
+    UNSPECIFIED = 0;
+    HLL = 1;
+    KLL = 2;
+    MG = 3;
+  }
+
+  string column_name = 1;
+  Kind kind = 2;
+}
+
 message AlterDatabaseExpr {
   string catalog_name = 1;
   string schema_name = 2;

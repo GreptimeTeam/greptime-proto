@@ -1067,7 +1067,7 @@ pub struct SetDefault {
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SetIndex {
-    #[prost(oneof = "set_index::Options", tags = "1, 2, 3")]
+    #[prost(oneof = "set_index::Options", tags = "1, 2, 3, 4")]
     pub options: ::core::option::Option<set_index::Options>,
 }
 /// Nested message and enum types in `SetIndex`.
@@ -1081,12 +1081,14 @@ pub mod set_index {
         Inverted(super::SetInverted),
         #[prost(message, tag = "3")]
         Skipping(super::SetSkipping),
+        #[prost(message, tag = "4")]
+        Sketch(super::SetSketch),
     }
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UnsetIndex {
-    #[prost(oneof = "unset_index::Options", tags = "1, 2, 3")]
+    #[prost(oneof = "unset_index::Options", tags = "1, 2, 3, 4")]
     pub options: ::core::option::Option<unset_index::Options>,
 }
 /// Nested message and enum types in `UnsetIndex`.
@@ -1100,6 +1102,8 @@ pub mod unset_index {
         Inverted(super::UnsetInverted),
         #[prost(message, tag = "3")]
         Skipping(super::UnsetSkipping),
+        #[prost(message, tag = "4")]
+        Sketch(super::UnsetSketch),
     }
 }
 #[allow(clippy::all)]
@@ -1482,6 +1486,82 @@ pub struct SetSkipping {
 pub struct UnsetSkipping {
     #[prost(string, tag = "1")]
     pub column_name: ::prost::alloc::string::String,
+}
+/// Configures one sketch without changing other indexes on the column.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SetSketch {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+    #[prost(oneof = "set_sketch::Options", tags = "2, 3, 4")]
+    pub options: ::core::option::Option<set_sketch::Options>,
+}
+/// Nested message and enum types in `SetSketch`.
+pub mod set_sketch {
+    #[allow(clippy::all)]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
+    pub enum Options {
+        #[prost(uint32, tag = "2")]
+        HllPrecision(u32),
+        #[prost(uint32, tag = "3")]
+        KllCapacity(u32),
+        #[prost(uint32, tag = "4")]
+        MgCapacity(u32),
+    }
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UnsetSketch {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+    #[prost(enumeration = "unset_sketch::Kind", tag = "2")]
+    pub kind: i32,
+}
+/// Nested message and enum types in `UnsetSketch`.
+pub mod unset_sketch {
+    #[allow(clippy::all)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Kind {
+        Unspecified = 0,
+        Hll = 1,
+        Kll = 2,
+        Mg = 3,
+    }
+    impl Kind {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unspecified => "UNSPECIFIED",
+                Self::Hll => "HLL",
+                Self::Kll => "KLL",
+                Self::Mg => "MG",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "UNSPECIFIED" => Some(Self::Unspecified),
+                "HLL" => Some(Self::Hll),
+                "KLL" => Some(Self::Kll),
+                "MG" => Some(Self::Mg),
+                _ => None,
+            }
+        }
+    }
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
