@@ -1067,7 +1067,7 @@ pub struct SetDefault {
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SetIndex {
-    #[prost(oneof = "set_index::Options", tags = "1, 2, 3")]
+    #[prost(oneof = "set_index::Options", tags = "1, 2, 3, 4, 5, 6")]
     pub options: ::core::option::Option<set_index::Options>,
 }
 /// Nested message and enum types in `SetIndex`.
@@ -1081,12 +1081,18 @@ pub mod set_index {
         Inverted(super::SetInverted),
         #[prost(message, tag = "3")]
         Skipping(super::SetSkipping),
+        #[prost(message, tag = "4")]
+        Hll(super::SetHll),
+        #[prost(message, tag = "5")]
+        Kll(super::SetKll),
+        #[prost(message, tag = "6")]
+        Mg(super::SetMg),
     }
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UnsetIndex {
-    #[prost(oneof = "unset_index::Options", tags = "1, 2, 3")]
+    #[prost(oneof = "unset_index::Options", tags = "1, 2, 3, 4, 5, 6")]
     pub options: ::core::option::Option<unset_index::Options>,
 }
 /// Nested message and enum types in `UnsetIndex`.
@@ -1100,6 +1106,12 @@ pub mod unset_index {
         Inverted(super::UnsetInverted),
         #[prost(message, tag = "3")]
         Skipping(super::UnsetSkipping),
+        #[prost(message, tag = "4")]
+        Hll(super::UnsetHll),
+        #[prost(message, tag = "5")]
+        Kll(super::UnsetKll),
+        #[prost(message, tag = "6")]
+        Mg(super::UnsetMg),
     }
 }
 #[allow(clippy::all)]
@@ -1480,6 +1492,48 @@ pub struct SetSkipping {
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UnsetSkipping {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SetHll {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+    #[prost(uint32, tag = "2")]
+    pub precision: u32,
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UnsetHll {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SetKll {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+    #[prost(uint32, tag = "2")]
+    pub capacity: u32,
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UnsetKll {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct SetMg {
+    #[prost(string, tag = "1")]
+    pub column_name: ::prost::alloc::string::String,
+    #[prost(uint32, tag = "2")]
+    pub capacity: u32,
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UnsetMg {
     #[prost(string, tag = "1")]
     pub column_name: ::prost::alloc::string::String,
 }

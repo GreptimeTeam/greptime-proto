@@ -151,6 +151,9 @@ message SetIndex {
     SetFulltext fulltext = 1;
     SetInverted inverted = 2;
     SetSkipping skipping = 3;
+    SetHll hll = 4;
+    SetKll kll = 5;
+    SetMg mg = 6;
   }
 }
 
@@ -159,6 +162,9 @@ message UnsetIndex {
     UnsetFulltext fulltext = 1;
     UnsetInverted inverted = 2;
     UnsetSkipping skipping = 3;
+    UnsetHll hll = 4;
+    UnsetKll kll = 5;
+    UnsetMg mg = 6;
   }
 }
 
@@ -385,6 +391,34 @@ message SetSkipping {
 message UnsetSkipping {
   string column_name = 1;
 }
+
+message SetHll {
+  string column_name = 1;
+  uint32 precision = 2;
+}
+
+message UnsetHll {
+  string column_name = 1;
+}
+
+message SetKll {
+  string column_name = 1;
+  uint32 capacity = 2;
+}
+
+message UnsetKll {
+  string column_name = 1;
+}
+
+message SetMg {
+  string column_name = 1;
+  uint32 capacity = 2;
+}
+
+message UnsetMg {
+  string column_name = 1;
+}
+
 message AlterDatabaseExpr {
   string catalog_name = 1;
   string schema_name = 2;
