@@ -1067,7 +1067,7 @@ pub struct SetDefault {
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SetIndex {
-    #[prost(oneof = "set_index::Options", tags = "1, 2, 3, 5, 6, 7")]
+    #[prost(oneof = "set_index::Options", tags = "1, 2, 3, 4, 5, 6")]
     pub options: ::core::option::Option<set_index::Options>,
 }
 /// Nested message and enum types in `SetIndex`.
@@ -1081,18 +1081,18 @@ pub mod set_index {
         Inverted(super::SetInverted),
         #[prost(message, tag = "3")]
         Skipping(super::SetSkipping),
-        #[prost(message, tag = "5")]
+        #[prost(message, tag = "4")]
         Hll(super::SetHll),
-        #[prost(message, tag = "6")]
+        #[prost(message, tag = "5")]
         Kll(super::SetKll),
-        #[prost(message, tag = "7")]
+        #[prost(message, tag = "6")]
         Mg(super::SetMg),
     }
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UnsetIndex {
-    #[prost(oneof = "unset_index::Options", tags = "1, 2, 3, 5, 6, 7")]
+    #[prost(oneof = "unset_index::Options", tags = "1, 2, 3, 4, 5, 6")]
     pub options: ::core::option::Option<unset_index::Options>,
 }
 /// Nested message and enum types in `UnsetIndex`.
@@ -1106,11 +1106,11 @@ pub mod unset_index {
         Inverted(super::UnsetInverted),
         #[prost(message, tag = "3")]
         Skipping(super::UnsetSkipping),
-        #[prost(message, tag = "5")]
+        #[prost(message, tag = "4")]
         Hll(super::UnsetHll),
-        #[prost(message, tag = "6")]
+        #[prost(message, tag = "5")]
         Kll(super::UnsetKll),
-        #[prost(message, tag = "7")]
+        #[prost(message, tag = "6")]
         Mg(super::UnsetMg),
     }
 }

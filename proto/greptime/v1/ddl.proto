@@ -147,26 +147,24 @@ message SetDefault {
 }
 
 message SetIndex {
-  reserved 4;
   oneof options {
     SetFulltext fulltext = 1;
     SetInverted inverted = 2;
     SetSkipping skipping = 3;
-    SetHll hll = 5;
-    SetKll kll = 6;
-    SetMg mg = 7;
+    SetHll hll = 4;
+    SetKll kll = 5;
+    SetMg mg = 6;
   }
 }
 
 message UnsetIndex {
-  reserved 4;
   oneof options {
     UnsetFulltext fulltext = 1;
     UnsetInverted inverted = 2;
     UnsetSkipping skipping = 3;
-    UnsetHll hll = 5;
-    UnsetKll kll = 6;
-    UnsetMg mg = 7;
+    UnsetHll hll = 4;
+    UnsetKll kll = 5;
+    UnsetMg mg = 6;
   }
 }
 

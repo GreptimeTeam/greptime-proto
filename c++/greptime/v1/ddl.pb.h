@@ -3491,9 +3491,9 @@ class SetIndex final :
     kFulltext = 1,
     kInverted = 2,
     kSkipping = 3,
-    kHll = 5,
-    kKll = 6,
-    kMg = 7,
+    kHll = 4,
+    kKll = 5,
+    kMg = 6,
     OPTIONS_NOT_SET = 0,
   };
 
@@ -3578,9 +3578,9 @@ class SetIndex final :
     kFulltextFieldNumber = 1,
     kInvertedFieldNumber = 2,
     kSkippingFieldNumber = 3,
-    kHllFieldNumber = 5,
-    kKllFieldNumber = 6,
-    kMgFieldNumber = 7,
+    kHllFieldNumber = 4,
+    kKllFieldNumber = 5,
+    kMgFieldNumber = 6,
   };
   // .greptime.v1.SetFulltext fulltext = 1;
   bool has_fulltext() const;
@@ -3636,7 +3636,7 @@ class SetIndex final :
       ::greptime::v1::SetSkipping* skipping);
   ::greptime::v1::SetSkipping* unsafe_arena_release_skipping();
 
-  // .greptime.v1.SetHll hll = 5;
+  // .greptime.v1.SetHll hll = 4;
   bool has_hll() const;
   private:
   bool _internal_has_hll() const;
@@ -3654,7 +3654,7 @@ class SetIndex final :
       ::greptime::v1::SetHll* hll);
   ::greptime::v1::SetHll* unsafe_arena_release_hll();
 
-  // .greptime.v1.SetKll kll = 6;
+  // .greptime.v1.SetKll kll = 5;
   bool has_kll() const;
   private:
   bool _internal_has_kll() const;
@@ -3672,7 +3672,7 @@ class SetIndex final :
       ::greptime::v1::SetKll* kll);
   ::greptime::v1::SetKll* unsafe_arena_release_kll();
 
-  // .greptime.v1.SetMg mg = 7;
+  // .greptime.v1.SetMg mg = 6;
   bool has_mg() const;
   private:
   bool _internal_has_mg() const;
@@ -3775,9 +3775,9 @@ class UnsetIndex final :
     kFulltext = 1,
     kInverted = 2,
     kSkipping = 3,
-    kHll = 5,
-    kKll = 6,
-    kMg = 7,
+    kHll = 4,
+    kKll = 5,
+    kMg = 6,
     OPTIONS_NOT_SET = 0,
   };
 
@@ -3862,9 +3862,9 @@ class UnsetIndex final :
     kFulltextFieldNumber = 1,
     kInvertedFieldNumber = 2,
     kSkippingFieldNumber = 3,
-    kHllFieldNumber = 5,
-    kKllFieldNumber = 6,
-    kMgFieldNumber = 7,
+    kHllFieldNumber = 4,
+    kKllFieldNumber = 5,
+    kMgFieldNumber = 6,
   };
   // .greptime.v1.UnsetFulltext fulltext = 1;
   bool has_fulltext() const;
@@ -3920,7 +3920,7 @@ class UnsetIndex final :
       ::greptime::v1::UnsetSkipping* skipping);
   ::greptime::v1::UnsetSkipping* unsafe_arena_release_skipping();
 
-  // .greptime.v1.UnsetHll hll = 5;
+  // .greptime.v1.UnsetHll hll = 4;
   bool has_hll() const;
   private:
   bool _internal_has_hll() const;
@@ -3938,7 +3938,7 @@ class UnsetIndex final :
       ::greptime::v1::UnsetHll* hll);
   ::greptime::v1::UnsetHll* unsafe_arena_release_hll();
 
-  // .greptime.v1.UnsetKll kll = 6;
+  // .greptime.v1.UnsetKll kll = 5;
   bool has_kll() const;
   private:
   bool _internal_has_kll() const;
@@ -3956,7 +3956,7 @@ class UnsetIndex final :
       ::greptime::v1::UnsetKll* kll);
   ::greptime::v1::UnsetKll* unsafe_arena_release_kll();
 
-  // .greptime.v1.UnsetMg mg = 7;
+  // .greptime.v1.UnsetMg mg = 6;
   bool has_mg() const;
   private:
   bool _internal_has_mg() const;
@@ -17627,7 +17627,7 @@ inline ::greptime::v1::SetSkipping* SetIndex::mutable_skipping() {
   return _msg;
 }
 
-// .greptime.v1.SetHll hll = 5;
+// .greptime.v1.SetHll hll = 4;
 inline bool SetIndex::_internal_has_hll() const {
   return options_case() == kHll;
 }
@@ -17701,7 +17701,7 @@ inline ::greptime::v1::SetHll* SetIndex::mutable_hll() {
   return _msg;
 }
 
-// .greptime.v1.SetKll kll = 6;
+// .greptime.v1.SetKll kll = 5;
 inline bool SetIndex::_internal_has_kll() const {
   return options_case() == kKll;
 }
@@ -17775,7 +17775,7 @@ inline ::greptime::v1::SetKll* SetIndex::mutable_kll() {
   return _msg;
 }
 
-// .greptime.v1.SetMg mg = 7;
+// .greptime.v1.SetMg mg = 6;
 inline bool SetIndex::_internal_has_mg() const {
   return options_case() == kMg;
 }
@@ -18084,7 +18084,7 @@ inline ::greptime::v1::UnsetSkipping* UnsetIndex::mutable_skipping() {
   return _msg;
 }
 
-// .greptime.v1.UnsetHll hll = 5;
+// .greptime.v1.UnsetHll hll = 4;
 inline bool UnsetIndex::_internal_has_hll() const {
   return options_case() == kHll;
 }
@@ -18158,7 +18158,7 @@ inline ::greptime::v1::UnsetHll* UnsetIndex::mutable_hll() {
   return _msg;
 }
 
-// .greptime.v1.UnsetKll kll = 6;
+// .greptime.v1.UnsetKll kll = 5;
 inline bool UnsetIndex::_internal_has_kll() const {
   return options_case() == kKll;
 }
@@ -18232,7 +18232,7 @@ inline ::greptime::v1::UnsetKll* UnsetIndex::mutable_kll() {
   return _msg;
 }
 
-// .greptime.v1.UnsetMg mg = 7;
+// .greptime.v1.UnsetMg mg = 6;
 inline bool UnsetIndex::_internal_has_mg() const {
   return options_case() == kMg;
 }

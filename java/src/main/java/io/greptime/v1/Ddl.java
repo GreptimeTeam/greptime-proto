@@ -19891,47 +19891,47 @@ java.lang.String defaultValue);
     io.greptime.v1.Ddl.SetSkippingOrBuilder getSkippingOrBuilder();
 
     /**
-     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * <code>.greptime.v1.SetHll hll = 4;</code>
      * @return Whether the hll field is set.
      */
     boolean hasHll();
     /**
-     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * <code>.greptime.v1.SetHll hll = 4;</code>
      * @return The hll.
      */
     io.greptime.v1.Ddl.SetHll getHll();
     /**
-     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * <code>.greptime.v1.SetHll hll = 4;</code>
      */
     io.greptime.v1.Ddl.SetHllOrBuilder getHllOrBuilder();
 
     /**
-     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * <code>.greptime.v1.SetKll kll = 5;</code>
      * @return Whether the kll field is set.
      */
     boolean hasKll();
     /**
-     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * <code>.greptime.v1.SetKll kll = 5;</code>
      * @return The kll.
      */
     io.greptime.v1.Ddl.SetKll getKll();
     /**
-     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * <code>.greptime.v1.SetKll kll = 5;</code>
      */
     io.greptime.v1.Ddl.SetKllOrBuilder getKllOrBuilder();
 
     /**
-     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * <code>.greptime.v1.SetMg mg = 6;</code>
      * @return Whether the mg field is set.
      */
     boolean hasMg();
     /**
-     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * <code>.greptime.v1.SetMg mg = 6;</code>
      * @return The mg.
      */
     io.greptime.v1.Ddl.SetMg getMg();
     /**
-     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * <code>.greptime.v1.SetMg mg = 6;</code>
      */
     io.greptime.v1.Ddl.SetMgOrBuilder getMgOrBuilder();
 
@@ -20024,9 +20024,9 @@ java.lang.String defaultValue);
               optionsCase_ = 3;
               break;
             }
-            case 42: {
+            case 34: {
               io.greptime.v1.Ddl.SetHll.Builder subBuilder = null;
-              if (optionsCase_ == 5) {
+              if (optionsCase_ == 4) {
                 subBuilder = ((io.greptime.v1.Ddl.SetHll) options_).toBuilder();
               }
               options_ =
@@ -20035,12 +20035,12 @@ java.lang.String defaultValue);
                 subBuilder.mergeFrom((io.greptime.v1.Ddl.SetHll) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 5;
+              optionsCase_ = 4;
               break;
             }
-            case 50: {
+            case 42: {
               io.greptime.v1.Ddl.SetKll.Builder subBuilder = null;
-              if (optionsCase_ == 6) {
+              if (optionsCase_ == 5) {
                 subBuilder = ((io.greptime.v1.Ddl.SetKll) options_).toBuilder();
               }
               options_ =
@@ -20049,12 +20049,12 @@ java.lang.String defaultValue);
                 subBuilder.mergeFrom((io.greptime.v1.Ddl.SetKll) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 6;
+              optionsCase_ = 5;
               break;
             }
-            case 58: {
+            case 50: {
               io.greptime.v1.Ddl.SetMg.Builder subBuilder = null;
-              if (optionsCase_ == 7) {
+              if (optionsCase_ == 6) {
                 subBuilder = ((io.greptime.v1.Ddl.SetMg) options_).toBuilder();
               }
               options_ =
@@ -20063,7 +20063,7 @@ java.lang.String defaultValue);
                 subBuilder.mergeFrom((io.greptime.v1.Ddl.SetMg) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 7;
+              optionsCase_ = 6;
               break;
             }
             default: {
@@ -20108,9 +20108,9 @@ java.lang.String defaultValue);
       FULLTEXT(1),
       INVERTED(2),
       SKIPPING(3),
-      HLL(5),
-      KLL(6),
-      MG(7),
+      HLL(4),
+      KLL(5),
+      MG(6),
       OPTIONS_NOT_SET(0);
       private final int value;
       private OptionsCase(int value) {
@@ -20131,9 +20131,9 @@ java.lang.String defaultValue);
           case 1: return FULLTEXT;
           case 2: return INVERTED;
           case 3: return SKIPPING;
-          case 5: return HLL;
-          case 6: return KLL;
-          case 7: return MG;
+          case 4: return HLL;
+          case 5: return KLL;
+          case 6: return MG;
           case 0: return OPTIONS_NOT_SET;
           default: return null;
         }
@@ -20242,94 +20242,94 @@ java.lang.String defaultValue);
       return io.greptime.v1.Ddl.SetSkipping.getDefaultInstance();
     }
 
-    public static final int HLL_FIELD_NUMBER = 5;
+    public static final int HLL_FIELD_NUMBER = 4;
     /**
-     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * <code>.greptime.v1.SetHll hll = 4;</code>
      * @return Whether the hll field is set.
      */
     @java.lang.Override
     public boolean hasHll() {
-      return optionsCase_ == 5;
+      return optionsCase_ == 4;
     }
     /**
-     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * <code>.greptime.v1.SetHll hll = 4;</code>
      * @return The hll.
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.SetHll getHll() {
-      if (optionsCase_ == 5) {
+      if (optionsCase_ == 4) {
          return (io.greptime.v1.Ddl.SetHll) options_;
       }
       return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * <code>.greptime.v1.SetHll hll = 4;</code>
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.SetHllOrBuilder getHllOrBuilder() {
-      if (optionsCase_ == 5) {
+      if (optionsCase_ == 4) {
          return (io.greptime.v1.Ddl.SetHll) options_;
       }
       return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
     }
 
-    public static final int KLL_FIELD_NUMBER = 6;
+    public static final int KLL_FIELD_NUMBER = 5;
     /**
-     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * <code>.greptime.v1.SetKll kll = 5;</code>
      * @return Whether the kll field is set.
      */
     @java.lang.Override
     public boolean hasKll() {
-      return optionsCase_ == 6;
+      return optionsCase_ == 5;
     }
     /**
-     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * <code>.greptime.v1.SetKll kll = 5;</code>
      * @return The kll.
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.SetKll getKll() {
-      if (optionsCase_ == 6) {
+      if (optionsCase_ == 5) {
          return (io.greptime.v1.Ddl.SetKll) options_;
       }
       return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * <code>.greptime.v1.SetKll kll = 5;</code>
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.SetKllOrBuilder getKllOrBuilder() {
-      if (optionsCase_ == 6) {
+      if (optionsCase_ == 5) {
          return (io.greptime.v1.Ddl.SetKll) options_;
       }
       return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
     }
 
-    public static final int MG_FIELD_NUMBER = 7;
+    public static final int MG_FIELD_NUMBER = 6;
     /**
-     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * <code>.greptime.v1.SetMg mg = 6;</code>
      * @return Whether the mg field is set.
      */
     @java.lang.Override
     public boolean hasMg() {
-      return optionsCase_ == 7;
+      return optionsCase_ == 6;
     }
     /**
-     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * <code>.greptime.v1.SetMg mg = 6;</code>
      * @return The mg.
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.SetMg getMg() {
-      if (optionsCase_ == 7) {
+      if (optionsCase_ == 6) {
          return (io.greptime.v1.Ddl.SetMg) options_;
       }
       return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * <code>.greptime.v1.SetMg mg = 6;</code>
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.SetMgOrBuilder getMgOrBuilder() {
-      if (optionsCase_ == 7) {
+      if (optionsCase_ == 6) {
          return (io.greptime.v1.Ddl.SetMg) options_;
       }
       return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
@@ -20358,14 +20358,14 @@ java.lang.String defaultValue);
       if (optionsCase_ == 3) {
         output.writeMessage(3, (io.greptime.v1.Ddl.SetSkipping) options_);
       }
+      if (optionsCase_ == 4) {
+        output.writeMessage(4, (io.greptime.v1.Ddl.SetHll) options_);
+      }
       if (optionsCase_ == 5) {
-        output.writeMessage(5, (io.greptime.v1.Ddl.SetHll) options_);
+        output.writeMessage(5, (io.greptime.v1.Ddl.SetKll) options_);
       }
       if (optionsCase_ == 6) {
-        output.writeMessage(6, (io.greptime.v1.Ddl.SetKll) options_);
-      }
-      if (optionsCase_ == 7) {
-        output.writeMessage(7, (io.greptime.v1.Ddl.SetMg) options_);
+        output.writeMessage(6, (io.greptime.v1.Ddl.SetMg) options_);
       }
       unknownFields.writeTo(output);
     }
@@ -20388,17 +20388,17 @@ java.lang.String defaultValue);
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, (io.greptime.v1.Ddl.SetSkipping) options_);
       }
+      if (optionsCase_ == 4) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, (io.greptime.v1.Ddl.SetHll) options_);
+      }
       if (optionsCase_ == 5) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(5, (io.greptime.v1.Ddl.SetHll) options_);
+          .computeMessageSize(5, (io.greptime.v1.Ddl.SetKll) options_);
       }
       if (optionsCase_ == 6) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(6, (io.greptime.v1.Ddl.SetKll) options_);
-      }
-      if (optionsCase_ == 7) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(7, (io.greptime.v1.Ddl.SetMg) options_);
+          .computeMessageSize(6, (io.greptime.v1.Ddl.SetMg) options_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -20429,15 +20429,15 @@ java.lang.String defaultValue);
           if (!getSkipping()
               .equals(other.getSkipping())) return false;
           break;
-        case 5:
+        case 4:
           if (!getHll()
               .equals(other.getHll())) return false;
           break;
-        case 6:
+        case 5:
           if (!getKll()
               .equals(other.getKll())) return false;
           break;
-        case 7:
+        case 6:
           if (!getMg()
               .equals(other.getMg())) return false;
           break;
@@ -20468,15 +20468,15 @@ java.lang.String defaultValue);
           hash = (37 * hash) + SKIPPING_FIELD_NUMBER;
           hash = (53 * hash) + getSkipping().hashCode();
           break;
-        case 5:
+        case 4:
           hash = (37 * hash) + HLL_FIELD_NUMBER;
           hash = (53 * hash) + getHll().hashCode();
           break;
-        case 6:
+        case 5:
           hash = (37 * hash) + KLL_FIELD_NUMBER;
           hash = (53 * hash) + getKll().hashCode();
           break;
-        case 7:
+        case 6:
           hash = (37 * hash) + MG_FIELD_NUMBER;
           hash = (53 * hash) + getMg().hashCode();
           break;
@@ -20665,21 +20665,21 @@ java.lang.String defaultValue);
             result.options_ = skippingBuilder_.build();
           }
         }
-        if (optionsCase_ == 5) {
+        if (optionsCase_ == 4) {
           if (hllBuilder_ == null) {
             result.options_ = options_;
           } else {
             result.options_ = hllBuilder_.build();
           }
         }
-        if (optionsCase_ == 6) {
+        if (optionsCase_ == 5) {
           if (kllBuilder_ == null) {
             result.options_ = options_;
           } else {
             result.options_ = kllBuilder_.build();
           }
         }
-        if (optionsCase_ == 7) {
+        if (optionsCase_ == 6) {
           if (mgBuilder_ == null) {
             result.options_ = options_;
           } else {
@@ -21237,33 +21237,33 @@ java.lang.String defaultValue);
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.SetHll, io.greptime.v1.Ddl.SetHll.Builder, io.greptime.v1.Ddl.SetHllOrBuilder> hllBuilder_;
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        * @return Whether the hll field is set.
        */
       @java.lang.Override
       public boolean hasHll() {
-        return optionsCase_ == 5;
+        return optionsCase_ == 4;
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        * @return The hll.
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.SetHll getHll() {
         if (hllBuilder_ == null) {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             return (io.greptime.v1.Ddl.SetHll) options_;
           }
           return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             return hllBuilder_.getMessage();
           }
           return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        */
       public Builder setHll(io.greptime.v1.Ddl.SetHll value) {
         if (hllBuilder_ == null) {
@@ -21275,11 +21275,11 @@ java.lang.String defaultValue);
         } else {
           hllBuilder_.setMessage(value);
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        */
       public Builder setHll(
           io.greptime.v1.Ddl.SetHll.Builder builderForValue) {
@@ -21289,15 +21289,15 @@ java.lang.String defaultValue);
         } else {
           hllBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        */
       public Builder mergeHll(io.greptime.v1.Ddl.SetHll value) {
         if (hllBuilder_ == null) {
-          if (optionsCase_ == 5 &&
+          if (optionsCase_ == 4 &&
               options_ != io.greptime.v1.Ddl.SetHll.getDefaultInstance()) {
             options_ = io.greptime.v1.Ddl.SetHll.newBuilder((io.greptime.v1.Ddl.SetHll) options_)
                 .mergeFrom(value).buildPartial();
@@ -21306,27 +21306,27 @@ java.lang.String defaultValue);
           }
           onChanged();
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             hllBuilder_.mergeFrom(value);
           } else {
             hllBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        */
       public Builder clearHll() {
         if (hllBuilder_ == null) {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             optionsCase_ = 0;
             options_ = null;
           }
@@ -21335,33 +21335,33 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        */
       public io.greptime.v1.Ddl.SetHll.Builder getHllBuilder() {
         return getHllFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.SetHllOrBuilder getHllOrBuilder() {
-        if ((optionsCase_ == 5) && (hllBuilder_ != null)) {
+        if ((optionsCase_ == 4) && (hllBuilder_ != null)) {
           return hllBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             return (io.greptime.v1.Ddl.SetHll) options_;
           }
           return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * <code>.greptime.v1.SetHll hll = 4;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.SetHll, io.greptime.v1.Ddl.SetHll.Builder, io.greptime.v1.Ddl.SetHllOrBuilder> 
           getHllFieldBuilder() {
         if (hllBuilder_ == null) {
-          if (!(optionsCase_ == 5)) {
+          if (!(optionsCase_ == 4)) {
             options_ = io.greptime.v1.Ddl.SetHll.getDefaultInstance();
           }
           hllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
@@ -21371,7 +21371,7 @@ java.lang.String defaultValue);
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         onChanged();;
         return hllBuilder_;
       }
@@ -21379,33 +21379,33 @@ java.lang.String defaultValue);
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.SetKll, io.greptime.v1.Ddl.SetKll.Builder, io.greptime.v1.Ddl.SetKllOrBuilder> kllBuilder_;
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        * @return Whether the kll field is set.
        */
       @java.lang.Override
       public boolean hasKll() {
-        return optionsCase_ == 6;
+        return optionsCase_ == 5;
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        * @return The kll.
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.SetKll getKll() {
         if (kllBuilder_ == null) {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             return (io.greptime.v1.Ddl.SetKll) options_;
           }
           return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             return kllBuilder_.getMessage();
           }
           return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        */
       public Builder setKll(io.greptime.v1.Ddl.SetKll value) {
         if (kllBuilder_ == null) {
@@ -21417,11 +21417,11 @@ java.lang.String defaultValue);
         } else {
           kllBuilder_.setMessage(value);
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        */
       public Builder setKll(
           io.greptime.v1.Ddl.SetKll.Builder builderForValue) {
@@ -21431,15 +21431,15 @@ java.lang.String defaultValue);
         } else {
           kllBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        */
       public Builder mergeKll(io.greptime.v1.Ddl.SetKll value) {
         if (kllBuilder_ == null) {
-          if (optionsCase_ == 6 &&
+          if (optionsCase_ == 5 &&
               options_ != io.greptime.v1.Ddl.SetKll.getDefaultInstance()) {
             options_ = io.greptime.v1.Ddl.SetKll.newBuilder((io.greptime.v1.Ddl.SetKll) options_)
                 .mergeFrom(value).buildPartial();
@@ -21448,27 +21448,27 @@ java.lang.String defaultValue);
           }
           onChanged();
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             kllBuilder_.mergeFrom(value);
           } else {
             kllBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        */
       public Builder clearKll() {
         if (kllBuilder_ == null) {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
           }
@@ -21477,33 +21477,33 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        */
       public io.greptime.v1.Ddl.SetKll.Builder getKllBuilder() {
         return getKllFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.SetKllOrBuilder getKllOrBuilder() {
-        if ((optionsCase_ == 6) && (kllBuilder_ != null)) {
+        if ((optionsCase_ == 5) && (kllBuilder_ != null)) {
           return kllBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             return (io.greptime.v1.Ddl.SetKll) options_;
           }
           return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * <code>.greptime.v1.SetKll kll = 5;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.SetKll, io.greptime.v1.Ddl.SetKll.Builder, io.greptime.v1.Ddl.SetKllOrBuilder> 
           getKllFieldBuilder() {
         if (kllBuilder_ == null) {
-          if (!(optionsCase_ == 6)) {
+          if (!(optionsCase_ == 5)) {
             options_ = io.greptime.v1.Ddl.SetKll.getDefaultInstance();
           }
           kllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
@@ -21513,7 +21513,7 @@ java.lang.String defaultValue);
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         onChanged();;
         return kllBuilder_;
       }
@@ -21521,33 +21521,33 @@ java.lang.String defaultValue);
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.SetMg, io.greptime.v1.Ddl.SetMg.Builder, io.greptime.v1.Ddl.SetMgOrBuilder> mgBuilder_;
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        * @return Whether the mg field is set.
        */
       @java.lang.Override
       public boolean hasMg() {
-        return optionsCase_ == 7;
+        return optionsCase_ == 6;
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        * @return The mg.
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.SetMg getMg() {
         if (mgBuilder_ == null) {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             return (io.greptime.v1.Ddl.SetMg) options_;
           }
           return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             return mgBuilder_.getMessage();
           }
           return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        */
       public Builder setMg(io.greptime.v1.Ddl.SetMg value) {
         if (mgBuilder_ == null) {
@@ -21559,11 +21559,11 @@ java.lang.String defaultValue);
         } else {
           mgBuilder_.setMessage(value);
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        */
       public Builder setMg(
           io.greptime.v1.Ddl.SetMg.Builder builderForValue) {
@@ -21573,15 +21573,15 @@ java.lang.String defaultValue);
         } else {
           mgBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        */
       public Builder mergeMg(io.greptime.v1.Ddl.SetMg value) {
         if (mgBuilder_ == null) {
-          if (optionsCase_ == 7 &&
+          if (optionsCase_ == 6 &&
               options_ != io.greptime.v1.Ddl.SetMg.getDefaultInstance()) {
             options_ = io.greptime.v1.Ddl.SetMg.newBuilder((io.greptime.v1.Ddl.SetMg) options_)
                 .mergeFrom(value).buildPartial();
@@ -21590,27 +21590,27 @@ java.lang.String defaultValue);
           }
           onChanged();
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             mgBuilder_.mergeFrom(value);
           } else {
             mgBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        */
       public Builder clearMg() {
         if (mgBuilder_ == null) {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             optionsCase_ = 0;
             options_ = null;
           }
@@ -21619,33 +21619,33 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        */
       public io.greptime.v1.Ddl.SetMg.Builder getMgBuilder() {
         return getMgFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.SetMgOrBuilder getMgOrBuilder() {
-        if ((optionsCase_ == 7) && (mgBuilder_ != null)) {
+        if ((optionsCase_ == 6) && (mgBuilder_ != null)) {
           return mgBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             return (io.greptime.v1.Ddl.SetMg) options_;
           }
           return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * <code>.greptime.v1.SetMg mg = 6;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.SetMg, io.greptime.v1.Ddl.SetMg.Builder, io.greptime.v1.Ddl.SetMgOrBuilder> 
           getMgFieldBuilder() {
         if (mgBuilder_ == null) {
-          if (!(optionsCase_ == 7)) {
+          if (!(optionsCase_ == 6)) {
             options_ = io.greptime.v1.Ddl.SetMg.getDefaultInstance();
           }
           mgBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
@@ -21655,7 +21655,7 @@ java.lang.String defaultValue);
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         onChanged();;
         return mgBuilder_;
       }
@@ -21762,47 +21762,47 @@ java.lang.String defaultValue);
     io.greptime.v1.Ddl.UnsetSkippingOrBuilder getSkippingOrBuilder();
 
     /**
-     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * <code>.greptime.v1.UnsetHll hll = 4;</code>
      * @return Whether the hll field is set.
      */
     boolean hasHll();
     /**
-     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * <code>.greptime.v1.UnsetHll hll = 4;</code>
      * @return The hll.
      */
     io.greptime.v1.Ddl.UnsetHll getHll();
     /**
-     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * <code>.greptime.v1.UnsetHll hll = 4;</code>
      */
     io.greptime.v1.Ddl.UnsetHllOrBuilder getHllOrBuilder();
 
     /**
-     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * <code>.greptime.v1.UnsetKll kll = 5;</code>
      * @return Whether the kll field is set.
      */
     boolean hasKll();
     /**
-     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * <code>.greptime.v1.UnsetKll kll = 5;</code>
      * @return The kll.
      */
     io.greptime.v1.Ddl.UnsetKll getKll();
     /**
-     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * <code>.greptime.v1.UnsetKll kll = 5;</code>
      */
     io.greptime.v1.Ddl.UnsetKllOrBuilder getKllOrBuilder();
 
     /**
-     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * <code>.greptime.v1.UnsetMg mg = 6;</code>
      * @return Whether the mg field is set.
      */
     boolean hasMg();
     /**
-     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * <code>.greptime.v1.UnsetMg mg = 6;</code>
      * @return The mg.
      */
     io.greptime.v1.Ddl.UnsetMg getMg();
     /**
-     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * <code>.greptime.v1.UnsetMg mg = 6;</code>
      */
     io.greptime.v1.Ddl.UnsetMgOrBuilder getMgOrBuilder();
 
@@ -21895,9 +21895,9 @@ java.lang.String defaultValue);
               optionsCase_ = 3;
               break;
             }
-            case 42: {
+            case 34: {
               io.greptime.v1.Ddl.UnsetHll.Builder subBuilder = null;
-              if (optionsCase_ == 5) {
+              if (optionsCase_ == 4) {
                 subBuilder = ((io.greptime.v1.Ddl.UnsetHll) options_).toBuilder();
               }
               options_ =
@@ -21906,12 +21906,12 @@ java.lang.String defaultValue);
                 subBuilder.mergeFrom((io.greptime.v1.Ddl.UnsetHll) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 5;
+              optionsCase_ = 4;
               break;
             }
-            case 50: {
+            case 42: {
               io.greptime.v1.Ddl.UnsetKll.Builder subBuilder = null;
-              if (optionsCase_ == 6) {
+              if (optionsCase_ == 5) {
                 subBuilder = ((io.greptime.v1.Ddl.UnsetKll) options_).toBuilder();
               }
               options_ =
@@ -21920,12 +21920,12 @@ java.lang.String defaultValue);
                 subBuilder.mergeFrom((io.greptime.v1.Ddl.UnsetKll) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 6;
+              optionsCase_ = 5;
               break;
             }
-            case 58: {
+            case 50: {
               io.greptime.v1.Ddl.UnsetMg.Builder subBuilder = null;
-              if (optionsCase_ == 7) {
+              if (optionsCase_ == 6) {
                 subBuilder = ((io.greptime.v1.Ddl.UnsetMg) options_).toBuilder();
               }
               options_ =
@@ -21934,7 +21934,7 @@ java.lang.String defaultValue);
                 subBuilder.mergeFrom((io.greptime.v1.Ddl.UnsetMg) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 7;
+              optionsCase_ = 6;
               break;
             }
             default: {
@@ -21979,9 +21979,9 @@ java.lang.String defaultValue);
       FULLTEXT(1),
       INVERTED(2),
       SKIPPING(3),
-      HLL(5),
-      KLL(6),
-      MG(7),
+      HLL(4),
+      KLL(5),
+      MG(6),
       OPTIONS_NOT_SET(0);
       private final int value;
       private OptionsCase(int value) {
@@ -22002,9 +22002,9 @@ java.lang.String defaultValue);
           case 1: return FULLTEXT;
           case 2: return INVERTED;
           case 3: return SKIPPING;
-          case 5: return HLL;
-          case 6: return KLL;
-          case 7: return MG;
+          case 4: return HLL;
+          case 5: return KLL;
+          case 6: return MG;
           case 0: return OPTIONS_NOT_SET;
           default: return null;
         }
@@ -22113,94 +22113,94 @@ java.lang.String defaultValue);
       return io.greptime.v1.Ddl.UnsetSkipping.getDefaultInstance();
     }
 
-    public static final int HLL_FIELD_NUMBER = 5;
+    public static final int HLL_FIELD_NUMBER = 4;
     /**
-     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * <code>.greptime.v1.UnsetHll hll = 4;</code>
      * @return Whether the hll field is set.
      */
     @java.lang.Override
     public boolean hasHll() {
-      return optionsCase_ == 5;
+      return optionsCase_ == 4;
     }
     /**
-     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * <code>.greptime.v1.UnsetHll hll = 4;</code>
      * @return The hll.
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.UnsetHll getHll() {
-      if (optionsCase_ == 5) {
+      if (optionsCase_ == 4) {
          return (io.greptime.v1.Ddl.UnsetHll) options_;
       }
       return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * <code>.greptime.v1.UnsetHll hll = 4;</code>
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.UnsetHllOrBuilder getHllOrBuilder() {
-      if (optionsCase_ == 5) {
+      if (optionsCase_ == 4) {
          return (io.greptime.v1.Ddl.UnsetHll) options_;
       }
       return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
     }
 
-    public static final int KLL_FIELD_NUMBER = 6;
+    public static final int KLL_FIELD_NUMBER = 5;
     /**
-     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * <code>.greptime.v1.UnsetKll kll = 5;</code>
      * @return Whether the kll field is set.
      */
     @java.lang.Override
     public boolean hasKll() {
-      return optionsCase_ == 6;
+      return optionsCase_ == 5;
     }
     /**
-     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * <code>.greptime.v1.UnsetKll kll = 5;</code>
      * @return The kll.
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.UnsetKll getKll() {
-      if (optionsCase_ == 6) {
+      if (optionsCase_ == 5) {
          return (io.greptime.v1.Ddl.UnsetKll) options_;
       }
       return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * <code>.greptime.v1.UnsetKll kll = 5;</code>
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.UnsetKllOrBuilder getKllOrBuilder() {
-      if (optionsCase_ == 6) {
+      if (optionsCase_ == 5) {
          return (io.greptime.v1.Ddl.UnsetKll) options_;
       }
       return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
     }
 
-    public static final int MG_FIELD_NUMBER = 7;
+    public static final int MG_FIELD_NUMBER = 6;
     /**
-     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * <code>.greptime.v1.UnsetMg mg = 6;</code>
      * @return Whether the mg field is set.
      */
     @java.lang.Override
     public boolean hasMg() {
-      return optionsCase_ == 7;
+      return optionsCase_ == 6;
     }
     /**
-     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * <code>.greptime.v1.UnsetMg mg = 6;</code>
      * @return The mg.
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.UnsetMg getMg() {
-      if (optionsCase_ == 7) {
+      if (optionsCase_ == 6) {
          return (io.greptime.v1.Ddl.UnsetMg) options_;
       }
       return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * <code>.greptime.v1.UnsetMg mg = 6;</code>
      */
     @java.lang.Override
     public io.greptime.v1.Ddl.UnsetMgOrBuilder getMgOrBuilder() {
-      if (optionsCase_ == 7) {
+      if (optionsCase_ == 6) {
          return (io.greptime.v1.Ddl.UnsetMg) options_;
       }
       return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
@@ -22229,14 +22229,14 @@ java.lang.String defaultValue);
       if (optionsCase_ == 3) {
         output.writeMessage(3, (io.greptime.v1.Ddl.UnsetSkipping) options_);
       }
+      if (optionsCase_ == 4) {
+        output.writeMessage(4, (io.greptime.v1.Ddl.UnsetHll) options_);
+      }
       if (optionsCase_ == 5) {
-        output.writeMessage(5, (io.greptime.v1.Ddl.UnsetHll) options_);
+        output.writeMessage(5, (io.greptime.v1.Ddl.UnsetKll) options_);
       }
       if (optionsCase_ == 6) {
-        output.writeMessage(6, (io.greptime.v1.Ddl.UnsetKll) options_);
-      }
-      if (optionsCase_ == 7) {
-        output.writeMessage(7, (io.greptime.v1.Ddl.UnsetMg) options_);
+        output.writeMessage(6, (io.greptime.v1.Ddl.UnsetMg) options_);
       }
       unknownFields.writeTo(output);
     }
@@ -22259,17 +22259,17 @@ java.lang.String defaultValue);
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, (io.greptime.v1.Ddl.UnsetSkipping) options_);
       }
+      if (optionsCase_ == 4) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, (io.greptime.v1.Ddl.UnsetHll) options_);
+      }
       if (optionsCase_ == 5) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(5, (io.greptime.v1.Ddl.UnsetHll) options_);
+          .computeMessageSize(5, (io.greptime.v1.Ddl.UnsetKll) options_);
       }
       if (optionsCase_ == 6) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(6, (io.greptime.v1.Ddl.UnsetKll) options_);
-      }
-      if (optionsCase_ == 7) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(7, (io.greptime.v1.Ddl.UnsetMg) options_);
+          .computeMessageSize(6, (io.greptime.v1.Ddl.UnsetMg) options_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -22300,15 +22300,15 @@ java.lang.String defaultValue);
           if (!getSkipping()
               .equals(other.getSkipping())) return false;
           break;
-        case 5:
+        case 4:
           if (!getHll()
               .equals(other.getHll())) return false;
           break;
-        case 6:
+        case 5:
           if (!getKll()
               .equals(other.getKll())) return false;
           break;
-        case 7:
+        case 6:
           if (!getMg()
               .equals(other.getMg())) return false;
           break;
@@ -22339,15 +22339,15 @@ java.lang.String defaultValue);
           hash = (37 * hash) + SKIPPING_FIELD_NUMBER;
           hash = (53 * hash) + getSkipping().hashCode();
           break;
-        case 5:
+        case 4:
           hash = (37 * hash) + HLL_FIELD_NUMBER;
           hash = (53 * hash) + getHll().hashCode();
           break;
-        case 6:
+        case 5:
           hash = (37 * hash) + KLL_FIELD_NUMBER;
           hash = (53 * hash) + getKll().hashCode();
           break;
-        case 7:
+        case 6:
           hash = (37 * hash) + MG_FIELD_NUMBER;
           hash = (53 * hash) + getMg().hashCode();
           break;
@@ -22536,21 +22536,21 @@ java.lang.String defaultValue);
             result.options_ = skippingBuilder_.build();
           }
         }
-        if (optionsCase_ == 5) {
+        if (optionsCase_ == 4) {
           if (hllBuilder_ == null) {
             result.options_ = options_;
           } else {
             result.options_ = hllBuilder_.build();
           }
         }
-        if (optionsCase_ == 6) {
+        if (optionsCase_ == 5) {
           if (kllBuilder_ == null) {
             result.options_ = options_;
           } else {
             result.options_ = kllBuilder_.build();
           }
         }
-        if (optionsCase_ == 7) {
+        if (optionsCase_ == 6) {
           if (mgBuilder_ == null) {
             result.options_ = options_;
           } else {
@@ -23108,33 +23108,33 @@ java.lang.String defaultValue);
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.UnsetHll, io.greptime.v1.Ddl.UnsetHll.Builder, io.greptime.v1.Ddl.UnsetHllOrBuilder> hllBuilder_;
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        * @return Whether the hll field is set.
        */
       @java.lang.Override
       public boolean hasHll() {
-        return optionsCase_ == 5;
+        return optionsCase_ == 4;
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        * @return The hll.
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.UnsetHll getHll() {
         if (hllBuilder_ == null) {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             return (io.greptime.v1.Ddl.UnsetHll) options_;
           }
           return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             return hllBuilder_.getMessage();
           }
           return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        */
       public Builder setHll(io.greptime.v1.Ddl.UnsetHll value) {
         if (hllBuilder_ == null) {
@@ -23146,11 +23146,11 @@ java.lang.String defaultValue);
         } else {
           hllBuilder_.setMessage(value);
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        */
       public Builder setHll(
           io.greptime.v1.Ddl.UnsetHll.Builder builderForValue) {
@@ -23160,15 +23160,15 @@ java.lang.String defaultValue);
         } else {
           hllBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        */
       public Builder mergeHll(io.greptime.v1.Ddl.UnsetHll value) {
         if (hllBuilder_ == null) {
-          if (optionsCase_ == 5 &&
+          if (optionsCase_ == 4 &&
               options_ != io.greptime.v1.Ddl.UnsetHll.getDefaultInstance()) {
             options_ = io.greptime.v1.Ddl.UnsetHll.newBuilder((io.greptime.v1.Ddl.UnsetHll) options_)
                 .mergeFrom(value).buildPartial();
@@ -23177,27 +23177,27 @@ java.lang.String defaultValue);
           }
           onChanged();
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             hllBuilder_.mergeFrom(value);
           } else {
             hllBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        */
       public Builder clearHll() {
         if (hllBuilder_ == null) {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             optionsCase_ = 0;
             options_ = null;
           }
@@ -23206,33 +23206,33 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        */
       public io.greptime.v1.Ddl.UnsetHll.Builder getHllBuilder() {
         return getHllFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.UnsetHllOrBuilder getHllOrBuilder() {
-        if ((optionsCase_ == 5) && (hllBuilder_ != null)) {
+        if ((optionsCase_ == 4) && (hllBuilder_ != null)) {
           return hllBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 5) {
+          if (optionsCase_ == 4) {
             return (io.greptime.v1.Ddl.UnsetHll) options_;
           }
           return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * <code>.greptime.v1.UnsetHll hll = 4;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.UnsetHll, io.greptime.v1.Ddl.UnsetHll.Builder, io.greptime.v1.Ddl.UnsetHllOrBuilder> 
           getHllFieldBuilder() {
         if (hllBuilder_ == null) {
-          if (!(optionsCase_ == 5)) {
+          if (!(optionsCase_ == 4)) {
             options_ = io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
           }
           hllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
@@ -23242,7 +23242,7 @@ java.lang.String defaultValue);
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 5;
+        optionsCase_ = 4;
         onChanged();;
         return hllBuilder_;
       }
@@ -23250,33 +23250,33 @@ java.lang.String defaultValue);
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.UnsetKll, io.greptime.v1.Ddl.UnsetKll.Builder, io.greptime.v1.Ddl.UnsetKllOrBuilder> kllBuilder_;
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        * @return Whether the kll field is set.
        */
       @java.lang.Override
       public boolean hasKll() {
-        return optionsCase_ == 6;
+        return optionsCase_ == 5;
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        * @return The kll.
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.UnsetKll getKll() {
         if (kllBuilder_ == null) {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             return (io.greptime.v1.Ddl.UnsetKll) options_;
           }
           return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             return kllBuilder_.getMessage();
           }
           return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        */
       public Builder setKll(io.greptime.v1.Ddl.UnsetKll value) {
         if (kllBuilder_ == null) {
@@ -23288,11 +23288,11 @@ java.lang.String defaultValue);
         } else {
           kllBuilder_.setMessage(value);
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        */
       public Builder setKll(
           io.greptime.v1.Ddl.UnsetKll.Builder builderForValue) {
@@ -23302,15 +23302,15 @@ java.lang.String defaultValue);
         } else {
           kllBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        */
       public Builder mergeKll(io.greptime.v1.Ddl.UnsetKll value) {
         if (kllBuilder_ == null) {
-          if (optionsCase_ == 6 &&
+          if (optionsCase_ == 5 &&
               options_ != io.greptime.v1.Ddl.UnsetKll.getDefaultInstance()) {
             options_ = io.greptime.v1.Ddl.UnsetKll.newBuilder((io.greptime.v1.Ddl.UnsetKll) options_)
                 .mergeFrom(value).buildPartial();
@@ -23319,27 +23319,27 @@ java.lang.String defaultValue);
           }
           onChanged();
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             kllBuilder_.mergeFrom(value);
           } else {
             kllBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        */
       public Builder clearKll() {
         if (kllBuilder_ == null) {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
           }
@@ -23348,33 +23348,33 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        */
       public io.greptime.v1.Ddl.UnsetKll.Builder getKllBuilder() {
         return getKllFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.UnsetKllOrBuilder getKllOrBuilder() {
-        if ((optionsCase_ == 6) && (kllBuilder_ != null)) {
+        if ((optionsCase_ == 5) && (kllBuilder_ != null)) {
           return kllBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 6) {
+          if (optionsCase_ == 5) {
             return (io.greptime.v1.Ddl.UnsetKll) options_;
           }
           return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * <code>.greptime.v1.UnsetKll kll = 5;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.UnsetKll, io.greptime.v1.Ddl.UnsetKll.Builder, io.greptime.v1.Ddl.UnsetKllOrBuilder> 
           getKllFieldBuilder() {
         if (kllBuilder_ == null) {
-          if (!(optionsCase_ == 6)) {
+          if (!(optionsCase_ == 5)) {
             options_ = io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
           }
           kllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
@@ -23384,7 +23384,7 @@ java.lang.String defaultValue);
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 6;
+        optionsCase_ = 5;
         onChanged();;
         return kllBuilder_;
       }
@@ -23392,33 +23392,33 @@ java.lang.String defaultValue);
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.UnsetMg, io.greptime.v1.Ddl.UnsetMg.Builder, io.greptime.v1.Ddl.UnsetMgOrBuilder> mgBuilder_;
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        * @return Whether the mg field is set.
        */
       @java.lang.Override
       public boolean hasMg() {
-        return optionsCase_ == 7;
+        return optionsCase_ == 6;
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        * @return The mg.
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.UnsetMg getMg() {
         if (mgBuilder_ == null) {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             return (io.greptime.v1.Ddl.UnsetMg) options_;
           }
           return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             return mgBuilder_.getMessage();
           }
           return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        */
       public Builder setMg(io.greptime.v1.Ddl.UnsetMg value) {
         if (mgBuilder_ == null) {
@@ -23430,11 +23430,11 @@ java.lang.String defaultValue);
         } else {
           mgBuilder_.setMessage(value);
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        */
       public Builder setMg(
           io.greptime.v1.Ddl.UnsetMg.Builder builderForValue) {
@@ -23444,15 +23444,15 @@ java.lang.String defaultValue);
         } else {
           mgBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        */
       public Builder mergeMg(io.greptime.v1.Ddl.UnsetMg value) {
         if (mgBuilder_ == null) {
-          if (optionsCase_ == 7 &&
+          if (optionsCase_ == 6 &&
               options_ != io.greptime.v1.Ddl.UnsetMg.getDefaultInstance()) {
             options_ = io.greptime.v1.Ddl.UnsetMg.newBuilder((io.greptime.v1.Ddl.UnsetMg) options_)
                 .mergeFrom(value).buildPartial();
@@ -23461,27 +23461,27 @@ java.lang.String defaultValue);
           }
           onChanged();
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             mgBuilder_.mergeFrom(value);
           } else {
             mgBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        */
       public Builder clearMg() {
         if (mgBuilder_ == null) {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             optionsCase_ = 0;
             options_ = null;
           }
@@ -23490,33 +23490,33 @@ java.lang.String defaultValue);
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        */
       public io.greptime.v1.Ddl.UnsetMg.Builder getMgBuilder() {
         return getMgFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        */
       @java.lang.Override
       public io.greptime.v1.Ddl.UnsetMgOrBuilder getMgOrBuilder() {
-        if ((optionsCase_ == 7) && (mgBuilder_ != null)) {
+        if ((optionsCase_ == 6) && (mgBuilder_ != null)) {
           return mgBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 7) {
+          if (optionsCase_ == 6) {
             return (io.greptime.v1.Ddl.UnsetMg) options_;
           }
           return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * <code>.greptime.v1.UnsetMg mg = 6;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.Ddl.UnsetMg, io.greptime.v1.Ddl.UnsetMg.Builder, io.greptime.v1.Ddl.UnsetMgOrBuilder> 
           getMgFieldBuilder() {
         if (mgBuilder_ == null) {
-          if (!(optionsCase_ == 7)) {
+          if (!(optionsCase_ == 6)) {
             options_ = io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
           }
           mgBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
@@ -23526,7 +23526,7 @@ java.lang.String defaultValue);
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 7;
+        optionsCase_ = 6;
         onChanged();;
         return mgBuilder_;
       }
@@ -23594,7 +23594,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @return A list containing the fromPartitionExprs.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -23606,7 +23606,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @return The count of fromPartitionExprs.
      */
     @java.lang.Deprecated int getFromPartitionExprsCount();
@@ -23617,7 +23617,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @param index The index of the element to return.
      * @return The fromPartitionExprs at the given index.
      */
@@ -23629,7 +23629,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @param index The index of the value to return.
      * @return The bytes of the fromPartitionExprs at the given index.
      */
@@ -23877,7 +23877,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @return A list containing the fromPartitionExprs.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -23891,7 +23891,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @return The count of fromPartitionExprs.
      */
     @java.lang.Deprecated public int getFromPartitionExprsCount() {
@@ -23904,7 +23904,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @param index The index of the element to return.
      * @return The fromPartitionExprs at the given index.
      */
@@ -23918,7 +23918,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=174
+     *     See greptime/v1/ddl.proto;l=172
      * @param index The index of the value to return.
      * @return The bytes of the fromPartitionExprs at the given index.
      */
@@ -24477,7 +24477,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @return A list containing the fromPartitionExprs.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -24491,7 +24491,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @return The count of fromPartitionExprs.
        */
       @java.lang.Deprecated public int getFromPartitionExprsCount() {
@@ -24504,7 +24504,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @param index The index of the element to return.
        * @return The fromPartitionExprs at the given index.
        */
@@ -24518,7 +24518,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @param index The index of the value to return.
        * @return The bytes of the fromPartitionExprs at the given index.
        */
@@ -24533,7 +24533,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @param index The index to set the value at.
        * @param value The fromPartitionExprs to set.
        * @return This builder for chaining.
@@ -24555,7 +24555,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @param value The fromPartitionExprs to add.
        * @return This builder for chaining.
        */
@@ -24576,7 +24576,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @param values The fromPartitionExprs to add.
        * @return This builder for chaining.
        */
@@ -24595,7 +24595,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearFromPartitionExprs() {
@@ -24611,7 +24611,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=174
+       *     See greptime/v1/ddl.proto;l=172
        * @param value The bytes of the fromPartitionExprs to add.
        * @return This builder for chaining.
        */
@@ -67428,162 +67428,162 @@ java.lang.String defaultValue);
       "\030\001 \003(\0132\025.greptime.v1.SetIndex\">\n\014UnsetIn" +
       "dexes\022.\n\runset_indexes\030\001 \003(\0132\027.greptime." +
       "v1.UnsetIndex\"=\n\nSetDefault\022\023\n\013column_na" +
-      "me\030\001 \001(\t\022\032\n\022default_constraint\030\002 \001(\014\"\217\002\n" +
+      "me\030\001 \001(\t\022\032\n\022default_constraint\030\002 \001(\014\"\211\002\n" +
       "\010SetIndex\022,\n\010fulltext\030\001 \001(\0132\030.greptime.v" +
       "1.SetFulltextH\000\022,\n\010inverted\030\002 \001(\0132\030.grep" +
       "time.v1.SetInvertedH\000\022,\n\010skipping\030\003 \001(\0132" +
-      "\030.greptime.v1.SetSkippingH\000\022\"\n\003hll\030\005 \001(\013" +
-      "2\023.greptime.v1.SetHllH\000\022\"\n\003kll\030\006 \001(\0132\023.g" +
-      "reptime.v1.SetKllH\000\022 \n\002mg\030\007 \001(\0132\022.grepti" +
-      "me.v1.SetMgH\000B\t\n\007optionsJ\004\010\004\020\005\"\235\002\n\nUnset" +
-      "Index\022.\n\010fulltext\030\001 \001(\0132\032.greptime.v1.Un" +
-      "setFulltextH\000\022.\n\010inverted\030\002 \001(\0132\032.grepti" +
-      "me.v1.UnsetInvertedH\000\022.\n\010skipping\030\003 \001(\0132" +
-      "\032.greptime.v1.UnsetSkippingH\000\022$\n\003hll\030\005 \001" +
-      "(\0132\025.greptime.v1.UnsetHllH\000\022$\n\003kll\030\006 \001(\013" +
-      "2\025.greptime.v1.UnsetKllH\000\022\"\n\002mg\030\007 \001(\0132\024." +
-      "greptime.v1.UnsetMgH\000B\t\n\007optionsJ\004\010\004\020\005\"\315" +
-      "\001\n\013Repartition\022 \n\024from_partition_exprs\030\001" +
-      " \003(\tB\002\030\001\022\034\n\024into_partition_exprs\030\002 \003(\t\0229" +
-      "\n\017partition_exprs\030\003 \001(\0132\036.greptime.v1.Pa" +
-      "rtitionedSourceH\000\0229\n\runpartitioned\030\004 \001(\013" +
-      "2 .greptime.v1.UnpartitionedSourceH\000B\010\n\006" +
-      "source\")\n\026TargetPartitionColumns\022\017\n\007colu" +
-      "mns\030\001 \003(\t\"i\n\021PartitionedSource\022\r\n\005exprs\030" +
-      "\001 \003(\t\022E\n\030target_partition_columns\030\002 \001(\0132" +
-      "#.greptime.v1.TargetPartitionColumns\"0\n\023" +
-      "UnpartitionedSource\022\031\n\021partition_columns" +
-      "\030\001 \003(\t\"\216\001\n\rDropTableExpr\022\024\n\014catalog_name" +
-      "\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\022\022\n\ntable_nam" +
-      "e\030\003 \001(\t\022&\n\010table_id\030\004 \001(\0132\024.greptime.v1." +
-      "TableId\022\026\n\016drop_if_exists\030\005 \001(\010\"\314\001\n\022Crea" +
-      "teDatabaseExpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013" +
-      "schema_name\030\002 \001(\t\022\034\n\024create_if_not_exist" +
-      "s\030\003 \001(\010\022=\n\007options\030\004 \003(\0132,.greptime.v1.C" +
-      "reateDatabaseExpr.OptionsEntry\032.\n\014Option" +
-      "sEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\250" +
-      "\001\n\021TruncateTableExpr\022\024\n\014catalog_name\030\001 \001" +
-      "(\t\022\023\n\013schema_name\030\002 \001(\t\022\022\n\ntable_name\030\003 " +
-      "\001(\t\022&\n\010table_id\030\004 \001(\0132\024.greptime.v1.Tabl" +
-      "eId\022,\n\013time_ranges\030\005 \001(\0132\027.greptime.v1.T" +
-      "imeRanges\"U\n\020DropDatabaseExpr\022\024\n\014catalog" +
-      "_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\022\026\n\016drop" +
-      "_if_exists\030\003 \001(\010\"9\n\nAddColumns\022+\n\013add_co" +
-      "lumns\030\001 \003(\0132\026.greptime.v1.AddColumn\"?\n\014D" +
-      "ropDefaults\022/\n\rdrop_defaults\030\001 \003(\0132\030.gre" +
-      "ptime.v1.DropDefault\"<\n\013SetDefaults\022-\n\014s" +
-      "et_defaults\030\001 \003(\0132\027.greptime.v1.SetDefau" +
-      "lt\"<\n\013DropColumns\022-\n\014drop_columns\030\001 \003(\0132" +
-      "\027.greptime.v1.DropColumn\"O\n\021ModifyColumn" +
-      "Types\022:\n\023modify_column_types\030\001 \003(\0132\035.gre" +
-      "ptime.v1.ModifyColumnType\"%\n\013RenameTable" +
-      "\022\026\n\016new_table_name\030\001 \001(\t\"\204\001\n\tAddColumn\022*" +
-      "\n\ncolumn_def\030\001 \001(\0132\026.greptime.v1.ColumnD" +
-      "ef\0220\n\010location\030\003 \001(\0132\036.greptime.v1.AddCo" +
-      "lumnLocation\022\031\n\021add_if_not_exists\030\004 \001(\010\"" +
-      "\236\001\n\020ModifyColumnType\022\023\n\013column_name\030\001 \001(" +
-      "\t\0220\n\013target_type\030\002 \001(\0162\033.greptime.v1.Col" +
-      "umnDataType\022C\n\025target_type_extension\030\003 \001" +
-      "(\0132$.greptime.v1.ColumnDataTypeExtension" +
-      "\"S\n\017SetJsonSettings\022\023\n\013column_name\030\001 \001(\t" +
-      "\022+\n\010settings\030\002 \001(\0132\031.greptime.v1.JsonSet" +
-      "tings\"\177\n\014JsonSettings\022-\n\ntype_hints\030\001 \003(" +
-      "\0132\031.greptime.v1.JsonTypeHint\022$\n\027max_auto" +
-      "_expanded_paths\030\002 \001(\rH\000\210\001\001B\032\n\030_max_auto_" +
-      "expanded_paths\"\244\002\n\014JsonTypeHint\022\014\n\004path\030" +
-      "\001 \003(\t\022.\n\tdata_type\030\002 \001(\0162\033.greptime.v1.C" +
-      "olumnDataType\022@\n\022datatype_extension\030\003 \001(" +
-      "\0132$.greptime.v1.ColumnDataTypeExtension\022" +
-      "\026\n\016inverted_index\030\004 \001(\010\022=\n\016skipping_inde" +
-      "x\030\005 \001(\0132%.greptime.v1.JsonSkippingIndexO" +
-      "ptions\022=\n\016fulltext_index\030\006 \001(\0132%.greptim" +
-      "e.v1.JsonFulltextIndexOptions\"\274\001\n\030JsonFu" +
-      "lltextIndexOptions\022\'\n\010analyzer\030\001 \001(\0162\025.g" +
-      "reptime.v1.Analyzer\022\026\n\016case_sensitive\030\002 " +
-      "\001(\010\022-\n\007backend\030\003 \001(\0162\034.greptime.v1.Fullt" +
-      "extBackend\022\023\n\013granularity\030\004 \001(\r\022\033\n\023false" +
-      "_positive_rate\030\005 \001(\001\"\200\001\n\030JsonSkippingInd" +
-      "exOptions\022\023\n\013granularity\030\001 \001(\r\0222\n\nindex_" +
-      "type\030\002 \001(\0162\036.greptime.v1.SkippingIndexTy" +
-      "pe\022\033\n\023false_positive_rate\030\003 \001(\001\"$\n\006Optio" +
-      "n\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"=\n\017SetTabl" +
-      "eOptions\022*\n\rtable_options\030\001 \003(\0132\023.grepti" +
-      "me.v1.Option\"!\n\021UnsetTableOptions\022\014\n\004key" +
-      "s\030\001 \003(\t\"\032\n\nDropColumn\022\014\n\004name\030\001 \001(\t\"\025\n\007T" +
-      "ableId\022\n\n\002id\030\001 \001(\r\"\024\n\006FlowId\022\n\n\002id\030\001 \001(\r" +
-      "\"\254\002\n\tColumnDef\022\014\n\004name\030\001 \001(\t\022.\n\tdata_typ" +
-      "e\030\002 \001(\0162\033.greptime.v1.ColumnDataType\022\023\n\013" +
-      "is_nullable\030\003 \001(\010\022\032\n\022default_constraint\030" +
-      "\004 \001(\014\0220\n\rsemantic_type\030\005 \001(\0162\031.greptime." +
-      "v1.SemanticType\022\017\n\007comment\030\006 \001(\t\022@\n\022data" +
-      "type_extension\030\007 \001(\0132$.greptime.v1.Colum" +
-      "nDataTypeExtension\022+\n\007options\030\010 \001(\0132\032.gr" +
-      "eptime.v1.ColumnOptions\"\230\001\n\021AddColumnLoc" +
-      "ation\022B\n\rlocation_type\030\001 \001(\0162+.greptime." +
-      "v1.AddColumnLocation.LocationType\022\031\n\021aft" +
-      "er_column_name\030\002 \001(\t\"$\n\014LocationType\022\t\n\005" +
-      "FIRST\020\000\022\t\n\005AFTER\020\001\"\324\001\n\013SetFulltext\022\023\n\013co" +
-      "lumn_name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\'\n\010analy" +
-      "zer\030\003 \001(\0162\025.greptime.v1.Analyzer\022\026\n\016case" +
-      "_sensitive\030\004 \001(\010\022-\n\007backend\030\005 \001(\0162\034.grep" +
-      "time.v1.FulltextBackend\022\023\n\013granularity\030\006" +
-      " \001(\004\022\033\n\023false_positive_rate\030\007 \001(\001\"$\n\rUns" +
-      "etFulltext\022\023\n\013column_name\030\001 \001(\t\"\"\n\013SetIn" +
-      "verted\022\023\n\013column_name\030\001 \001(\t\"$\n\rUnsetInve" +
-      "rted\022\023\n\013column_name\030\001 \001(\t\"\241\001\n\013SetSkippin" +
-      "g\022\023\n\013column_name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\023" +
-      "\n\013granularity\030\003 \001(\004\022;\n\023skipping_index_ty" +
-      "pe\030\004 \001(\0162\036.greptime.v1.SkippingIndexType" +
-      "\022\033\n\023false_positive_rate\030\005 \001(\001\"$\n\rUnsetSk" +
-      "ipping\022\023\n\013column_name\030\001 \001(\t\"0\n\006SetHll\022\023\n" +
-      "\013column_name\030\001 \001(\t\022\021\n\tprecision\030\002 \001(\r\"\037\n" +
-      "\010UnsetHll\022\023\n\013column_name\030\001 \001(\t\"/\n\006SetKll" +
-      "\022\023\n\013column_name\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"" +
-      "\037\n\010UnsetKll\022\023\n\013column_name\030\001 \001(\t\".\n\005SetM" +
-      "g\022\023\n\013column_name\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r" +
-      "\"\036\n\007UnsetMg\022\023\n\013column_name\030\001 \001(\t\"\314\001\n\021Alt" +
-      "erDatabaseExpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013" +
-      "schema_name\030\002 \001(\t\022?\n\024set_database_option" +
-      "s\030\003 \001(\0132\037.greptime.v1.SetDatabaseOptions" +
-      "H\000\022C\n\026unset_database_options\030\004 \001(\0132!.gre" +
-      "ptime.v1.UnsetDatabaseOptionsH\000B\006\n\004kind\"" +
-      "G\n\022SetDatabaseOptions\0221\n\024set_database_op" +
-      "tions\030\001 \003(\0132\023.greptime.v1.Option\"$\n\024Unse" +
-      "tDatabaseOptions\022\014\n\004keys\030\001 \003(\t\"\331\004\n\021Creat" +
-      "eTriggerExpr\022\024\n\014catalog_name\030\001 \001(\t\022\024\n\014tr" +
-      "igger_name\030\002 \001(\t\022\034\n\024create_if_not_exists" +
-      "\030\003 \001(\010\022\013\n\003sql\030\004 \001(\t\022,\n\010channels\030\005 \003(\0132\032." +
-      "greptime.v1.NotifyChannel\022:\n\006labels\030\006 \003(" +
-      "\0132*.greptime.v1.CreateTriggerExpr.Labels" +
-      "Entry\022D\n\013annotations\030\007 \003(\0132/.greptime.v1" +
-      ".CreateTriggerExpr.AnnotationsEntry\022+\n\010i" +
-      "nterval\030\010 \001(\0132\031.google.protobuf.Duration" +
-      "\022\031\n\021raw_interval_expr\030\t \001(\t\022&\n\003for\030\n \001(\013" +
-      "2\031.google.protobuf.Duration\022\024\n\014for_raw_e" +
-      "xpr\030\013 \001(\t\0222\n\017keep_firing_for\030\014 \001(\0132\031.goo" +
-      "gle.protobuf.Duration\022 \n\030keep_firing_for" +
-      "_raw_expr\030\r \001(\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 " +
-      "\001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0322\n\020AnnotationsEnt" +
-      "ry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"]\n\rNo" +
-      "tifyChannel\022\014\n\004name\030\001 \001(\t\022.\n\007webhook\030\002 \001" +
-      "(\0132\033.greptime.v1.WebhookOptionsH\000B\016\n\014cha" +
-      "nnel_type\"\177\n\016WebhookOptions\022\013\n\003url\030\001 \001(\t" +
-      "\0223\n\004opts\030\002 \003(\0132%.greptime.v1.WebhookOpti" +
-      "ons.OptsEntry\032+\n\tOptsEntry\022\013\n\003key\030\001 \001(\t\022" +
-      "\r\n\005value\030\002 \001(\t:\0028\001\"U\n\017DropTriggerExpr\022\024\n" +
-      "\014catalog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001(" +
-      "\t\022\026\n\016drop_if_exists\030\003 \001(\010\"\252\001\n\rCommentOnE" +
-      "xpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name" +
-      "\030\002 \001(\t\0223\n\013object_type\030\003 \001(\0162\036.greptime.v" +
-      "1.CommentObjectType\022\023\n\013object_name\030\004 \001(\t" +
-      "\022\023\n\013column_name\030\005 \001(\t\022\017\n\007comment\030\006 \001(\t*$" +
-      "\n\010Analyzer\022\013\n\007ENGLISH\020\000\022\013\n\007CHINESE\020\001*)\n\017" +
-      "FulltextBackend\022\013\n\007TANTIVY\020\000\022\t\n\005BLOOM\020\001*" +
-      "%\n\021SkippingIndexType\022\020\n\014BLOOM_FILTER\020\000*4" +
-      "\n\021CommentObjectType\022\t\n\005TABLE\020\000\022\n\n\006COLUMN" +
-      "\020\001\022\010\n\004FLOW\020\002BL\n\016io.greptime.v1B\003DdlZ5git" +
-      "hub.com/GreptimeTeam/greptime-proto/go/g" +
-      "reptime/v1b\006proto3"
+      "\030.greptime.v1.SetSkippingH\000\022\"\n\003hll\030\004 \001(\013" +
+      "2\023.greptime.v1.SetHllH\000\022\"\n\003kll\030\005 \001(\0132\023.g" +
+      "reptime.v1.SetKllH\000\022 \n\002mg\030\006 \001(\0132\022.grepti" +
+      "me.v1.SetMgH\000B\t\n\007options\"\227\002\n\nUnsetIndex\022" +
+      ".\n\010fulltext\030\001 \001(\0132\032.greptime.v1.UnsetFul" +
+      "ltextH\000\022.\n\010inverted\030\002 \001(\0132\032.greptime.v1." +
+      "UnsetInvertedH\000\022.\n\010skipping\030\003 \001(\0132\032.grep" +
+      "time.v1.UnsetSkippingH\000\022$\n\003hll\030\004 \001(\0132\025.g" +
+      "reptime.v1.UnsetHllH\000\022$\n\003kll\030\005 \001(\0132\025.gre" +
+      "ptime.v1.UnsetKllH\000\022\"\n\002mg\030\006 \001(\0132\024.grepti" +
+      "me.v1.UnsetMgH\000B\t\n\007options\"\315\001\n\013Repartiti" +
+      "on\022 \n\024from_partition_exprs\030\001 \003(\tB\002\030\001\022\034\n\024" +
+      "into_partition_exprs\030\002 \003(\t\0229\n\017partition_" +
+      "exprs\030\003 \001(\0132\036.greptime.v1.PartitionedSou" +
+      "rceH\000\0229\n\runpartitioned\030\004 \001(\0132 .greptime." +
+      "v1.UnpartitionedSourceH\000B\010\n\006source\")\n\026Ta" +
+      "rgetPartitionColumns\022\017\n\007columns\030\001 \003(\t\"i\n" +
+      "\021PartitionedSource\022\r\n\005exprs\030\001 \003(\t\022E\n\030tar" +
+      "get_partition_columns\030\002 \001(\0132#.greptime.v" +
+      "1.TargetPartitionColumns\"0\n\023Unpartitione" +
+      "dSource\022\031\n\021partition_columns\030\001 \003(\t\"\216\001\n\rD" +
+      "ropTableExpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013sc" +
+      "hema_name\030\002 \001(\t\022\022\n\ntable_name\030\003 \001(\t\022&\n\010t" +
+      "able_id\030\004 \001(\0132\024.greptime.v1.TableId\022\026\n\016d" +
+      "rop_if_exists\030\005 \001(\010\"\314\001\n\022CreateDatabaseEx" +
+      "pr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name\030" +
+      "\002 \001(\t\022\034\n\024create_if_not_exists\030\003 \001(\010\022=\n\007o" +
+      "ptions\030\004 \003(\0132,.greptime.v1.CreateDatabas" +
+      "eExpr.OptionsEntry\032.\n\014OptionsEntry\022\013\n\003ke" +
+      "y\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\250\001\n\021TruncateT" +
+      "ableExpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema" +
+      "_name\030\002 \001(\t\022\022\n\ntable_name\030\003 \001(\t\022&\n\010table" +
+      "_id\030\004 \001(\0132\024.greptime.v1.TableId\022,\n\013time_" +
+      "ranges\030\005 \001(\0132\027.greptime.v1.TimeRanges\"U\n" +
+      "\020DropDatabaseExpr\022\024\n\014catalog_name\030\001 \001(\t\022" +
+      "\023\n\013schema_name\030\002 \001(\t\022\026\n\016drop_if_exists\030\003" +
+      " \001(\010\"9\n\nAddColumns\022+\n\013add_columns\030\001 \003(\0132" +
+      "\026.greptime.v1.AddColumn\"?\n\014DropDefaults\022" +
+      "/\n\rdrop_defaults\030\001 \003(\0132\030.greptime.v1.Dro" +
+      "pDefault\"<\n\013SetDefaults\022-\n\014set_defaults\030" +
+      "\001 \003(\0132\027.greptime.v1.SetDefault\"<\n\013DropCo" +
+      "lumns\022-\n\014drop_columns\030\001 \003(\0132\027.greptime.v" +
+      "1.DropColumn\"O\n\021ModifyColumnTypes\022:\n\023mod" +
+      "ify_column_types\030\001 \003(\0132\035.greptime.v1.Mod" +
+      "ifyColumnType\"%\n\013RenameTable\022\026\n\016new_tabl" +
+      "e_name\030\001 \001(\t\"\204\001\n\tAddColumn\022*\n\ncolumn_def" +
+      "\030\001 \001(\0132\026.greptime.v1.ColumnDef\0220\n\010locati" +
+      "on\030\003 \001(\0132\036.greptime.v1.AddColumnLocation" +
+      "\022\031\n\021add_if_not_exists\030\004 \001(\010\"\236\001\n\020ModifyCo" +
+      "lumnType\022\023\n\013column_name\030\001 \001(\t\0220\n\013target_" +
+      "type\030\002 \001(\0162\033.greptime.v1.ColumnDataType\022" +
+      "C\n\025target_type_extension\030\003 \001(\0132$.greptim" +
+      "e.v1.ColumnDataTypeExtension\"S\n\017SetJsonS" +
+      "ettings\022\023\n\013column_name\030\001 \001(\t\022+\n\010settings" +
+      "\030\002 \001(\0132\031.greptime.v1.JsonSettings\"\177\n\014Jso" +
+      "nSettings\022-\n\ntype_hints\030\001 \003(\0132\031.greptime" +
+      ".v1.JsonTypeHint\022$\n\027max_auto_expanded_pa" +
+      "ths\030\002 \001(\rH\000\210\001\001B\032\n\030_max_auto_expanded_pat" +
+      "hs\"\244\002\n\014JsonTypeHint\022\014\n\004path\030\001 \003(\t\022.\n\tdat" +
+      "a_type\030\002 \001(\0162\033.greptime.v1.ColumnDataTyp" +
+      "e\022@\n\022datatype_extension\030\003 \001(\0132$.greptime" +
+      ".v1.ColumnDataTypeExtension\022\026\n\016inverted_" +
+      "index\030\004 \001(\010\022=\n\016skipping_index\030\005 \001(\0132%.gr" +
+      "eptime.v1.JsonSkippingIndexOptions\022=\n\016fu" +
+      "lltext_index\030\006 \001(\0132%.greptime.v1.JsonFul" +
+      "ltextIndexOptions\"\274\001\n\030JsonFulltextIndexO" +
+      "ptions\022\'\n\010analyzer\030\001 \001(\0162\025.greptime.v1.A" +
+      "nalyzer\022\026\n\016case_sensitive\030\002 \001(\010\022-\n\007backe" +
+      "nd\030\003 \001(\0162\034.greptime.v1.FulltextBackend\022\023" +
+      "\n\013granularity\030\004 \001(\r\022\033\n\023false_positive_ra" +
+      "te\030\005 \001(\001\"\200\001\n\030JsonSkippingIndexOptions\022\023\n" +
+      "\013granularity\030\001 \001(\r\0222\n\nindex_type\030\002 \001(\0162\036" +
+      ".greptime.v1.SkippingIndexType\022\033\n\023false_" +
+      "positive_rate\030\003 \001(\001\"$\n\006Option\022\013\n\003key\030\001 \001" +
+      "(\t\022\r\n\005value\030\002 \001(\t\"=\n\017SetTableOptions\022*\n\r" +
+      "table_options\030\001 \003(\0132\023.greptime.v1.Option" +
+      "\"!\n\021UnsetTableOptions\022\014\n\004keys\030\001 \003(\t\"\032\n\nD" +
+      "ropColumn\022\014\n\004name\030\001 \001(\t\"\025\n\007TableId\022\n\n\002id" +
+      "\030\001 \001(\r\"\024\n\006FlowId\022\n\n\002id\030\001 \001(\r\"\254\002\n\tColumnD" +
+      "ef\022\014\n\004name\030\001 \001(\t\022.\n\tdata_type\030\002 \001(\0162\033.gr" +
+      "eptime.v1.ColumnDataType\022\023\n\013is_nullable\030" +
+      "\003 \001(\010\022\032\n\022default_constraint\030\004 \001(\014\0220\n\rsem" +
+      "antic_type\030\005 \001(\0162\031.greptime.v1.SemanticT" +
+      "ype\022\017\n\007comment\030\006 \001(\t\022@\n\022datatype_extensi" +
+      "on\030\007 \001(\0132$.greptime.v1.ColumnDataTypeExt" +
+      "ension\022+\n\007options\030\010 \001(\0132\032.greptime.v1.Co" +
+      "lumnOptions\"\230\001\n\021AddColumnLocation\022B\n\rloc" +
+      "ation_type\030\001 \001(\0162+.greptime.v1.AddColumn" +
+      "Location.LocationType\022\031\n\021after_column_na" +
+      "me\030\002 \001(\t\"$\n\014LocationType\022\t\n\005FIRST\020\000\022\t\n\005A" +
+      "FTER\020\001\"\324\001\n\013SetFulltext\022\023\n\013column_name\030\001 " +
+      "\001(\t\022\016\n\006enable\030\002 \001(\010\022\'\n\010analyzer\030\003 \001(\0162\025." +
+      "greptime.v1.Analyzer\022\026\n\016case_sensitive\030\004" +
+      " \001(\010\022-\n\007backend\030\005 \001(\0162\034.greptime.v1.Full" +
+      "textBackend\022\023\n\013granularity\030\006 \001(\004\022\033\n\023fals" +
+      "e_positive_rate\030\007 \001(\001\"$\n\rUnsetFulltext\022\023" +
+      "\n\013column_name\030\001 \001(\t\"\"\n\013SetInverted\022\023\n\013co" +
+      "lumn_name\030\001 \001(\t\"$\n\rUnsetInverted\022\023\n\013colu" +
+      "mn_name\030\001 \001(\t\"\241\001\n\013SetSkipping\022\023\n\013column_" +
+      "name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\023\n\013granularit" +
+      "y\030\003 \001(\004\022;\n\023skipping_index_type\030\004 \001(\0162\036.g" +
+      "reptime.v1.SkippingIndexType\022\033\n\023false_po" +
+      "sitive_rate\030\005 \001(\001\"$\n\rUnsetSkipping\022\023\n\013co" +
+      "lumn_name\030\001 \001(\t\"0\n\006SetHll\022\023\n\013column_name" +
+      "\030\001 \001(\t\022\021\n\tprecision\030\002 \001(\r\"\037\n\010UnsetHll\022\023\n" +
+      "\013column_name\030\001 \001(\t\"/\n\006SetKll\022\023\n\013column_n" +
+      "ame\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\037\n\010UnsetKll\022" +
+      "\023\n\013column_name\030\001 \001(\t\".\n\005SetMg\022\023\n\013column_" +
+      "name\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\036\n\007UnsetMg\022" +
+      "\023\n\013column_name\030\001 \001(\t\"\314\001\n\021AlterDatabaseEx" +
+      "pr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name\030" +
+      "\002 \001(\t\022?\n\024set_database_options\030\003 \001(\0132\037.gr" +
+      "eptime.v1.SetDatabaseOptionsH\000\022C\n\026unset_" +
+      "database_options\030\004 \001(\0132!.greptime.v1.Uns" +
+      "etDatabaseOptionsH\000B\006\n\004kind\"G\n\022SetDataba" +
+      "seOptions\0221\n\024set_database_options\030\001 \003(\0132" +
+      "\023.greptime.v1.Option\"$\n\024UnsetDatabaseOpt" +
+      "ions\022\014\n\004keys\030\001 \003(\t\"\331\004\n\021CreateTriggerExpr" +
+      "\022\024\n\014catalog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002" +
+      " \001(\t\022\034\n\024create_if_not_exists\030\003 \001(\010\022\013\n\003sq" +
+      "l\030\004 \001(\t\022,\n\010channels\030\005 \003(\0132\032.greptime.v1." +
+      "NotifyChannel\022:\n\006labels\030\006 \003(\0132*.greptime" +
+      ".v1.CreateTriggerExpr.LabelsEntry\022D\n\013ann" +
+      "otations\030\007 \003(\0132/.greptime.v1.CreateTrigg" +
+      "erExpr.AnnotationsEntry\022+\n\010interval\030\010 \001(" +
+      "\0132\031.google.protobuf.Duration\022\031\n\021raw_inte" +
+      "rval_expr\030\t \001(\t\022&\n\003for\030\n \001(\0132\031.google.pr" +
+      "otobuf.Duration\022\024\n\014for_raw_expr\030\013 \001(\t\0222\n" +
+      "\017keep_firing_for\030\014 \001(\0132\031.google.protobuf" +
+      ".Duration\022 \n\030keep_firing_for_raw_expr\030\r " +
+      "\001(\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value" +
+      "\030\002 \001(\t:\0028\001\0322\n\020AnnotationsEntry\022\013\n\003key\030\001 " +
+      "\001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"]\n\rNotifyChannel\022" +
+      "\014\n\004name\030\001 \001(\t\022.\n\007webhook\030\002 \001(\0132\033.greptim" +
+      "e.v1.WebhookOptionsH\000B\016\n\014channel_type\"\177\n" +
+      "\016WebhookOptions\022\013\n\003url\030\001 \001(\t\0223\n\004opts\030\002 \003" +
+      "(\0132%.greptime.v1.WebhookOptions.OptsEntr" +
+      "y\032+\n\tOptsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001" +
+      "(\t:\0028\001\"U\n\017DropTriggerExpr\022\024\n\014catalog_nam" +
+      "e\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001(\t\022\026\n\016drop_if" +
+      "_exists\030\003 \001(\010\"\252\001\n\rCommentOnExpr\022\024\n\014catal" +
+      "og_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\0223\n\013ob" +
+      "ject_type\030\003 \001(\0162\036.greptime.v1.CommentObj" +
+      "ectType\022\023\n\013object_name\030\004 \001(\t\022\023\n\013column_n" +
+      "ame\030\005 \001(\t\022\017\n\007comment\030\006 \001(\t*$\n\010Analyzer\022\013" +
+      "\n\007ENGLISH\020\000\022\013\n\007CHINESE\020\001*)\n\017FulltextBack" +
+      "end\022\013\n\007TANTIVY\020\000\022\t\n\005BLOOM\020\001*%\n\021SkippingI" +
+      "ndexType\022\020\n\014BLOOM_FILTER\020\000*4\n\021CommentObj" +
+      "ectType\022\t\n\005TABLE\020\000\022\n\n\006COLUMN\020\001\022\010\n\004FLOW\020\002" +
+      "BL\n\016io.greptime.v1B\003DdlZ5github.com/Grep" +
+      "timeTeam/greptime-proto/go/greptime/v1b\006" +
+      "proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
