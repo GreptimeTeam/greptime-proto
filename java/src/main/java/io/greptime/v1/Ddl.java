@@ -19891,19 +19891,49 @@ java.lang.String defaultValue);
     io.greptime.v1.Ddl.SetSkippingOrBuilder getSkippingOrBuilder();
 
     /**
-     * <code>.greptime.v1.SetSketch sketch = 4;</code>
-     * @return Whether the sketch field is set.
+     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * @return Whether the hll field is set.
      */
-    boolean hasSketch();
+    boolean hasHll();
     /**
-     * <code>.greptime.v1.SetSketch sketch = 4;</code>
-     * @return The sketch.
+     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * @return The hll.
      */
-    io.greptime.v1.Ddl.SetSketch getSketch();
+    io.greptime.v1.Ddl.SetHll getHll();
     /**
-     * <code>.greptime.v1.SetSketch sketch = 4;</code>
+     * <code>.greptime.v1.SetHll hll = 5;</code>
      */
-    io.greptime.v1.Ddl.SetSketchOrBuilder getSketchOrBuilder();
+    io.greptime.v1.Ddl.SetHllOrBuilder getHllOrBuilder();
+
+    /**
+     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * @return Whether the kll field is set.
+     */
+    boolean hasKll();
+    /**
+     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * @return The kll.
+     */
+    io.greptime.v1.Ddl.SetKll getKll();
+    /**
+     * <code>.greptime.v1.SetKll kll = 6;</code>
+     */
+    io.greptime.v1.Ddl.SetKllOrBuilder getKllOrBuilder();
+
+    /**
+     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * @return Whether the mg field is set.
+     */
+    boolean hasMg();
+    /**
+     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * @return The mg.
+     */
+    io.greptime.v1.Ddl.SetMg getMg();
+    /**
+     * <code>.greptime.v1.SetMg mg = 7;</code>
+     */
+    io.greptime.v1.Ddl.SetMgOrBuilder getMgOrBuilder();
 
     public io.greptime.v1.Ddl.SetIndex.OptionsCase getOptionsCase();
   }
@@ -19994,18 +20024,46 @@ java.lang.String defaultValue);
               optionsCase_ = 3;
               break;
             }
-            case 34: {
-              io.greptime.v1.Ddl.SetSketch.Builder subBuilder = null;
-              if (optionsCase_ == 4) {
-                subBuilder = ((io.greptime.v1.Ddl.SetSketch) options_).toBuilder();
+            case 42: {
+              io.greptime.v1.Ddl.SetHll.Builder subBuilder = null;
+              if (optionsCase_ == 5) {
+                subBuilder = ((io.greptime.v1.Ddl.SetHll) options_).toBuilder();
               }
               options_ =
-                  input.readMessage(io.greptime.v1.Ddl.SetSketch.parser(), extensionRegistry);
+                  input.readMessage(io.greptime.v1.Ddl.SetHll.parser(), extensionRegistry);
               if (subBuilder != null) {
-                subBuilder.mergeFrom((io.greptime.v1.Ddl.SetSketch) options_);
+                subBuilder.mergeFrom((io.greptime.v1.Ddl.SetHll) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 4;
+              optionsCase_ = 5;
+              break;
+            }
+            case 50: {
+              io.greptime.v1.Ddl.SetKll.Builder subBuilder = null;
+              if (optionsCase_ == 6) {
+                subBuilder = ((io.greptime.v1.Ddl.SetKll) options_).toBuilder();
+              }
+              options_ =
+                  input.readMessage(io.greptime.v1.Ddl.SetKll.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((io.greptime.v1.Ddl.SetKll) options_);
+                options_ = subBuilder.buildPartial();
+              }
+              optionsCase_ = 6;
+              break;
+            }
+            case 58: {
+              io.greptime.v1.Ddl.SetMg.Builder subBuilder = null;
+              if (optionsCase_ == 7) {
+                subBuilder = ((io.greptime.v1.Ddl.SetMg) options_).toBuilder();
+              }
+              options_ =
+                  input.readMessage(io.greptime.v1.Ddl.SetMg.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((io.greptime.v1.Ddl.SetMg) options_);
+                options_ = subBuilder.buildPartial();
+              }
+              optionsCase_ = 7;
               break;
             }
             default: {
@@ -20050,7 +20108,9 @@ java.lang.String defaultValue);
       FULLTEXT(1),
       INVERTED(2),
       SKIPPING(3),
-      SKETCH(4),
+      HLL(5),
+      KLL(6),
+      MG(7),
       OPTIONS_NOT_SET(0);
       private final int value;
       private OptionsCase(int value) {
@@ -20071,7 +20131,9 @@ java.lang.String defaultValue);
           case 1: return FULLTEXT;
           case 2: return INVERTED;
           case 3: return SKIPPING;
-          case 4: return SKETCH;
+          case 5: return HLL;
+          case 6: return KLL;
+          case 7: return MG;
           case 0: return OPTIONS_NOT_SET;
           default: return null;
         }
@@ -20180,35 +20242,97 @@ java.lang.String defaultValue);
       return io.greptime.v1.Ddl.SetSkipping.getDefaultInstance();
     }
 
-    public static final int SKETCH_FIELD_NUMBER = 4;
+    public static final int HLL_FIELD_NUMBER = 5;
     /**
-     * <code>.greptime.v1.SetSketch sketch = 4;</code>
-     * @return Whether the sketch field is set.
+     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * @return Whether the hll field is set.
      */
     @java.lang.Override
-    public boolean hasSketch() {
-      return optionsCase_ == 4;
+    public boolean hasHll() {
+      return optionsCase_ == 5;
     }
     /**
-     * <code>.greptime.v1.SetSketch sketch = 4;</code>
-     * @return The sketch.
+     * <code>.greptime.v1.SetHll hll = 5;</code>
+     * @return The hll.
      */
     @java.lang.Override
-    public io.greptime.v1.Ddl.SetSketch getSketch() {
-      if (optionsCase_ == 4) {
-         return (io.greptime.v1.Ddl.SetSketch) options_;
+    public io.greptime.v1.Ddl.SetHll getHll() {
+      if (optionsCase_ == 5) {
+         return (io.greptime.v1.Ddl.SetHll) options_;
       }
-      return io.greptime.v1.Ddl.SetSketch.getDefaultInstance();
+      return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.SetSketch sketch = 4;</code>
+     * <code>.greptime.v1.SetHll hll = 5;</code>
      */
     @java.lang.Override
-    public io.greptime.v1.Ddl.SetSketchOrBuilder getSketchOrBuilder() {
-      if (optionsCase_ == 4) {
-         return (io.greptime.v1.Ddl.SetSketch) options_;
+    public io.greptime.v1.Ddl.SetHllOrBuilder getHllOrBuilder() {
+      if (optionsCase_ == 5) {
+         return (io.greptime.v1.Ddl.SetHll) options_;
       }
-      return io.greptime.v1.Ddl.SetSketch.getDefaultInstance();
+      return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
+    }
+
+    public static final int KLL_FIELD_NUMBER = 6;
+    /**
+     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * @return Whether the kll field is set.
+     */
+    @java.lang.Override
+    public boolean hasKll() {
+      return optionsCase_ == 6;
+    }
+    /**
+     * <code>.greptime.v1.SetKll kll = 6;</code>
+     * @return The kll.
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.SetKll getKll() {
+      if (optionsCase_ == 6) {
+         return (io.greptime.v1.Ddl.SetKll) options_;
+      }
+      return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
+    }
+    /**
+     * <code>.greptime.v1.SetKll kll = 6;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.SetKllOrBuilder getKllOrBuilder() {
+      if (optionsCase_ == 6) {
+         return (io.greptime.v1.Ddl.SetKll) options_;
+      }
+      return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
+    }
+
+    public static final int MG_FIELD_NUMBER = 7;
+    /**
+     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * @return Whether the mg field is set.
+     */
+    @java.lang.Override
+    public boolean hasMg() {
+      return optionsCase_ == 7;
+    }
+    /**
+     * <code>.greptime.v1.SetMg mg = 7;</code>
+     * @return The mg.
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.SetMg getMg() {
+      if (optionsCase_ == 7) {
+         return (io.greptime.v1.Ddl.SetMg) options_;
+      }
+      return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
+    }
+    /**
+     * <code>.greptime.v1.SetMg mg = 7;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.SetMgOrBuilder getMgOrBuilder() {
+      if (optionsCase_ == 7) {
+         return (io.greptime.v1.Ddl.SetMg) options_;
+      }
+      return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
     }
 
     private byte memoizedIsInitialized = -1;
@@ -20234,8 +20358,14 @@ java.lang.String defaultValue);
       if (optionsCase_ == 3) {
         output.writeMessage(3, (io.greptime.v1.Ddl.SetSkipping) options_);
       }
-      if (optionsCase_ == 4) {
-        output.writeMessage(4, (io.greptime.v1.Ddl.SetSketch) options_);
+      if (optionsCase_ == 5) {
+        output.writeMessage(5, (io.greptime.v1.Ddl.SetHll) options_);
+      }
+      if (optionsCase_ == 6) {
+        output.writeMessage(6, (io.greptime.v1.Ddl.SetKll) options_);
+      }
+      if (optionsCase_ == 7) {
+        output.writeMessage(7, (io.greptime.v1.Ddl.SetMg) options_);
       }
       unknownFields.writeTo(output);
     }
@@ -20258,9 +20388,17 @@ java.lang.String defaultValue);
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, (io.greptime.v1.Ddl.SetSkipping) options_);
       }
-      if (optionsCase_ == 4) {
+      if (optionsCase_ == 5) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(4, (io.greptime.v1.Ddl.SetSketch) options_);
+          .computeMessageSize(5, (io.greptime.v1.Ddl.SetHll) options_);
+      }
+      if (optionsCase_ == 6) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, (io.greptime.v1.Ddl.SetKll) options_);
+      }
+      if (optionsCase_ == 7) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, (io.greptime.v1.Ddl.SetMg) options_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -20291,9 +20429,17 @@ java.lang.String defaultValue);
           if (!getSkipping()
               .equals(other.getSkipping())) return false;
           break;
-        case 4:
-          if (!getSketch()
-              .equals(other.getSketch())) return false;
+        case 5:
+          if (!getHll()
+              .equals(other.getHll())) return false;
+          break;
+        case 6:
+          if (!getKll()
+              .equals(other.getKll())) return false;
+          break;
+        case 7:
+          if (!getMg()
+              .equals(other.getMg())) return false;
           break;
         case 0:
         default:
@@ -20322,9 +20468,17 @@ java.lang.String defaultValue);
           hash = (37 * hash) + SKIPPING_FIELD_NUMBER;
           hash = (53 * hash) + getSkipping().hashCode();
           break;
-        case 4:
-          hash = (37 * hash) + SKETCH_FIELD_NUMBER;
-          hash = (53 * hash) + getSketch().hashCode();
+        case 5:
+          hash = (37 * hash) + HLL_FIELD_NUMBER;
+          hash = (53 * hash) + getHll().hashCode();
+          break;
+        case 6:
+          hash = (37 * hash) + KLL_FIELD_NUMBER;
+          hash = (53 * hash) + getKll().hashCode();
+          break;
+        case 7:
+          hash = (37 * hash) + MG_FIELD_NUMBER;
+          hash = (53 * hash) + getMg().hashCode();
           break;
         case 0:
         default:
@@ -20511,11 +20665,25 @@ java.lang.String defaultValue);
             result.options_ = skippingBuilder_.build();
           }
         }
-        if (optionsCase_ == 4) {
-          if (sketchBuilder_ == null) {
+        if (optionsCase_ == 5) {
+          if (hllBuilder_ == null) {
             result.options_ = options_;
           } else {
-            result.options_ = sketchBuilder_.build();
+            result.options_ = hllBuilder_.build();
+          }
+        }
+        if (optionsCase_ == 6) {
+          if (kllBuilder_ == null) {
+            result.options_ = options_;
+          } else {
+            result.options_ = kllBuilder_.build();
+          }
+        }
+        if (optionsCase_ == 7) {
+          if (mgBuilder_ == null) {
+            result.options_ = options_;
+          } else {
+            result.options_ = mgBuilder_.build();
           }
         }
         result.optionsCase_ = optionsCase_;
@@ -20580,8 +20748,16 @@ java.lang.String defaultValue);
             mergeSkipping(other.getSkipping());
             break;
           }
-          case SKETCH: {
-            mergeSketch(other.getSketch());
+          case HLL: {
+            mergeHll(other.getHll());
+            break;
+          }
+          case KLL: {
+            mergeKll(other.getKll());
+            break;
+          }
+          case MG: {
+            mergeMg(other.getMg());
             break;
           }
           case OPTIONS_NOT_SET: {
@@ -21059,145 +21235,429 @@ java.lang.String defaultValue);
       }
 
       private com.google.protobuf.SingleFieldBuilderV3<
-          io.greptime.v1.Ddl.SetSketch, io.greptime.v1.Ddl.SetSketch.Builder, io.greptime.v1.Ddl.SetSketchOrBuilder> sketchBuilder_;
+          io.greptime.v1.Ddl.SetHll, io.greptime.v1.Ddl.SetHll.Builder, io.greptime.v1.Ddl.SetHllOrBuilder> hllBuilder_;
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
-       * @return Whether the sketch field is set.
+       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * @return Whether the hll field is set.
        */
       @java.lang.Override
-      public boolean hasSketch() {
-        return optionsCase_ == 4;
+      public boolean hasHll() {
+        return optionsCase_ == 5;
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
-       * @return The sketch.
+       * <code>.greptime.v1.SetHll hll = 5;</code>
+       * @return The hll.
        */
       @java.lang.Override
-      public io.greptime.v1.Ddl.SetSketch getSketch() {
-        if (sketchBuilder_ == null) {
-          if (optionsCase_ == 4) {
-            return (io.greptime.v1.Ddl.SetSketch) options_;
+      public io.greptime.v1.Ddl.SetHll getHll() {
+        if (hllBuilder_ == null) {
+          if (optionsCase_ == 5) {
+            return (io.greptime.v1.Ddl.SetHll) options_;
           }
-          return io.greptime.v1.Ddl.SetSketch.getDefaultInstance();
+          return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
         } else {
-          if (optionsCase_ == 4) {
-            return sketchBuilder_.getMessage();
+          if (optionsCase_ == 5) {
+            return hllBuilder_.getMessage();
           }
-          return io.greptime.v1.Ddl.SetSketch.getDefaultInstance();
+          return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
+       * <code>.greptime.v1.SetHll hll = 5;</code>
        */
-      public Builder setSketch(io.greptime.v1.Ddl.SetSketch value) {
-        if (sketchBuilder_ == null) {
+      public Builder setHll(io.greptime.v1.Ddl.SetHll value) {
+        if (hllBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
           options_ = value;
           onChanged();
         } else {
-          sketchBuilder_.setMessage(value);
+          hllBuilder_.setMessage(value);
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
+       * <code>.greptime.v1.SetHll hll = 5;</code>
        */
-      public Builder setSketch(
-          io.greptime.v1.Ddl.SetSketch.Builder builderForValue) {
-        if (sketchBuilder_ == null) {
+      public Builder setHll(
+          io.greptime.v1.Ddl.SetHll.Builder builderForValue) {
+        if (hllBuilder_ == null) {
           options_ = builderForValue.build();
           onChanged();
         } else {
-          sketchBuilder_.setMessage(builderForValue.build());
+          hllBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
+       * <code>.greptime.v1.SetHll hll = 5;</code>
        */
-      public Builder mergeSketch(io.greptime.v1.Ddl.SetSketch value) {
-        if (sketchBuilder_ == null) {
-          if (optionsCase_ == 4 &&
-              options_ != io.greptime.v1.Ddl.SetSketch.getDefaultInstance()) {
-            options_ = io.greptime.v1.Ddl.SetSketch.newBuilder((io.greptime.v1.Ddl.SetSketch) options_)
+      public Builder mergeHll(io.greptime.v1.Ddl.SetHll value) {
+        if (hllBuilder_ == null) {
+          if (optionsCase_ == 5 &&
+              options_ != io.greptime.v1.Ddl.SetHll.getDefaultInstance()) {
+            options_ = io.greptime.v1.Ddl.SetHll.newBuilder((io.greptime.v1.Ddl.SetHll) options_)
                 .mergeFrom(value).buildPartial();
           } else {
             options_ = value;
           }
           onChanged();
         } else {
-          if (optionsCase_ == 4) {
-            sketchBuilder_.mergeFrom(value);
+          if (optionsCase_ == 5) {
+            hllBuilder_.mergeFrom(value);
           } else {
-            sketchBuilder_.setMessage(value);
+            hllBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
+       * <code>.greptime.v1.SetHll hll = 5;</code>
        */
-      public Builder clearSketch() {
-        if (sketchBuilder_ == null) {
-          if (optionsCase_ == 4) {
+      public Builder clearHll() {
+        if (hllBuilder_ == null) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 4) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
           }
-          sketchBuilder_.clear();
+          hllBuilder_.clear();
         }
         return this;
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
+       * <code>.greptime.v1.SetHll hll = 5;</code>
        */
-      public io.greptime.v1.Ddl.SetSketch.Builder getSketchBuilder() {
-        return getSketchFieldBuilder().getBuilder();
+      public io.greptime.v1.Ddl.SetHll.Builder getHllBuilder() {
+        return getHllFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
+       * <code>.greptime.v1.SetHll hll = 5;</code>
        */
       @java.lang.Override
-      public io.greptime.v1.Ddl.SetSketchOrBuilder getSketchOrBuilder() {
-        if ((optionsCase_ == 4) && (sketchBuilder_ != null)) {
-          return sketchBuilder_.getMessageOrBuilder();
+      public io.greptime.v1.Ddl.SetHllOrBuilder getHllOrBuilder() {
+        if ((optionsCase_ == 5) && (hllBuilder_ != null)) {
+          return hllBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 4) {
-            return (io.greptime.v1.Ddl.SetSketch) options_;
+          if (optionsCase_ == 5) {
+            return (io.greptime.v1.Ddl.SetHll) options_;
           }
-          return io.greptime.v1.Ddl.SetSketch.getDefaultInstance();
+          return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.SetSketch sketch = 4;</code>
+       * <code>.greptime.v1.SetHll hll = 5;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
-          io.greptime.v1.Ddl.SetSketch, io.greptime.v1.Ddl.SetSketch.Builder, io.greptime.v1.Ddl.SetSketchOrBuilder> 
-          getSketchFieldBuilder() {
-        if (sketchBuilder_ == null) {
-          if (!(optionsCase_ == 4)) {
-            options_ = io.greptime.v1.Ddl.SetSketch.getDefaultInstance();
+          io.greptime.v1.Ddl.SetHll, io.greptime.v1.Ddl.SetHll.Builder, io.greptime.v1.Ddl.SetHllOrBuilder> 
+          getHllFieldBuilder() {
+        if (hllBuilder_ == null) {
+          if (!(optionsCase_ == 5)) {
+            options_ = io.greptime.v1.Ddl.SetHll.getDefaultInstance();
           }
-          sketchBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              io.greptime.v1.Ddl.SetSketch, io.greptime.v1.Ddl.SetSketch.Builder, io.greptime.v1.Ddl.SetSketchOrBuilder>(
-                  (io.greptime.v1.Ddl.SetSketch) options_,
+          hllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.Ddl.SetHll, io.greptime.v1.Ddl.SetHll.Builder, io.greptime.v1.Ddl.SetHllOrBuilder>(
+                  (io.greptime.v1.Ddl.SetHll) options_,
                   getParentForChildren(),
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         onChanged();;
-        return sketchBuilder_;
+        return hllBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.SetKll, io.greptime.v1.Ddl.SetKll.Builder, io.greptime.v1.Ddl.SetKllOrBuilder> kllBuilder_;
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * @return Whether the kll field is set.
+       */
+      @java.lang.Override
+      public boolean hasKll() {
+        return optionsCase_ == 6;
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       * @return The kll.
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetKll getKll() {
+        if (kllBuilder_ == null) {
+          if (optionsCase_ == 6) {
+            return (io.greptime.v1.Ddl.SetKll) options_;
+          }
+          return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
+        } else {
+          if (optionsCase_ == 6) {
+            return kllBuilder_.getMessage();
+          }
+          return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       */
+      public Builder setKll(io.greptime.v1.Ddl.SetKll value) {
+        if (kllBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          options_ = value;
+          onChanged();
+        } else {
+          kllBuilder_.setMessage(value);
+        }
+        optionsCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       */
+      public Builder setKll(
+          io.greptime.v1.Ddl.SetKll.Builder builderForValue) {
+        if (kllBuilder_ == null) {
+          options_ = builderForValue.build();
+          onChanged();
+        } else {
+          kllBuilder_.setMessage(builderForValue.build());
+        }
+        optionsCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       */
+      public Builder mergeKll(io.greptime.v1.Ddl.SetKll value) {
+        if (kllBuilder_ == null) {
+          if (optionsCase_ == 6 &&
+              options_ != io.greptime.v1.Ddl.SetKll.getDefaultInstance()) {
+            options_ = io.greptime.v1.Ddl.SetKll.newBuilder((io.greptime.v1.Ddl.SetKll) options_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            options_ = value;
+          }
+          onChanged();
+        } else {
+          if (optionsCase_ == 6) {
+            kllBuilder_.mergeFrom(value);
+          } else {
+            kllBuilder_.setMessage(value);
+          }
+        }
+        optionsCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       */
+      public Builder clearKll() {
+        if (kllBuilder_ == null) {
+          if (optionsCase_ == 6) {
+            optionsCase_ = 0;
+            options_ = null;
+            onChanged();
+          }
+        } else {
+          if (optionsCase_ == 6) {
+            optionsCase_ = 0;
+            options_ = null;
+          }
+          kllBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       */
+      public io.greptime.v1.Ddl.SetKll.Builder getKllBuilder() {
+        return getKllFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetKllOrBuilder getKllOrBuilder() {
+        if ((optionsCase_ == 6) && (kllBuilder_ != null)) {
+          return kllBuilder_.getMessageOrBuilder();
+        } else {
+          if (optionsCase_ == 6) {
+            return (io.greptime.v1.Ddl.SetKll) options_;
+          }
+          return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.SetKll kll = 6;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.SetKll, io.greptime.v1.Ddl.SetKll.Builder, io.greptime.v1.Ddl.SetKllOrBuilder> 
+          getKllFieldBuilder() {
+        if (kllBuilder_ == null) {
+          if (!(optionsCase_ == 6)) {
+            options_ = io.greptime.v1.Ddl.SetKll.getDefaultInstance();
+          }
+          kllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.Ddl.SetKll, io.greptime.v1.Ddl.SetKll.Builder, io.greptime.v1.Ddl.SetKllOrBuilder>(
+                  (io.greptime.v1.Ddl.SetKll) options_,
+                  getParentForChildren(),
+                  isClean());
+          options_ = null;
+        }
+        optionsCase_ = 6;
+        onChanged();;
+        return kllBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.SetMg, io.greptime.v1.Ddl.SetMg.Builder, io.greptime.v1.Ddl.SetMgOrBuilder> mgBuilder_;
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * @return Whether the mg field is set.
+       */
+      @java.lang.Override
+      public boolean hasMg() {
+        return optionsCase_ == 7;
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       * @return The mg.
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetMg getMg() {
+        if (mgBuilder_ == null) {
+          if (optionsCase_ == 7) {
+            return (io.greptime.v1.Ddl.SetMg) options_;
+          }
+          return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
+        } else {
+          if (optionsCase_ == 7) {
+            return mgBuilder_.getMessage();
+          }
+          return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       */
+      public Builder setMg(io.greptime.v1.Ddl.SetMg value) {
+        if (mgBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          options_ = value;
+          onChanged();
+        } else {
+          mgBuilder_.setMessage(value);
+        }
+        optionsCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       */
+      public Builder setMg(
+          io.greptime.v1.Ddl.SetMg.Builder builderForValue) {
+        if (mgBuilder_ == null) {
+          options_ = builderForValue.build();
+          onChanged();
+        } else {
+          mgBuilder_.setMessage(builderForValue.build());
+        }
+        optionsCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       */
+      public Builder mergeMg(io.greptime.v1.Ddl.SetMg value) {
+        if (mgBuilder_ == null) {
+          if (optionsCase_ == 7 &&
+              options_ != io.greptime.v1.Ddl.SetMg.getDefaultInstance()) {
+            options_ = io.greptime.v1.Ddl.SetMg.newBuilder((io.greptime.v1.Ddl.SetMg) options_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            options_ = value;
+          }
+          onChanged();
+        } else {
+          if (optionsCase_ == 7) {
+            mgBuilder_.mergeFrom(value);
+          } else {
+            mgBuilder_.setMessage(value);
+          }
+        }
+        optionsCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       */
+      public Builder clearMg() {
+        if (mgBuilder_ == null) {
+          if (optionsCase_ == 7) {
+            optionsCase_ = 0;
+            options_ = null;
+            onChanged();
+          }
+        } else {
+          if (optionsCase_ == 7) {
+            optionsCase_ = 0;
+            options_ = null;
+          }
+          mgBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       */
+      public io.greptime.v1.Ddl.SetMg.Builder getMgBuilder() {
+        return getMgFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetMgOrBuilder getMgOrBuilder() {
+        if ((optionsCase_ == 7) && (mgBuilder_ != null)) {
+          return mgBuilder_.getMessageOrBuilder();
+        } else {
+          if (optionsCase_ == 7) {
+            return (io.greptime.v1.Ddl.SetMg) options_;
+          }
+          return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.SetMg mg = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.SetMg, io.greptime.v1.Ddl.SetMg.Builder, io.greptime.v1.Ddl.SetMgOrBuilder> 
+          getMgFieldBuilder() {
+        if (mgBuilder_ == null) {
+          if (!(optionsCase_ == 7)) {
+            options_ = io.greptime.v1.Ddl.SetMg.getDefaultInstance();
+          }
+          mgBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.Ddl.SetMg, io.greptime.v1.Ddl.SetMg.Builder, io.greptime.v1.Ddl.SetMgOrBuilder>(
+                  (io.greptime.v1.Ddl.SetMg) options_,
+                  getParentForChildren(),
+                  isClean());
+          options_ = null;
+        }
+        optionsCase_ = 7;
+        onChanged();;
+        return mgBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -21302,19 +21762,49 @@ java.lang.String defaultValue);
     io.greptime.v1.Ddl.UnsetSkippingOrBuilder getSkippingOrBuilder();
 
     /**
-     * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
-     * @return Whether the sketch field is set.
+     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * @return Whether the hll field is set.
      */
-    boolean hasSketch();
+    boolean hasHll();
     /**
-     * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
-     * @return The sketch.
+     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * @return The hll.
      */
-    io.greptime.v1.Ddl.UnsetSketch getSketch();
+    io.greptime.v1.Ddl.UnsetHll getHll();
     /**
-     * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+     * <code>.greptime.v1.UnsetHll hll = 5;</code>
      */
-    io.greptime.v1.Ddl.UnsetSketchOrBuilder getSketchOrBuilder();
+    io.greptime.v1.Ddl.UnsetHllOrBuilder getHllOrBuilder();
+
+    /**
+     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * @return Whether the kll field is set.
+     */
+    boolean hasKll();
+    /**
+     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * @return The kll.
+     */
+    io.greptime.v1.Ddl.UnsetKll getKll();
+    /**
+     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     */
+    io.greptime.v1.Ddl.UnsetKllOrBuilder getKllOrBuilder();
+
+    /**
+     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * @return Whether the mg field is set.
+     */
+    boolean hasMg();
+    /**
+     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * @return The mg.
+     */
+    io.greptime.v1.Ddl.UnsetMg getMg();
+    /**
+     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     */
+    io.greptime.v1.Ddl.UnsetMgOrBuilder getMgOrBuilder();
 
     public io.greptime.v1.Ddl.UnsetIndex.OptionsCase getOptionsCase();
   }
@@ -21405,18 +21895,46 @@ java.lang.String defaultValue);
               optionsCase_ = 3;
               break;
             }
-            case 34: {
-              io.greptime.v1.Ddl.UnsetSketch.Builder subBuilder = null;
-              if (optionsCase_ == 4) {
-                subBuilder = ((io.greptime.v1.Ddl.UnsetSketch) options_).toBuilder();
+            case 42: {
+              io.greptime.v1.Ddl.UnsetHll.Builder subBuilder = null;
+              if (optionsCase_ == 5) {
+                subBuilder = ((io.greptime.v1.Ddl.UnsetHll) options_).toBuilder();
               }
               options_ =
-                  input.readMessage(io.greptime.v1.Ddl.UnsetSketch.parser(), extensionRegistry);
+                  input.readMessage(io.greptime.v1.Ddl.UnsetHll.parser(), extensionRegistry);
               if (subBuilder != null) {
-                subBuilder.mergeFrom((io.greptime.v1.Ddl.UnsetSketch) options_);
+                subBuilder.mergeFrom((io.greptime.v1.Ddl.UnsetHll) options_);
                 options_ = subBuilder.buildPartial();
               }
-              optionsCase_ = 4;
+              optionsCase_ = 5;
+              break;
+            }
+            case 50: {
+              io.greptime.v1.Ddl.UnsetKll.Builder subBuilder = null;
+              if (optionsCase_ == 6) {
+                subBuilder = ((io.greptime.v1.Ddl.UnsetKll) options_).toBuilder();
+              }
+              options_ =
+                  input.readMessage(io.greptime.v1.Ddl.UnsetKll.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((io.greptime.v1.Ddl.UnsetKll) options_);
+                options_ = subBuilder.buildPartial();
+              }
+              optionsCase_ = 6;
+              break;
+            }
+            case 58: {
+              io.greptime.v1.Ddl.UnsetMg.Builder subBuilder = null;
+              if (optionsCase_ == 7) {
+                subBuilder = ((io.greptime.v1.Ddl.UnsetMg) options_).toBuilder();
+              }
+              options_ =
+                  input.readMessage(io.greptime.v1.Ddl.UnsetMg.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((io.greptime.v1.Ddl.UnsetMg) options_);
+                options_ = subBuilder.buildPartial();
+              }
+              optionsCase_ = 7;
               break;
             }
             default: {
@@ -21461,7 +21979,9 @@ java.lang.String defaultValue);
       FULLTEXT(1),
       INVERTED(2),
       SKIPPING(3),
-      SKETCH(4),
+      HLL(5),
+      KLL(6),
+      MG(7),
       OPTIONS_NOT_SET(0);
       private final int value;
       private OptionsCase(int value) {
@@ -21482,7 +22002,9 @@ java.lang.String defaultValue);
           case 1: return FULLTEXT;
           case 2: return INVERTED;
           case 3: return SKIPPING;
-          case 4: return SKETCH;
+          case 5: return HLL;
+          case 6: return KLL;
+          case 7: return MG;
           case 0: return OPTIONS_NOT_SET;
           default: return null;
         }
@@ -21591,35 +22113,97 @@ java.lang.String defaultValue);
       return io.greptime.v1.Ddl.UnsetSkipping.getDefaultInstance();
     }
 
-    public static final int SKETCH_FIELD_NUMBER = 4;
+    public static final int HLL_FIELD_NUMBER = 5;
     /**
-     * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
-     * @return Whether the sketch field is set.
+     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * @return Whether the hll field is set.
      */
     @java.lang.Override
-    public boolean hasSketch() {
-      return optionsCase_ == 4;
+    public boolean hasHll() {
+      return optionsCase_ == 5;
     }
     /**
-     * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
-     * @return The sketch.
+     * <code>.greptime.v1.UnsetHll hll = 5;</code>
+     * @return The hll.
      */
     @java.lang.Override
-    public io.greptime.v1.Ddl.UnsetSketch getSketch() {
-      if (optionsCase_ == 4) {
-         return (io.greptime.v1.Ddl.UnsetSketch) options_;
+    public io.greptime.v1.Ddl.UnsetHll getHll() {
+      if (optionsCase_ == 5) {
+         return (io.greptime.v1.Ddl.UnsetHll) options_;
       }
-      return io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance();
+      return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
     }
     /**
-     * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+     * <code>.greptime.v1.UnsetHll hll = 5;</code>
      */
     @java.lang.Override
-    public io.greptime.v1.Ddl.UnsetSketchOrBuilder getSketchOrBuilder() {
-      if (optionsCase_ == 4) {
-         return (io.greptime.v1.Ddl.UnsetSketch) options_;
+    public io.greptime.v1.Ddl.UnsetHllOrBuilder getHllOrBuilder() {
+      if (optionsCase_ == 5) {
+         return (io.greptime.v1.Ddl.UnsetHll) options_;
       }
-      return io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance();
+      return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
+    }
+
+    public static final int KLL_FIELD_NUMBER = 6;
+    /**
+     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * @return Whether the kll field is set.
+     */
+    @java.lang.Override
+    public boolean hasKll() {
+      return optionsCase_ == 6;
+    }
+    /**
+     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     * @return The kll.
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.UnsetKll getKll() {
+      if (optionsCase_ == 6) {
+         return (io.greptime.v1.Ddl.UnsetKll) options_;
+      }
+      return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
+    }
+    /**
+     * <code>.greptime.v1.UnsetKll kll = 6;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.UnsetKllOrBuilder getKllOrBuilder() {
+      if (optionsCase_ == 6) {
+         return (io.greptime.v1.Ddl.UnsetKll) options_;
+      }
+      return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
+    }
+
+    public static final int MG_FIELD_NUMBER = 7;
+    /**
+     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * @return Whether the mg field is set.
+     */
+    @java.lang.Override
+    public boolean hasMg() {
+      return optionsCase_ == 7;
+    }
+    /**
+     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     * @return The mg.
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.UnsetMg getMg() {
+      if (optionsCase_ == 7) {
+         return (io.greptime.v1.Ddl.UnsetMg) options_;
+      }
+      return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
+    }
+    /**
+     * <code>.greptime.v1.UnsetMg mg = 7;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.Ddl.UnsetMgOrBuilder getMgOrBuilder() {
+      if (optionsCase_ == 7) {
+         return (io.greptime.v1.Ddl.UnsetMg) options_;
+      }
+      return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
     }
 
     private byte memoizedIsInitialized = -1;
@@ -21645,8 +22229,14 @@ java.lang.String defaultValue);
       if (optionsCase_ == 3) {
         output.writeMessage(3, (io.greptime.v1.Ddl.UnsetSkipping) options_);
       }
-      if (optionsCase_ == 4) {
-        output.writeMessage(4, (io.greptime.v1.Ddl.UnsetSketch) options_);
+      if (optionsCase_ == 5) {
+        output.writeMessage(5, (io.greptime.v1.Ddl.UnsetHll) options_);
+      }
+      if (optionsCase_ == 6) {
+        output.writeMessage(6, (io.greptime.v1.Ddl.UnsetKll) options_);
+      }
+      if (optionsCase_ == 7) {
+        output.writeMessage(7, (io.greptime.v1.Ddl.UnsetMg) options_);
       }
       unknownFields.writeTo(output);
     }
@@ -21669,9 +22259,17 @@ java.lang.String defaultValue);
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, (io.greptime.v1.Ddl.UnsetSkipping) options_);
       }
-      if (optionsCase_ == 4) {
+      if (optionsCase_ == 5) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(4, (io.greptime.v1.Ddl.UnsetSketch) options_);
+          .computeMessageSize(5, (io.greptime.v1.Ddl.UnsetHll) options_);
+      }
+      if (optionsCase_ == 6) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(6, (io.greptime.v1.Ddl.UnsetKll) options_);
+      }
+      if (optionsCase_ == 7) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, (io.greptime.v1.Ddl.UnsetMg) options_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -21702,9 +22300,17 @@ java.lang.String defaultValue);
           if (!getSkipping()
               .equals(other.getSkipping())) return false;
           break;
-        case 4:
-          if (!getSketch()
-              .equals(other.getSketch())) return false;
+        case 5:
+          if (!getHll()
+              .equals(other.getHll())) return false;
+          break;
+        case 6:
+          if (!getKll()
+              .equals(other.getKll())) return false;
+          break;
+        case 7:
+          if (!getMg()
+              .equals(other.getMg())) return false;
           break;
         case 0:
         default:
@@ -21733,9 +22339,17 @@ java.lang.String defaultValue);
           hash = (37 * hash) + SKIPPING_FIELD_NUMBER;
           hash = (53 * hash) + getSkipping().hashCode();
           break;
-        case 4:
-          hash = (37 * hash) + SKETCH_FIELD_NUMBER;
-          hash = (53 * hash) + getSketch().hashCode();
+        case 5:
+          hash = (37 * hash) + HLL_FIELD_NUMBER;
+          hash = (53 * hash) + getHll().hashCode();
+          break;
+        case 6:
+          hash = (37 * hash) + KLL_FIELD_NUMBER;
+          hash = (53 * hash) + getKll().hashCode();
+          break;
+        case 7:
+          hash = (37 * hash) + MG_FIELD_NUMBER;
+          hash = (53 * hash) + getMg().hashCode();
           break;
         case 0:
         default:
@@ -21922,11 +22536,25 @@ java.lang.String defaultValue);
             result.options_ = skippingBuilder_.build();
           }
         }
-        if (optionsCase_ == 4) {
-          if (sketchBuilder_ == null) {
+        if (optionsCase_ == 5) {
+          if (hllBuilder_ == null) {
             result.options_ = options_;
           } else {
-            result.options_ = sketchBuilder_.build();
+            result.options_ = hllBuilder_.build();
+          }
+        }
+        if (optionsCase_ == 6) {
+          if (kllBuilder_ == null) {
+            result.options_ = options_;
+          } else {
+            result.options_ = kllBuilder_.build();
+          }
+        }
+        if (optionsCase_ == 7) {
+          if (mgBuilder_ == null) {
+            result.options_ = options_;
+          } else {
+            result.options_ = mgBuilder_.build();
           }
         }
         result.optionsCase_ = optionsCase_;
@@ -21991,8 +22619,16 @@ java.lang.String defaultValue);
             mergeSkipping(other.getSkipping());
             break;
           }
-          case SKETCH: {
-            mergeSketch(other.getSketch());
+          case HLL: {
+            mergeHll(other.getHll());
+            break;
+          }
+          case KLL: {
+            mergeKll(other.getKll());
+            break;
+          }
+          case MG: {
+            mergeMg(other.getMg());
             break;
           }
           case OPTIONS_NOT_SET: {
@@ -22470,145 +23106,429 @@ java.lang.String defaultValue);
       }
 
       private com.google.protobuf.SingleFieldBuilderV3<
-          io.greptime.v1.Ddl.UnsetSketch, io.greptime.v1.Ddl.UnsetSketch.Builder, io.greptime.v1.Ddl.UnsetSketchOrBuilder> sketchBuilder_;
+          io.greptime.v1.Ddl.UnsetHll, io.greptime.v1.Ddl.UnsetHll.Builder, io.greptime.v1.Ddl.UnsetHllOrBuilder> hllBuilder_;
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
-       * @return Whether the sketch field is set.
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * @return Whether the hll field is set.
        */
       @java.lang.Override
-      public boolean hasSketch() {
-        return optionsCase_ == 4;
+      public boolean hasHll() {
+        return optionsCase_ == 5;
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
-       * @return The sketch.
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
+       * @return The hll.
        */
       @java.lang.Override
-      public io.greptime.v1.Ddl.UnsetSketch getSketch() {
-        if (sketchBuilder_ == null) {
-          if (optionsCase_ == 4) {
-            return (io.greptime.v1.Ddl.UnsetSketch) options_;
+      public io.greptime.v1.Ddl.UnsetHll getHll() {
+        if (hllBuilder_ == null) {
+          if (optionsCase_ == 5) {
+            return (io.greptime.v1.Ddl.UnsetHll) options_;
           }
-          return io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance();
+          return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
         } else {
-          if (optionsCase_ == 4) {
-            return sketchBuilder_.getMessage();
+          if (optionsCase_ == 5) {
+            return hllBuilder_.getMessage();
           }
-          return io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance();
+          return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
        */
-      public Builder setSketch(io.greptime.v1.Ddl.UnsetSketch value) {
-        if (sketchBuilder_ == null) {
+      public Builder setHll(io.greptime.v1.Ddl.UnsetHll value) {
+        if (hllBuilder_ == null) {
           if (value == null) {
             throw new NullPointerException();
           }
           options_ = value;
           onChanged();
         } else {
-          sketchBuilder_.setMessage(value);
+          hllBuilder_.setMessage(value);
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
        */
-      public Builder setSketch(
-          io.greptime.v1.Ddl.UnsetSketch.Builder builderForValue) {
-        if (sketchBuilder_ == null) {
+      public Builder setHll(
+          io.greptime.v1.Ddl.UnsetHll.Builder builderForValue) {
+        if (hllBuilder_ == null) {
           options_ = builderForValue.build();
           onChanged();
         } else {
-          sketchBuilder_.setMessage(builderForValue.build());
+          hllBuilder_.setMessage(builderForValue.build());
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
        */
-      public Builder mergeSketch(io.greptime.v1.Ddl.UnsetSketch value) {
-        if (sketchBuilder_ == null) {
-          if (optionsCase_ == 4 &&
-              options_ != io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance()) {
-            options_ = io.greptime.v1.Ddl.UnsetSketch.newBuilder((io.greptime.v1.Ddl.UnsetSketch) options_)
+      public Builder mergeHll(io.greptime.v1.Ddl.UnsetHll value) {
+        if (hllBuilder_ == null) {
+          if (optionsCase_ == 5 &&
+              options_ != io.greptime.v1.Ddl.UnsetHll.getDefaultInstance()) {
+            options_ = io.greptime.v1.Ddl.UnsetHll.newBuilder((io.greptime.v1.Ddl.UnsetHll) options_)
                 .mergeFrom(value).buildPartial();
           } else {
             options_ = value;
           }
           onChanged();
         } else {
-          if (optionsCase_ == 4) {
-            sketchBuilder_.mergeFrom(value);
+          if (optionsCase_ == 5) {
+            hllBuilder_.mergeFrom(value);
           } else {
-            sketchBuilder_.setMessage(value);
+            hllBuilder_.setMessage(value);
           }
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
        */
-      public Builder clearSketch() {
-        if (sketchBuilder_ == null) {
-          if (optionsCase_ == 4) {
+      public Builder clearHll() {
+        if (hllBuilder_ == null) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
             onChanged();
           }
         } else {
-          if (optionsCase_ == 4) {
+          if (optionsCase_ == 5) {
             optionsCase_ = 0;
             options_ = null;
           }
-          sketchBuilder_.clear();
+          hllBuilder_.clear();
         }
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
        */
-      public io.greptime.v1.Ddl.UnsetSketch.Builder getSketchBuilder() {
-        return getSketchFieldBuilder().getBuilder();
+      public io.greptime.v1.Ddl.UnsetHll.Builder getHllBuilder() {
+        return getHllFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
        */
       @java.lang.Override
-      public io.greptime.v1.Ddl.UnsetSketchOrBuilder getSketchOrBuilder() {
-        if ((optionsCase_ == 4) && (sketchBuilder_ != null)) {
-          return sketchBuilder_.getMessageOrBuilder();
+      public io.greptime.v1.Ddl.UnsetHllOrBuilder getHllOrBuilder() {
+        if ((optionsCase_ == 5) && (hllBuilder_ != null)) {
+          return hllBuilder_.getMessageOrBuilder();
         } else {
-          if (optionsCase_ == 4) {
-            return (io.greptime.v1.Ddl.UnsetSketch) options_;
+          if (optionsCase_ == 5) {
+            return (io.greptime.v1.Ddl.UnsetHll) options_;
           }
-          return io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance();
+          return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
         }
       }
       /**
-       * <code>.greptime.v1.UnsetSketch sketch = 4;</code>
+       * <code>.greptime.v1.UnsetHll hll = 5;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
-          io.greptime.v1.Ddl.UnsetSketch, io.greptime.v1.Ddl.UnsetSketch.Builder, io.greptime.v1.Ddl.UnsetSketchOrBuilder> 
-          getSketchFieldBuilder() {
-        if (sketchBuilder_ == null) {
-          if (!(optionsCase_ == 4)) {
-            options_ = io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance();
+          io.greptime.v1.Ddl.UnsetHll, io.greptime.v1.Ddl.UnsetHll.Builder, io.greptime.v1.Ddl.UnsetHllOrBuilder> 
+          getHllFieldBuilder() {
+        if (hllBuilder_ == null) {
+          if (!(optionsCase_ == 5)) {
+            options_ = io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
           }
-          sketchBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              io.greptime.v1.Ddl.UnsetSketch, io.greptime.v1.Ddl.UnsetSketch.Builder, io.greptime.v1.Ddl.UnsetSketchOrBuilder>(
-                  (io.greptime.v1.Ddl.UnsetSketch) options_,
+          hllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.Ddl.UnsetHll, io.greptime.v1.Ddl.UnsetHll.Builder, io.greptime.v1.Ddl.UnsetHllOrBuilder>(
+                  (io.greptime.v1.Ddl.UnsetHll) options_,
                   getParentForChildren(),
                   isClean());
           options_ = null;
         }
-        optionsCase_ = 4;
+        optionsCase_ = 5;
         onChanged();;
-        return sketchBuilder_;
+        return hllBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.UnsetKll, io.greptime.v1.Ddl.UnsetKll.Builder, io.greptime.v1.Ddl.UnsetKllOrBuilder> kllBuilder_;
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * @return Whether the kll field is set.
+       */
+      @java.lang.Override
+      public boolean hasKll() {
+        return optionsCase_ == 6;
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       * @return The kll.
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetKll getKll() {
+        if (kllBuilder_ == null) {
+          if (optionsCase_ == 6) {
+            return (io.greptime.v1.Ddl.UnsetKll) options_;
+          }
+          return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
+        } else {
+          if (optionsCase_ == 6) {
+            return kllBuilder_.getMessage();
+          }
+          return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       */
+      public Builder setKll(io.greptime.v1.Ddl.UnsetKll value) {
+        if (kllBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          options_ = value;
+          onChanged();
+        } else {
+          kllBuilder_.setMessage(value);
+        }
+        optionsCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       */
+      public Builder setKll(
+          io.greptime.v1.Ddl.UnsetKll.Builder builderForValue) {
+        if (kllBuilder_ == null) {
+          options_ = builderForValue.build();
+          onChanged();
+        } else {
+          kllBuilder_.setMessage(builderForValue.build());
+        }
+        optionsCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       */
+      public Builder mergeKll(io.greptime.v1.Ddl.UnsetKll value) {
+        if (kllBuilder_ == null) {
+          if (optionsCase_ == 6 &&
+              options_ != io.greptime.v1.Ddl.UnsetKll.getDefaultInstance()) {
+            options_ = io.greptime.v1.Ddl.UnsetKll.newBuilder((io.greptime.v1.Ddl.UnsetKll) options_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            options_ = value;
+          }
+          onChanged();
+        } else {
+          if (optionsCase_ == 6) {
+            kllBuilder_.mergeFrom(value);
+          } else {
+            kllBuilder_.setMessage(value);
+          }
+        }
+        optionsCase_ = 6;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       */
+      public Builder clearKll() {
+        if (kllBuilder_ == null) {
+          if (optionsCase_ == 6) {
+            optionsCase_ = 0;
+            options_ = null;
+            onChanged();
+          }
+        } else {
+          if (optionsCase_ == 6) {
+            optionsCase_ = 0;
+            options_ = null;
+          }
+          kllBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       */
+      public io.greptime.v1.Ddl.UnsetKll.Builder getKllBuilder() {
+        return getKllFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetKllOrBuilder getKllOrBuilder() {
+        if ((optionsCase_ == 6) && (kllBuilder_ != null)) {
+          return kllBuilder_.getMessageOrBuilder();
+        } else {
+          if (optionsCase_ == 6) {
+            return (io.greptime.v1.Ddl.UnsetKll) options_;
+          }
+          return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.UnsetKll kll = 6;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.UnsetKll, io.greptime.v1.Ddl.UnsetKll.Builder, io.greptime.v1.Ddl.UnsetKllOrBuilder> 
+          getKllFieldBuilder() {
+        if (kllBuilder_ == null) {
+          if (!(optionsCase_ == 6)) {
+            options_ = io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
+          }
+          kllBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.Ddl.UnsetKll, io.greptime.v1.Ddl.UnsetKll.Builder, io.greptime.v1.Ddl.UnsetKllOrBuilder>(
+                  (io.greptime.v1.Ddl.UnsetKll) options_,
+                  getParentForChildren(),
+                  isClean());
+          options_ = null;
+        }
+        optionsCase_ = 6;
+        onChanged();;
+        return kllBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.UnsetMg, io.greptime.v1.Ddl.UnsetMg.Builder, io.greptime.v1.Ddl.UnsetMgOrBuilder> mgBuilder_;
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * @return Whether the mg field is set.
+       */
+      @java.lang.Override
+      public boolean hasMg() {
+        return optionsCase_ == 7;
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       * @return The mg.
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetMg getMg() {
+        if (mgBuilder_ == null) {
+          if (optionsCase_ == 7) {
+            return (io.greptime.v1.Ddl.UnsetMg) options_;
+          }
+          return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
+        } else {
+          if (optionsCase_ == 7) {
+            return mgBuilder_.getMessage();
+          }
+          return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       */
+      public Builder setMg(io.greptime.v1.Ddl.UnsetMg value) {
+        if (mgBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          options_ = value;
+          onChanged();
+        } else {
+          mgBuilder_.setMessage(value);
+        }
+        optionsCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       */
+      public Builder setMg(
+          io.greptime.v1.Ddl.UnsetMg.Builder builderForValue) {
+        if (mgBuilder_ == null) {
+          options_ = builderForValue.build();
+          onChanged();
+        } else {
+          mgBuilder_.setMessage(builderForValue.build());
+        }
+        optionsCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       */
+      public Builder mergeMg(io.greptime.v1.Ddl.UnsetMg value) {
+        if (mgBuilder_ == null) {
+          if (optionsCase_ == 7 &&
+              options_ != io.greptime.v1.Ddl.UnsetMg.getDefaultInstance()) {
+            options_ = io.greptime.v1.Ddl.UnsetMg.newBuilder((io.greptime.v1.Ddl.UnsetMg) options_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            options_ = value;
+          }
+          onChanged();
+        } else {
+          if (optionsCase_ == 7) {
+            mgBuilder_.mergeFrom(value);
+          } else {
+            mgBuilder_.setMessage(value);
+          }
+        }
+        optionsCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       */
+      public Builder clearMg() {
+        if (mgBuilder_ == null) {
+          if (optionsCase_ == 7) {
+            optionsCase_ = 0;
+            options_ = null;
+            onChanged();
+          }
+        } else {
+          if (optionsCase_ == 7) {
+            optionsCase_ = 0;
+            options_ = null;
+          }
+          mgBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       */
+      public io.greptime.v1.Ddl.UnsetMg.Builder getMgBuilder() {
+        return getMgFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       */
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetMgOrBuilder getMgOrBuilder() {
+        if ((optionsCase_ == 7) && (mgBuilder_ != null)) {
+          return mgBuilder_.getMessageOrBuilder();
+        } else {
+          if (optionsCase_ == 7) {
+            return (io.greptime.v1.Ddl.UnsetMg) options_;
+          }
+          return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.UnsetMg mg = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.Ddl.UnsetMg, io.greptime.v1.Ddl.UnsetMg.Builder, io.greptime.v1.Ddl.UnsetMgOrBuilder> 
+          getMgFieldBuilder() {
+        if (mgBuilder_ == null) {
+          if (!(optionsCase_ == 7)) {
+            options_ = io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
+          }
+          mgBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.Ddl.UnsetMg, io.greptime.v1.Ddl.UnsetMg.Builder, io.greptime.v1.Ddl.UnsetMgOrBuilder>(
+                  (io.greptime.v1.Ddl.UnsetMg) options_,
+                  getParentForChildren(),
+                  isClean());
+          options_ = null;
+        }
+        optionsCase_ = 7;
+        onChanged();;
+        return mgBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -22674,7 +23594,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @return A list containing the fromPartitionExprs.
      */
     @java.lang.Deprecated java.util.List<java.lang.String>
@@ -22686,7 +23606,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @return The count of fromPartitionExprs.
      */
     @java.lang.Deprecated int getFromPartitionExprsCount();
@@ -22697,7 +23617,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @param index The index of the element to return.
      * @return The fromPartitionExprs at the given index.
      */
@@ -22709,7 +23629,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @param index The index of the value to return.
      * @return The bytes of the fromPartitionExprs at the given index.
      */
@@ -22957,7 +23877,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @return A list containing the fromPartitionExprs.
      */
     @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -22971,7 +23891,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @return The count of fromPartitionExprs.
      */
     @java.lang.Deprecated public int getFromPartitionExprsCount() {
@@ -22984,7 +23904,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @param index The index of the element to return.
      * @return The fromPartitionExprs at the given index.
      */
@@ -22998,7 +23918,7 @@ java.lang.String defaultValue);
      *
      * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
      * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-     *     See greptime/v1/ddl.proto;l=168
+     *     See greptime/v1/ddl.proto;l=174
      * @param index The index of the value to return.
      * @return The bytes of the fromPartitionExprs at the given index.
      */
@@ -23557,7 +24477,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @return A list containing the fromPartitionExprs.
        */
       @java.lang.Deprecated public com.google.protobuf.ProtocolStringList
@@ -23571,7 +24491,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @return The count of fromPartitionExprs.
        */
       @java.lang.Deprecated public int getFromPartitionExprsCount() {
@@ -23584,7 +24504,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @param index The index of the element to return.
        * @return The fromPartitionExprs at the given index.
        */
@@ -23598,7 +24518,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @param index The index of the value to return.
        * @return The bytes of the fromPartitionExprs at the given index.
        */
@@ -23613,7 +24533,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @param index The index to set the value at.
        * @param value The fromPartitionExprs to set.
        * @return This builder for chaining.
@@ -23635,7 +24555,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @param value The fromPartitionExprs to add.
        * @return This builder for chaining.
        */
@@ -23656,7 +24576,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @param values The fromPartitionExprs to add.
        * @return This builder for chaining.
        */
@@ -23675,7 +24595,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearFromPartitionExprs() {
@@ -23691,7 +24611,7 @@ java.lang.String defaultValue);
        *
        * <code>repeated string from_partition_exprs = 1 [deprecated = true];</code>
        * @deprecated greptime.v1.Repartition.from_partition_exprs is deprecated.
-       *     See greptime/v1/ddl.proto;l=168
+       *     See greptime/v1/ddl.proto;l=174
        * @param value The bytes of the fromPartitionExprs to add.
        * @return This builder for chaining.
        */
@@ -52309,8 +53229,8 @@ java.lang.String defaultValue);
 
   }
 
-  public interface SetSketchOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:greptime.v1.SetSketch)
+  public interface SetHllOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.SetHll)
       com.google.protobuf.MessageOrBuilder {
 
     /**
@@ -52326,57 +53246,24 @@ java.lang.String defaultValue);
         getColumnNameBytes();
 
     /**
-     * <code>uint32 hll_precision = 2;</code>
-     * @return Whether the hllPrecision field is set.
+     * <code>uint32 precision = 2;</code>
+     * @return The precision.
      */
-    boolean hasHllPrecision();
-    /**
-     * <code>uint32 hll_precision = 2;</code>
-     * @return The hllPrecision.
-     */
-    int getHllPrecision();
-
-    /**
-     * <code>uint32 kll_capacity = 3;</code>
-     * @return Whether the kllCapacity field is set.
-     */
-    boolean hasKllCapacity();
-    /**
-     * <code>uint32 kll_capacity = 3;</code>
-     * @return The kllCapacity.
-     */
-    int getKllCapacity();
-
-    /**
-     * <code>uint32 mg_capacity = 4;</code>
-     * @return Whether the mgCapacity field is set.
-     */
-    boolean hasMgCapacity();
-    /**
-     * <code>uint32 mg_capacity = 4;</code>
-     * @return The mgCapacity.
-     */
-    int getMgCapacity();
-
-    public io.greptime.v1.Ddl.SetSketch.OptionsCase getOptionsCase();
+    int getPrecision();
   }
   /**
-   * <pre>
-   * Configures one sketch without changing other indexes on the column.
-   * </pre>
-   *
-   * Protobuf type {@code greptime.v1.SetSketch}
+   * Protobuf type {@code greptime.v1.SetHll}
    */
-  public static final class SetSketch extends
+  public static final class SetHll extends
       com.google.protobuf.GeneratedMessageV3 implements
-      // @@protoc_insertion_point(message_implements:greptime.v1.SetSketch)
-      SetSketchOrBuilder {
+      // @@protoc_insertion_point(message_implements:greptime.v1.SetHll)
+      SetHllOrBuilder {
   private static final long serialVersionUID = 0L;
-    // Use SetSketch.newBuilder() to construct.
-    private SetSketch(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+    // Use SetHll.newBuilder() to construct.
+    private SetHll(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
       super(builder);
     }
-    private SetSketch() {
+    private SetHll() {
       columnName_ = "";
     }
 
@@ -52384,7 +53271,7 @@ java.lang.String defaultValue);
     @SuppressWarnings({"unused"})
     protected java.lang.Object newInstance(
         UnusedPrivateParameter unused) {
-      return new SetSketch();
+      return new SetHll();
     }
 
     @java.lang.Override
@@ -52392,7 +53279,7 @@ java.lang.String defaultValue);
     getUnknownFields() {
       return this.unknownFields;
     }
-    private SetSketch(
+    private SetHll(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
@@ -52417,18 +53304,8 @@ java.lang.String defaultValue);
               break;
             }
             case 16: {
-              options_ = input.readUInt32();
-              optionsCase_ = 2;
-              break;
-            }
-            case 24: {
-              options_ = input.readUInt32();
-              optionsCase_ = 3;
-              break;
-            }
-            case 32: {
-              options_ = input.readUInt32();
-              optionsCase_ = 4;
+
+              precision_ = input.readUInt32();
               break;
             }
             default: {
@@ -52454,58 +53331,15 @@ java.lang.String defaultValue);
     }
     public static final com.google.protobuf.Descriptors.Descriptor
         getDescriptor() {
-      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetSketch_descriptor;
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetHll_descriptor;
     }
 
     @java.lang.Override
     protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
         internalGetFieldAccessorTable() {
-      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetSketch_fieldAccessorTable
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetHll_fieldAccessorTable
           .ensureFieldAccessorsInitialized(
-              io.greptime.v1.Ddl.SetSketch.class, io.greptime.v1.Ddl.SetSketch.Builder.class);
-    }
-
-    private int optionsCase_ = 0;
-    private java.lang.Object options_;
-    public enum OptionsCase
-        implements com.google.protobuf.Internal.EnumLite,
-            com.google.protobuf.AbstractMessage.InternalOneOfEnum {
-      HLL_PRECISION(2),
-      KLL_CAPACITY(3),
-      MG_CAPACITY(4),
-      OPTIONS_NOT_SET(0);
-      private final int value;
-      private OptionsCase(int value) {
-        this.value = value;
-      }
-      /**
-       * @param value The number of the enum to look for.
-       * @return The enum associated with the given number.
-       * @deprecated Use {@link #forNumber(int)} instead.
-       */
-      @java.lang.Deprecated
-      public static OptionsCase valueOf(int value) {
-        return forNumber(value);
-      }
-
-      public static OptionsCase forNumber(int value) {
-        switch (value) {
-          case 2: return HLL_PRECISION;
-          case 3: return KLL_CAPACITY;
-          case 4: return MG_CAPACITY;
-          case 0: return OPTIONS_NOT_SET;
-          default: return null;
-        }
-      }
-      public int getNumber() {
-        return this.value;
-      }
-    };
-
-    public OptionsCase
-    getOptionsCase() {
-      return OptionsCase.forNumber(
-          optionsCase_);
+              io.greptime.v1.Ddl.SetHll.class, io.greptime.v1.Ddl.SetHll.Builder.class);
     }
 
     public static final int COLUMN_NAME_FIELD_NUMBER = 1;
@@ -52546,67 +53380,15 @@ java.lang.String defaultValue);
       }
     }
 
-    public static final int HLL_PRECISION_FIELD_NUMBER = 2;
+    public static final int PRECISION_FIELD_NUMBER = 2;
+    private int precision_;
     /**
-     * <code>uint32 hll_precision = 2;</code>
-     * @return Whether the hllPrecision field is set.
+     * <code>uint32 precision = 2;</code>
+     * @return The precision.
      */
     @java.lang.Override
-    public boolean hasHllPrecision() {
-      return optionsCase_ == 2;
-    }
-    /**
-     * <code>uint32 hll_precision = 2;</code>
-     * @return The hllPrecision.
-     */
-    @java.lang.Override
-    public int getHllPrecision() {
-      if (optionsCase_ == 2) {
-        return (java.lang.Integer) options_;
-      }
-      return 0;
-    }
-
-    public static final int KLL_CAPACITY_FIELD_NUMBER = 3;
-    /**
-     * <code>uint32 kll_capacity = 3;</code>
-     * @return Whether the kllCapacity field is set.
-     */
-    @java.lang.Override
-    public boolean hasKllCapacity() {
-      return optionsCase_ == 3;
-    }
-    /**
-     * <code>uint32 kll_capacity = 3;</code>
-     * @return The kllCapacity.
-     */
-    @java.lang.Override
-    public int getKllCapacity() {
-      if (optionsCase_ == 3) {
-        return (java.lang.Integer) options_;
-      }
-      return 0;
-    }
-
-    public static final int MG_CAPACITY_FIELD_NUMBER = 4;
-    /**
-     * <code>uint32 mg_capacity = 4;</code>
-     * @return Whether the mgCapacity field is set.
-     */
-    @java.lang.Override
-    public boolean hasMgCapacity() {
-      return optionsCase_ == 4;
-    }
-    /**
-     * <code>uint32 mg_capacity = 4;</code>
-     * @return The mgCapacity.
-     */
-    @java.lang.Override
-    public int getMgCapacity() {
-      if (optionsCase_ == 4) {
-        return (java.lang.Integer) options_;
-      }
-      return 0;
+    public int getPrecision() {
+      return precision_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -52626,17 +53408,8 @@ java.lang.String defaultValue);
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 1, columnName_);
       }
-      if (optionsCase_ == 2) {
-        output.writeUInt32(
-            2, (int)((java.lang.Integer) options_));
-      }
-      if (optionsCase_ == 3) {
-        output.writeUInt32(
-            3, (int)((java.lang.Integer) options_));
-      }
-      if (optionsCase_ == 4) {
-        output.writeUInt32(
-            4, (int)((java.lang.Integer) options_));
+      if (precision_ != 0) {
+        output.writeUInt32(2, precision_);
       }
       unknownFields.writeTo(output);
     }
@@ -52650,20 +53423,9 @@ java.lang.String defaultValue);
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, columnName_);
       }
-      if (optionsCase_ == 2) {
+      if (precision_ != 0) {
         size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(
-              2, (int)((java.lang.Integer) options_));
-      }
-      if (optionsCase_ == 3) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(
-              3, (int)((java.lang.Integer) options_));
-      }
-      if (optionsCase_ == 4) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(
-              4, (int)((java.lang.Integer) options_));
+          .computeUInt32Size(2, precision_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -52675,30 +53437,15 @@ java.lang.String defaultValue);
       if (obj == this) {
        return true;
       }
-      if (!(obj instanceof io.greptime.v1.Ddl.SetSketch)) {
+      if (!(obj instanceof io.greptime.v1.Ddl.SetHll)) {
         return super.equals(obj);
       }
-      io.greptime.v1.Ddl.SetSketch other = (io.greptime.v1.Ddl.SetSketch) obj;
+      io.greptime.v1.Ddl.SetHll other = (io.greptime.v1.Ddl.SetHll) obj;
 
       if (!getColumnName()
           .equals(other.getColumnName())) return false;
-      if (!getOptionsCase().equals(other.getOptionsCase())) return false;
-      switch (optionsCase_) {
-        case 2:
-          if (getHllPrecision()
-              != other.getHllPrecision()) return false;
-          break;
-        case 3:
-          if (getKllCapacity()
-              != other.getKllCapacity()) return false;
-          break;
-        case 4:
-          if (getMgCapacity()
-              != other.getMgCapacity()) return false;
-          break;
-        case 0:
-        default:
-      }
+      if (getPrecision()
+          != other.getPrecision()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -52712,90 +53459,76 @@ java.lang.String defaultValue);
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + COLUMN_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getColumnName().hashCode();
-      switch (optionsCase_) {
-        case 2:
-          hash = (37 * hash) + HLL_PRECISION_FIELD_NUMBER;
-          hash = (53 * hash) + getHllPrecision();
-          break;
-        case 3:
-          hash = (37 * hash) + KLL_CAPACITY_FIELD_NUMBER;
-          hash = (53 * hash) + getKllCapacity();
-          break;
-        case 4:
-          hash = (37 * hash) + MG_CAPACITY_FIELD_NUMBER;
-          hash = (53 * hash) + getMgCapacity();
-          break;
-        case 0:
-        default:
-      }
+      hash = (37 * hash) + PRECISION_FIELD_NUMBER;
+      hash = (53 * hash) + getPrecision();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
     }
 
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         java.nio.ByteBuffer data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         java.nio.ByteBuffer data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         com.google.protobuf.ByteString data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         com.google.protobuf.ByteString data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(byte[] data)
+    public static io.greptime.v1.Ddl.SetHll parseFrom(byte[] data)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         byte[] data,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws com.google.protobuf.InvalidProtocolBufferException {
       return PARSER.parseFrom(data, extensionRegistry);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(java.io.InputStream input)
+    public static io.greptime.v1.Ddl.SetHll parseFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input, extensionRegistry);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseDelimitedFrom(java.io.InputStream input)
+    public static io.greptime.v1.Ddl.SetHll parseDelimitedFrom(java.io.InputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseDelimitedFrom(
+    public static io.greptime.v1.Ddl.SetHll parseDelimitedFrom(
         java.io.InputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         com.google.protobuf.CodedInputStream input)
         throws java.io.IOException {
       return com.google.protobuf.GeneratedMessageV3
           .parseWithIOException(PARSER, input);
     }
-    public static io.greptime.v1.Ddl.SetSketch parseFrom(
+    public static io.greptime.v1.Ddl.SetHll parseFrom(
         com.google.protobuf.CodedInputStream input,
         com.google.protobuf.ExtensionRegistryLite extensionRegistry)
         throws java.io.IOException {
@@ -52808,7 +53541,7 @@ java.lang.String defaultValue);
     public static Builder newBuilder() {
       return DEFAULT_INSTANCE.toBuilder();
     }
-    public static Builder newBuilder(io.greptime.v1.Ddl.SetSketch prototype) {
+    public static Builder newBuilder(io.greptime.v1.Ddl.SetHll prototype) {
       return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
     }
     @java.lang.Override
@@ -52824,30 +53557,26 @@ java.lang.String defaultValue);
       return builder;
     }
     /**
-     * <pre>
-     * Configures one sketch without changing other indexes on the column.
-     * </pre>
-     *
-     * Protobuf type {@code greptime.v1.SetSketch}
+     * Protobuf type {@code greptime.v1.SetHll}
      */
     public static final class Builder extends
         com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:greptime.v1.SetSketch)
-        io.greptime.v1.Ddl.SetSketchOrBuilder {
+        // @@protoc_insertion_point(builder_implements:greptime.v1.SetHll)
+        io.greptime.v1.Ddl.SetHllOrBuilder {
       public static final com.google.protobuf.Descriptors.Descriptor
           getDescriptor() {
-        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetSketch_descriptor;
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetHll_descriptor;
       }
 
       @java.lang.Override
       protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
           internalGetFieldAccessorTable() {
-        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetSketch_fieldAccessorTable
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetHll_fieldAccessorTable
             .ensureFieldAccessorsInitialized(
-                io.greptime.v1.Ddl.SetSketch.class, io.greptime.v1.Ddl.SetSketch.Builder.class);
+                io.greptime.v1.Ddl.SetHll.class, io.greptime.v1.Ddl.SetHll.Builder.class);
       }
 
-      // Construct using io.greptime.v1.Ddl.SetSketch.newBuilder()
+      // Construct using io.greptime.v1.Ddl.SetHll.newBuilder()
       private Builder() {
         maybeForceBuilderInitialization();
       }
@@ -52867,25 +53596,25 @@ java.lang.String defaultValue);
         super.clear();
         columnName_ = "";
 
-        optionsCase_ = 0;
-        options_ = null;
+        precision_ = 0;
+
         return this;
       }
 
       @java.lang.Override
       public com.google.protobuf.Descriptors.Descriptor
           getDescriptorForType() {
-        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetSketch_descriptor;
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetHll_descriptor;
       }
 
       @java.lang.Override
-      public io.greptime.v1.Ddl.SetSketch getDefaultInstanceForType() {
-        return io.greptime.v1.Ddl.SetSketch.getDefaultInstance();
+      public io.greptime.v1.Ddl.SetHll getDefaultInstanceForType() {
+        return io.greptime.v1.Ddl.SetHll.getDefaultInstance();
       }
 
       @java.lang.Override
-      public io.greptime.v1.Ddl.SetSketch build() {
-        io.greptime.v1.Ddl.SetSketch result = buildPartial();
+      public io.greptime.v1.Ddl.SetHll build() {
+        io.greptime.v1.Ddl.SetHll result = buildPartial();
         if (!result.isInitialized()) {
           throw newUninitializedMessageException(result);
         }
@@ -52893,19 +53622,10 @@ java.lang.String defaultValue);
       }
 
       @java.lang.Override
-      public io.greptime.v1.Ddl.SetSketch buildPartial() {
-        io.greptime.v1.Ddl.SetSketch result = new io.greptime.v1.Ddl.SetSketch(this);
+      public io.greptime.v1.Ddl.SetHll buildPartial() {
+        io.greptime.v1.Ddl.SetHll result = new io.greptime.v1.Ddl.SetHll(this);
         result.columnName_ = columnName_;
-        if (optionsCase_ == 2) {
-          result.options_ = options_;
-        }
-        if (optionsCase_ == 3) {
-          result.options_ = options_;
-        }
-        if (optionsCase_ == 4) {
-          result.options_ = options_;
-        }
-        result.optionsCase_ = optionsCase_;
+        result.precision_ = precision_;
         onBuilt();
         return result;
       }
@@ -52944,36 +53664,22 @@ java.lang.String defaultValue);
       }
       @java.lang.Override
       public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof io.greptime.v1.Ddl.SetSketch) {
-          return mergeFrom((io.greptime.v1.Ddl.SetSketch)other);
+        if (other instanceof io.greptime.v1.Ddl.SetHll) {
+          return mergeFrom((io.greptime.v1.Ddl.SetHll)other);
         } else {
           super.mergeFrom(other);
           return this;
         }
       }
 
-      public Builder mergeFrom(io.greptime.v1.Ddl.SetSketch other) {
-        if (other == io.greptime.v1.Ddl.SetSketch.getDefaultInstance()) return this;
+      public Builder mergeFrom(io.greptime.v1.Ddl.SetHll other) {
+        if (other == io.greptime.v1.Ddl.SetHll.getDefaultInstance()) return this;
         if (!other.getColumnName().isEmpty()) {
           columnName_ = other.columnName_;
           onChanged();
         }
-        switch (other.getOptionsCase()) {
-          case HLL_PRECISION: {
-            setHllPrecision(other.getHllPrecision());
-            break;
-          }
-          case KLL_CAPACITY: {
-            setKllCapacity(other.getKllCapacity());
-            break;
-          }
-          case MG_CAPACITY: {
-            setMgCapacity(other.getMgCapacity());
-            break;
-          }
-          case OPTIONS_NOT_SET: {
-            break;
-          }
+        if (other.getPrecision() != 0) {
+          setPrecision(other.getPrecision());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -52990,898 +53696,11 @@ java.lang.String defaultValue);
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws java.io.IOException {
-        io.greptime.v1.Ddl.SetSketch parsedMessage = null;
+        io.greptime.v1.Ddl.SetHll parsedMessage = null;
         try {
           parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
         } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (io.greptime.v1.Ddl.SetSketch) e.getUnfinishedMessage();
-          throw e.unwrapIOException();
-        } finally {
-          if (parsedMessage != null) {
-            mergeFrom(parsedMessage);
-          }
-        }
-        return this;
-      }
-      private int optionsCase_ = 0;
-      private java.lang.Object options_;
-      public OptionsCase
-          getOptionsCase() {
-        return OptionsCase.forNumber(
-            optionsCase_);
-      }
-
-      public Builder clearOptions() {
-        optionsCase_ = 0;
-        options_ = null;
-        onChanged();
-        return this;
-      }
-
-
-      private java.lang.Object columnName_ = "";
-      /**
-       * <code>string column_name = 1;</code>
-       * @return The columnName.
-       */
-      public java.lang.String getColumnName() {
-        java.lang.Object ref = columnName_;
-        if (!(ref instanceof java.lang.String)) {
-          com.google.protobuf.ByteString bs =
-              (com.google.protobuf.ByteString) ref;
-          java.lang.String s = bs.toStringUtf8();
-          columnName_ = s;
-          return s;
-        } else {
-          return (java.lang.String) ref;
-        }
-      }
-      /**
-       * <code>string column_name = 1;</code>
-       * @return The bytes for columnName.
-       */
-      public com.google.protobuf.ByteString
-          getColumnNameBytes() {
-        java.lang.Object ref = columnName_;
-        if (ref instanceof String) {
-          com.google.protobuf.ByteString b = 
-              com.google.protobuf.ByteString.copyFromUtf8(
-                  (java.lang.String) ref);
-          columnName_ = b;
-          return b;
-        } else {
-          return (com.google.protobuf.ByteString) ref;
-        }
-      }
-      /**
-       * <code>string column_name = 1;</code>
-       * @param value The columnName to set.
-       * @return This builder for chaining.
-       */
-      public Builder setColumnName(
-          java.lang.String value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  
-        columnName_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>string column_name = 1;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearColumnName() {
-        
-        columnName_ = getDefaultInstance().getColumnName();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>string column_name = 1;</code>
-       * @param value The bytes for columnName to set.
-       * @return This builder for chaining.
-       */
-      public Builder setColumnNameBytes(
-          com.google.protobuf.ByteString value) {
-        if (value == null) {
-    throw new NullPointerException();
-  }
-  checkByteStringIsUtf8(value);
-        
-        columnName_ = value;
-        onChanged();
-        return this;
-      }
-
-      /**
-       * <code>uint32 hll_precision = 2;</code>
-       * @return Whether the hllPrecision field is set.
-       */
-      public boolean hasHllPrecision() {
-        return optionsCase_ == 2;
-      }
-      /**
-       * <code>uint32 hll_precision = 2;</code>
-       * @return The hllPrecision.
-       */
-      public int getHllPrecision() {
-        if (optionsCase_ == 2) {
-          return (java.lang.Integer) options_;
-        }
-        return 0;
-      }
-      /**
-       * <code>uint32 hll_precision = 2;</code>
-       * @param value The hllPrecision to set.
-       * @return This builder for chaining.
-       */
-      public Builder setHllPrecision(int value) {
-        optionsCase_ = 2;
-        options_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 hll_precision = 2;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearHllPrecision() {
-        if (optionsCase_ == 2) {
-          optionsCase_ = 0;
-          options_ = null;
-          onChanged();
-        }
-        return this;
-      }
-
-      /**
-       * <code>uint32 kll_capacity = 3;</code>
-       * @return Whether the kllCapacity field is set.
-       */
-      public boolean hasKllCapacity() {
-        return optionsCase_ == 3;
-      }
-      /**
-       * <code>uint32 kll_capacity = 3;</code>
-       * @return The kllCapacity.
-       */
-      public int getKllCapacity() {
-        if (optionsCase_ == 3) {
-          return (java.lang.Integer) options_;
-        }
-        return 0;
-      }
-      /**
-       * <code>uint32 kll_capacity = 3;</code>
-       * @param value The kllCapacity to set.
-       * @return This builder for chaining.
-       */
-      public Builder setKllCapacity(int value) {
-        optionsCase_ = 3;
-        options_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 kll_capacity = 3;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearKllCapacity() {
-        if (optionsCase_ == 3) {
-          optionsCase_ = 0;
-          options_ = null;
-          onChanged();
-        }
-        return this;
-      }
-
-      /**
-       * <code>uint32 mg_capacity = 4;</code>
-       * @return Whether the mgCapacity field is set.
-       */
-      public boolean hasMgCapacity() {
-        return optionsCase_ == 4;
-      }
-      /**
-       * <code>uint32 mg_capacity = 4;</code>
-       * @return The mgCapacity.
-       */
-      public int getMgCapacity() {
-        if (optionsCase_ == 4) {
-          return (java.lang.Integer) options_;
-        }
-        return 0;
-      }
-      /**
-       * <code>uint32 mg_capacity = 4;</code>
-       * @param value The mgCapacity to set.
-       * @return This builder for chaining.
-       */
-      public Builder setMgCapacity(int value) {
-        optionsCase_ = 4;
-        options_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>uint32 mg_capacity = 4;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearMgCapacity() {
-        if (optionsCase_ == 4) {
-          optionsCase_ = 0;
-          options_ = null;
-          onChanged();
-        }
-        return this;
-      }
-      @java.lang.Override
-      public final Builder setUnknownFields(
-          final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.setUnknownFields(unknownFields);
-      }
-
-      @java.lang.Override
-      public final Builder mergeUnknownFields(
-          final com.google.protobuf.UnknownFieldSet unknownFields) {
-        return super.mergeUnknownFields(unknownFields);
-      }
-
-
-      // @@protoc_insertion_point(builder_scope:greptime.v1.SetSketch)
-    }
-
-    // @@protoc_insertion_point(class_scope:greptime.v1.SetSketch)
-    private static final io.greptime.v1.Ddl.SetSketch DEFAULT_INSTANCE;
-    static {
-      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.SetSketch();
-    }
-
-    public static io.greptime.v1.Ddl.SetSketch getDefaultInstance() {
-      return DEFAULT_INSTANCE;
-    }
-
-    private static final com.google.protobuf.Parser<SetSketch>
-        PARSER = new com.google.protobuf.AbstractParser<SetSketch>() {
-      @java.lang.Override
-      public SetSketch parsePartialFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws com.google.protobuf.InvalidProtocolBufferException {
-        return new SetSketch(input, extensionRegistry);
-      }
-    };
-
-    public static com.google.protobuf.Parser<SetSketch> parser() {
-      return PARSER;
-    }
-
-    @java.lang.Override
-    public com.google.protobuf.Parser<SetSketch> getParserForType() {
-      return PARSER;
-    }
-
-    @java.lang.Override
-    public io.greptime.v1.Ddl.SetSketch getDefaultInstanceForType() {
-      return DEFAULT_INSTANCE;
-    }
-
-  }
-
-  public interface UnsetSketchOrBuilder extends
-      // @@protoc_insertion_point(interface_extends:greptime.v1.UnsetSketch)
-      com.google.protobuf.MessageOrBuilder {
-
-    /**
-     * <code>string column_name = 1;</code>
-     * @return The columnName.
-     */
-    java.lang.String getColumnName();
-    /**
-     * <code>string column_name = 1;</code>
-     * @return The bytes for columnName.
-     */
-    com.google.protobuf.ByteString
-        getColumnNameBytes();
-
-    /**
-     * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-     * @return The enum numeric value on the wire for kind.
-     */
-    int getKindValue();
-    /**
-     * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-     * @return The kind.
-     */
-    io.greptime.v1.Ddl.UnsetSketch.Kind getKind();
-  }
-  /**
-   * Protobuf type {@code greptime.v1.UnsetSketch}
-   */
-  public static final class UnsetSketch extends
-      com.google.protobuf.GeneratedMessageV3 implements
-      // @@protoc_insertion_point(message_implements:greptime.v1.UnsetSketch)
-      UnsetSketchOrBuilder {
-  private static final long serialVersionUID = 0L;
-    // Use UnsetSketch.newBuilder() to construct.
-    private UnsetSketch(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
-      super(builder);
-    }
-    private UnsetSketch() {
-      columnName_ = "";
-      kind_ = 0;
-    }
-
-    @java.lang.Override
-    @SuppressWarnings({"unused"})
-    protected java.lang.Object newInstance(
-        UnusedPrivateParameter unused) {
-      return new UnsetSketch();
-    }
-
-    @java.lang.Override
-    public final com.google.protobuf.UnknownFieldSet
-    getUnknownFields() {
-      return this.unknownFields;
-    }
-    private UnsetSketch(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      this();
-      if (extensionRegistry == null) {
-        throw new java.lang.NullPointerException();
-      }
-      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
-          com.google.protobuf.UnknownFieldSet.newBuilder();
-      try {
-        boolean done = false;
-        while (!done) {
-          int tag = input.readTag();
-          switch (tag) {
-            case 0:
-              done = true;
-              break;
-            case 10: {
-              java.lang.String s = input.readStringRequireUtf8();
-
-              columnName_ = s;
-              break;
-            }
-            case 16: {
-              int rawValue = input.readEnum();
-
-              kind_ = rawValue;
-              break;
-            }
-            default: {
-              if (!parseUnknownField(
-                  input, unknownFields, extensionRegistry, tag)) {
-                done = true;
-              }
-              break;
-            }
-          }
-        }
-      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-        throw e.setUnfinishedMessage(this);
-      } catch (com.google.protobuf.UninitializedMessageException e) {
-        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
-      } catch (java.io.IOException e) {
-        throw new com.google.protobuf.InvalidProtocolBufferException(
-            e).setUnfinishedMessage(this);
-      } finally {
-        this.unknownFields = unknownFields.build();
-        makeExtensionsImmutable();
-      }
-    }
-    public static final com.google.protobuf.Descriptors.Descriptor
-        getDescriptor() {
-      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetSketch_descriptor;
-    }
-
-    @java.lang.Override
-    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-        internalGetFieldAccessorTable() {
-      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetSketch_fieldAccessorTable
-          .ensureFieldAccessorsInitialized(
-              io.greptime.v1.Ddl.UnsetSketch.class, io.greptime.v1.Ddl.UnsetSketch.Builder.class);
-    }
-
-    /**
-     * Protobuf enum {@code greptime.v1.UnsetSketch.Kind}
-     */
-    public enum Kind
-        implements com.google.protobuf.ProtocolMessageEnum {
-      /**
-       * <code>UNSPECIFIED = 0;</code>
-       */
-      UNSPECIFIED(0),
-      /**
-       * <code>HLL = 1;</code>
-       */
-      HLL(1),
-      /**
-       * <code>KLL = 2;</code>
-       */
-      KLL(2),
-      /**
-       * <code>MG = 3;</code>
-       */
-      MG(3),
-      UNRECOGNIZED(-1),
-      ;
-
-      /**
-       * <code>UNSPECIFIED = 0;</code>
-       */
-      public static final int UNSPECIFIED_VALUE = 0;
-      /**
-       * <code>HLL = 1;</code>
-       */
-      public static final int HLL_VALUE = 1;
-      /**
-       * <code>KLL = 2;</code>
-       */
-      public static final int KLL_VALUE = 2;
-      /**
-       * <code>MG = 3;</code>
-       */
-      public static final int MG_VALUE = 3;
-
-
-      public final int getNumber() {
-        if (this == UNRECOGNIZED) {
-          throw new java.lang.IllegalArgumentException(
-              "Can't get the number of an unknown enum value.");
-        }
-        return value;
-      }
-
-      /**
-       * @param value The numeric wire value of the corresponding enum entry.
-       * @return The enum associated with the given numeric wire value.
-       * @deprecated Use {@link #forNumber(int)} instead.
-       */
-      @java.lang.Deprecated
-      public static Kind valueOf(int value) {
-        return forNumber(value);
-      }
-
-      /**
-       * @param value The numeric wire value of the corresponding enum entry.
-       * @return The enum associated with the given numeric wire value.
-       */
-      public static Kind forNumber(int value) {
-        switch (value) {
-          case 0: return UNSPECIFIED;
-          case 1: return HLL;
-          case 2: return KLL;
-          case 3: return MG;
-          default: return null;
-        }
-      }
-
-      public static com.google.protobuf.Internal.EnumLiteMap<Kind>
-          internalGetValueMap() {
-        return internalValueMap;
-      }
-      private static final com.google.protobuf.Internal.EnumLiteMap<
-          Kind> internalValueMap =
-            new com.google.protobuf.Internal.EnumLiteMap<Kind>() {
-              public Kind findValueByNumber(int number) {
-                return Kind.forNumber(number);
-              }
-            };
-
-      public final com.google.protobuf.Descriptors.EnumValueDescriptor
-          getValueDescriptor() {
-        if (this == UNRECOGNIZED) {
-          throw new java.lang.IllegalStateException(
-              "Can't get the descriptor of an unrecognized enum value.");
-        }
-        return getDescriptor().getValues().get(ordinal());
-      }
-      public final com.google.protobuf.Descriptors.EnumDescriptor
-          getDescriptorForType() {
-        return getDescriptor();
-      }
-      public static final com.google.protobuf.Descriptors.EnumDescriptor
-          getDescriptor() {
-        return io.greptime.v1.Ddl.UnsetSketch.getDescriptor().getEnumTypes().get(0);
-      }
-
-      private static final Kind[] VALUES = values();
-
-      public static Kind valueOf(
-          com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
-        if (desc.getType() != getDescriptor()) {
-          throw new java.lang.IllegalArgumentException(
-            "EnumValueDescriptor is not for this type.");
-        }
-        if (desc.getIndex() == -1) {
-          return UNRECOGNIZED;
-        }
-        return VALUES[desc.getIndex()];
-      }
-
-      private final int value;
-
-      private Kind(int value) {
-        this.value = value;
-      }
-
-      // @@protoc_insertion_point(enum_scope:greptime.v1.UnsetSketch.Kind)
-    }
-
-    public static final int COLUMN_NAME_FIELD_NUMBER = 1;
-    private volatile java.lang.Object columnName_;
-    /**
-     * <code>string column_name = 1;</code>
-     * @return The columnName.
-     */
-    @java.lang.Override
-    public java.lang.String getColumnName() {
-      java.lang.Object ref = columnName_;
-      if (ref instanceof java.lang.String) {
-        return (java.lang.String) ref;
-      } else {
-        com.google.protobuf.ByteString bs = 
-            (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        columnName_ = s;
-        return s;
-      }
-    }
-    /**
-     * <code>string column_name = 1;</code>
-     * @return The bytes for columnName.
-     */
-    @java.lang.Override
-    public com.google.protobuf.ByteString
-        getColumnNameBytes() {
-      java.lang.Object ref = columnName_;
-      if (ref instanceof java.lang.String) {
-        com.google.protobuf.ByteString b = 
-            com.google.protobuf.ByteString.copyFromUtf8(
-                (java.lang.String) ref);
-        columnName_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    public static final int KIND_FIELD_NUMBER = 2;
-    private int kind_;
-    /**
-     * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-     * @return The enum numeric value on the wire for kind.
-     */
-    @java.lang.Override public int getKindValue() {
-      return kind_;
-    }
-    /**
-     * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-     * @return The kind.
-     */
-    @java.lang.Override public io.greptime.v1.Ddl.UnsetSketch.Kind getKind() {
-      @SuppressWarnings("deprecation")
-      io.greptime.v1.Ddl.UnsetSketch.Kind result = io.greptime.v1.Ddl.UnsetSketch.Kind.valueOf(kind_);
-      return result == null ? io.greptime.v1.Ddl.UnsetSketch.Kind.UNRECOGNIZED : result;
-    }
-
-    private byte memoizedIsInitialized = -1;
-    @java.lang.Override
-    public final boolean isInitialized() {
-      byte isInitialized = memoizedIsInitialized;
-      if (isInitialized == 1) return true;
-      if (isInitialized == 0) return false;
-
-      memoizedIsInitialized = 1;
-      return true;
-    }
-
-    @java.lang.Override
-    public void writeTo(com.google.protobuf.CodedOutputStream output)
-                        throws java.io.IOException {
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
-        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, columnName_);
-      }
-      if (kind_ != io.greptime.v1.Ddl.UnsetSketch.Kind.UNSPECIFIED.getNumber()) {
-        output.writeEnum(2, kind_);
-      }
-      unknownFields.writeTo(output);
-    }
-
-    @java.lang.Override
-    public int getSerializedSize() {
-      int size = memoizedSize;
-      if (size != -1) return size;
-
-      size = 0;
-      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
-        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, columnName_);
-      }
-      if (kind_ != io.greptime.v1.Ddl.UnsetSketch.Kind.UNSPECIFIED.getNumber()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(2, kind_);
-      }
-      size += unknownFields.getSerializedSize();
-      memoizedSize = size;
-      return size;
-    }
-
-    @java.lang.Override
-    public boolean equals(final java.lang.Object obj) {
-      if (obj == this) {
-       return true;
-      }
-      if (!(obj instanceof io.greptime.v1.Ddl.UnsetSketch)) {
-        return super.equals(obj);
-      }
-      io.greptime.v1.Ddl.UnsetSketch other = (io.greptime.v1.Ddl.UnsetSketch) obj;
-
-      if (!getColumnName()
-          .equals(other.getColumnName())) return false;
-      if (kind_ != other.kind_) return false;
-      if (!unknownFields.equals(other.unknownFields)) return false;
-      return true;
-    }
-
-    @java.lang.Override
-    public int hashCode() {
-      if (memoizedHashCode != 0) {
-        return memoizedHashCode;
-      }
-      int hash = 41;
-      hash = (19 * hash) + getDescriptor().hashCode();
-      hash = (37 * hash) + COLUMN_NAME_FIELD_NUMBER;
-      hash = (53 * hash) + getColumnName().hashCode();
-      hash = (37 * hash) + KIND_FIELD_NUMBER;
-      hash = (53 * hash) + kind_;
-      hash = (29 * hash) + unknownFields.hashCode();
-      memoizedHashCode = hash;
-      return hash;
-    }
-
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        java.nio.ByteBuffer data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        java.nio.ByteBuffer data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        com.google.protobuf.ByteString data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        com.google.protobuf.ByteString data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(byte[] data)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        byte[] data,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws com.google.protobuf.InvalidProtocolBufferException {
-      return PARSER.parseFrom(data, extensionRegistry);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input, extensionRegistry);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseDelimitedFrom(java.io.InputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseDelimitedWithIOException(PARSER, input);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseDelimitedFrom(
-        java.io.InputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        com.google.protobuf.CodedInputStream input)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input);
-    }
-    public static io.greptime.v1.Ddl.UnsetSketch parseFrom(
-        com.google.protobuf.CodedInputStream input,
-        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-        throws java.io.IOException {
-      return com.google.protobuf.GeneratedMessageV3
-          .parseWithIOException(PARSER, input, extensionRegistry);
-    }
-
-    @java.lang.Override
-    public Builder newBuilderForType() { return newBuilder(); }
-    public static Builder newBuilder() {
-      return DEFAULT_INSTANCE.toBuilder();
-    }
-    public static Builder newBuilder(io.greptime.v1.Ddl.UnsetSketch prototype) {
-      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
-    }
-    @java.lang.Override
-    public Builder toBuilder() {
-      return this == DEFAULT_INSTANCE
-          ? new Builder() : new Builder().mergeFrom(this);
-    }
-
-    @java.lang.Override
-    protected Builder newBuilderForType(
-        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
-      Builder builder = new Builder(parent);
-      return builder;
-    }
-    /**
-     * Protobuf type {@code greptime.v1.UnsetSketch}
-     */
-    public static final class Builder extends
-        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
-        // @@protoc_insertion_point(builder_implements:greptime.v1.UnsetSketch)
-        io.greptime.v1.Ddl.UnsetSketchOrBuilder {
-      public static final com.google.protobuf.Descriptors.Descriptor
-          getDescriptor() {
-        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetSketch_descriptor;
-      }
-
-      @java.lang.Override
-      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-          internalGetFieldAccessorTable() {
-        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetSketch_fieldAccessorTable
-            .ensureFieldAccessorsInitialized(
-                io.greptime.v1.Ddl.UnsetSketch.class, io.greptime.v1.Ddl.UnsetSketch.Builder.class);
-      }
-
-      // Construct using io.greptime.v1.Ddl.UnsetSketch.newBuilder()
-      private Builder() {
-        maybeForceBuilderInitialization();
-      }
-
-      private Builder(
-          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
-        super(parent);
-        maybeForceBuilderInitialization();
-      }
-      private void maybeForceBuilderInitialization() {
-        if (com.google.protobuf.GeneratedMessageV3
-                .alwaysUseFieldBuilders) {
-        }
-      }
-      @java.lang.Override
-      public Builder clear() {
-        super.clear();
-        columnName_ = "";
-
-        kind_ = 0;
-
-        return this;
-      }
-
-      @java.lang.Override
-      public com.google.protobuf.Descriptors.Descriptor
-          getDescriptorForType() {
-        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetSketch_descriptor;
-      }
-
-      @java.lang.Override
-      public io.greptime.v1.Ddl.UnsetSketch getDefaultInstanceForType() {
-        return io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance();
-      }
-
-      @java.lang.Override
-      public io.greptime.v1.Ddl.UnsetSketch build() {
-        io.greptime.v1.Ddl.UnsetSketch result = buildPartial();
-        if (!result.isInitialized()) {
-          throw newUninitializedMessageException(result);
-        }
-        return result;
-      }
-
-      @java.lang.Override
-      public io.greptime.v1.Ddl.UnsetSketch buildPartial() {
-        io.greptime.v1.Ddl.UnsetSketch result = new io.greptime.v1.Ddl.UnsetSketch(this);
-        result.columnName_ = columnName_;
-        result.kind_ = kind_;
-        onBuilt();
-        return result;
-      }
-
-      @java.lang.Override
-      public Builder clone() {
-        return super.clone();
-      }
-      @java.lang.Override
-      public Builder setField(
-          com.google.protobuf.Descriptors.FieldDescriptor field,
-          java.lang.Object value) {
-        return super.setField(field, value);
-      }
-      @java.lang.Override
-      public Builder clearField(
-          com.google.protobuf.Descriptors.FieldDescriptor field) {
-        return super.clearField(field);
-      }
-      @java.lang.Override
-      public Builder clearOneof(
-          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
-        return super.clearOneof(oneof);
-      }
-      @java.lang.Override
-      public Builder setRepeatedField(
-          com.google.protobuf.Descriptors.FieldDescriptor field,
-          int index, java.lang.Object value) {
-        return super.setRepeatedField(field, index, value);
-      }
-      @java.lang.Override
-      public Builder addRepeatedField(
-          com.google.protobuf.Descriptors.FieldDescriptor field,
-          java.lang.Object value) {
-        return super.addRepeatedField(field, value);
-      }
-      @java.lang.Override
-      public Builder mergeFrom(com.google.protobuf.Message other) {
-        if (other instanceof io.greptime.v1.Ddl.UnsetSketch) {
-          return mergeFrom((io.greptime.v1.Ddl.UnsetSketch)other);
-        } else {
-          super.mergeFrom(other);
-          return this;
-        }
-      }
-
-      public Builder mergeFrom(io.greptime.v1.Ddl.UnsetSketch other) {
-        if (other == io.greptime.v1.Ddl.UnsetSketch.getDefaultInstance()) return this;
-        if (!other.getColumnName().isEmpty()) {
-          columnName_ = other.columnName_;
-          onChanged();
-        }
-        if (other.kind_ != 0) {
-          setKindValue(other.getKindValue());
-        }
-        this.mergeUnknownFields(other.unknownFields);
-        onChanged();
-        return this;
-      }
-
-      @java.lang.Override
-      public final boolean isInitialized() {
-        return true;
-      }
-
-      @java.lang.Override
-      public Builder mergeFrom(
-          com.google.protobuf.CodedInputStream input,
-          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
-          throws java.io.IOException {
-        io.greptime.v1.Ddl.UnsetSketch parsedMessage = null;
-        try {
-          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
-        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
-          parsedMessage = (io.greptime.v1.Ddl.UnsetSketch) e.getUnfinishedMessage();
+          parsedMessage = (io.greptime.v1.Ddl.SetHll) e.getUnfinishedMessage();
           throw e.unwrapIOException();
         } finally {
           if (parsedMessage != null) {
@@ -53967,56 +53786,33 @@ java.lang.String defaultValue);
         return this;
       }
 
-      private int kind_ = 0;
+      private int precision_ ;
       /**
-       * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-       * @return The enum numeric value on the wire for kind.
-       */
-      @java.lang.Override public int getKindValue() {
-        return kind_;
-      }
-      /**
-       * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-       * @param value The enum numeric value on the wire for kind to set.
-       * @return This builder for chaining.
-       */
-      public Builder setKindValue(int value) {
-        
-        kind_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-       * @return The kind.
+       * <code>uint32 precision = 2;</code>
+       * @return The precision.
        */
       @java.lang.Override
-      public io.greptime.v1.Ddl.UnsetSketch.Kind getKind() {
-        @SuppressWarnings("deprecation")
-        io.greptime.v1.Ddl.UnsetSketch.Kind result = io.greptime.v1.Ddl.UnsetSketch.Kind.valueOf(kind_);
-        return result == null ? io.greptime.v1.Ddl.UnsetSketch.Kind.UNRECOGNIZED : result;
+      public int getPrecision() {
+        return precision_;
       }
       /**
-       * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
-       * @param value The kind to set.
+       * <code>uint32 precision = 2;</code>
+       * @param value The precision to set.
        * @return This builder for chaining.
        */
-      public Builder setKind(io.greptime.v1.Ddl.UnsetSketch.Kind value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
+      public Builder setPrecision(int value) {
         
-        kind_ = value.getNumber();
+        precision_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>.greptime.v1.UnsetSketch.Kind kind = 2;</code>
+       * <code>uint32 precision = 2;</code>
        * @return This builder for chaining.
        */
-      public Builder clearKind() {
+      public Builder clearPrecision() {
         
-        kind_ = 0;
+        precision_ = 0;
         onChanged();
         return this;
       }
@@ -54033,41 +53829,3031 @@ java.lang.String defaultValue);
       }
 
 
-      // @@protoc_insertion_point(builder_scope:greptime.v1.UnsetSketch)
+      // @@protoc_insertion_point(builder_scope:greptime.v1.SetHll)
     }
 
-    // @@protoc_insertion_point(class_scope:greptime.v1.UnsetSketch)
-    private static final io.greptime.v1.Ddl.UnsetSketch DEFAULT_INSTANCE;
+    // @@protoc_insertion_point(class_scope:greptime.v1.SetHll)
+    private static final io.greptime.v1.Ddl.SetHll DEFAULT_INSTANCE;
     static {
-      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.UnsetSketch();
+      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.SetHll();
     }
 
-    public static io.greptime.v1.Ddl.UnsetSketch getDefaultInstance() {
+    public static io.greptime.v1.Ddl.SetHll getDefaultInstance() {
       return DEFAULT_INSTANCE;
     }
 
-    private static final com.google.protobuf.Parser<UnsetSketch>
-        PARSER = new com.google.protobuf.AbstractParser<UnsetSketch>() {
+    private static final com.google.protobuf.Parser<SetHll>
+        PARSER = new com.google.protobuf.AbstractParser<SetHll>() {
       @java.lang.Override
-      public UnsetSketch parsePartialFrom(
+      public SetHll parsePartialFrom(
           com.google.protobuf.CodedInputStream input,
           com.google.protobuf.ExtensionRegistryLite extensionRegistry)
           throws com.google.protobuf.InvalidProtocolBufferException {
-        return new UnsetSketch(input, extensionRegistry);
+        return new SetHll(input, extensionRegistry);
       }
     };
 
-    public static com.google.protobuf.Parser<UnsetSketch> parser() {
+    public static com.google.protobuf.Parser<SetHll> parser() {
       return PARSER;
     }
 
     @java.lang.Override
-    public com.google.protobuf.Parser<UnsetSketch> getParserForType() {
+    public com.google.protobuf.Parser<SetHll> getParserForType() {
       return PARSER;
     }
 
     @java.lang.Override
-    public io.greptime.v1.Ddl.UnsetSketch getDefaultInstanceForType() {
+    public io.greptime.v1.Ddl.SetHll getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface UnsetHllOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.UnsetHll)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    java.lang.String getColumnName();
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    com.google.protobuf.ByteString
+        getColumnNameBytes();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.UnsetHll}
+   */
+  public static final class UnsetHll extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.UnsetHll)
+      UnsetHllOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use UnsetHll.newBuilder() to construct.
+    private UnsetHll(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private UnsetHll() {
+      columnName_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new UnsetHll();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private UnsetHll(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              columnName_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetHll_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetHll_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.Ddl.UnsetHll.class, io.greptime.v1.Ddl.UnsetHll.Builder.class);
+    }
+
+    public static final int COLUMN_NAME_FIELD_NUMBER = 1;
+    private volatile java.lang.Object columnName_;
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    @java.lang.Override
+    public java.lang.String getColumnName() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        columnName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getColumnNameBytes() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        columnName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, columnName_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, columnName_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.Ddl.UnsetHll)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.Ddl.UnsetHll other = (io.greptime.v1.Ddl.UnsetHll) obj;
+
+      if (!getColumnName()
+          .equals(other.getColumnName())) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COLUMN_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getColumnName().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetHll parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.Ddl.UnsetHll prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.UnsetHll}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.UnsetHll)
+        io.greptime.v1.Ddl.UnsetHllOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetHll_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetHll_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.Ddl.UnsetHll.class, io.greptime.v1.Ddl.UnsetHll.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.Ddl.UnsetHll.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        columnName_ = "";
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetHll_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetHll getDefaultInstanceForType() {
+        return io.greptime.v1.Ddl.UnsetHll.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetHll build() {
+        io.greptime.v1.Ddl.UnsetHll result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetHll buildPartial() {
+        io.greptime.v1.Ddl.UnsetHll result = new io.greptime.v1.Ddl.UnsetHll(this);
+        result.columnName_ = columnName_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.Ddl.UnsetHll) {
+          return mergeFrom((io.greptime.v1.Ddl.UnsetHll)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.Ddl.UnsetHll other) {
+        if (other == io.greptime.v1.Ddl.UnsetHll.getDefaultInstance()) return this;
+        if (!other.getColumnName().isEmpty()) {
+          columnName_ = other.columnName_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.Ddl.UnsetHll parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.Ddl.UnsetHll) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private java.lang.Object columnName_ = "";
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The columnName.
+       */
+      public java.lang.String getColumnName() {
+        java.lang.Object ref = columnName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          columnName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The bytes for columnName.
+       */
+      public com.google.protobuf.ByteString
+          getColumnNameBytes() {
+        java.lang.Object ref = columnName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          columnName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearColumnName() {
+        
+        columnName_ = getDefaultInstance().getColumnName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The bytes for columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.UnsetHll)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.UnsetHll)
+    private static final io.greptime.v1.Ddl.UnsetHll DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.UnsetHll();
+    }
+
+    public static io.greptime.v1.Ddl.UnsetHll getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<UnsetHll>
+        PARSER = new com.google.protobuf.AbstractParser<UnsetHll>() {
+      @java.lang.Override
+      public UnsetHll parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new UnsetHll(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<UnsetHll> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UnsetHll> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.Ddl.UnsetHll getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SetKllOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.SetKll)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    java.lang.String getColumnName();
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    com.google.protobuf.ByteString
+        getColumnNameBytes();
+
+    /**
+     * <code>uint32 capacity = 2;</code>
+     * @return The capacity.
+     */
+    int getCapacity();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.SetKll}
+   */
+  public static final class SetKll extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.SetKll)
+      SetKllOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use SetKll.newBuilder() to construct.
+    private SetKll(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private SetKll() {
+      columnName_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new SetKll();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetKll(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              columnName_ = s;
+              break;
+            }
+            case 16: {
+
+              capacity_ = input.readUInt32();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetKll_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetKll_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.Ddl.SetKll.class, io.greptime.v1.Ddl.SetKll.Builder.class);
+    }
+
+    public static final int COLUMN_NAME_FIELD_NUMBER = 1;
+    private volatile java.lang.Object columnName_;
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    @java.lang.Override
+    public java.lang.String getColumnName() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        columnName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getColumnNameBytes() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        columnName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CAPACITY_FIELD_NUMBER = 2;
+    private int capacity_;
+    /**
+     * <code>uint32 capacity = 2;</code>
+     * @return The capacity.
+     */
+    @java.lang.Override
+    public int getCapacity() {
+      return capacity_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, columnName_);
+      }
+      if (capacity_ != 0) {
+        output.writeUInt32(2, capacity_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, columnName_);
+      }
+      if (capacity_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(2, capacity_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.Ddl.SetKll)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.Ddl.SetKll other = (io.greptime.v1.Ddl.SetKll) obj;
+
+      if (!getColumnName()
+          .equals(other.getColumnName())) return false;
+      if (getCapacity()
+          != other.getCapacity()) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COLUMN_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getColumnName().hashCode();
+      hash = (37 * hash) + CAPACITY_FIELD_NUMBER;
+      hash = (53 * hash) + getCapacity();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.SetKll parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.Ddl.SetKll prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.SetKll}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.SetKll)
+        io.greptime.v1.Ddl.SetKllOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetKll_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetKll_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.Ddl.SetKll.class, io.greptime.v1.Ddl.SetKll.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.Ddl.SetKll.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        columnName_ = "";
+
+        capacity_ = 0;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetKll_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetKll getDefaultInstanceForType() {
+        return io.greptime.v1.Ddl.SetKll.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetKll build() {
+        io.greptime.v1.Ddl.SetKll result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetKll buildPartial() {
+        io.greptime.v1.Ddl.SetKll result = new io.greptime.v1.Ddl.SetKll(this);
+        result.columnName_ = columnName_;
+        result.capacity_ = capacity_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.Ddl.SetKll) {
+          return mergeFrom((io.greptime.v1.Ddl.SetKll)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.Ddl.SetKll other) {
+        if (other == io.greptime.v1.Ddl.SetKll.getDefaultInstance()) return this;
+        if (!other.getColumnName().isEmpty()) {
+          columnName_ = other.columnName_;
+          onChanged();
+        }
+        if (other.getCapacity() != 0) {
+          setCapacity(other.getCapacity());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.Ddl.SetKll parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.Ddl.SetKll) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private java.lang.Object columnName_ = "";
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The columnName.
+       */
+      public java.lang.String getColumnName() {
+        java.lang.Object ref = columnName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          columnName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The bytes for columnName.
+       */
+      public com.google.protobuf.ByteString
+          getColumnNameBytes() {
+        java.lang.Object ref = columnName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          columnName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearColumnName() {
+        
+        columnName_ = getDefaultInstance().getColumnName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The bytes for columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int capacity_ ;
+      /**
+       * <code>uint32 capacity = 2;</code>
+       * @return The capacity.
+       */
+      @java.lang.Override
+      public int getCapacity() {
+        return capacity_;
+      }
+      /**
+       * <code>uint32 capacity = 2;</code>
+       * @param value The capacity to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCapacity(int value) {
+        
+        capacity_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 capacity = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCapacity() {
+        
+        capacity_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.SetKll)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.SetKll)
+    private static final io.greptime.v1.Ddl.SetKll DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.SetKll();
+    }
+
+    public static io.greptime.v1.Ddl.SetKll getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SetKll>
+        PARSER = new com.google.protobuf.AbstractParser<SetKll>() {
+      @java.lang.Override
+      public SetKll parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetKll(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<SetKll> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetKll> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.Ddl.SetKll getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface UnsetKllOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.UnsetKll)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    java.lang.String getColumnName();
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    com.google.protobuf.ByteString
+        getColumnNameBytes();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.UnsetKll}
+   */
+  public static final class UnsetKll extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.UnsetKll)
+      UnsetKllOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use UnsetKll.newBuilder() to construct.
+    private UnsetKll(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private UnsetKll() {
+      columnName_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new UnsetKll();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private UnsetKll(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              columnName_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetKll_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetKll_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.Ddl.UnsetKll.class, io.greptime.v1.Ddl.UnsetKll.Builder.class);
+    }
+
+    public static final int COLUMN_NAME_FIELD_NUMBER = 1;
+    private volatile java.lang.Object columnName_;
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    @java.lang.Override
+    public java.lang.String getColumnName() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        columnName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getColumnNameBytes() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        columnName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, columnName_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, columnName_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.Ddl.UnsetKll)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.Ddl.UnsetKll other = (io.greptime.v1.Ddl.UnsetKll) obj;
+
+      if (!getColumnName()
+          .equals(other.getColumnName())) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COLUMN_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getColumnName().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetKll parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.Ddl.UnsetKll prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.UnsetKll}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.UnsetKll)
+        io.greptime.v1.Ddl.UnsetKllOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetKll_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetKll_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.Ddl.UnsetKll.class, io.greptime.v1.Ddl.UnsetKll.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.Ddl.UnsetKll.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        columnName_ = "";
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetKll_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetKll getDefaultInstanceForType() {
+        return io.greptime.v1.Ddl.UnsetKll.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetKll build() {
+        io.greptime.v1.Ddl.UnsetKll result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetKll buildPartial() {
+        io.greptime.v1.Ddl.UnsetKll result = new io.greptime.v1.Ddl.UnsetKll(this);
+        result.columnName_ = columnName_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.Ddl.UnsetKll) {
+          return mergeFrom((io.greptime.v1.Ddl.UnsetKll)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.Ddl.UnsetKll other) {
+        if (other == io.greptime.v1.Ddl.UnsetKll.getDefaultInstance()) return this;
+        if (!other.getColumnName().isEmpty()) {
+          columnName_ = other.columnName_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.Ddl.UnsetKll parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.Ddl.UnsetKll) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private java.lang.Object columnName_ = "";
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The columnName.
+       */
+      public java.lang.String getColumnName() {
+        java.lang.Object ref = columnName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          columnName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The bytes for columnName.
+       */
+      public com.google.protobuf.ByteString
+          getColumnNameBytes() {
+        java.lang.Object ref = columnName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          columnName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearColumnName() {
+        
+        columnName_ = getDefaultInstance().getColumnName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The bytes for columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.UnsetKll)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.UnsetKll)
+    private static final io.greptime.v1.Ddl.UnsetKll DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.UnsetKll();
+    }
+
+    public static io.greptime.v1.Ddl.UnsetKll getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<UnsetKll>
+        PARSER = new com.google.protobuf.AbstractParser<UnsetKll>() {
+      @java.lang.Override
+      public UnsetKll parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new UnsetKll(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<UnsetKll> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UnsetKll> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.Ddl.UnsetKll getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface SetMgOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.SetMg)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    java.lang.String getColumnName();
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    com.google.protobuf.ByteString
+        getColumnNameBytes();
+
+    /**
+     * <code>uint32 capacity = 2;</code>
+     * @return The capacity.
+     */
+    int getCapacity();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.SetMg}
+   */
+  public static final class SetMg extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.SetMg)
+      SetMgOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use SetMg.newBuilder() to construct.
+    private SetMg(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private SetMg() {
+      columnName_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new SetMg();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private SetMg(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              columnName_ = s;
+              break;
+            }
+            case 16: {
+
+              capacity_ = input.readUInt32();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetMg_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_SetMg_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.Ddl.SetMg.class, io.greptime.v1.Ddl.SetMg.Builder.class);
+    }
+
+    public static final int COLUMN_NAME_FIELD_NUMBER = 1;
+    private volatile java.lang.Object columnName_;
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    @java.lang.Override
+    public java.lang.String getColumnName() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        columnName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getColumnNameBytes() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        columnName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CAPACITY_FIELD_NUMBER = 2;
+    private int capacity_;
+    /**
+     * <code>uint32 capacity = 2;</code>
+     * @return The capacity.
+     */
+    @java.lang.Override
+    public int getCapacity() {
+      return capacity_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, columnName_);
+      }
+      if (capacity_ != 0) {
+        output.writeUInt32(2, capacity_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, columnName_);
+      }
+      if (capacity_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(2, capacity_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.Ddl.SetMg)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.Ddl.SetMg other = (io.greptime.v1.Ddl.SetMg) obj;
+
+      if (!getColumnName()
+          .equals(other.getColumnName())) return false;
+      if (getCapacity()
+          != other.getCapacity()) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COLUMN_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getColumnName().hashCode();
+      hash = (37 * hash) + CAPACITY_FIELD_NUMBER;
+      hash = (53 * hash) + getCapacity();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.SetMg parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.Ddl.SetMg prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.SetMg}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.SetMg)
+        io.greptime.v1.Ddl.SetMgOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetMg_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetMg_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.Ddl.SetMg.class, io.greptime.v1.Ddl.SetMg.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.Ddl.SetMg.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        columnName_ = "";
+
+        capacity_ = 0;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_SetMg_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetMg getDefaultInstanceForType() {
+        return io.greptime.v1.Ddl.SetMg.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetMg build() {
+        io.greptime.v1.Ddl.SetMg result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.SetMg buildPartial() {
+        io.greptime.v1.Ddl.SetMg result = new io.greptime.v1.Ddl.SetMg(this);
+        result.columnName_ = columnName_;
+        result.capacity_ = capacity_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.Ddl.SetMg) {
+          return mergeFrom((io.greptime.v1.Ddl.SetMg)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.Ddl.SetMg other) {
+        if (other == io.greptime.v1.Ddl.SetMg.getDefaultInstance()) return this;
+        if (!other.getColumnName().isEmpty()) {
+          columnName_ = other.columnName_;
+          onChanged();
+        }
+        if (other.getCapacity() != 0) {
+          setCapacity(other.getCapacity());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.Ddl.SetMg parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.Ddl.SetMg) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private java.lang.Object columnName_ = "";
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The columnName.
+       */
+      public java.lang.String getColumnName() {
+        java.lang.Object ref = columnName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          columnName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The bytes for columnName.
+       */
+      public com.google.protobuf.ByteString
+          getColumnNameBytes() {
+        java.lang.Object ref = columnName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          columnName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearColumnName() {
+        
+        columnName_ = getDefaultInstance().getColumnName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The bytes for columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int capacity_ ;
+      /**
+       * <code>uint32 capacity = 2;</code>
+       * @return The capacity.
+       */
+      @java.lang.Override
+      public int getCapacity() {
+        return capacity_;
+      }
+      /**
+       * <code>uint32 capacity = 2;</code>
+       * @param value The capacity to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCapacity(int value) {
+        
+        capacity_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 capacity = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCapacity() {
+        
+        capacity_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.SetMg)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.SetMg)
+    private static final io.greptime.v1.Ddl.SetMg DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.SetMg();
+    }
+
+    public static io.greptime.v1.Ddl.SetMg getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SetMg>
+        PARSER = new com.google.protobuf.AbstractParser<SetMg>() {
+      @java.lang.Override
+      public SetMg parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new SetMg(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<SetMg> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SetMg> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.Ddl.SetMg getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface UnsetMgOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.UnsetMg)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    java.lang.String getColumnName();
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    com.google.protobuf.ByteString
+        getColumnNameBytes();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.UnsetMg}
+   */
+  public static final class UnsetMg extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.UnsetMg)
+      UnsetMgOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use UnsetMg.newBuilder() to construct.
+    private UnsetMg(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private UnsetMg() {
+      columnName_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new UnsetMg();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private UnsetMg(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              columnName_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetMg_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetMg_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.Ddl.UnsetMg.class, io.greptime.v1.Ddl.UnsetMg.Builder.class);
+    }
+
+    public static final int COLUMN_NAME_FIELD_NUMBER = 1;
+    private volatile java.lang.Object columnName_;
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The columnName.
+     */
+    @java.lang.Override
+    public java.lang.String getColumnName() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        columnName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string column_name = 1;</code>
+     * @return The bytes for columnName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getColumnNameBytes() {
+      java.lang.Object ref = columnName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        columnName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, columnName_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(columnName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, columnName_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.Ddl.UnsetMg)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.Ddl.UnsetMg other = (io.greptime.v1.Ddl.UnsetMg) obj;
+
+      if (!getColumnName()
+          .equals(other.getColumnName())) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + COLUMN_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getColumnName().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.Ddl.UnsetMg parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.Ddl.UnsetMg prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.UnsetMg}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.UnsetMg)
+        io.greptime.v1.Ddl.UnsetMgOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetMg_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetMg_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.Ddl.UnsetMg.class, io.greptime.v1.Ddl.UnsetMg.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.Ddl.UnsetMg.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        columnName_ = "";
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.Ddl.internal_static_greptime_v1_UnsetMg_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetMg getDefaultInstanceForType() {
+        return io.greptime.v1.Ddl.UnsetMg.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetMg build() {
+        io.greptime.v1.Ddl.UnsetMg result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.Ddl.UnsetMg buildPartial() {
+        io.greptime.v1.Ddl.UnsetMg result = new io.greptime.v1.Ddl.UnsetMg(this);
+        result.columnName_ = columnName_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.Ddl.UnsetMg) {
+          return mergeFrom((io.greptime.v1.Ddl.UnsetMg)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.Ddl.UnsetMg other) {
+        if (other == io.greptime.v1.Ddl.UnsetMg.getDefaultInstance()) return this;
+        if (!other.getColumnName().isEmpty()) {
+          columnName_ = other.columnName_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.Ddl.UnsetMg parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.Ddl.UnsetMg) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private java.lang.Object columnName_ = "";
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The columnName.
+       */
+      public java.lang.String getColumnName() {
+        java.lang.Object ref = columnName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          columnName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return The bytes for columnName.
+       */
+      public com.google.protobuf.ByteString
+          getColumnNameBytes() {
+        java.lang.Object ref = columnName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          columnName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearColumnName() {
+        
+        columnName_ = getDefaultInstance().getColumnName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string column_name = 1;</code>
+       * @param value The bytes for columnName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        columnName_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.UnsetMg)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.UnsetMg)
+    private static final io.greptime.v1.Ddl.UnsetMg DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.Ddl.UnsetMg();
+    }
+
+    public static io.greptime.v1.Ddl.UnsetMg getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<UnsetMg>
+        PARSER = new com.google.protobuf.AbstractParser<UnsetMg>() {
+      @java.lang.Override
+      public UnsetMg parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new UnsetMg(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<UnsetMg> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<UnsetMg> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.Ddl.UnsetMg getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -64472,15 +67258,35 @@ java.lang.String defaultValue);
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_greptime_v1_UnsetSkipping_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_greptime_v1_SetSketch_descriptor;
+    internal_static_greptime_v1_SetHll_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_greptime_v1_SetSketch_fieldAccessorTable;
+      internal_static_greptime_v1_SetHll_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
-    internal_static_greptime_v1_UnsetSketch_descriptor;
+    internal_static_greptime_v1_UnsetHll_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
-      internal_static_greptime_v1_UnsetSketch_fieldAccessorTable;
+      internal_static_greptime_v1_UnsetHll_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_SetKll_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_SetKll_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_UnsetKll_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_UnsetKll_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_SetMg_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_SetMg_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_UnsetMg_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_UnsetMg_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_greptime_v1_AlterDatabaseExpr_descriptor;
   private static final 
@@ -64622,158 +67428,162 @@ java.lang.String defaultValue);
       "\030\001 \003(\0132\025.greptime.v1.SetIndex\">\n\014UnsetIn" +
       "dexes\022.\n\runset_indexes\030\001 \003(\0132\027.greptime." +
       "v1.UnsetIndex\"=\n\nSetDefault\022\023\n\013column_na" +
-      "me\030\001 \001(\t\022\032\n\022default_constraint\030\002 \001(\014\"\311\001\n" +
+      "me\030\001 \001(\t\022\032\n\022default_constraint\030\002 \001(\014\"\217\002\n" +
       "\010SetIndex\022,\n\010fulltext\030\001 \001(\0132\030.greptime.v" +
       "1.SetFulltextH\000\022,\n\010inverted\030\002 \001(\0132\030.grep" +
       "time.v1.SetInvertedH\000\022,\n\010skipping\030\003 \001(\0132" +
-      "\030.greptime.v1.SetSkippingH\000\022(\n\006sketch\030\004 " +
-      "\001(\0132\026.greptime.v1.SetSketchH\000B\t\n\007options" +
-      "\"\323\001\n\nUnsetIndex\022.\n\010fulltext\030\001 \001(\0132\032.grep" +
-      "time.v1.UnsetFulltextH\000\022.\n\010inverted\030\002 \001(" +
-      "\0132\032.greptime.v1.UnsetInvertedH\000\022.\n\010skipp" +
-      "ing\030\003 \001(\0132\032.greptime.v1.UnsetSkippingH\000\022" +
-      "*\n\006sketch\030\004 \001(\0132\030.greptime.v1.UnsetSketc" +
-      "hH\000B\t\n\007options\"\315\001\n\013Repartition\022 \n\024from_p" +
-      "artition_exprs\030\001 \003(\tB\002\030\001\022\034\n\024into_partiti" +
-      "on_exprs\030\002 \003(\t\0229\n\017partition_exprs\030\003 \001(\0132" +
-      "\036.greptime.v1.PartitionedSourceH\000\0229\n\runp" +
-      "artitioned\030\004 \001(\0132 .greptime.v1.Unpartiti" +
-      "onedSourceH\000B\010\n\006source\")\n\026TargetPartitio" +
-      "nColumns\022\017\n\007columns\030\001 \003(\t\"i\n\021Partitioned" +
-      "Source\022\r\n\005exprs\030\001 \003(\t\022E\n\030target_partitio" +
-      "n_columns\030\002 \001(\0132#.greptime.v1.TargetPart" +
-      "itionColumns\"0\n\023UnpartitionedSource\022\031\n\021p" +
-      "artition_columns\030\001 \003(\t\"\216\001\n\rDropTableExpr" +
-      "\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name\030\002 " +
-      "\001(\t\022\022\n\ntable_name\030\003 \001(\t\022&\n\010table_id\030\004 \001(" +
-      "\0132\024.greptime.v1.TableId\022\026\n\016drop_if_exist" +
-      "s\030\005 \001(\010\"\314\001\n\022CreateDatabaseExpr\022\024\n\014catalo" +
-      "g_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\022\034\n\024cre" +
-      "ate_if_not_exists\030\003 \001(\010\022=\n\007options\030\004 \003(\013" +
-      "2,.greptime.v1.CreateDatabaseExpr.Option" +
-      "sEntry\032.\n\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005v" +
-      "alue\030\002 \001(\t:\0028\001\"\250\001\n\021TruncateTableExpr\022\024\n\014" +
-      "catalog_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\022" +
-      "\022\n\ntable_name\030\003 \001(\t\022&\n\010table_id\030\004 \001(\0132\024." +
-      "greptime.v1.TableId\022,\n\013time_ranges\030\005 \001(\013" +
-      "2\027.greptime.v1.TimeRanges\"U\n\020DropDatabas" +
-      "eExpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_na" +
-      "me\030\002 \001(\t\022\026\n\016drop_if_exists\030\003 \001(\010\"9\n\nAddC" +
-      "olumns\022+\n\013add_columns\030\001 \003(\0132\026.greptime.v" +
-      "1.AddColumn\"?\n\014DropDefaults\022/\n\rdrop_defa" +
-      "ults\030\001 \003(\0132\030.greptime.v1.DropDefault\"<\n\013" +
-      "SetDefaults\022-\n\014set_defaults\030\001 \003(\0132\027.grep" +
-      "time.v1.SetDefault\"<\n\013DropColumns\022-\n\014dro" +
-      "p_columns\030\001 \003(\0132\027.greptime.v1.DropColumn" +
-      "\"O\n\021ModifyColumnTypes\022:\n\023modify_column_t" +
-      "ypes\030\001 \003(\0132\035.greptime.v1.ModifyColumnTyp" +
-      "e\"%\n\013RenameTable\022\026\n\016new_table_name\030\001 \001(\t" +
-      "\"\204\001\n\tAddColumn\022*\n\ncolumn_def\030\001 \001(\0132\026.gre" +
-      "ptime.v1.ColumnDef\0220\n\010location\030\003 \001(\0132\036.g" +
-      "reptime.v1.AddColumnLocation\022\031\n\021add_if_n" +
-      "ot_exists\030\004 \001(\010\"\236\001\n\020ModifyColumnType\022\023\n\013" +
-      "column_name\030\001 \001(\t\0220\n\013target_type\030\002 \001(\0162\033" +
-      ".greptime.v1.ColumnDataType\022C\n\025target_ty" +
-      "pe_extension\030\003 \001(\0132$.greptime.v1.ColumnD" +
-      "ataTypeExtension\"S\n\017SetJsonSettings\022\023\n\013c" +
-      "olumn_name\030\001 \001(\t\022+\n\010settings\030\002 \001(\0132\031.gre" +
-      "ptime.v1.JsonSettings\"\177\n\014JsonSettings\022-\n" +
-      "\ntype_hints\030\001 \003(\0132\031.greptime.v1.JsonType" +
-      "Hint\022$\n\027max_auto_expanded_paths\030\002 \001(\rH\000\210" +
-      "\001\001B\032\n\030_max_auto_expanded_paths\"\244\002\n\014JsonT" +
-      "ypeHint\022\014\n\004path\030\001 \003(\t\022.\n\tdata_type\030\002 \001(\016" +
-      "2\033.greptime.v1.ColumnDataType\022@\n\022datatyp" +
-      "e_extension\030\003 \001(\0132$.greptime.v1.ColumnDa" +
-      "taTypeExtension\022\026\n\016inverted_index\030\004 \001(\010\022" +
-      "=\n\016skipping_index\030\005 \001(\0132%.greptime.v1.Js" +
-      "onSkippingIndexOptions\022=\n\016fulltext_index" +
-      "\030\006 \001(\0132%.greptime.v1.JsonFulltextIndexOp" +
-      "tions\"\274\001\n\030JsonFulltextIndexOptions\022\'\n\010an" +
-      "alyzer\030\001 \001(\0162\025.greptime.v1.Analyzer\022\026\n\016c" +
-      "ase_sensitive\030\002 \001(\010\022-\n\007backend\030\003 \001(\0162\034.g" +
-      "reptime.v1.FulltextBackend\022\023\n\013granularit" +
-      "y\030\004 \001(\r\022\033\n\023false_positive_rate\030\005 \001(\001\"\200\001\n" +
-      "\030JsonSkippingIndexOptions\022\023\n\013granularity" +
-      "\030\001 \001(\r\0222\n\nindex_type\030\002 \001(\0162\036.greptime.v1" +
-      ".SkippingIndexType\022\033\n\023false_positive_rat" +
-      "e\030\003 \001(\001\"$\n\006Option\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030" +
-      "\002 \001(\t\"=\n\017SetTableOptions\022*\n\rtable_option" +
-      "s\030\001 \003(\0132\023.greptime.v1.Option\"!\n\021UnsetTab" +
-      "leOptions\022\014\n\004keys\030\001 \003(\t\"\032\n\nDropColumn\022\014\n" +
-      "\004name\030\001 \001(\t\"\025\n\007TableId\022\n\n\002id\030\001 \001(\r\"\024\n\006Fl" +
-      "owId\022\n\n\002id\030\001 \001(\r\"\254\002\n\tColumnDef\022\014\n\004name\030\001" +
-      " \001(\t\022.\n\tdata_type\030\002 \001(\0162\033.greptime.v1.Co" +
-      "lumnDataType\022\023\n\013is_nullable\030\003 \001(\010\022\032\n\022def" +
-      "ault_constraint\030\004 \001(\014\0220\n\rsemantic_type\030\005" +
-      " \001(\0162\031.greptime.v1.SemanticType\022\017\n\007comme" +
-      "nt\030\006 \001(\t\022@\n\022datatype_extension\030\007 \001(\0132$.g" +
-      "reptime.v1.ColumnDataTypeExtension\022+\n\007op" +
-      "tions\030\010 \001(\0132\032.greptime.v1.ColumnOptions\"" +
-      "\230\001\n\021AddColumnLocation\022B\n\rlocation_type\030\001" +
-      " \001(\0162+.greptime.v1.AddColumnLocation.Loc" +
-      "ationType\022\031\n\021after_column_name\030\002 \001(\t\"$\n\014" +
-      "LocationType\022\t\n\005FIRST\020\000\022\t\n\005AFTER\020\001\"\324\001\n\013S" +
-      "etFulltext\022\023\n\013column_name\030\001 \001(\t\022\016\n\006enabl" +
-      "e\030\002 \001(\010\022\'\n\010analyzer\030\003 \001(\0162\025.greptime.v1." +
-      "Analyzer\022\026\n\016case_sensitive\030\004 \001(\010\022-\n\007back" +
-      "end\030\005 \001(\0162\034.greptime.v1.FulltextBackend\022" +
-      "\023\n\013granularity\030\006 \001(\004\022\033\n\023false_positive_r" +
-      "ate\030\007 \001(\001\"$\n\rUnsetFulltext\022\023\n\013column_nam" +
-      "e\030\001 \001(\t\"\"\n\013SetInverted\022\023\n\013column_name\030\001 " +
-      "\001(\t\"$\n\rUnsetInverted\022\023\n\013column_name\030\001 \001(" +
-      "\t\"\241\001\n\013SetSkipping\022\023\n\013column_name\030\001 \001(\t\022\016" +
-      "\n\006enable\030\002 \001(\010\022\023\n\013granularity\030\003 \001(\004\022;\n\023s" +
-      "kipping_index_type\030\004 \001(\0162\036.greptime.v1.S" +
-      "kippingIndexType\022\033\n\023false_positive_rate\030" +
-      "\005 \001(\001\"$\n\rUnsetSkipping\022\023\n\013column_name\030\001 " +
-      "\001(\t\"s\n\tSetSketch\022\023\n\013column_name\030\001 \001(\t\022\027\n" +
-      "\rhll_precision\030\002 \001(\rH\000\022\026\n\014kll_capacity\030\003" +
-      " \001(\rH\000\022\025\n\013mg_capacity\030\004 \001(\rH\000B\t\n\007options" +
-      "\"\202\001\n\013UnsetSketch\022\023\n\013column_name\030\001 \001(\t\022+\n" +
-      "\004kind\030\002 \001(\0162\035.greptime.v1.UnsetSketch.Ki" +
-      "nd\"1\n\004Kind\022\017\n\013UNSPECIFIED\020\000\022\007\n\003HLL\020\001\022\007\n\003" +
-      "KLL\020\002\022\006\n\002MG\020\003\"\314\001\n\021AlterDatabaseExpr\022\024\n\014c" +
-      "atalog_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\022?" +
-      "\n\024set_database_options\030\003 \001(\0132\037.greptime." +
-      "v1.SetDatabaseOptionsH\000\022C\n\026unset_databas" +
-      "e_options\030\004 \001(\0132!.greptime.v1.UnsetDatab" +
-      "aseOptionsH\000B\006\n\004kind\"G\n\022SetDatabaseOptio" +
-      "ns\0221\n\024set_database_options\030\001 \003(\0132\023.grept" +
-      "ime.v1.Option\"$\n\024UnsetDatabaseOptions\022\014\n" +
-      "\004keys\030\001 \003(\t\"\331\004\n\021CreateTriggerExpr\022\024\n\014cat" +
-      "alog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001(\t\022\034\n" +
-      "\024create_if_not_exists\030\003 \001(\010\022\013\n\003sql\030\004 \001(\t" +
-      "\022,\n\010channels\030\005 \003(\0132\032.greptime.v1.NotifyC" +
-      "hannel\022:\n\006labels\030\006 \003(\0132*.greptime.v1.Cre" +
-      "ateTriggerExpr.LabelsEntry\022D\n\013annotation" +
-      "s\030\007 \003(\0132/.greptime.v1.CreateTriggerExpr." +
-      "AnnotationsEntry\022+\n\010interval\030\010 \001(\0132\031.goo" +
-      "gle.protobuf.Duration\022\031\n\021raw_interval_ex" +
-      "pr\030\t \001(\t\022&\n\003for\030\n \001(\0132\031.google.protobuf." +
-      "Duration\022\024\n\014for_raw_expr\030\013 \001(\t\0222\n\017keep_f" +
-      "iring_for\030\014 \001(\0132\031.google.protobuf.Durati" +
-      "on\022 \n\030keep_firing_for_raw_expr\030\r \001(\t\032-\n\013" +
-      "LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:" +
-      "\0028\001\0322\n\020AnnotationsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005" +
-      "value\030\002 \001(\t:\0028\001\"]\n\rNotifyChannel\022\014\n\004name" +
-      "\030\001 \001(\t\022.\n\007webhook\030\002 \001(\0132\033.greptime.v1.We" +
-      "bhookOptionsH\000B\016\n\014channel_type\"\177\n\016Webhoo" +
-      "kOptions\022\013\n\003url\030\001 \001(\t\0223\n\004opts\030\002 \003(\0132%.gr" +
-      "eptime.v1.WebhookOptions.OptsEntry\032+\n\tOp" +
-      "tsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"" +
-      "U\n\017DropTriggerExpr\022\024\n\014catalog_name\030\001 \001(\t" +
-      "\022\024\n\014trigger_name\030\002 \001(\t\022\026\n\016drop_if_exists" +
-      "\030\003 \001(\010\"\252\001\n\rCommentOnExpr\022\024\n\014catalog_name" +
-      "\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\0223\n\013object_ty" +
-      "pe\030\003 \001(\0162\036.greptime.v1.CommentObjectType" +
-      "\022\023\n\013object_name\030\004 \001(\t\022\023\n\013column_name\030\005 \001" +
-      "(\t\022\017\n\007comment\030\006 \001(\t*$\n\010Analyzer\022\013\n\007ENGLI" +
-      "SH\020\000\022\013\n\007CHINESE\020\001*)\n\017FulltextBackend\022\013\n\007" +
-      "TANTIVY\020\000\022\t\n\005BLOOM\020\001*%\n\021SkippingIndexTyp" +
-      "e\022\020\n\014BLOOM_FILTER\020\000*4\n\021CommentObjectType" +
-      "\022\t\n\005TABLE\020\000\022\n\n\006COLUMN\020\001\022\010\n\004FLOW\020\002BL\n\016io." +
-      "greptime.v1B\003DdlZ5github.com/GreptimeTea" +
-      "m/greptime-proto/go/greptime/v1b\006proto3"
+      "\030.greptime.v1.SetSkippingH\000\022\"\n\003hll\030\005 \001(\013" +
+      "2\023.greptime.v1.SetHllH\000\022\"\n\003kll\030\006 \001(\0132\023.g" +
+      "reptime.v1.SetKllH\000\022 \n\002mg\030\007 \001(\0132\022.grepti" +
+      "me.v1.SetMgH\000B\t\n\007optionsJ\004\010\004\020\005\"\235\002\n\nUnset" +
+      "Index\022.\n\010fulltext\030\001 \001(\0132\032.greptime.v1.Un" +
+      "setFulltextH\000\022.\n\010inverted\030\002 \001(\0132\032.grepti" +
+      "me.v1.UnsetInvertedH\000\022.\n\010skipping\030\003 \001(\0132" +
+      "\032.greptime.v1.UnsetSkippingH\000\022$\n\003hll\030\005 \001" +
+      "(\0132\025.greptime.v1.UnsetHllH\000\022$\n\003kll\030\006 \001(\013" +
+      "2\025.greptime.v1.UnsetKllH\000\022\"\n\002mg\030\007 \001(\0132\024." +
+      "greptime.v1.UnsetMgH\000B\t\n\007optionsJ\004\010\004\020\005\"\315" +
+      "\001\n\013Repartition\022 \n\024from_partition_exprs\030\001" +
+      " \003(\tB\002\030\001\022\034\n\024into_partition_exprs\030\002 \003(\t\0229" +
+      "\n\017partition_exprs\030\003 \001(\0132\036.greptime.v1.Pa" +
+      "rtitionedSourceH\000\0229\n\runpartitioned\030\004 \001(\013" +
+      "2 .greptime.v1.UnpartitionedSourceH\000B\010\n\006" +
+      "source\")\n\026TargetPartitionColumns\022\017\n\007colu" +
+      "mns\030\001 \003(\t\"i\n\021PartitionedSource\022\r\n\005exprs\030" +
+      "\001 \003(\t\022E\n\030target_partition_columns\030\002 \001(\0132" +
+      "#.greptime.v1.TargetPartitionColumns\"0\n\023" +
+      "UnpartitionedSource\022\031\n\021partition_columns" +
+      "\030\001 \003(\t\"\216\001\n\rDropTableExpr\022\024\n\014catalog_name" +
+      "\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\022\022\n\ntable_nam" +
+      "e\030\003 \001(\t\022&\n\010table_id\030\004 \001(\0132\024.greptime.v1." +
+      "TableId\022\026\n\016drop_if_exists\030\005 \001(\010\"\314\001\n\022Crea" +
+      "teDatabaseExpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013" +
+      "schema_name\030\002 \001(\t\022\034\n\024create_if_not_exist" +
+      "s\030\003 \001(\010\022=\n\007options\030\004 \003(\0132,.greptime.v1.C" +
+      "reateDatabaseExpr.OptionsEntry\032.\n\014Option" +
+      "sEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\250" +
+      "\001\n\021TruncateTableExpr\022\024\n\014catalog_name\030\001 \001" +
+      "(\t\022\023\n\013schema_name\030\002 \001(\t\022\022\n\ntable_name\030\003 " +
+      "\001(\t\022&\n\010table_id\030\004 \001(\0132\024.greptime.v1.Tabl" +
+      "eId\022,\n\013time_ranges\030\005 \001(\0132\027.greptime.v1.T" +
+      "imeRanges\"U\n\020DropDatabaseExpr\022\024\n\014catalog" +
+      "_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\022\026\n\016drop" +
+      "_if_exists\030\003 \001(\010\"9\n\nAddColumns\022+\n\013add_co" +
+      "lumns\030\001 \003(\0132\026.greptime.v1.AddColumn\"?\n\014D" +
+      "ropDefaults\022/\n\rdrop_defaults\030\001 \003(\0132\030.gre" +
+      "ptime.v1.DropDefault\"<\n\013SetDefaults\022-\n\014s" +
+      "et_defaults\030\001 \003(\0132\027.greptime.v1.SetDefau" +
+      "lt\"<\n\013DropColumns\022-\n\014drop_columns\030\001 \003(\0132" +
+      "\027.greptime.v1.DropColumn\"O\n\021ModifyColumn" +
+      "Types\022:\n\023modify_column_types\030\001 \003(\0132\035.gre" +
+      "ptime.v1.ModifyColumnType\"%\n\013RenameTable" +
+      "\022\026\n\016new_table_name\030\001 \001(\t\"\204\001\n\tAddColumn\022*" +
+      "\n\ncolumn_def\030\001 \001(\0132\026.greptime.v1.ColumnD" +
+      "ef\0220\n\010location\030\003 \001(\0132\036.greptime.v1.AddCo" +
+      "lumnLocation\022\031\n\021add_if_not_exists\030\004 \001(\010\"" +
+      "\236\001\n\020ModifyColumnType\022\023\n\013column_name\030\001 \001(" +
+      "\t\0220\n\013target_type\030\002 \001(\0162\033.greptime.v1.Col" +
+      "umnDataType\022C\n\025target_type_extension\030\003 \001" +
+      "(\0132$.greptime.v1.ColumnDataTypeExtension" +
+      "\"S\n\017SetJsonSettings\022\023\n\013column_name\030\001 \001(\t" +
+      "\022+\n\010settings\030\002 \001(\0132\031.greptime.v1.JsonSet" +
+      "tings\"\177\n\014JsonSettings\022-\n\ntype_hints\030\001 \003(" +
+      "\0132\031.greptime.v1.JsonTypeHint\022$\n\027max_auto" +
+      "_expanded_paths\030\002 \001(\rH\000\210\001\001B\032\n\030_max_auto_" +
+      "expanded_paths\"\244\002\n\014JsonTypeHint\022\014\n\004path\030" +
+      "\001 \003(\t\022.\n\tdata_type\030\002 \001(\0162\033.greptime.v1.C" +
+      "olumnDataType\022@\n\022datatype_extension\030\003 \001(" +
+      "\0132$.greptime.v1.ColumnDataTypeExtension\022" +
+      "\026\n\016inverted_index\030\004 \001(\010\022=\n\016skipping_inde" +
+      "x\030\005 \001(\0132%.greptime.v1.JsonSkippingIndexO" +
+      "ptions\022=\n\016fulltext_index\030\006 \001(\0132%.greptim" +
+      "e.v1.JsonFulltextIndexOptions\"\274\001\n\030JsonFu" +
+      "lltextIndexOptions\022\'\n\010analyzer\030\001 \001(\0162\025.g" +
+      "reptime.v1.Analyzer\022\026\n\016case_sensitive\030\002 " +
+      "\001(\010\022-\n\007backend\030\003 \001(\0162\034.greptime.v1.Fullt" +
+      "extBackend\022\023\n\013granularity\030\004 \001(\r\022\033\n\023false" +
+      "_positive_rate\030\005 \001(\001\"\200\001\n\030JsonSkippingInd" +
+      "exOptions\022\023\n\013granularity\030\001 \001(\r\0222\n\nindex_" +
+      "type\030\002 \001(\0162\036.greptime.v1.SkippingIndexTy" +
+      "pe\022\033\n\023false_positive_rate\030\003 \001(\001\"$\n\006Optio" +
+      "n\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"=\n\017SetTabl" +
+      "eOptions\022*\n\rtable_options\030\001 \003(\0132\023.grepti" +
+      "me.v1.Option\"!\n\021UnsetTableOptions\022\014\n\004key" +
+      "s\030\001 \003(\t\"\032\n\nDropColumn\022\014\n\004name\030\001 \001(\t\"\025\n\007T" +
+      "ableId\022\n\n\002id\030\001 \001(\r\"\024\n\006FlowId\022\n\n\002id\030\001 \001(\r" +
+      "\"\254\002\n\tColumnDef\022\014\n\004name\030\001 \001(\t\022.\n\tdata_typ" +
+      "e\030\002 \001(\0162\033.greptime.v1.ColumnDataType\022\023\n\013" +
+      "is_nullable\030\003 \001(\010\022\032\n\022default_constraint\030" +
+      "\004 \001(\014\0220\n\rsemantic_type\030\005 \001(\0162\031.greptime." +
+      "v1.SemanticType\022\017\n\007comment\030\006 \001(\t\022@\n\022data" +
+      "type_extension\030\007 \001(\0132$.greptime.v1.Colum" +
+      "nDataTypeExtension\022+\n\007options\030\010 \001(\0132\032.gr" +
+      "eptime.v1.ColumnOptions\"\230\001\n\021AddColumnLoc" +
+      "ation\022B\n\rlocation_type\030\001 \001(\0162+.greptime." +
+      "v1.AddColumnLocation.LocationType\022\031\n\021aft" +
+      "er_column_name\030\002 \001(\t\"$\n\014LocationType\022\t\n\005" +
+      "FIRST\020\000\022\t\n\005AFTER\020\001\"\324\001\n\013SetFulltext\022\023\n\013co" +
+      "lumn_name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\'\n\010analy" +
+      "zer\030\003 \001(\0162\025.greptime.v1.Analyzer\022\026\n\016case" +
+      "_sensitive\030\004 \001(\010\022-\n\007backend\030\005 \001(\0162\034.grep" +
+      "time.v1.FulltextBackend\022\023\n\013granularity\030\006" +
+      " \001(\004\022\033\n\023false_positive_rate\030\007 \001(\001\"$\n\rUns" +
+      "etFulltext\022\023\n\013column_name\030\001 \001(\t\"\"\n\013SetIn" +
+      "verted\022\023\n\013column_name\030\001 \001(\t\"$\n\rUnsetInve" +
+      "rted\022\023\n\013column_name\030\001 \001(\t\"\241\001\n\013SetSkippin" +
+      "g\022\023\n\013column_name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\023" +
+      "\n\013granularity\030\003 \001(\004\022;\n\023skipping_index_ty" +
+      "pe\030\004 \001(\0162\036.greptime.v1.SkippingIndexType" +
+      "\022\033\n\023false_positive_rate\030\005 \001(\001\"$\n\rUnsetSk" +
+      "ipping\022\023\n\013column_name\030\001 \001(\t\"0\n\006SetHll\022\023\n" +
+      "\013column_name\030\001 \001(\t\022\021\n\tprecision\030\002 \001(\r\"\037\n" +
+      "\010UnsetHll\022\023\n\013column_name\030\001 \001(\t\"/\n\006SetKll" +
+      "\022\023\n\013column_name\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"" +
+      "\037\n\010UnsetKll\022\023\n\013column_name\030\001 \001(\t\".\n\005SetM" +
+      "g\022\023\n\013column_name\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r" +
+      "\"\036\n\007UnsetMg\022\023\n\013column_name\030\001 \001(\t\"\314\001\n\021Alt" +
+      "erDatabaseExpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013" +
+      "schema_name\030\002 \001(\t\022?\n\024set_database_option" +
+      "s\030\003 \001(\0132\037.greptime.v1.SetDatabaseOptions" +
+      "H\000\022C\n\026unset_database_options\030\004 \001(\0132!.gre" +
+      "ptime.v1.UnsetDatabaseOptionsH\000B\006\n\004kind\"" +
+      "G\n\022SetDatabaseOptions\0221\n\024set_database_op" +
+      "tions\030\001 \003(\0132\023.greptime.v1.Option\"$\n\024Unse" +
+      "tDatabaseOptions\022\014\n\004keys\030\001 \003(\t\"\331\004\n\021Creat" +
+      "eTriggerExpr\022\024\n\014catalog_name\030\001 \001(\t\022\024\n\014tr" +
+      "igger_name\030\002 \001(\t\022\034\n\024create_if_not_exists" +
+      "\030\003 \001(\010\022\013\n\003sql\030\004 \001(\t\022,\n\010channels\030\005 \003(\0132\032." +
+      "greptime.v1.NotifyChannel\022:\n\006labels\030\006 \003(" +
+      "\0132*.greptime.v1.CreateTriggerExpr.Labels" +
+      "Entry\022D\n\013annotations\030\007 \003(\0132/.greptime.v1" +
+      ".CreateTriggerExpr.AnnotationsEntry\022+\n\010i" +
+      "nterval\030\010 \001(\0132\031.google.protobuf.Duration" +
+      "\022\031\n\021raw_interval_expr\030\t \001(\t\022&\n\003for\030\n \001(\013" +
+      "2\031.google.protobuf.Duration\022\024\n\014for_raw_e" +
+      "xpr\030\013 \001(\t\0222\n\017keep_firing_for\030\014 \001(\0132\031.goo" +
+      "gle.protobuf.Duration\022 \n\030keep_firing_for" +
+      "_raw_expr\030\r \001(\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 " +
+      "\001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\0322\n\020AnnotationsEnt" +
+      "ry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"]\n\rNo" +
+      "tifyChannel\022\014\n\004name\030\001 \001(\t\022.\n\007webhook\030\002 \001" +
+      "(\0132\033.greptime.v1.WebhookOptionsH\000B\016\n\014cha" +
+      "nnel_type\"\177\n\016WebhookOptions\022\013\n\003url\030\001 \001(\t" +
+      "\0223\n\004opts\030\002 \003(\0132%.greptime.v1.WebhookOpti" +
+      "ons.OptsEntry\032+\n\tOptsEntry\022\013\n\003key\030\001 \001(\t\022" +
+      "\r\n\005value\030\002 \001(\t:\0028\001\"U\n\017DropTriggerExpr\022\024\n" +
+      "\014catalog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001(" +
+      "\t\022\026\n\016drop_if_exists\030\003 \001(\010\"\252\001\n\rCommentOnE" +
+      "xpr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name" +
+      "\030\002 \001(\t\0223\n\013object_type\030\003 \001(\0162\036.greptime.v" +
+      "1.CommentObjectType\022\023\n\013object_name\030\004 \001(\t" +
+      "\022\023\n\013column_name\030\005 \001(\t\022\017\n\007comment\030\006 \001(\t*$" +
+      "\n\010Analyzer\022\013\n\007ENGLISH\020\000\022\013\n\007CHINESE\020\001*)\n\017" +
+      "FulltextBackend\022\013\n\007TANTIVY\020\000\022\t\n\005BLOOM\020\001*" +
+      "%\n\021SkippingIndexType\022\020\n\014BLOOM_FILTER\020\000*4" +
+      "\n\021CommentObjectType\022\t\n\005TABLE\020\000\022\n\n\006COLUMN" +
+      "\020\001\022\010\n\004FLOW\020\002BL\n\016io.greptime.v1B\003DdlZ5git" +
+      "hub.com/GreptimeTeam/greptime-proto/go/g" +
+      "reptime/v1b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -64864,13 +67674,13 @@ java.lang.String defaultValue);
     internal_static_greptime_v1_SetIndex_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_SetIndex_descriptor,
-        new java.lang.String[] { "Fulltext", "Inverted", "Skipping", "Sketch", "Options", });
+        new java.lang.String[] { "Fulltext", "Inverted", "Skipping", "Hll", "Kll", "Mg", "Options", });
     internal_static_greptime_v1_UnsetIndex_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_greptime_v1_UnsetIndex_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_UnsetIndex_descriptor,
-        new java.lang.String[] { "Fulltext", "Inverted", "Skipping", "Sketch", "Options", });
+        new java.lang.String[] { "Fulltext", "Inverted", "Skipping", "Hll", "Kll", "Mg", "Options", });
     internal_static_greptime_v1_Repartition_descriptor =
       getDescriptor().getMessageTypes().get(13);
     internal_static_greptime_v1_Repartition_fieldAccessorTable = new
@@ -65087,38 +67897,62 @@ java.lang.String defaultValue);
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_UnsetSkipping_descriptor,
         new java.lang.String[] { "ColumnName", });
-    internal_static_greptime_v1_SetSketch_descriptor =
+    internal_static_greptime_v1_SetHll_descriptor =
       getDescriptor().getMessageTypes().get(48);
-    internal_static_greptime_v1_SetSketch_fieldAccessorTable = new
+    internal_static_greptime_v1_SetHll_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_greptime_v1_SetSketch_descriptor,
-        new java.lang.String[] { "ColumnName", "HllPrecision", "KllCapacity", "MgCapacity", "Options", });
-    internal_static_greptime_v1_UnsetSketch_descriptor =
+        internal_static_greptime_v1_SetHll_descriptor,
+        new java.lang.String[] { "ColumnName", "Precision", });
+    internal_static_greptime_v1_UnsetHll_descriptor =
       getDescriptor().getMessageTypes().get(49);
-    internal_static_greptime_v1_UnsetSketch_fieldAccessorTable = new
+    internal_static_greptime_v1_UnsetHll_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
-        internal_static_greptime_v1_UnsetSketch_descriptor,
-        new java.lang.String[] { "ColumnName", "Kind", });
-    internal_static_greptime_v1_AlterDatabaseExpr_descriptor =
+        internal_static_greptime_v1_UnsetHll_descriptor,
+        new java.lang.String[] { "ColumnName", });
+    internal_static_greptime_v1_SetKll_descriptor =
       getDescriptor().getMessageTypes().get(50);
+    internal_static_greptime_v1_SetKll_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_SetKll_descriptor,
+        new java.lang.String[] { "ColumnName", "Capacity", });
+    internal_static_greptime_v1_UnsetKll_descriptor =
+      getDescriptor().getMessageTypes().get(51);
+    internal_static_greptime_v1_UnsetKll_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_UnsetKll_descriptor,
+        new java.lang.String[] { "ColumnName", });
+    internal_static_greptime_v1_SetMg_descriptor =
+      getDescriptor().getMessageTypes().get(52);
+    internal_static_greptime_v1_SetMg_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_SetMg_descriptor,
+        new java.lang.String[] { "ColumnName", "Capacity", });
+    internal_static_greptime_v1_UnsetMg_descriptor =
+      getDescriptor().getMessageTypes().get(53);
+    internal_static_greptime_v1_UnsetMg_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_UnsetMg_descriptor,
+        new java.lang.String[] { "ColumnName", });
+    internal_static_greptime_v1_AlterDatabaseExpr_descriptor =
+      getDescriptor().getMessageTypes().get(54);
     internal_static_greptime_v1_AlterDatabaseExpr_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_AlterDatabaseExpr_descriptor,
         new java.lang.String[] { "CatalogName", "SchemaName", "SetDatabaseOptions", "UnsetDatabaseOptions", "Kind", });
     internal_static_greptime_v1_SetDatabaseOptions_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(55);
     internal_static_greptime_v1_SetDatabaseOptions_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_SetDatabaseOptions_descriptor,
         new java.lang.String[] { "SetDatabaseOptions", });
     internal_static_greptime_v1_UnsetDatabaseOptions_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(56);
     internal_static_greptime_v1_UnsetDatabaseOptions_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_UnsetDatabaseOptions_descriptor,
         new java.lang.String[] { "Keys", });
     internal_static_greptime_v1_CreateTriggerExpr_descriptor =
-      getDescriptor().getMessageTypes().get(53);
+      getDescriptor().getMessageTypes().get(57);
     internal_static_greptime_v1_CreateTriggerExpr_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_CreateTriggerExpr_descriptor,
@@ -65136,13 +67970,13 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_CreateTriggerExpr_AnnotationsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_NotifyChannel_descriptor =
-      getDescriptor().getMessageTypes().get(54);
+      getDescriptor().getMessageTypes().get(58);
     internal_static_greptime_v1_NotifyChannel_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_NotifyChannel_descriptor,
         new java.lang.String[] { "Name", "Webhook", "ChannelType", });
     internal_static_greptime_v1_WebhookOptions_descriptor =
-      getDescriptor().getMessageTypes().get(55);
+      getDescriptor().getMessageTypes().get(59);
     internal_static_greptime_v1_WebhookOptions_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_WebhookOptions_descriptor,
@@ -65154,13 +67988,13 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_WebhookOptions_OptsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_DropTriggerExpr_descriptor =
-      getDescriptor().getMessageTypes().get(56);
+      getDescriptor().getMessageTypes().get(60);
     internal_static_greptime_v1_DropTriggerExpr_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_DropTriggerExpr_descriptor,
         new java.lang.String[] { "CatalogName", "TriggerName", "DropIfExists", });
     internal_static_greptime_v1_CommentOnExpr_descriptor =
-      getDescriptor().getMessageTypes().get(57);
+      getDescriptor().getMessageTypes().get(61);
     internal_static_greptime_v1_CommentOnExpr_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_CommentOnExpr_descriptor,

@@ -147,20 +147,26 @@ message SetDefault {
 }
 
 message SetIndex {
+  reserved 4;
   oneof options {
     SetFulltext fulltext = 1;
     SetInverted inverted = 2;
     SetSkipping skipping = 3;
-    SetSketch sketch = 4;
+    SetHll hll = 5;
+    SetKll kll = 6;
+    SetMg mg = 7;
   }
 }
 
 message UnsetIndex {
+  reserved 4;
   oneof options {
     UnsetFulltext fulltext = 1;
     UnsetInverted inverted = 2;
     UnsetSkipping skipping = 3;
-    UnsetSketch sketch = 4;
+    UnsetHll hll = 5;
+    UnsetKll kll = 6;
+    UnsetMg mg = 7;
   }
 }
 
@@ -388,26 +394,31 @@ message UnsetSkipping {
   string column_name = 1;
 }
 
-// Configures one sketch without changing other indexes on the column.
-message SetSketch {
+message SetHll {
   string column_name = 1;
-  oneof options {
-    uint32 hll_precision = 2;
-    uint32 kll_capacity = 3;
-    uint32 mg_capacity = 4;
-  }
+  uint32 precision = 2;
 }
 
-message UnsetSketch {
-  enum Kind {
-    UNSPECIFIED = 0;
-    HLL = 1;
-    KLL = 2;
-    MG = 3;
-  }
-
+message UnsetHll {
   string column_name = 1;
-  Kind kind = 2;
+}
+
+message SetKll {
+  string column_name = 1;
+  uint32 capacity = 2;
+}
+
+message UnsetKll {
+  string column_name = 1;
+}
+
+message SetMg {
+  string column_name = 1;
+  uint32 capacity = 2;
+}
+
+message UnsetMg {
+  string column_name = 1;
 }
 
 message AlterDatabaseExpr {

@@ -181,6 +181,9 @@ extern SetDefaultsDefaultTypeInternal _SetDefaults_default_instance_;
 class SetFulltext;
 struct SetFulltextDefaultTypeInternal;
 extern SetFulltextDefaultTypeInternal _SetFulltext_default_instance_;
+class SetHll;
+struct SetHllDefaultTypeInternal;
+extern SetHllDefaultTypeInternal _SetHll_default_instance_;
 class SetIndex;
 struct SetIndexDefaultTypeInternal;
 extern SetIndexDefaultTypeInternal _SetIndex_default_instance_;
@@ -193,9 +196,12 @@ extern SetInvertedDefaultTypeInternal _SetInverted_default_instance_;
 class SetJsonSettings;
 struct SetJsonSettingsDefaultTypeInternal;
 extern SetJsonSettingsDefaultTypeInternal _SetJsonSettings_default_instance_;
-class SetSketch;
-struct SetSketchDefaultTypeInternal;
-extern SetSketchDefaultTypeInternal _SetSketch_default_instance_;
+class SetKll;
+struct SetKllDefaultTypeInternal;
+extern SetKllDefaultTypeInternal _SetKll_default_instance_;
+class SetMg;
+struct SetMgDefaultTypeInternal;
+extern SetMgDefaultTypeInternal _SetMg_default_instance_;
 class SetSkipping;
 struct SetSkippingDefaultTypeInternal;
 extern SetSkippingDefaultTypeInternal _SetSkipping_default_instance_;
@@ -220,6 +226,9 @@ extern UnsetDatabaseOptionsDefaultTypeInternal _UnsetDatabaseOptions_default_ins
 class UnsetFulltext;
 struct UnsetFulltextDefaultTypeInternal;
 extern UnsetFulltextDefaultTypeInternal _UnsetFulltext_default_instance_;
+class UnsetHll;
+struct UnsetHllDefaultTypeInternal;
+extern UnsetHllDefaultTypeInternal _UnsetHll_default_instance_;
 class UnsetIndex;
 struct UnsetIndexDefaultTypeInternal;
 extern UnsetIndexDefaultTypeInternal _UnsetIndex_default_instance_;
@@ -229,9 +238,12 @@ extern UnsetIndexesDefaultTypeInternal _UnsetIndexes_default_instance_;
 class UnsetInverted;
 struct UnsetInvertedDefaultTypeInternal;
 extern UnsetInvertedDefaultTypeInternal _UnsetInverted_default_instance_;
-class UnsetSketch;
-struct UnsetSketchDefaultTypeInternal;
-extern UnsetSketchDefaultTypeInternal _UnsetSketch_default_instance_;
+class UnsetKll;
+struct UnsetKllDefaultTypeInternal;
+extern UnsetKllDefaultTypeInternal _UnsetKll_default_instance_;
+class UnsetMg;
+struct UnsetMgDefaultTypeInternal;
+extern UnsetMgDefaultTypeInternal _UnsetMg_default_instance_;
 class UnsetSkipping;
 struct UnsetSkippingDefaultTypeInternal;
 extern UnsetSkippingDefaultTypeInternal _UnsetSkipping_default_instance_;
@@ -290,11 +302,13 @@ template<> ::greptime::v1::SetDatabaseOptions* Arena::CreateMaybeMessage<::grept
 template<> ::greptime::v1::SetDefault* Arena::CreateMaybeMessage<::greptime::v1::SetDefault>(Arena*);
 template<> ::greptime::v1::SetDefaults* Arena::CreateMaybeMessage<::greptime::v1::SetDefaults>(Arena*);
 template<> ::greptime::v1::SetFulltext* Arena::CreateMaybeMessage<::greptime::v1::SetFulltext>(Arena*);
+template<> ::greptime::v1::SetHll* Arena::CreateMaybeMessage<::greptime::v1::SetHll>(Arena*);
 template<> ::greptime::v1::SetIndex* Arena::CreateMaybeMessage<::greptime::v1::SetIndex>(Arena*);
 template<> ::greptime::v1::SetIndexes* Arena::CreateMaybeMessage<::greptime::v1::SetIndexes>(Arena*);
 template<> ::greptime::v1::SetInverted* Arena::CreateMaybeMessage<::greptime::v1::SetInverted>(Arena*);
 template<> ::greptime::v1::SetJsonSettings* Arena::CreateMaybeMessage<::greptime::v1::SetJsonSettings>(Arena*);
-template<> ::greptime::v1::SetSketch* Arena::CreateMaybeMessage<::greptime::v1::SetSketch>(Arena*);
+template<> ::greptime::v1::SetKll* Arena::CreateMaybeMessage<::greptime::v1::SetKll>(Arena*);
+template<> ::greptime::v1::SetMg* Arena::CreateMaybeMessage<::greptime::v1::SetMg>(Arena*);
 template<> ::greptime::v1::SetSkipping* Arena::CreateMaybeMessage<::greptime::v1::SetSkipping>(Arena*);
 template<> ::greptime::v1::SetTableOptions* Arena::CreateMaybeMessage<::greptime::v1::SetTableOptions>(Arena*);
 template<> ::greptime::v1::TableId* Arena::CreateMaybeMessage<::greptime::v1::TableId>(Arena*);
@@ -303,10 +317,12 @@ template<> ::greptime::v1::TruncateTableExpr* Arena::CreateMaybeMessage<::grepti
 template<> ::greptime::v1::UnpartitionedSource* Arena::CreateMaybeMessage<::greptime::v1::UnpartitionedSource>(Arena*);
 template<> ::greptime::v1::UnsetDatabaseOptions* Arena::CreateMaybeMessage<::greptime::v1::UnsetDatabaseOptions>(Arena*);
 template<> ::greptime::v1::UnsetFulltext* Arena::CreateMaybeMessage<::greptime::v1::UnsetFulltext>(Arena*);
+template<> ::greptime::v1::UnsetHll* Arena::CreateMaybeMessage<::greptime::v1::UnsetHll>(Arena*);
 template<> ::greptime::v1::UnsetIndex* Arena::CreateMaybeMessage<::greptime::v1::UnsetIndex>(Arena*);
 template<> ::greptime::v1::UnsetIndexes* Arena::CreateMaybeMessage<::greptime::v1::UnsetIndexes>(Arena*);
 template<> ::greptime::v1::UnsetInverted* Arena::CreateMaybeMessage<::greptime::v1::UnsetInverted>(Arena*);
-template<> ::greptime::v1::UnsetSketch* Arena::CreateMaybeMessage<::greptime::v1::UnsetSketch>(Arena*);
+template<> ::greptime::v1::UnsetKll* Arena::CreateMaybeMessage<::greptime::v1::UnsetKll>(Arena*);
+template<> ::greptime::v1::UnsetMg* Arena::CreateMaybeMessage<::greptime::v1::UnsetMg>(Arena*);
 template<> ::greptime::v1::UnsetSkipping* Arena::CreateMaybeMessage<::greptime::v1::UnsetSkipping>(Arena*);
 template<> ::greptime::v1::UnsetTableOptions* Arena::CreateMaybeMessage<::greptime::v1::UnsetTableOptions>(Arena*);
 template<> ::greptime::v1::WebhookOptions* Arena::CreateMaybeMessage<::greptime::v1::WebhookOptions>(Arena*);
@@ -339,33 +355,6 @@ inline bool AddColumnLocation_LocationType_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, AddColumnLocation_LocationType* value) {
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<AddColumnLocation_LocationType>(
     AddColumnLocation_LocationType_descriptor(), name, value);
-}
-enum UnsetSketch_Kind : int {
-  UnsetSketch_Kind_UNSPECIFIED = 0,
-  UnsetSketch_Kind_HLL = 1,
-  UnsetSketch_Kind_KLL = 2,
-  UnsetSketch_Kind_MG = 3,
-  UnsetSketch_Kind_UnsetSketch_Kind_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
-  UnsetSketch_Kind_UnsetSketch_Kind_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
-};
-bool UnsetSketch_Kind_IsValid(int value);
-constexpr UnsetSketch_Kind UnsetSketch_Kind_Kind_MIN = UnsetSketch_Kind_UNSPECIFIED;
-constexpr UnsetSketch_Kind UnsetSketch_Kind_Kind_MAX = UnsetSketch_Kind_MG;
-constexpr int UnsetSketch_Kind_Kind_ARRAYSIZE = UnsetSketch_Kind_Kind_MAX + 1;
-
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* UnsetSketch_Kind_descriptor();
-template<typename T>
-inline const std::string& UnsetSketch_Kind_Name(T enum_t_value) {
-  static_assert(::std::is_same<T, UnsetSketch_Kind>::value ||
-    ::std::is_integral<T>::value,
-    "Incorrect type passed to function UnsetSketch_Kind_Name.");
-  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
-    UnsetSketch_Kind_descriptor(), enum_t_value);
-}
-inline bool UnsetSketch_Kind_Parse(
-    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, UnsetSketch_Kind* value) {
-  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<UnsetSketch_Kind>(
-    UnsetSketch_Kind_descriptor(), name, value);
 }
 enum Analyzer : int {
   ENGLISH = 0,
@@ -3502,7 +3491,9 @@ class SetIndex final :
     kFulltext = 1,
     kInverted = 2,
     kSkipping = 3,
-    kSketch = 4,
+    kHll = 5,
+    kKll = 6,
+    kMg = 7,
     OPTIONS_NOT_SET = 0,
   };
 
@@ -3587,7 +3578,9 @@ class SetIndex final :
     kFulltextFieldNumber = 1,
     kInvertedFieldNumber = 2,
     kSkippingFieldNumber = 3,
-    kSketchFieldNumber = 4,
+    kHllFieldNumber = 5,
+    kKllFieldNumber = 6,
+    kMgFieldNumber = 7,
   };
   // .greptime.v1.SetFulltext fulltext = 1;
   bool has_fulltext() const;
@@ -3643,23 +3636,59 @@ class SetIndex final :
       ::greptime::v1::SetSkipping* skipping);
   ::greptime::v1::SetSkipping* unsafe_arena_release_skipping();
 
-  // .greptime.v1.SetSketch sketch = 4;
-  bool has_sketch() const;
+  // .greptime.v1.SetHll hll = 5;
+  bool has_hll() const;
   private:
-  bool _internal_has_sketch() const;
+  bool _internal_has_hll() const;
   public:
-  void clear_sketch();
-  const ::greptime::v1::SetSketch& sketch() const;
-  PROTOBUF_NODISCARD ::greptime::v1::SetSketch* release_sketch();
-  ::greptime::v1::SetSketch* mutable_sketch();
-  void set_allocated_sketch(::greptime::v1::SetSketch* sketch);
+  void clear_hll();
+  const ::greptime::v1::SetHll& hll() const;
+  PROTOBUF_NODISCARD ::greptime::v1::SetHll* release_hll();
+  ::greptime::v1::SetHll* mutable_hll();
+  void set_allocated_hll(::greptime::v1::SetHll* hll);
   private:
-  const ::greptime::v1::SetSketch& _internal_sketch() const;
-  ::greptime::v1::SetSketch* _internal_mutable_sketch();
+  const ::greptime::v1::SetHll& _internal_hll() const;
+  ::greptime::v1::SetHll* _internal_mutable_hll();
   public:
-  void unsafe_arena_set_allocated_sketch(
-      ::greptime::v1::SetSketch* sketch);
-  ::greptime::v1::SetSketch* unsafe_arena_release_sketch();
+  void unsafe_arena_set_allocated_hll(
+      ::greptime::v1::SetHll* hll);
+  ::greptime::v1::SetHll* unsafe_arena_release_hll();
+
+  // .greptime.v1.SetKll kll = 6;
+  bool has_kll() const;
+  private:
+  bool _internal_has_kll() const;
+  public:
+  void clear_kll();
+  const ::greptime::v1::SetKll& kll() const;
+  PROTOBUF_NODISCARD ::greptime::v1::SetKll* release_kll();
+  ::greptime::v1::SetKll* mutable_kll();
+  void set_allocated_kll(::greptime::v1::SetKll* kll);
+  private:
+  const ::greptime::v1::SetKll& _internal_kll() const;
+  ::greptime::v1::SetKll* _internal_mutable_kll();
+  public:
+  void unsafe_arena_set_allocated_kll(
+      ::greptime::v1::SetKll* kll);
+  ::greptime::v1::SetKll* unsafe_arena_release_kll();
+
+  // .greptime.v1.SetMg mg = 7;
+  bool has_mg() const;
+  private:
+  bool _internal_has_mg() const;
+  public:
+  void clear_mg();
+  const ::greptime::v1::SetMg& mg() const;
+  PROTOBUF_NODISCARD ::greptime::v1::SetMg* release_mg();
+  ::greptime::v1::SetMg* mutable_mg();
+  void set_allocated_mg(::greptime::v1::SetMg* mg);
+  private:
+  const ::greptime::v1::SetMg& _internal_mg() const;
+  ::greptime::v1::SetMg* _internal_mutable_mg();
+  public:
+  void unsafe_arena_set_allocated_mg(
+      ::greptime::v1::SetMg* mg);
+  ::greptime::v1::SetMg* unsafe_arena_release_mg();
 
   void clear_options();
   OptionsCase options_case() const;
@@ -3669,7 +3698,9 @@ class SetIndex final :
   void set_has_fulltext();
   void set_has_inverted();
   void set_has_skipping();
-  void set_has_sketch();
+  void set_has_hll();
+  void set_has_kll();
+  void set_has_mg();
 
   inline bool has_options() const;
   inline void clear_has_options();
@@ -3684,7 +3715,9 @@ class SetIndex final :
       ::greptime::v1::SetFulltext* fulltext_;
       ::greptime::v1::SetInverted* inverted_;
       ::greptime::v1::SetSkipping* skipping_;
-      ::greptime::v1::SetSketch* sketch_;
+      ::greptime::v1::SetHll* hll_;
+      ::greptime::v1::SetKll* kll_;
+      ::greptime::v1::SetMg* mg_;
     } options_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t _oneof_case_[1];
@@ -3742,7 +3775,9 @@ class UnsetIndex final :
     kFulltext = 1,
     kInverted = 2,
     kSkipping = 3,
-    kSketch = 4,
+    kHll = 5,
+    kKll = 6,
+    kMg = 7,
     OPTIONS_NOT_SET = 0,
   };
 
@@ -3827,7 +3862,9 @@ class UnsetIndex final :
     kFulltextFieldNumber = 1,
     kInvertedFieldNumber = 2,
     kSkippingFieldNumber = 3,
-    kSketchFieldNumber = 4,
+    kHllFieldNumber = 5,
+    kKllFieldNumber = 6,
+    kMgFieldNumber = 7,
   };
   // .greptime.v1.UnsetFulltext fulltext = 1;
   bool has_fulltext() const;
@@ -3883,23 +3920,59 @@ class UnsetIndex final :
       ::greptime::v1::UnsetSkipping* skipping);
   ::greptime::v1::UnsetSkipping* unsafe_arena_release_skipping();
 
-  // .greptime.v1.UnsetSketch sketch = 4;
-  bool has_sketch() const;
+  // .greptime.v1.UnsetHll hll = 5;
+  bool has_hll() const;
   private:
-  bool _internal_has_sketch() const;
+  bool _internal_has_hll() const;
   public:
-  void clear_sketch();
-  const ::greptime::v1::UnsetSketch& sketch() const;
-  PROTOBUF_NODISCARD ::greptime::v1::UnsetSketch* release_sketch();
-  ::greptime::v1::UnsetSketch* mutable_sketch();
-  void set_allocated_sketch(::greptime::v1::UnsetSketch* sketch);
+  void clear_hll();
+  const ::greptime::v1::UnsetHll& hll() const;
+  PROTOBUF_NODISCARD ::greptime::v1::UnsetHll* release_hll();
+  ::greptime::v1::UnsetHll* mutable_hll();
+  void set_allocated_hll(::greptime::v1::UnsetHll* hll);
   private:
-  const ::greptime::v1::UnsetSketch& _internal_sketch() const;
-  ::greptime::v1::UnsetSketch* _internal_mutable_sketch();
+  const ::greptime::v1::UnsetHll& _internal_hll() const;
+  ::greptime::v1::UnsetHll* _internal_mutable_hll();
   public:
-  void unsafe_arena_set_allocated_sketch(
-      ::greptime::v1::UnsetSketch* sketch);
-  ::greptime::v1::UnsetSketch* unsafe_arena_release_sketch();
+  void unsafe_arena_set_allocated_hll(
+      ::greptime::v1::UnsetHll* hll);
+  ::greptime::v1::UnsetHll* unsafe_arena_release_hll();
+
+  // .greptime.v1.UnsetKll kll = 6;
+  bool has_kll() const;
+  private:
+  bool _internal_has_kll() const;
+  public:
+  void clear_kll();
+  const ::greptime::v1::UnsetKll& kll() const;
+  PROTOBUF_NODISCARD ::greptime::v1::UnsetKll* release_kll();
+  ::greptime::v1::UnsetKll* mutable_kll();
+  void set_allocated_kll(::greptime::v1::UnsetKll* kll);
+  private:
+  const ::greptime::v1::UnsetKll& _internal_kll() const;
+  ::greptime::v1::UnsetKll* _internal_mutable_kll();
+  public:
+  void unsafe_arena_set_allocated_kll(
+      ::greptime::v1::UnsetKll* kll);
+  ::greptime::v1::UnsetKll* unsafe_arena_release_kll();
+
+  // .greptime.v1.UnsetMg mg = 7;
+  bool has_mg() const;
+  private:
+  bool _internal_has_mg() const;
+  public:
+  void clear_mg();
+  const ::greptime::v1::UnsetMg& mg() const;
+  PROTOBUF_NODISCARD ::greptime::v1::UnsetMg* release_mg();
+  ::greptime::v1::UnsetMg* mutable_mg();
+  void set_allocated_mg(::greptime::v1::UnsetMg* mg);
+  private:
+  const ::greptime::v1::UnsetMg& _internal_mg() const;
+  ::greptime::v1::UnsetMg* _internal_mutable_mg();
+  public:
+  void unsafe_arena_set_allocated_mg(
+      ::greptime::v1::UnsetMg* mg);
+  ::greptime::v1::UnsetMg* unsafe_arena_release_mg();
 
   void clear_options();
   OptionsCase options_case() const;
@@ -3909,7 +3982,9 @@ class UnsetIndex final :
   void set_has_fulltext();
   void set_has_inverted();
   void set_has_skipping();
-  void set_has_sketch();
+  void set_has_hll();
+  void set_has_kll();
+  void set_has_mg();
 
   inline bool has_options() const;
   inline void clear_has_options();
@@ -3924,7 +3999,9 @@ class UnsetIndex final :
       ::greptime::v1::UnsetFulltext* fulltext_;
       ::greptime::v1::UnsetInverted* inverted_;
       ::greptime::v1::UnsetSkipping* skipping_;
-      ::greptime::v1::UnsetSketch* sketch_;
+      ::greptime::v1::UnsetHll* hll_;
+      ::greptime::v1::UnsetKll* kll_;
+      ::greptime::v1::UnsetMg* mg_;
     } options_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t _oneof_case_[1];
@@ -10228,24 +10305,24 @@ class UnsetSkipping final :
 };
 // -------------------------------------------------------------------
 
-class SetSketch final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.SetSketch) */ {
+class SetHll final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.SetHll) */ {
  public:
-  inline SetSketch() : SetSketch(nullptr) {}
-  ~SetSketch() override;
-  explicit PROTOBUF_CONSTEXPR SetSketch(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+  inline SetHll() : SetHll(nullptr) {}
+  ~SetHll() override;
+  explicit PROTOBUF_CONSTEXPR SetHll(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
 
-  SetSketch(const SetSketch& from);
-  SetSketch(SetSketch&& from) noexcept
-    : SetSketch() {
+  SetHll(const SetHll& from);
+  SetHll(SetHll&& from) noexcept
+    : SetHll() {
     *this = ::std::move(from);
   }
 
-  inline SetSketch& operator=(const SetSketch& from) {
+  inline SetHll& operator=(const SetHll& from) {
     CopyFrom(from);
     return *this;
   }
-  inline SetSketch& operator=(SetSketch&& from) noexcept {
+  inline SetHll& operator=(SetHll&& from) noexcept {
     if (this == &from) return *this;
     if (GetOwningArena() == from.GetOwningArena()
   #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
@@ -10268,27 +10345,20 @@ class SetSketch final :
   static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const SetSketch& default_instance() {
+  static const SetHll& default_instance() {
     return *internal_default_instance();
   }
-  enum OptionsCase {
-    kHllPrecision = 2,
-    kKllCapacity = 3,
-    kMgCapacity = 4,
-    OPTIONS_NOT_SET = 0,
-  };
-
-  static inline const SetSketch* internal_default_instance() {
-    return reinterpret_cast<const SetSketch*>(
-               &_SetSketch_default_instance_);
+  static inline const SetHll* internal_default_instance() {
+    return reinterpret_cast<const SetHll*>(
+               &_SetHll_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
     51;
 
-  friend void swap(SetSketch& a, SetSketch& b) {
+  friend void swap(SetHll& a, SetHll& b) {
     a.Swap(&b);
   }
-  inline void Swap(SetSketch* other) {
+  inline void Swap(SetHll* other) {
     if (other == this) return;
   #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
     if (GetOwningArena() != nullptr &&
@@ -10301,7 +10371,7 @@ class SetSketch final :
       ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(SetSketch* other) {
+  void UnsafeArenaSwap(SetHll* other) {
     if (other == this) return;
     GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
     InternalSwap(other);
@@ -10309,14 +10379,14 @@ class SetSketch final :
 
   // implements Message ----------------------------------------------
 
-  SetSketch* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<SetSketch>(arena);
+  SetHll* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<SetHll>(arena);
   }
   using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
-  void CopyFrom(const SetSketch& from);
+  void CopyFrom(const SetHll& from);
   using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
-  void MergeFrom( const SetSketch& from) {
-    SetSketch::MergeImpl(*this, from);
+  void MergeFrom( const SetHll& from) {
+    SetHll::MergeImpl(*this, from);
   }
   private:
   static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
@@ -10334,15 +10404,15 @@ class SetSketch final :
   void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
   void SharedDtor();
   void SetCachedSize(int size) const final;
-  void InternalSwap(SetSketch* other);
+  void InternalSwap(SetHll* other);
 
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "greptime.v1.SetSketch";
+    return "greptime.v1.SetHll";
   }
   protected:
-  explicit SetSketch(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+  explicit SetHll(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                        bool is_message_owned = false);
   public:
 
@@ -10357,9 +10427,7 @@ class SetSketch final :
 
   enum : int {
     kColumnNameFieldNumber = 1,
-    kHllPrecisionFieldNumber = 2,
-    kKllCapacityFieldNumber = 3,
-    kMgCapacityFieldNumber = 4,
+    kPrecisionFieldNumber = 2,
   };
   // string column_name = 1;
   void clear_column_name();
@@ -10375,96 +10443,50 @@ class SetSketch final :
   std::string* _internal_mutable_column_name();
   public:
 
-  // uint32 hll_precision = 2;
-  bool has_hll_precision() const;
+  // uint32 precision = 2;
+  void clear_precision();
+  uint32_t precision() const;
+  void set_precision(uint32_t value);
   private:
-  bool _internal_has_hll_precision() const;
-  public:
-  void clear_hll_precision();
-  uint32_t hll_precision() const;
-  void set_hll_precision(uint32_t value);
-  private:
-  uint32_t _internal_hll_precision() const;
-  void _internal_set_hll_precision(uint32_t value);
+  uint32_t _internal_precision() const;
+  void _internal_set_precision(uint32_t value);
   public:
 
-  // uint32 kll_capacity = 3;
-  bool has_kll_capacity() const;
-  private:
-  bool _internal_has_kll_capacity() const;
-  public:
-  void clear_kll_capacity();
-  uint32_t kll_capacity() const;
-  void set_kll_capacity(uint32_t value);
-  private:
-  uint32_t _internal_kll_capacity() const;
-  void _internal_set_kll_capacity(uint32_t value);
-  public:
-
-  // uint32 mg_capacity = 4;
-  bool has_mg_capacity() const;
-  private:
-  bool _internal_has_mg_capacity() const;
-  public:
-  void clear_mg_capacity();
-  uint32_t mg_capacity() const;
-  void set_mg_capacity(uint32_t value);
-  private:
-  uint32_t _internal_mg_capacity() const;
-  void _internal_set_mg_capacity(uint32_t value);
-  public:
-
-  void clear_options();
-  OptionsCase options_case() const;
-  // @@protoc_insertion_point(class_scope:greptime.v1.SetSketch)
+  // @@protoc_insertion_point(class_scope:greptime.v1.SetHll)
  private:
   class _Internal;
-  void set_has_hll_precision();
-  void set_has_kll_capacity();
-  void set_has_mg_capacity();
-
-  inline bool has_options() const;
-  inline void clear_has_options();
 
   template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
-    union OptionsUnion {
-      constexpr OptionsUnion() : _constinit_{} {}
-        ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
-      uint32_t hll_precision_;
-      uint32_t kll_capacity_;
-      uint32_t mg_capacity_;
-    } options_;
+    uint32_t precision_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-    uint32_t _oneof_case_[1];
-
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_greptime_2fv1_2fddl_2eproto;
 };
 // -------------------------------------------------------------------
 
-class UnsetSketch final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.UnsetSketch) */ {
+class UnsetHll final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.UnsetHll) */ {
  public:
-  inline UnsetSketch() : UnsetSketch(nullptr) {}
-  ~UnsetSketch() override;
-  explicit PROTOBUF_CONSTEXPR UnsetSketch(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+  inline UnsetHll() : UnsetHll(nullptr) {}
+  ~UnsetHll() override;
+  explicit PROTOBUF_CONSTEXPR UnsetHll(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
 
-  UnsetSketch(const UnsetSketch& from);
-  UnsetSketch(UnsetSketch&& from) noexcept
-    : UnsetSketch() {
+  UnsetHll(const UnsetHll& from);
+  UnsetHll(UnsetHll&& from) noexcept
+    : UnsetHll() {
     *this = ::std::move(from);
   }
 
-  inline UnsetSketch& operator=(const UnsetSketch& from) {
+  inline UnsetHll& operator=(const UnsetHll& from) {
     CopyFrom(from);
     return *this;
   }
-  inline UnsetSketch& operator=(UnsetSketch&& from) noexcept {
+  inline UnsetHll& operator=(UnsetHll&& from) noexcept {
     if (this == &from) return *this;
     if (GetOwningArena() == from.GetOwningArena()
   #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
@@ -10487,20 +10509,20 @@ class UnsetSketch final :
   static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const UnsetSketch& default_instance() {
+  static const UnsetHll& default_instance() {
     return *internal_default_instance();
   }
-  static inline const UnsetSketch* internal_default_instance() {
-    return reinterpret_cast<const UnsetSketch*>(
-               &_UnsetSketch_default_instance_);
+  static inline const UnsetHll* internal_default_instance() {
+    return reinterpret_cast<const UnsetHll*>(
+               &_UnsetHll_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
     52;
 
-  friend void swap(UnsetSketch& a, UnsetSketch& b) {
+  friend void swap(UnsetHll& a, UnsetHll& b) {
     a.Swap(&b);
   }
-  inline void Swap(UnsetSketch* other) {
+  inline void Swap(UnsetHll* other) {
     if (other == this) return;
   #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
     if (GetOwningArena() != nullptr &&
@@ -10513,7 +10535,7 @@ class UnsetSketch final :
       ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(UnsetSketch* other) {
+  void UnsafeArenaSwap(UnsetHll* other) {
     if (other == this) return;
     GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
     InternalSwap(other);
@@ -10521,14 +10543,14 @@ class UnsetSketch final :
 
   // implements Message ----------------------------------------------
 
-  UnsetSketch* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<UnsetSketch>(arena);
+  UnsetHll* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UnsetHll>(arena);
   }
   using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
-  void CopyFrom(const UnsetSketch& from);
+  void CopyFrom(const UnsetHll& from);
   using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
-  void MergeFrom( const UnsetSketch& from) {
-    UnsetSketch::MergeImpl(*this, from);
+  void MergeFrom( const UnsetHll& from) {
+    UnsetHll::MergeImpl(*this, from);
   }
   private:
   static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
@@ -10546,15 +10568,15 @@ class UnsetSketch final :
   void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
   void SharedDtor();
   void SetCachedSize(int size) const final;
-  void InternalSwap(UnsetSketch* other);
+  void InternalSwap(UnsetHll* other);
 
   private:
   friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
   static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "greptime.v1.UnsetSketch";
+    return "greptime.v1.UnsetHll";
   }
   protected:
-  explicit UnsetSketch(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+  explicit UnsetHll(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                        bool is_message_owned = false);
   public:
 
@@ -10565,45 +10587,10 @@ class UnsetSketch final :
 
   // nested types ----------------------------------------------------
 
-  typedef UnsetSketch_Kind Kind;
-  static constexpr Kind UNSPECIFIED =
-    UnsetSketch_Kind_UNSPECIFIED;
-  static constexpr Kind HLL =
-    UnsetSketch_Kind_HLL;
-  static constexpr Kind KLL =
-    UnsetSketch_Kind_KLL;
-  static constexpr Kind MG =
-    UnsetSketch_Kind_MG;
-  static inline bool Kind_IsValid(int value) {
-    return UnsetSketch_Kind_IsValid(value);
-  }
-  static constexpr Kind Kind_MIN =
-    UnsetSketch_Kind_Kind_MIN;
-  static constexpr Kind Kind_MAX =
-    UnsetSketch_Kind_Kind_MAX;
-  static constexpr int Kind_ARRAYSIZE =
-    UnsetSketch_Kind_Kind_ARRAYSIZE;
-  static inline const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor*
-  Kind_descriptor() {
-    return UnsetSketch_Kind_descriptor();
-  }
-  template<typename T>
-  static inline const std::string& Kind_Name(T enum_t_value) {
-    static_assert(::std::is_same<T, Kind>::value ||
-      ::std::is_integral<T>::value,
-      "Incorrect type passed to function Kind_Name.");
-    return UnsetSketch_Kind_Name(enum_t_value);
-  }
-  static inline bool Kind_Parse(::PROTOBUF_NAMESPACE_ID::ConstStringParam name,
-      Kind* value) {
-    return UnsetSketch_Kind_Parse(name, value);
-  }
-
   // accessors -------------------------------------------------------
 
   enum : int {
     kColumnNameFieldNumber = 1,
-    kKindFieldNumber = 2,
   };
   // string column_name = 1;
   void clear_column_name();
@@ -10619,16 +10606,7 @@ class UnsetSketch final :
   std::string* _internal_mutable_column_name();
   public:
 
-  // .greptime.v1.UnsetSketch.Kind kind = 2;
-  void clear_kind();
-  ::greptime::v1::UnsetSketch_Kind kind() const;
-  void set_kind(::greptime::v1::UnsetSketch_Kind value);
-  private:
-  ::greptime::v1::UnsetSketch_Kind _internal_kind() const;
-  void _internal_set_kind(::greptime::v1::UnsetSketch_Kind value);
-  public:
-
-  // @@protoc_insertion_point(class_scope:greptime.v1.UnsetSketch)
+  // @@protoc_insertion_point(class_scope:greptime.v1.UnsetHll)
  private:
   class _Internal;
 
@@ -10637,7 +10615,640 @@ class UnsetSketch final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
-    int kind_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fddl_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SetKll final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.SetKll) */ {
+ public:
+  inline SetKll() : SetKll(nullptr) {}
+  ~SetKll() override;
+  explicit PROTOBUF_CONSTEXPR SetKll(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  SetKll(const SetKll& from);
+  SetKll(SetKll&& from) noexcept
+    : SetKll() {
+    *this = ::std::move(from);
+  }
+
+  inline SetKll& operator=(const SetKll& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetKll& operator=(SetKll&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetKll& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetKll* internal_default_instance() {
+    return reinterpret_cast<const SetKll*>(
+               &_SetKll_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    53;
+
+  friend void swap(SetKll& a, SetKll& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(SetKll* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetKll* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetKll* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<SetKll>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const SetKll& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const SetKll& from) {
+    SetKll::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(SetKll* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.SetKll";
+  }
+  protected:
+  explicit SetKll(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kColumnNameFieldNumber = 1,
+    kCapacityFieldNumber = 2,
+  };
+  // string column_name = 1;
+  void clear_column_name();
+  const std::string& column_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_column_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_column_name();
+  PROTOBUF_NODISCARD std::string* release_column_name();
+  void set_allocated_column_name(std::string* column_name);
+  private:
+  const std::string& _internal_column_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_column_name(const std::string& value);
+  std::string* _internal_mutable_column_name();
+  public:
+
+  // uint32 capacity = 2;
+  void clear_capacity();
+  uint32_t capacity() const;
+  void set_capacity(uint32_t value);
+  private:
+  uint32_t _internal_capacity() const;
+  void _internal_set_capacity(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.SetKll)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
+    uint32_t capacity_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fddl_2eproto;
+};
+// -------------------------------------------------------------------
+
+class UnsetKll final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.UnsetKll) */ {
+ public:
+  inline UnsetKll() : UnsetKll(nullptr) {}
+  ~UnsetKll() override;
+  explicit PROTOBUF_CONSTEXPR UnsetKll(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  UnsetKll(const UnsetKll& from);
+  UnsetKll(UnsetKll&& from) noexcept
+    : UnsetKll() {
+    *this = ::std::move(from);
+  }
+
+  inline UnsetKll& operator=(const UnsetKll& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline UnsetKll& operator=(UnsetKll&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const UnsetKll& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const UnsetKll* internal_default_instance() {
+    return reinterpret_cast<const UnsetKll*>(
+               &_UnsetKll_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    54;
+
+  friend void swap(UnsetKll& a, UnsetKll& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(UnsetKll* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(UnsetKll* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  UnsetKll* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UnsetKll>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const UnsetKll& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const UnsetKll& from) {
+    UnsetKll::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(UnsetKll* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.UnsetKll";
+  }
+  protected:
+  explicit UnsetKll(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kColumnNameFieldNumber = 1,
+  };
+  // string column_name = 1;
+  void clear_column_name();
+  const std::string& column_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_column_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_column_name();
+  PROTOBUF_NODISCARD std::string* release_column_name();
+  void set_allocated_column_name(std::string* column_name);
+  private:
+  const std::string& _internal_column_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_column_name(const std::string& value);
+  std::string* _internal_mutable_column_name();
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.UnsetKll)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fddl_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SetMg final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.SetMg) */ {
+ public:
+  inline SetMg() : SetMg(nullptr) {}
+  ~SetMg() override;
+  explicit PROTOBUF_CONSTEXPR SetMg(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  SetMg(const SetMg& from);
+  SetMg(SetMg&& from) noexcept
+    : SetMg() {
+    *this = ::std::move(from);
+  }
+
+  inline SetMg& operator=(const SetMg& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetMg& operator=(SetMg&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetMg& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetMg* internal_default_instance() {
+    return reinterpret_cast<const SetMg*>(
+               &_SetMg_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    55;
+
+  friend void swap(SetMg& a, SetMg& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(SetMg* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetMg* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetMg* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<SetMg>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const SetMg& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const SetMg& from) {
+    SetMg::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(SetMg* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.SetMg";
+  }
+  protected:
+  explicit SetMg(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kColumnNameFieldNumber = 1,
+    kCapacityFieldNumber = 2,
+  };
+  // string column_name = 1;
+  void clear_column_name();
+  const std::string& column_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_column_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_column_name();
+  PROTOBUF_NODISCARD std::string* release_column_name();
+  void set_allocated_column_name(std::string* column_name);
+  private:
+  const std::string& _internal_column_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_column_name(const std::string& value);
+  std::string* _internal_mutable_column_name();
+  public:
+
+  // uint32 capacity = 2;
+  void clear_capacity();
+  uint32_t capacity() const;
+  void set_capacity(uint32_t value);
+  private:
+  uint32_t _internal_capacity() const;
+  void _internal_set_capacity(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.SetMg)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
+    uint32_t capacity_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fddl_2eproto;
+};
+// -------------------------------------------------------------------
+
+class UnsetMg final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.UnsetMg) */ {
+ public:
+  inline UnsetMg() : UnsetMg(nullptr) {}
+  ~UnsetMg() override;
+  explicit PROTOBUF_CONSTEXPR UnsetMg(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  UnsetMg(const UnsetMg& from);
+  UnsetMg(UnsetMg&& from) noexcept
+    : UnsetMg() {
+    *this = ::std::move(from);
+  }
+
+  inline UnsetMg& operator=(const UnsetMg& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline UnsetMg& operator=(UnsetMg&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const UnsetMg& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const UnsetMg* internal_default_instance() {
+    return reinterpret_cast<const UnsetMg*>(
+               &_UnsetMg_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    56;
+
+  friend void swap(UnsetMg& a, UnsetMg& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(UnsetMg* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(UnsetMg* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  UnsetMg* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<UnsetMg>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const UnsetMg& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const UnsetMg& from) {
+    UnsetMg::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(UnsetMg* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.UnsetMg";
+  }
+  protected:
+  explicit UnsetMg(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kColumnNameFieldNumber = 1,
+  };
+  // string column_name = 1;
+  void clear_column_name();
+  const std::string& column_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_column_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_column_name();
+  PROTOBUF_NODISCARD std::string* release_column_name();
+  void set_allocated_column_name(std::string* column_name);
+  private:
+  const std::string& _internal_column_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_column_name(const std::string& value);
+  std::string* _internal_mutable_column_name();
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.UnsetMg)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -10699,7 +11310,7 @@ class AlterDatabaseExpr final :
                &_AlterDatabaseExpr_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    57;
 
   friend void swap(AlterDatabaseExpr& a, AlterDatabaseExpr& b) {
     a.Swap(&b);
@@ -10921,7 +11532,7 @@ class SetDatabaseOptions final :
                &_SetDatabaseOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    58;
 
   friend void swap(SetDatabaseOptions& a, SetDatabaseOptions& b) {
     a.Swap(&b);
@@ -11078,7 +11689,7 @@ class UnsetDatabaseOptions final :
                &_UnsetDatabaseOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    59;
 
   friend void swap(UnsetDatabaseOptions& a, UnsetDatabaseOptions& b) {
     a.Swap(&b);
@@ -11297,7 +11908,7 @@ class CreateTriggerExpr final :
                &_CreateTriggerExpr_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    62;
 
   friend void swap(CreateTriggerExpr& a, CreateTriggerExpr& b) {
     a.Swap(&b);
@@ -11675,7 +12286,7 @@ class NotifyChannel final :
                &_NotifyChannel_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    63;
 
   friend void swap(NotifyChannel& a, NotifyChannel& b) {
     a.Swap(&b);
@@ -11888,7 +12499,7 @@ class WebhookOptions final :
                &_WebhookOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    65;
 
   friend void swap(WebhookOptions& a, WebhookOptions& b) {
     a.Swap(&b);
@@ -12067,7 +12678,7 @@ class DropTriggerExpr final :
                &_DropTriggerExpr_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    66;
 
   friend void swap(DropTriggerExpr& a, DropTriggerExpr& b) {
     a.Swap(&b);
@@ -12247,7 +12858,7 @@ class CommentOnExpr final :
                &_CommentOnExpr_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    67;
 
   friend void swap(CommentOnExpr& a, CommentOnExpr& b) {
     a.Swap(&b);
@@ -17016,77 +17627,225 @@ inline ::greptime::v1::SetSkipping* SetIndex::mutable_skipping() {
   return _msg;
 }
 
-// .greptime.v1.SetSketch sketch = 4;
-inline bool SetIndex::_internal_has_sketch() const {
-  return options_case() == kSketch;
+// .greptime.v1.SetHll hll = 5;
+inline bool SetIndex::_internal_has_hll() const {
+  return options_case() == kHll;
 }
-inline bool SetIndex::has_sketch() const {
-  return _internal_has_sketch();
+inline bool SetIndex::has_hll() const {
+  return _internal_has_hll();
 }
-inline void SetIndex::set_has_sketch() {
-  _impl_._oneof_case_[0] = kSketch;
+inline void SetIndex::set_has_hll() {
+  _impl_._oneof_case_[0] = kHll;
 }
-inline void SetIndex::clear_sketch() {
-  if (_internal_has_sketch()) {
+inline void SetIndex::clear_hll() {
+  if (_internal_has_hll()) {
     if (GetArenaForAllocation() == nullptr) {
-      delete _impl_.options_.sketch_;
+      delete _impl_.options_.hll_;
     }
     clear_has_options();
   }
 }
-inline ::greptime::v1::SetSketch* SetIndex::release_sketch() {
-  // @@protoc_insertion_point(field_release:greptime.v1.SetIndex.sketch)
-  if (_internal_has_sketch()) {
+inline ::greptime::v1::SetHll* SetIndex::release_hll() {
+  // @@protoc_insertion_point(field_release:greptime.v1.SetIndex.hll)
+  if (_internal_has_hll()) {
     clear_has_options();
-    ::greptime::v1::SetSketch* temp = _impl_.options_.sketch_;
+    ::greptime::v1::SetHll* temp = _impl_.options_.hll_;
     if (GetArenaForAllocation() != nullptr) {
       temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
     }
-    _impl_.options_.sketch_ = nullptr;
+    _impl_.options_.hll_ = nullptr;
     return temp;
   } else {
     return nullptr;
   }
 }
-inline const ::greptime::v1::SetSketch& SetIndex::_internal_sketch() const {
-  return _internal_has_sketch()
-      ? *_impl_.options_.sketch_
-      : reinterpret_cast< ::greptime::v1::SetSketch&>(::greptime::v1::_SetSketch_default_instance_);
+inline const ::greptime::v1::SetHll& SetIndex::_internal_hll() const {
+  return _internal_has_hll()
+      ? *_impl_.options_.hll_
+      : reinterpret_cast< ::greptime::v1::SetHll&>(::greptime::v1::_SetHll_default_instance_);
 }
-inline const ::greptime::v1::SetSketch& SetIndex::sketch() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.SetIndex.sketch)
-  return _internal_sketch();
+inline const ::greptime::v1::SetHll& SetIndex::hll() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetIndex.hll)
+  return _internal_hll();
 }
-inline ::greptime::v1::SetSketch* SetIndex::unsafe_arena_release_sketch() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.SetIndex.sketch)
-  if (_internal_has_sketch()) {
+inline ::greptime::v1::SetHll* SetIndex::unsafe_arena_release_hll() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.SetIndex.hll)
+  if (_internal_has_hll()) {
     clear_has_options();
-    ::greptime::v1::SetSketch* temp = _impl_.options_.sketch_;
-    _impl_.options_.sketch_ = nullptr;
+    ::greptime::v1::SetHll* temp = _impl_.options_.hll_;
+    _impl_.options_.hll_ = nullptr;
     return temp;
   } else {
     return nullptr;
   }
 }
-inline void SetIndex::unsafe_arena_set_allocated_sketch(::greptime::v1::SetSketch* sketch) {
+inline void SetIndex::unsafe_arena_set_allocated_hll(::greptime::v1::SetHll* hll) {
   clear_options();
-  if (sketch) {
-    set_has_sketch();
-    _impl_.options_.sketch_ = sketch;
+  if (hll) {
+    set_has_hll();
+    _impl_.options_.hll_ = hll;
   }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.SetIndex.sketch)
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.SetIndex.hll)
 }
-inline ::greptime::v1::SetSketch* SetIndex::_internal_mutable_sketch() {
-  if (!_internal_has_sketch()) {
+inline ::greptime::v1::SetHll* SetIndex::_internal_mutable_hll() {
+  if (!_internal_has_hll()) {
     clear_options();
-    set_has_sketch();
-    _impl_.options_.sketch_ = CreateMaybeMessage< ::greptime::v1::SetSketch >(GetArenaForAllocation());
+    set_has_hll();
+    _impl_.options_.hll_ = CreateMaybeMessage< ::greptime::v1::SetHll >(GetArenaForAllocation());
   }
-  return _impl_.options_.sketch_;
+  return _impl_.options_.hll_;
 }
-inline ::greptime::v1::SetSketch* SetIndex::mutable_sketch() {
-  ::greptime::v1::SetSketch* _msg = _internal_mutable_sketch();
-  // @@protoc_insertion_point(field_mutable:greptime.v1.SetIndex.sketch)
+inline ::greptime::v1::SetHll* SetIndex::mutable_hll() {
+  ::greptime::v1::SetHll* _msg = _internal_mutable_hll();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.SetIndex.hll)
+  return _msg;
+}
+
+// .greptime.v1.SetKll kll = 6;
+inline bool SetIndex::_internal_has_kll() const {
+  return options_case() == kKll;
+}
+inline bool SetIndex::has_kll() const {
+  return _internal_has_kll();
+}
+inline void SetIndex::set_has_kll() {
+  _impl_._oneof_case_[0] = kKll;
+}
+inline void SetIndex::clear_kll() {
+  if (_internal_has_kll()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.options_.kll_;
+    }
+    clear_has_options();
+  }
+}
+inline ::greptime::v1::SetKll* SetIndex::release_kll() {
+  // @@protoc_insertion_point(field_release:greptime.v1.SetIndex.kll)
+  if (_internal_has_kll()) {
+    clear_has_options();
+    ::greptime::v1::SetKll* temp = _impl_.options_.kll_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.options_.kll_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::greptime::v1::SetKll& SetIndex::_internal_kll() const {
+  return _internal_has_kll()
+      ? *_impl_.options_.kll_
+      : reinterpret_cast< ::greptime::v1::SetKll&>(::greptime::v1::_SetKll_default_instance_);
+}
+inline const ::greptime::v1::SetKll& SetIndex::kll() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetIndex.kll)
+  return _internal_kll();
+}
+inline ::greptime::v1::SetKll* SetIndex::unsafe_arena_release_kll() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.SetIndex.kll)
+  if (_internal_has_kll()) {
+    clear_has_options();
+    ::greptime::v1::SetKll* temp = _impl_.options_.kll_;
+    _impl_.options_.kll_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void SetIndex::unsafe_arena_set_allocated_kll(::greptime::v1::SetKll* kll) {
+  clear_options();
+  if (kll) {
+    set_has_kll();
+    _impl_.options_.kll_ = kll;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.SetIndex.kll)
+}
+inline ::greptime::v1::SetKll* SetIndex::_internal_mutable_kll() {
+  if (!_internal_has_kll()) {
+    clear_options();
+    set_has_kll();
+    _impl_.options_.kll_ = CreateMaybeMessage< ::greptime::v1::SetKll >(GetArenaForAllocation());
+  }
+  return _impl_.options_.kll_;
+}
+inline ::greptime::v1::SetKll* SetIndex::mutable_kll() {
+  ::greptime::v1::SetKll* _msg = _internal_mutable_kll();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.SetIndex.kll)
+  return _msg;
+}
+
+// .greptime.v1.SetMg mg = 7;
+inline bool SetIndex::_internal_has_mg() const {
+  return options_case() == kMg;
+}
+inline bool SetIndex::has_mg() const {
+  return _internal_has_mg();
+}
+inline void SetIndex::set_has_mg() {
+  _impl_._oneof_case_[0] = kMg;
+}
+inline void SetIndex::clear_mg() {
+  if (_internal_has_mg()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.options_.mg_;
+    }
+    clear_has_options();
+  }
+}
+inline ::greptime::v1::SetMg* SetIndex::release_mg() {
+  // @@protoc_insertion_point(field_release:greptime.v1.SetIndex.mg)
+  if (_internal_has_mg()) {
+    clear_has_options();
+    ::greptime::v1::SetMg* temp = _impl_.options_.mg_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.options_.mg_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::greptime::v1::SetMg& SetIndex::_internal_mg() const {
+  return _internal_has_mg()
+      ? *_impl_.options_.mg_
+      : reinterpret_cast< ::greptime::v1::SetMg&>(::greptime::v1::_SetMg_default_instance_);
+}
+inline const ::greptime::v1::SetMg& SetIndex::mg() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetIndex.mg)
+  return _internal_mg();
+}
+inline ::greptime::v1::SetMg* SetIndex::unsafe_arena_release_mg() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.SetIndex.mg)
+  if (_internal_has_mg()) {
+    clear_has_options();
+    ::greptime::v1::SetMg* temp = _impl_.options_.mg_;
+    _impl_.options_.mg_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void SetIndex::unsafe_arena_set_allocated_mg(::greptime::v1::SetMg* mg) {
+  clear_options();
+  if (mg) {
+    set_has_mg();
+    _impl_.options_.mg_ = mg;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.SetIndex.mg)
+}
+inline ::greptime::v1::SetMg* SetIndex::_internal_mutable_mg() {
+  if (!_internal_has_mg()) {
+    clear_options();
+    set_has_mg();
+    _impl_.options_.mg_ = CreateMaybeMessage< ::greptime::v1::SetMg >(GetArenaForAllocation());
+  }
+  return _impl_.options_.mg_;
+}
+inline ::greptime::v1::SetMg* SetIndex::mutable_mg() {
+  ::greptime::v1::SetMg* _msg = _internal_mutable_mg();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.SetIndex.mg)
   return _msg;
 }
 
@@ -17325,77 +18084,225 @@ inline ::greptime::v1::UnsetSkipping* UnsetIndex::mutable_skipping() {
   return _msg;
 }
 
-// .greptime.v1.UnsetSketch sketch = 4;
-inline bool UnsetIndex::_internal_has_sketch() const {
-  return options_case() == kSketch;
+// .greptime.v1.UnsetHll hll = 5;
+inline bool UnsetIndex::_internal_has_hll() const {
+  return options_case() == kHll;
 }
-inline bool UnsetIndex::has_sketch() const {
-  return _internal_has_sketch();
+inline bool UnsetIndex::has_hll() const {
+  return _internal_has_hll();
 }
-inline void UnsetIndex::set_has_sketch() {
-  _impl_._oneof_case_[0] = kSketch;
+inline void UnsetIndex::set_has_hll() {
+  _impl_._oneof_case_[0] = kHll;
 }
-inline void UnsetIndex::clear_sketch() {
-  if (_internal_has_sketch()) {
+inline void UnsetIndex::clear_hll() {
+  if (_internal_has_hll()) {
     if (GetArenaForAllocation() == nullptr) {
-      delete _impl_.options_.sketch_;
+      delete _impl_.options_.hll_;
     }
     clear_has_options();
   }
 }
-inline ::greptime::v1::UnsetSketch* UnsetIndex::release_sketch() {
-  // @@protoc_insertion_point(field_release:greptime.v1.UnsetIndex.sketch)
-  if (_internal_has_sketch()) {
+inline ::greptime::v1::UnsetHll* UnsetIndex::release_hll() {
+  // @@protoc_insertion_point(field_release:greptime.v1.UnsetIndex.hll)
+  if (_internal_has_hll()) {
     clear_has_options();
-    ::greptime::v1::UnsetSketch* temp = _impl_.options_.sketch_;
+    ::greptime::v1::UnsetHll* temp = _impl_.options_.hll_;
     if (GetArenaForAllocation() != nullptr) {
       temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
     }
-    _impl_.options_.sketch_ = nullptr;
+    _impl_.options_.hll_ = nullptr;
     return temp;
   } else {
     return nullptr;
   }
 }
-inline const ::greptime::v1::UnsetSketch& UnsetIndex::_internal_sketch() const {
-  return _internal_has_sketch()
-      ? *_impl_.options_.sketch_
-      : reinterpret_cast< ::greptime::v1::UnsetSketch&>(::greptime::v1::_UnsetSketch_default_instance_);
+inline const ::greptime::v1::UnsetHll& UnsetIndex::_internal_hll() const {
+  return _internal_has_hll()
+      ? *_impl_.options_.hll_
+      : reinterpret_cast< ::greptime::v1::UnsetHll&>(::greptime::v1::_UnsetHll_default_instance_);
 }
-inline const ::greptime::v1::UnsetSketch& UnsetIndex::sketch() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.UnsetIndex.sketch)
-  return _internal_sketch();
+inline const ::greptime::v1::UnsetHll& UnsetIndex::hll() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.UnsetIndex.hll)
+  return _internal_hll();
 }
-inline ::greptime::v1::UnsetSketch* UnsetIndex::unsafe_arena_release_sketch() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.UnsetIndex.sketch)
-  if (_internal_has_sketch()) {
+inline ::greptime::v1::UnsetHll* UnsetIndex::unsafe_arena_release_hll() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.UnsetIndex.hll)
+  if (_internal_has_hll()) {
     clear_has_options();
-    ::greptime::v1::UnsetSketch* temp = _impl_.options_.sketch_;
-    _impl_.options_.sketch_ = nullptr;
+    ::greptime::v1::UnsetHll* temp = _impl_.options_.hll_;
+    _impl_.options_.hll_ = nullptr;
     return temp;
   } else {
     return nullptr;
   }
 }
-inline void UnsetIndex::unsafe_arena_set_allocated_sketch(::greptime::v1::UnsetSketch* sketch) {
+inline void UnsetIndex::unsafe_arena_set_allocated_hll(::greptime::v1::UnsetHll* hll) {
   clear_options();
-  if (sketch) {
-    set_has_sketch();
-    _impl_.options_.sketch_ = sketch;
+  if (hll) {
+    set_has_hll();
+    _impl_.options_.hll_ = hll;
   }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.UnsetIndex.sketch)
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.UnsetIndex.hll)
 }
-inline ::greptime::v1::UnsetSketch* UnsetIndex::_internal_mutable_sketch() {
-  if (!_internal_has_sketch()) {
+inline ::greptime::v1::UnsetHll* UnsetIndex::_internal_mutable_hll() {
+  if (!_internal_has_hll()) {
     clear_options();
-    set_has_sketch();
-    _impl_.options_.sketch_ = CreateMaybeMessage< ::greptime::v1::UnsetSketch >(GetArenaForAllocation());
+    set_has_hll();
+    _impl_.options_.hll_ = CreateMaybeMessage< ::greptime::v1::UnsetHll >(GetArenaForAllocation());
   }
-  return _impl_.options_.sketch_;
+  return _impl_.options_.hll_;
 }
-inline ::greptime::v1::UnsetSketch* UnsetIndex::mutable_sketch() {
-  ::greptime::v1::UnsetSketch* _msg = _internal_mutable_sketch();
-  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetIndex.sketch)
+inline ::greptime::v1::UnsetHll* UnsetIndex::mutable_hll() {
+  ::greptime::v1::UnsetHll* _msg = _internal_mutable_hll();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetIndex.hll)
+  return _msg;
+}
+
+// .greptime.v1.UnsetKll kll = 6;
+inline bool UnsetIndex::_internal_has_kll() const {
+  return options_case() == kKll;
+}
+inline bool UnsetIndex::has_kll() const {
+  return _internal_has_kll();
+}
+inline void UnsetIndex::set_has_kll() {
+  _impl_._oneof_case_[0] = kKll;
+}
+inline void UnsetIndex::clear_kll() {
+  if (_internal_has_kll()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.options_.kll_;
+    }
+    clear_has_options();
+  }
+}
+inline ::greptime::v1::UnsetKll* UnsetIndex::release_kll() {
+  // @@protoc_insertion_point(field_release:greptime.v1.UnsetIndex.kll)
+  if (_internal_has_kll()) {
+    clear_has_options();
+    ::greptime::v1::UnsetKll* temp = _impl_.options_.kll_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.options_.kll_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::greptime::v1::UnsetKll& UnsetIndex::_internal_kll() const {
+  return _internal_has_kll()
+      ? *_impl_.options_.kll_
+      : reinterpret_cast< ::greptime::v1::UnsetKll&>(::greptime::v1::_UnsetKll_default_instance_);
+}
+inline const ::greptime::v1::UnsetKll& UnsetIndex::kll() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.UnsetIndex.kll)
+  return _internal_kll();
+}
+inline ::greptime::v1::UnsetKll* UnsetIndex::unsafe_arena_release_kll() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.UnsetIndex.kll)
+  if (_internal_has_kll()) {
+    clear_has_options();
+    ::greptime::v1::UnsetKll* temp = _impl_.options_.kll_;
+    _impl_.options_.kll_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void UnsetIndex::unsafe_arena_set_allocated_kll(::greptime::v1::UnsetKll* kll) {
+  clear_options();
+  if (kll) {
+    set_has_kll();
+    _impl_.options_.kll_ = kll;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.UnsetIndex.kll)
+}
+inline ::greptime::v1::UnsetKll* UnsetIndex::_internal_mutable_kll() {
+  if (!_internal_has_kll()) {
+    clear_options();
+    set_has_kll();
+    _impl_.options_.kll_ = CreateMaybeMessage< ::greptime::v1::UnsetKll >(GetArenaForAllocation());
+  }
+  return _impl_.options_.kll_;
+}
+inline ::greptime::v1::UnsetKll* UnsetIndex::mutable_kll() {
+  ::greptime::v1::UnsetKll* _msg = _internal_mutable_kll();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetIndex.kll)
+  return _msg;
+}
+
+// .greptime.v1.UnsetMg mg = 7;
+inline bool UnsetIndex::_internal_has_mg() const {
+  return options_case() == kMg;
+}
+inline bool UnsetIndex::has_mg() const {
+  return _internal_has_mg();
+}
+inline void UnsetIndex::set_has_mg() {
+  _impl_._oneof_case_[0] = kMg;
+}
+inline void UnsetIndex::clear_mg() {
+  if (_internal_has_mg()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.options_.mg_;
+    }
+    clear_has_options();
+  }
+}
+inline ::greptime::v1::UnsetMg* UnsetIndex::release_mg() {
+  // @@protoc_insertion_point(field_release:greptime.v1.UnsetIndex.mg)
+  if (_internal_has_mg()) {
+    clear_has_options();
+    ::greptime::v1::UnsetMg* temp = _impl_.options_.mg_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.options_.mg_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::greptime::v1::UnsetMg& UnsetIndex::_internal_mg() const {
+  return _internal_has_mg()
+      ? *_impl_.options_.mg_
+      : reinterpret_cast< ::greptime::v1::UnsetMg&>(::greptime::v1::_UnsetMg_default_instance_);
+}
+inline const ::greptime::v1::UnsetMg& UnsetIndex::mg() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.UnsetIndex.mg)
+  return _internal_mg();
+}
+inline ::greptime::v1::UnsetMg* UnsetIndex::unsafe_arena_release_mg() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.UnsetIndex.mg)
+  if (_internal_has_mg()) {
+    clear_has_options();
+    ::greptime::v1::UnsetMg* temp = _impl_.options_.mg_;
+    _impl_.options_.mg_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void UnsetIndex::unsafe_arena_set_allocated_mg(::greptime::v1::UnsetMg* mg) {
+  clear_options();
+  if (mg) {
+    set_has_mg();
+    _impl_.options_.mg_ = mg;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.UnsetIndex.mg)
+}
+inline ::greptime::v1::UnsetMg* UnsetIndex::_internal_mutable_mg() {
+  if (!_internal_has_mg()) {
+    clear_options();
+    set_has_mg();
+    _impl_.options_.mg_ = CreateMaybeMessage< ::greptime::v1::UnsetMg >(GetArenaForAllocation());
+  }
+  return _impl_.options_.mg_;
+}
+inline ::greptime::v1::UnsetMg* UnsetIndex::mutable_mg() {
+  ::greptime::v1::UnsetMg* _msg = _internal_mutable_mg();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetIndex.mg)
   return _msg;
 }
 
@@ -21636,44 +22543,44 @@ inline void UnsetSkipping::set_allocated_column_name(std::string* column_name) {
 
 // -------------------------------------------------------------------
 
-// SetSketch
+// SetHll
 
 // string column_name = 1;
-inline void SetSketch::clear_column_name() {
+inline void SetHll::clear_column_name() {
   _impl_.column_name_.ClearToEmpty();
 }
-inline const std::string& SetSketch::column_name() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.SetSketch.column_name)
+inline const std::string& SetHll::column_name() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetHll.column_name)
   return _internal_column_name();
 }
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
-void SetSketch::set_column_name(ArgT0&& arg0, ArgT... args) {
+void SetHll::set_column_name(ArgT0&& arg0, ArgT... args) {
  
  _impl_.column_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:greptime.v1.SetSketch.column_name)
+  // @@protoc_insertion_point(field_set:greptime.v1.SetHll.column_name)
 }
-inline std::string* SetSketch::mutable_column_name() {
+inline std::string* SetHll::mutable_column_name() {
   std::string* _s = _internal_mutable_column_name();
-  // @@protoc_insertion_point(field_mutable:greptime.v1.SetSketch.column_name)
+  // @@protoc_insertion_point(field_mutable:greptime.v1.SetHll.column_name)
   return _s;
 }
-inline const std::string& SetSketch::_internal_column_name() const {
+inline const std::string& SetHll::_internal_column_name() const {
   return _impl_.column_name_.Get();
 }
-inline void SetSketch::_internal_set_column_name(const std::string& value) {
+inline void SetHll::_internal_set_column_name(const std::string& value) {
   
   _impl_.column_name_.Set(value, GetArenaForAllocation());
 }
-inline std::string* SetSketch::_internal_mutable_column_name() {
+inline std::string* SetHll::_internal_mutable_column_name() {
   
   return _impl_.column_name_.Mutable(GetArenaForAllocation());
 }
-inline std::string* SetSketch::release_column_name() {
-  // @@protoc_insertion_point(field_release:greptime.v1.SetSketch.column_name)
+inline std::string* SetHll::release_column_name() {
+  // @@protoc_insertion_point(field_release:greptime.v1.SetHll.column_name)
   return _impl_.column_name_.Release();
 }
-inline void SetSketch::set_allocated_column_name(std::string* column_name) {
+inline void SetHll::set_allocated_column_name(std::string* column_name) {
   if (column_name != nullptr) {
     
   } else {
@@ -21685,172 +22592,69 @@ inline void SetSketch::set_allocated_column_name(std::string* column_name) {
     _impl_.column_name_.Set("", GetArenaForAllocation());
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:greptime.v1.SetSketch.column_name)
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.SetHll.column_name)
 }
 
-// uint32 hll_precision = 2;
-inline bool SetSketch::_internal_has_hll_precision() const {
-  return options_case() == kHllPrecision;
+// uint32 precision = 2;
+inline void SetHll::clear_precision() {
+  _impl_.precision_ = 0u;
 }
-inline bool SetSketch::has_hll_precision() const {
-  return _internal_has_hll_precision();
+inline uint32_t SetHll::_internal_precision() const {
+  return _impl_.precision_;
 }
-inline void SetSketch::set_has_hll_precision() {
-  _impl_._oneof_case_[0] = kHllPrecision;
+inline uint32_t SetHll::precision() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetHll.precision)
+  return _internal_precision();
 }
-inline void SetSketch::clear_hll_precision() {
-  if (_internal_has_hll_precision()) {
-    _impl_.options_.hll_precision_ = 0u;
-    clear_has_options();
-  }
+inline void SetHll::_internal_set_precision(uint32_t value) {
+  
+  _impl_.precision_ = value;
 }
-inline uint32_t SetSketch::_internal_hll_precision() const {
-  if (_internal_has_hll_precision()) {
-    return _impl_.options_.hll_precision_;
-  }
-  return 0u;
-}
-inline void SetSketch::_internal_set_hll_precision(uint32_t value) {
-  if (!_internal_has_hll_precision()) {
-    clear_options();
-    set_has_hll_precision();
-  }
-  _impl_.options_.hll_precision_ = value;
-}
-inline uint32_t SetSketch::hll_precision() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.SetSketch.hll_precision)
-  return _internal_hll_precision();
-}
-inline void SetSketch::set_hll_precision(uint32_t value) {
-  _internal_set_hll_precision(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.SetSketch.hll_precision)
+inline void SetHll::set_precision(uint32_t value) {
+  _internal_set_precision(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.SetHll.precision)
 }
 
-// uint32 kll_capacity = 3;
-inline bool SetSketch::_internal_has_kll_capacity() const {
-  return options_case() == kKllCapacity;
-}
-inline bool SetSketch::has_kll_capacity() const {
-  return _internal_has_kll_capacity();
-}
-inline void SetSketch::set_has_kll_capacity() {
-  _impl_._oneof_case_[0] = kKllCapacity;
-}
-inline void SetSketch::clear_kll_capacity() {
-  if (_internal_has_kll_capacity()) {
-    _impl_.options_.kll_capacity_ = 0u;
-    clear_has_options();
-  }
-}
-inline uint32_t SetSketch::_internal_kll_capacity() const {
-  if (_internal_has_kll_capacity()) {
-    return _impl_.options_.kll_capacity_;
-  }
-  return 0u;
-}
-inline void SetSketch::_internal_set_kll_capacity(uint32_t value) {
-  if (!_internal_has_kll_capacity()) {
-    clear_options();
-    set_has_kll_capacity();
-  }
-  _impl_.options_.kll_capacity_ = value;
-}
-inline uint32_t SetSketch::kll_capacity() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.SetSketch.kll_capacity)
-  return _internal_kll_capacity();
-}
-inline void SetSketch::set_kll_capacity(uint32_t value) {
-  _internal_set_kll_capacity(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.SetSketch.kll_capacity)
-}
-
-// uint32 mg_capacity = 4;
-inline bool SetSketch::_internal_has_mg_capacity() const {
-  return options_case() == kMgCapacity;
-}
-inline bool SetSketch::has_mg_capacity() const {
-  return _internal_has_mg_capacity();
-}
-inline void SetSketch::set_has_mg_capacity() {
-  _impl_._oneof_case_[0] = kMgCapacity;
-}
-inline void SetSketch::clear_mg_capacity() {
-  if (_internal_has_mg_capacity()) {
-    _impl_.options_.mg_capacity_ = 0u;
-    clear_has_options();
-  }
-}
-inline uint32_t SetSketch::_internal_mg_capacity() const {
-  if (_internal_has_mg_capacity()) {
-    return _impl_.options_.mg_capacity_;
-  }
-  return 0u;
-}
-inline void SetSketch::_internal_set_mg_capacity(uint32_t value) {
-  if (!_internal_has_mg_capacity()) {
-    clear_options();
-    set_has_mg_capacity();
-  }
-  _impl_.options_.mg_capacity_ = value;
-}
-inline uint32_t SetSketch::mg_capacity() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.SetSketch.mg_capacity)
-  return _internal_mg_capacity();
-}
-inline void SetSketch::set_mg_capacity(uint32_t value) {
-  _internal_set_mg_capacity(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.SetSketch.mg_capacity)
-}
-
-inline bool SetSketch::has_options() const {
-  return options_case() != OPTIONS_NOT_SET;
-}
-inline void SetSketch::clear_has_options() {
-  _impl_._oneof_case_[0] = OPTIONS_NOT_SET;
-}
-inline SetSketch::OptionsCase SetSketch::options_case() const {
-  return SetSketch::OptionsCase(_impl_._oneof_case_[0]);
-}
 // -------------------------------------------------------------------
 
-// UnsetSketch
+// UnsetHll
 
 // string column_name = 1;
-inline void UnsetSketch::clear_column_name() {
+inline void UnsetHll::clear_column_name() {
   _impl_.column_name_.ClearToEmpty();
 }
-inline const std::string& UnsetSketch::column_name() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.UnsetSketch.column_name)
+inline const std::string& UnsetHll::column_name() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.UnsetHll.column_name)
   return _internal_column_name();
 }
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
-void UnsetSketch::set_column_name(ArgT0&& arg0, ArgT... args) {
+void UnsetHll::set_column_name(ArgT0&& arg0, ArgT... args) {
  
  _impl_.column_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:greptime.v1.UnsetSketch.column_name)
+  // @@protoc_insertion_point(field_set:greptime.v1.UnsetHll.column_name)
 }
-inline std::string* UnsetSketch::mutable_column_name() {
+inline std::string* UnsetHll::mutable_column_name() {
   std::string* _s = _internal_mutable_column_name();
-  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetSketch.column_name)
+  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetHll.column_name)
   return _s;
 }
-inline const std::string& UnsetSketch::_internal_column_name() const {
+inline const std::string& UnsetHll::_internal_column_name() const {
   return _impl_.column_name_.Get();
 }
-inline void UnsetSketch::_internal_set_column_name(const std::string& value) {
+inline void UnsetHll::_internal_set_column_name(const std::string& value) {
   
   _impl_.column_name_.Set(value, GetArenaForAllocation());
 }
-inline std::string* UnsetSketch::_internal_mutable_column_name() {
+inline std::string* UnsetHll::_internal_mutable_column_name() {
   
   return _impl_.column_name_.Mutable(GetArenaForAllocation());
 }
-inline std::string* UnsetSketch::release_column_name() {
-  // @@protoc_insertion_point(field_release:greptime.v1.UnsetSketch.column_name)
+inline std::string* UnsetHll::release_column_name() {
+  // @@protoc_insertion_point(field_release:greptime.v1.UnsetHll.column_name)
   return _impl_.column_name_.Release();
 }
-inline void UnsetSketch::set_allocated_column_name(std::string* column_name) {
+inline void UnsetHll::set_allocated_column_name(std::string* column_name) {
   if (column_name != nullptr) {
     
   } else {
@@ -21862,27 +22666,263 @@ inline void UnsetSketch::set_allocated_column_name(std::string* column_name) {
     _impl_.column_name_.Set("", GetArenaForAllocation());
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:greptime.v1.UnsetSketch.column_name)
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.UnsetHll.column_name)
 }
 
-// .greptime.v1.UnsetSketch.Kind kind = 2;
-inline void UnsetSketch::clear_kind() {
-  _impl_.kind_ = 0;
+// -------------------------------------------------------------------
+
+// SetKll
+
+// string column_name = 1;
+inline void SetKll::clear_column_name() {
+  _impl_.column_name_.ClearToEmpty();
 }
-inline ::greptime::v1::UnsetSketch_Kind UnsetSketch::_internal_kind() const {
-  return static_cast< ::greptime::v1::UnsetSketch_Kind >(_impl_.kind_);
+inline const std::string& SetKll::column_name() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetKll.column_name)
+  return _internal_column_name();
 }
-inline ::greptime::v1::UnsetSketch_Kind UnsetSketch::kind() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.UnsetSketch.kind)
-  return _internal_kind();
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SetKll::set_column_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.column_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:greptime.v1.SetKll.column_name)
 }
-inline void UnsetSketch::_internal_set_kind(::greptime::v1::UnsetSketch_Kind value) {
+inline std::string* SetKll::mutable_column_name() {
+  std::string* _s = _internal_mutable_column_name();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.SetKll.column_name)
+  return _s;
+}
+inline const std::string& SetKll::_internal_column_name() const {
+  return _impl_.column_name_.Get();
+}
+inline void SetKll::_internal_set_column_name(const std::string& value) {
   
-  _impl_.kind_ = value;
+  _impl_.column_name_.Set(value, GetArenaForAllocation());
 }
-inline void UnsetSketch::set_kind(::greptime::v1::UnsetSketch_Kind value) {
-  _internal_set_kind(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.UnsetSketch.kind)
+inline std::string* SetKll::_internal_mutable_column_name() {
+  
+  return _impl_.column_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SetKll::release_column_name() {
+  // @@protoc_insertion_point(field_release:greptime.v1.SetKll.column_name)
+  return _impl_.column_name_.Release();
+}
+inline void SetKll::set_allocated_column_name(std::string* column_name) {
+  if (column_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.column_name_.SetAllocated(column_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.column_name_.IsDefault()) {
+    _impl_.column_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.SetKll.column_name)
+}
+
+// uint32 capacity = 2;
+inline void SetKll::clear_capacity() {
+  _impl_.capacity_ = 0u;
+}
+inline uint32_t SetKll::_internal_capacity() const {
+  return _impl_.capacity_;
+}
+inline uint32_t SetKll::capacity() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetKll.capacity)
+  return _internal_capacity();
+}
+inline void SetKll::_internal_set_capacity(uint32_t value) {
+  
+  _impl_.capacity_ = value;
+}
+inline void SetKll::set_capacity(uint32_t value) {
+  _internal_set_capacity(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.SetKll.capacity)
+}
+
+// -------------------------------------------------------------------
+
+// UnsetKll
+
+// string column_name = 1;
+inline void UnsetKll::clear_column_name() {
+  _impl_.column_name_.ClearToEmpty();
+}
+inline const std::string& UnsetKll::column_name() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.UnsetKll.column_name)
+  return _internal_column_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UnsetKll::set_column_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.column_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:greptime.v1.UnsetKll.column_name)
+}
+inline std::string* UnsetKll::mutable_column_name() {
+  std::string* _s = _internal_mutable_column_name();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetKll.column_name)
+  return _s;
+}
+inline const std::string& UnsetKll::_internal_column_name() const {
+  return _impl_.column_name_.Get();
+}
+inline void UnsetKll::_internal_set_column_name(const std::string& value) {
+  
+  _impl_.column_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UnsetKll::_internal_mutable_column_name() {
+  
+  return _impl_.column_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UnsetKll::release_column_name() {
+  // @@protoc_insertion_point(field_release:greptime.v1.UnsetKll.column_name)
+  return _impl_.column_name_.Release();
+}
+inline void UnsetKll::set_allocated_column_name(std::string* column_name) {
+  if (column_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.column_name_.SetAllocated(column_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.column_name_.IsDefault()) {
+    _impl_.column_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.UnsetKll.column_name)
+}
+
+// -------------------------------------------------------------------
+
+// SetMg
+
+// string column_name = 1;
+inline void SetMg::clear_column_name() {
+  _impl_.column_name_.ClearToEmpty();
+}
+inline const std::string& SetMg::column_name() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetMg.column_name)
+  return _internal_column_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void SetMg::set_column_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.column_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:greptime.v1.SetMg.column_name)
+}
+inline std::string* SetMg::mutable_column_name() {
+  std::string* _s = _internal_mutable_column_name();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.SetMg.column_name)
+  return _s;
+}
+inline const std::string& SetMg::_internal_column_name() const {
+  return _impl_.column_name_.Get();
+}
+inline void SetMg::_internal_set_column_name(const std::string& value) {
+  
+  _impl_.column_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* SetMg::_internal_mutable_column_name() {
+  
+  return _impl_.column_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* SetMg::release_column_name() {
+  // @@protoc_insertion_point(field_release:greptime.v1.SetMg.column_name)
+  return _impl_.column_name_.Release();
+}
+inline void SetMg::set_allocated_column_name(std::string* column_name) {
+  if (column_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.column_name_.SetAllocated(column_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.column_name_.IsDefault()) {
+    _impl_.column_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.SetMg.column_name)
+}
+
+// uint32 capacity = 2;
+inline void SetMg::clear_capacity() {
+  _impl_.capacity_ = 0u;
+}
+inline uint32_t SetMg::_internal_capacity() const {
+  return _impl_.capacity_;
+}
+inline uint32_t SetMg::capacity() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetMg.capacity)
+  return _internal_capacity();
+}
+inline void SetMg::_internal_set_capacity(uint32_t value) {
+  
+  _impl_.capacity_ = value;
+}
+inline void SetMg::set_capacity(uint32_t value) {
+  _internal_set_capacity(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.SetMg.capacity)
+}
+
+// -------------------------------------------------------------------
+
+// UnsetMg
+
+// string column_name = 1;
+inline void UnsetMg::clear_column_name() {
+  _impl_.column_name_.ClearToEmpty();
+}
+inline const std::string& UnsetMg::column_name() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.UnsetMg.column_name)
+  return _internal_column_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void UnsetMg::set_column_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.column_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:greptime.v1.UnsetMg.column_name)
+}
+inline std::string* UnsetMg::mutable_column_name() {
+  std::string* _s = _internal_mutable_column_name();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.UnsetMg.column_name)
+  return _s;
+}
+inline const std::string& UnsetMg::_internal_column_name() const {
+  return _impl_.column_name_.Get();
+}
+inline void UnsetMg::_internal_set_column_name(const std::string& value) {
+  
+  _impl_.column_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* UnsetMg::_internal_mutable_column_name() {
+  
+  return _impl_.column_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* UnsetMg::release_column_name() {
+  // @@protoc_insertion_point(field_release:greptime.v1.UnsetMg.column_name)
+  return _impl_.column_name_.Release();
+}
+inline void UnsetMg::set_allocated_column_name(std::string* column_name) {
+  if (column_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.column_name_.SetAllocated(column_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.column_name_.IsDefault()) {
+    _impl_.column_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.UnsetMg.column_name)
 }
 
 // -------------------------------------------------------------------
@@ -23699,6 +24739,14 @@ inline void CommentOnExpr::set_allocated_comment(std::string* comment) {
 
 // -------------------------------------------------------------------
 
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 
 // @@protoc_insertion_point(namespace_scope)
 
@@ -23711,11 +24759,6 @@ template <> struct is_proto_enum< ::greptime::v1::AddColumnLocation_LocationType
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::greptime::v1::AddColumnLocation_LocationType>() {
   return ::greptime::v1::AddColumnLocation_LocationType_descriptor();
-}
-template <> struct is_proto_enum< ::greptime::v1::UnsetSketch_Kind> : ::std::true_type {};
-template <>
-inline const EnumDescriptor* GetEnumDescriptor< ::greptime::v1::UnsetSketch_Kind>() {
-  return ::greptime::v1::UnsetSketch_Kind_descriptor();
 }
 template <> struct is_proto_enum< ::greptime::v1::Analyzer> : ::std::true_type {};
 template <>
