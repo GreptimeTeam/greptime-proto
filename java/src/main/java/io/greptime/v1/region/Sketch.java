@@ -1177,6 +1177,17 @@ public final class Sketch {
      * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
      */
     io.greptime.v1.region.Sketch.SketchSamplingOptionsOrBuilder getSamplingOrBuilder();
+
+    /**
+     * <pre>
+     * For unsampled ranks and quantiles on one column: stop at the first coverage
+     * gap and return no estimate. Counts then describe only the examined prefix.
+     * </pre>
+     *
+     * <code>bool stop_on_first_gap = 6;</code>
+     * @return The stopOnFirstGap.
+     */
+    boolean getStopOnFirstGap();
   }
   /**
    * <pre>
@@ -1277,6 +1288,11 @@ public final class Sketch {
                 sampling_ = subBuilder.buildPartial();
               }
 
+              break;
+            }
+            case 48: {
+
+              stopOnFirstGap_ = input.readBool();
               break;
             }
             default: {
@@ -1469,6 +1485,22 @@ public final class Sketch {
       return getSampling();
     }
 
+    public static final int STOP_ON_FIRST_GAP_FIELD_NUMBER = 6;
+    private boolean stopOnFirstGap_;
+    /**
+     * <pre>
+     * For unsampled ranks and quantiles on one column: stop at the first coverage
+     * gap and return no estimate. Counts then describe only the examined prefix.
+     * </pre>
+     *
+     * <code>bool stop_on_first_gap = 6;</code>
+     * @return The stopOnFirstGap.
+     */
+    @java.lang.Override
+    public boolean getStopOnFirstGap() {
+      return stopOnFirstGap_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -1497,6 +1529,9 @@ public final class Sketch {
       }
       if (sampling_ != null) {
         output.writeMessage(5, getSampling());
+      }
+      if (stopOnFirstGap_ != false) {
+        output.writeBool(6, stopOnFirstGap_);
       }
       unknownFields.writeTo(output);
     }
@@ -1531,6 +1566,10 @@ public final class Sketch {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(5, getSampling());
       }
+      if (stopOnFirstGap_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(6, stopOnFirstGap_);
+      }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
@@ -1562,6 +1601,8 @@ public final class Sketch {
         if (!getSampling()
             .equals(other.getSampling())) return false;
       }
+      if (getStopOnFirstGap()
+          != other.getStopOnFirstGap()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -1592,6 +1633,9 @@ public final class Sketch {
         hash = (37 * hash) + SAMPLING_FIELD_NUMBER;
         hash = (53 * hash) + getSampling().hashCode();
       }
+      hash = (37 * hash) + STOP_ON_FIRST_GAP_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getStopOnFirstGap());
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -1752,6 +1796,8 @@ public final class Sketch {
           sampling_ = null;
           samplingBuilder_ = null;
         }
+        stopOnFirstGap_ = false;
+
         return this;
       }
 
@@ -1804,6 +1850,7 @@ public final class Sketch {
         } else {
           result.sampling_ = samplingBuilder_.build();
         }
+        result.stopOnFirstGap_ = stopOnFirstGap_;
         onBuilt();
         return result;
       }
@@ -1896,6 +1943,9 @@ public final class Sketch {
         }
         if (other.hasSampling()) {
           mergeSampling(other.getSampling());
+        }
+        if (other.getStopOnFirstGap() != false) {
+          setStopOnFirstGap(other.getStopOnFirstGap());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -2580,6 +2630,52 @@ public final class Sketch {
           sampling_ = null;
         }
         return samplingBuilder_;
+      }
+
+      private boolean stopOnFirstGap_ ;
+      /**
+       * <pre>
+       * For unsampled ranks and quantiles on one column: stop at the first coverage
+       * gap and return no estimate. Counts then describe only the examined prefix.
+       * </pre>
+       *
+       * <code>bool stop_on_first_gap = 6;</code>
+       * @return The stopOnFirstGap.
+       */
+      @java.lang.Override
+      public boolean getStopOnFirstGap() {
+        return stopOnFirstGap_;
+      }
+      /**
+       * <pre>
+       * For unsampled ranks and quantiles on one column: stop at the first coverage
+       * gap and return no estimate. Counts then describe only the examined prefix.
+       * </pre>
+       *
+       * <code>bool stop_on_first_gap = 6;</code>
+       * @param value The stopOnFirstGap to set.
+       * @return This builder for chaining.
+       */
+      public Builder setStopOnFirstGap(boolean value) {
+        
+        stopOnFirstGap_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * For unsampled ranks and quantiles on one column: stop at the first coverage
+       * gap and return no estimate. Counts then describe only the examined prefix.
+       * </pre>
+       *
+       * <code>bool stop_on_first_gap = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearStopOnFirstGap() {
+        
+        stopOnFirstGap_ = false;
+        onChanged();
+        return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -24837,113 +24933,114 @@ public final class Sketch {
       "ime.v1.region\032\030greptime/v1/common.proto\032" +
       "\025greptime/v1/row.proto\"W\n\017SketchTimeRang" +
       "e\022\r\n\005start\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022(\n\ttime_un" +
-      "it\030\003 \001(\0162\025.greptime.v1.TimeUnit\"\333\001\n\rSket" +
+      "it\030\003 \001(\0162\025.greptime.v1.TimeUnit\"\366\001\n\rSket" +
       "chRequest\022\021\n\tregion_id\030\001 \001(\004\0227\n\ntime_ran" +
       "ge\030\002 \001(\0132#.greptime.v1.region.SketchTime" +
       "Range\022\017\n\007columns\030\003 \003(\t\0220\n\007queries\030\004 \003(\0132" +
       "\037.greptime.v1.region.SketchQuery\022;\n\010samp" +
       "ling\030\005 \001(\0132).greptime.v1.region.SketchSa" +
-      "mplingOptions\"8\n\025SketchSamplingOptions\022\021" +
-      "\n\tmax_files\030\001 \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022Sket" +
-      "chSamplingInfo\022\027\n\017candidate_files\030\001 \001(\004\022" +
-      "\025\n\rsampled_files\030\002 \001(\004\022\023\n\013fingerprint\030\003 " +
-      "\001(\004\022\030\n\020rows_squared_sum\030\004 \001(\001\022\025\n\rmax_fil" +
-      "e_rows\030\005 \001(\004\"\302\002\n\020SketchTypedValue\022?\n\007dec" +
-      "imal\030\001 \001(\0132,.greptime.v1.region.SketchTy" +
-      "pedValue.DecimalH\000\022A\n\010duration\030\002 \001(\0132-.g" +
-      "reptime.v1.region.SketchTypedValue.Durat" +
-      "ionH\000\032b\n\007Decimal\022&\n\005value\030\001 \001(\0132\027.grepti" +
-      "me.v1.Decimal128\022/\n\004type\030\002 \001(\0132!.greptim" +
-      "e.v1.DecimalTypeExtension\032>\n\010Duration\022\r\n" +
-      "\005ticks\030\001 \001(\003\022#\n\004unit\030\002 \001(\0162\025.greptime.v1" +
-      ".TimeUnitB\006\n\004kind\"6\n\020SketchRankBounds\022\r\n" +
-      "\005below\030\001 \001(\001\022\023\n\013at_or_below\030\002 \001(\001\"\032\n\030Ske" +
-      "tchDistinctCountQuery\"y\n\023SketchQuantileQ" +
-      "uery\022\020\n\010fraction\030\001 \001(\001\0226\n\npopulation\030\002 \001" +
-      "(\0162\".greptime.v1.region.RankPopulation\022\030" +
-      "\n\020with_rank_bounds\030\003 \001(\010\"t\n\024SketchFreque" +
-      "ncyQuery\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Va" +
-      "lue\0229\n\013typed_value\030\002 \001(\0132$.greptime.v1.r" +
-      "egion.SketchTypedValue\"\247\001\n\017SketchRankQue" +
-      "ry\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Value\0226\n" +
-      "\npopulation\030\002 \001(\0162\".greptime.v1.region.R" +
-      "ankPopulation\0229\n\013typed_value\030\003 \001(\0132$.gre" +
-      "ptime.v1.region.SketchTypedValue\"*\n\031Sket" +
-      "chFrequentValuesQuery\022\r\n\005limit\030\001 \001(\r\"\331\002\n" +
-      "\013SketchQuery\022F\n\016distinct_count\030\001 \001(\0132,.g" +
-      "reptime.v1.region.SketchDistinctCountQue" +
-      "ryH\000\022;\n\010quantile\030\002 \001(\0132\'.greptime.v1.reg" +
-      "ion.SketchQuantileQueryH\000\022=\n\tfrequency\030\003" +
-      " \001(\0132(.greptime.v1.region.SketchFrequenc" +
-      "yQueryH\000\0223\n\004rank\030\004 \001(\0132#.greptime.v1.reg" +
-      "ion.SketchRankQueryH\000\022H\n\017frequent_values" +
-      "\030\005 \001(\0132-.greptime.v1.region.SketchFreque" +
-      "ntValuesQueryH\000B\007\n\005query\"\217\001\n\014SketchBucke" +
-      "t\0227\n\ntime_range\030\001 \001(\0132#.greptime.v1.regi" +
-      "on.SketchTimeRange\022\025\n\rcovered_files\030\002 \001(" +
-      "\004\022\025\n\rmissing_files\030\003 \001(\004\022\030\n\020represented_" +
-      "rows\030\004 \001(\004\"\231\001\n\tSketchGap\022\030\n\020source_regio" +
-      "n_id\030\001 \001(\004\022\017\n\007file_id\030\002 \001(\014\022\032\n\rindex_ver" +
-      "sion\030\003 \001(\004H\000\210\001\001\0223\n\006reason\030\004 \001(\0162#.grepti" +
-      "me.v1.region.SketchGapReasonB\020\n\016_index_v" +
-      "ersion\"H\n\023SketchDistinctCount\022\020\n\010estimat" +
-      "e\030\001 \001(\001\022\037\n\027relative_standard_error\030\002 \001(\001" +
-      "\"\221\002\n\016SketchQuantile\022!\n\005value\030\001 \001(\0132\022.gre" +
-      "ptime.v1.Value\0229\n\013typed_value\030\002 \001(\0132$.gr" +
-      "eptime.v1.region.SketchTypedValue\0229\n\013ran" +
-      "k_bounds\030\003 \001(\0132$.greptime.v1.region.Sket" +
-      "chRankBounds\022&\n\nnext_value\030\004 \001(\0132\022.grept" +
-      "ime.v1.Value\022>\n\020typed_next_value\030\005 \001(\0132$" +
-      ".greptime.v1.region.SketchTypedValue\"/\n\017" +
-      "SketchFrequency\022\r\n\005lower\030\001 \001(\004\022\r\n\005upper\030" +
-      "\002 \001(\004\"H\n\nSketchRank\022\020\n\010fraction\030\001 \001(\001\022\030\n" +
-      "\013fraction_le\030\002 \001(\001H\000\210\001\001B\016\n\014_fraction_le\"" +
-      "\235\001\n\023SketchFrequentValue\022!\n\005value\030\001 \001(\0132\022" +
-      ".greptime.v1.Value\022\023\n\013lower_count\030\002 \001(\004\022" +
-      "\023\n\013upper_count\030\003 \001(\004\0229\n\013typed_value\030\004 \001(" +
-      "\0132$.greptime.v1.region.SketchTypedValue\"" +
-      "o\n\024SketchFrequentValues\0226\n\005items\030\001 \003(\0132\'" +
-      ".greptime.v1.region.SketchFrequentValue\022" +
-      "\037\n\027dominant_lower_fraction\030\002 \001(\001\"\300\002\n\013Ske" +
-      "tchValue\022A\n\016distinct_count\030\001 \001(\0132\'.grept" +
-      "ime.v1.region.SketchDistinctCountH\000\0226\n\010q" +
-      "uantile\030\002 \001(\0132\".greptime.v1.region.Sketc" +
-      "hQuantileH\000\0228\n\tfrequency\030\003 \001(\0132#.greptim" +
-      "e.v1.region.SketchFrequencyH\000\022.\n\004rank\030\004 " +
-      "\001(\0132\036.greptime.v1.region.SketchRankH\000\022C\n" +
-      "\017frequent_values\030\005 \001(\0132(.greptime.v1.reg" +
-      "ion.SketchFrequentValuesH\000B\007\n\005value\"\311\001\n\016" +
-      "SketchCoverage\0220\n\006status\030\001 \001(\0162 .greptim" +
-      "e.v1.region.SketchStatus\022\027\n\017candidate_fi" +
-      "les\030\002 \001(\004\022\025\n\rsampled_files\030\003 \001(\004\022\025\n\rcove" +
-      "red_files\030\004 \001(\004\022\030\n\020represented_rows\030\005 \001(" +
-      "\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001B\014\n\n_null_rows\"" +
-      "\262\002\n\022ColumnSketchResult\022\023\n\013column_name\030\001 " +
-      "\001(\t\022\021\n\tcolumn_id\030\002 \001(\r\022.\n\005query\030\003 \001(\0132\037." +
-      "greptime.v1.region.SketchQuery\0221\n\007bucket" +
-      "s\030\004 \003(\0132 .greptime.v1.region.SketchBucke" +
-      "t\022+\n\004gaps\030\005 \003(\0132\035.greptime.v1.region.Ske" +
-      "tchGap\022.\n\005value\030\006 \001(\0132\037.greptime.v1.regi" +
-      "on.SketchValue\0224\n\010coverage\030\007 \001(\0132\".grept" +
-      "ime.v1.region.SketchCoverage\"\210\001\n\016SketchR" +
-      "esponse\0227\n\007results\030\001 \003(\0132&.greptime.v1.r" +
-      "egion.ColumnSketchResult\022=\n\rsampling_inf" +
-      "o\030\002 \001(\0132&.greptime.v1.region.SketchSampl" +
-      "ingInfo*X\n\016RankPopulation\022\034\n\030RANK_POPULA" +
-      "TION_NON_NULL\020\000\022(\n$RANK_POPULATION_ALL_R" +
-      "OWS_NULLS_FIRST\020\001*\313\001\n\017SketchGapReason\022#\n" +
-      "\037SKETCH_GAP_REASON_MISSING_INDEX\020\000\022$\n SK" +
-      "ETCH_GAP_REASON_NOT_CONFIGURED\020\001\022#\n\037SKET" +
-      "CH_GAP_REASON_LEGACY_FORMAT\020\003\022$\n SKETCH_" +
-      "GAP_REASON_SCOPE_MISMATCH\020\004\022\"\n\036SKETCH_GA" +
-      "P_REASON_INCOMPATIBLE\020\005*\245\001\n\014SketchStatus" +
-      "\022\035\n\031SKETCH_STATUS_UNAVAILABLE\020\000\022\024\n\020SKETC" +
-      "H_STATUS_OK\020\001\022\027\n\023SKETCH_STATUS_EMPTY\020\002\022%" +
-      "\n!SKETCH_STATUS_INCOMPLETE_COVERAGE\020\003\022 \n" +
-      "\034SKETCH_STATUS_NOT_CONFIGURED\020\004B]\n\025io.gr" +
-      "eptime.v1.regionB\006SketchZ<github.com/Gre" +
-      "ptimeTeam/greptime-proto/go/greptime/v1/" +
-      "regionb\006proto3"
+      "mplingOptions\022\031\n\021stop_on_first_gap\030\006 \001(\010" +
+      "\"8\n\025SketchSamplingOptions\022\021\n\tmax_files\030\001" +
+      " \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022SketchSamplingInf" +
+      "o\022\027\n\017candidate_files\030\001 \001(\004\022\025\n\rsampled_fi" +
+      "les\030\002 \001(\004\022\023\n\013fingerprint\030\003 \001(\004\022\030\n\020rows_s" +
+      "quared_sum\030\004 \001(\001\022\025\n\rmax_file_rows\030\005 \001(\004\"" +
+      "\302\002\n\020SketchTypedValue\022?\n\007decimal\030\001 \001(\0132,." +
+      "greptime.v1.region.SketchTypedValue.Deci" +
+      "malH\000\022A\n\010duration\030\002 \001(\0132-.greptime.v1.re" +
+      "gion.SketchTypedValue.DurationH\000\032b\n\007Deci" +
+      "mal\022&\n\005value\030\001 \001(\0132\027.greptime.v1.Decimal" +
+      "128\022/\n\004type\030\002 \001(\0132!.greptime.v1.DecimalT" +
+      "ypeExtension\032>\n\010Duration\022\r\n\005ticks\030\001 \001(\003\022" +
+      "#\n\004unit\030\002 \001(\0162\025.greptime.v1.TimeUnitB\006\n\004" +
+      "kind\"6\n\020SketchRankBounds\022\r\n\005below\030\001 \001(\001\022" +
+      "\023\n\013at_or_below\030\002 \001(\001\"\032\n\030SketchDistinctCo" +
+      "untQuery\"y\n\023SketchQuantileQuery\022\020\n\010fract" +
+      "ion\030\001 \001(\001\0226\n\npopulation\030\002 \001(\0162\".greptime" +
+      ".v1.region.RankPopulation\022\030\n\020with_rank_b" +
+      "ounds\030\003 \001(\010\"t\n\024SketchFrequencyQuery\022!\n\005v" +
+      "alue\030\001 \001(\0132\022.greptime.v1.Value\0229\n\013typed_" +
+      "value\030\002 \001(\0132$.greptime.v1.region.SketchT" +
+      "ypedValue\"\247\001\n\017SketchRankQuery\022!\n\005value\030\001" +
+      " \001(\0132\022.greptime.v1.Value\0226\n\npopulation\030\002" +
+      " \001(\0162\".greptime.v1.region.RankPopulation" +
+      "\0229\n\013typed_value\030\003 \001(\0132$.greptime.v1.regi" +
+      "on.SketchTypedValue\"*\n\031SketchFrequentVal" +
+      "uesQuery\022\r\n\005limit\030\001 \001(\r\"\331\002\n\013SketchQuery\022" +
+      "F\n\016distinct_count\030\001 \001(\0132,.greptime.v1.re" +
+      "gion.SketchDistinctCountQueryH\000\022;\n\010quant" +
+      "ile\030\002 \001(\0132\'.greptime.v1.region.SketchQua" +
+      "ntileQueryH\000\022=\n\tfrequency\030\003 \001(\0132(.grepti" +
+      "me.v1.region.SketchFrequencyQueryH\000\0223\n\004r" +
+      "ank\030\004 \001(\0132#.greptime.v1.region.SketchRan" +
+      "kQueryH\000\022H\n\017frequent_values\030\005 \001(\0132-.grep" +
+      "time.v1.region.SketchFrequentValuesQuery" +
+      "H\000B\007\n\005query\"\217\001\n\014SketchBucket\0227\n\ntime_ran" +
+      "ge\030\001 \001(\0132#.greptime.v1.region.SketchTime" +
+      "Range\022\025\n\rcovered_files\030\002 \001(\004\022\025\n\rmissing_" +
+      "files\030\003 \001(\004\022\030\n\020represented_rows\030\004 \001(\004\"\231\001" +
+      "\n\tSketchGap\022\030\n\020source_region_id\030\001 \001(\004\022\017\n" +
+      "\007file_id\030\002 \001(\014\022\032\n\rindex_version\030\003 \001(\004H\000\210" +
+      "\001\001\0223\n\006reason\030\004 \001(\0162#.greptime.v1.region." +
+      "SketchGapReasonB\020\n\016_index_version\"H\n\023Ske" +
+      "tchDistinctCount\022\020\n\010estimate\030\001 \001(\001\022\037\n\027re" +
+      "lative_standard_error\030\002 \001(\001\"\221\002\n\016SketchQu" +
+      "antile\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Valu" +
+      "e\0229\n\013typed_value\030\002 \001(\0132$.greptime.v1.reg" +
+      "ion.SketchTypedValue\0229\n\013rank_bounds\030\003 \001(" +
+      "\0132$.greptime.v1.region.SketchRankBounds\022" +
+      "&\n\nnext_value\030\004 \001(\0132\022.greptime.v1.Value\022" +
+      ">\n\020typed_next_value\030\005 \001(\0132$.greptime.v1." +
+      "region.SketchTypedValue\"/\n\017SketchFrequen" +
+      "cy\022\r\n\005lower\030\001 \001(\004\022\r\n\005upper\030\002 \001(\004\"H\n\nSket" +
+      "chRank\022\020\n\010fraction\030\001 \001(\001\022\030\n\013fraction_le\030" +
+      "\002 \001(\001H\000\210\001\001B\016\n\014_fraction_le\"\235\001\n\023SketchFre" +
+      "quentValue\022!\n\005value\030\001 \001(\0132\022.greptime.v1." +
+      "Value\022\023\n\013lower_count\030\002 \001(\004\022\023\n\013upper_coun" +
+      "t\030\003 \001(\004\0229\n\013typed_value\030\004 \001(\0132$.greptime." +
+      "v1.region.SketchTypedValue\"o\n\024SketchFreq" +
+      "uentValues\0226\n\005items\030\001 \003(\0132\'.greptime.v1." +
+      "region.SketchFrequentValue\022\037\n\027dominant_l" +
+      "ower_fraction\030\002 \001(\001\"\300\002\n\013SketchValue\022A\n\016d" +
+      "istinct_count\030\001 \001(\0132\'.greptime.v1.region" +
+      ".SketchDistinctCountH\000\0226\n\010quantile\030\002 \001(\013" +
+      "2\".greptime.v1.region.SketchQuantileH\000\0228" +
+      "\n\tfrequency\030\003 \001(\0132#.greptime.v1.region.S" +
+      "ketchFrequencyH\000\022.\n\004rank\030\004 \001(\0132\036.greptim" +
+      "e.v1.region.SketchRankH\000\022C\n\017frequent_val" +
+      "ues\030\005 \001(\0132(.greptime.v1.region.SketchFre" +
+      "quentValuesH\000B\007\n\005value\"\311\001\n\016SketchCoverag" +
+      "e\0220\n\006status\030\001 \001(\0162 .greptime.v1.region.S" +
+      "ketchStatus\022\027\n\017candidate_files\030\002 \001(\004\022\025\n\r" +
+      "sampled_files\030\003 \001(\004\022\025\n\rcovered_files\030\004 \001" +
+      "(\004\022\030\n\020represented_rows\030\005 \001(\004\022\026\n\tnull_row" +
+      "s\030\006 \001(\004H\000\210\001\001B\014\n\n_null_rows\"\262\002\n\022ColumnSke" +
+      "tchResult\022\023\n\013column_name\030\001 \001(\t\022\021\n\tcolumn" +
+      "_id\030\002 \001(\r\022.\n\005query\030\003 \001(\0132\037.greptime.v1.r" +
+      "egion.SketchQuery\0221\n\007buckets\030\004 \003(\0132 .gre" +
+      "ptime.v1.region.SketchBucket\022+\n\004gaps\030\005 \003" +
+      "(\0132\035.greptime.v1.region.SketchGap\022.\n\005val" +
+      "ue\030\006 \001(\0132\037.greptime.v1.region.SketchValu" +
+      "e\0224\n\010coverage\030\007 \001(\0132\".greptime.v1.region" +
+      ".SketchCoverage\"\210\001\n\016SketchResponse\0227\n\007re" +
+      "sults\030\001 \003(\0132&.greptime.v1.region.ColumnS" +
+      "ketchResult\022=\n\rsampling_info\030\002 \001(\0132&.gre" +
+      "ptime.v1.region.SketchSamplingInfo*X\n\016Ra" +
+      "nkPopulation\022\034\n\030RANK_POPULATION_NON_NULL" +
+      "\020\000\022(\n$RANK_POPULATION_ALL_ROWS_NULLS_FIR" +
+      "ST\020\001*\313\001\n\017SketchGapReason\022#\n\037SKETCH_GAP_R" +
+      "EASON_MISSING_INDEX\020\000\022$\n SKETCH_GAP_REAS" +
+      "ON_NOT_CONFIGURED\020\001\022#\n\037SKETCH_GAP_REASON" +
+      "_LEGACY_FORMAT\020\003\022$\n SKETCH_GAP_REASON_SC" +
+      "OPE_MISMATCH\020\004\022\"\n\036SKETCH_GAP_REASON_INCO" +
+      "MPATIBLE\020\005*\245\001\n\014SketchStatus\022\035\n\031SKETCH_ST" +
+      "ATUS_UNAVAILABLE\020\000\022\024\n\020SKETCH_STATUS_OK\020\001" +
+      "\022\027\n\023SKETCH_STATUS_EMPTY\020\002\022%\n!SKETCH_STAT" +
+      "US_INCOMPLETE_COVERAGE\020\003\022 \n\034SKETCH_STATU" +
+      "S_NOT_CONFIGURED\020\004B]\n\025io.greptime.v1.reg" +
+      "ionB\006SketchZ<github.com/GreptimeTeam/gre" +
+      "ptime-proto/go/greptime/v1/regionb\006proto" +
+      "3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -24962,7 +25059,7 @@ public final class Sketch {
     internal_static_greptime_v1_region_SketchRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SketchRequest_descriptor,
-        new java.lang.String[] { "RegionId", "TimeRange", "Columns", "Queries", "Sampling", });
+        new java.lang.String[] { "RegionId", "TimeRange", "Columns", "Queries", "Sampling", "StopOnFirstGap", });
     internal_static_greptime_v1_region_SketchSamplingOptions_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_greptime_v1_region_SketchSamplingOptions_fieldAccessorTable = new

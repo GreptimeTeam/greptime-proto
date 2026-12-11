@@ -39,6 +39,10 @@ pub struct SketchRequest {
     /// Absent means all candidate files are read.
     #[prost(message, optional, tag = "5")]
     pub sampling: ::core::option::Option<SketchSamplingOptions>,
+    /// For unsampled ranks and quantiles on one column: stop at the first coverage
+    /// gap and return no estimate. Counts then describe only the examined prefix.
+    #[prost(bool, tag = "6")]
+    pub stop_on_first_gap: bool,
 }
 /// Uniform file sampling without replacement, before reading index payloads.
 #[allow(clippy::all)]

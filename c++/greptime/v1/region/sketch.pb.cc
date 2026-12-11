@@ -45,6 +45,7 @@ PROTOBUF_CONSTEXPR SketchRequest::SketchRequest(
   , /*decltype(_impl_.time_range_)*/nullptr
   , /*decltype(_impl_.sampling_)*/nullptr
   , /*decltype(_impl_.region_id_)*/uint64_t{0u}
+  , /*decltype(_impl_.stop_on_first_gap_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct SketchRequestDefaultTypeInternal {
   PROTOBUF_CONSTEXPR SketchRequestDefaultTypeInternal()
@@ -441,6 +442,7 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.columns_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.queries_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.sampling_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.stop_on_first_gap_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchSamplingOptions, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -678,30 +680,30 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::greptime::v1::region::SketchTimeRange)},
   { 9, -1, -1, sizeof(::greptime::v1::region::SketchRequest)},
-  { 20, -1, -1, sizeof(::greptime::v1::region::SketchSamplingOptions)},
-  { 28, -1, -1, sizeof(::greptime::v1::region::SketchSamplingInfo)},
-  { 39, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Decimal)},
-  { 47, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Duration)},
-  { 55, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue)},
-  { 64, -1, -1, sizeof(::greptime::v1::region::SketchRankBounds)},
-  { 72, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCountQuery)},
-  { 78, -1, -1, sizeof(::greptime::v1::region::SketchQuantileQuery)},
-  { 87, -1, -1, sizeof(::greptime::v1::region::SketchFrequencyQuery)},
-  { 95, -1, -1, sizeof(::greptime::v1::region::SketchRankQuery)},
-  { 104, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValuesQuery)},
-  { 111, -1, -1, sizeof(::greptime::v1::region::SketchQuery)},
-  { 123, -1, -1, sizeof(::greptime::v1::region::SketchBucket)},
-  { 133, 143, -1, sizeof(::greptime::v1::region::SketchGap)},
-  { 147, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCount)},
-  { 155, -1, -1, sizeof(::greptime::v1::region::SketchQuantile)},
-  { 166, -1, -1, sizeof(::greptime::v1::region::SketchFrequency)},
-  { 174, 182, -1, sizeof(::greptime::v1::region::SketchRank)},
-  { 184, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValue)},
-  { 194, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValues)},
-  { 202, -1, -1, sizeof(::greptime::v1::region::SketchValue)},
-  { 214, 226, -1, sizeof(::greptime::v1::region::SketchCoverage)},
-  { 232, -1, -1, sizeof(::greptime::v1::region::ColumnSketchResult)},
-  { 245, -1, -1, sizeof(::greptime::v1::region::SketchResponse)},
+  { 21, -1, -1, sizeof(::greptime::v1::region::SketchSamplingOptions)},
+  { 29, -1, -1, sizeof(::greptime::v1::region::SketchSamplingInfo)},
+  { 40, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Decimal)},
+  { 48, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Duration)},
+  { 56, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue)},
+  { 65, -1, -1, sizeof(::greptime::v1::region::SketchRankBounds)},
+  { 73, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCountQuery)},
+  { 79, -1, -1, sizeof(::greptime::v1::region::SketchQuantileQuery)},
+  { 88, -1, -1, sizeof(::greptime::v1::region::SketchFrequencyQuery)},
+  { 96, -1, -1, sizeof(::greptime::v1::region::SketchRankQuery)},
+  { 105, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValuesQuery)},
+  { 112, -1, -1, sizeof(::greptime::v1::region::SketchQuery)},
+  { 124, -1, -1, sizeof(::greptime::v1::region::SketchBucket)},
+  { 134, 144, -1, sizeof(::greptime::v1::region::SketchGap)},
+  { 148, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCount)},
+  { 156, -1, -1, sizeof(::greptime::v1::region::SketchQuantile)},
+  { 167, -1, -1, sizeof(::greptime::v1::region::SketchFrequency)},
+  { 175, 183, -1, sizeof(::greptime::v1::region::SketchRank)},
+  { 185, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValue)},
+  { 195, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValues)},
+  { 203, -1, -1, sizeof(::greptime::v1::region::SketchValue)},
+  { 215, 227, -1, sizeof(::greptime::v1::region::SketchCoverage)},
+  { 233, -1, -1, sizeof(::greptime::v1::region::ColumnSketchResult)},
+  { 246, -1, -1, sizeof(::greptime::v1::region::SketchResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -738,113 +740,114 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto[] P
   "ime.v1.region\032\030greptime/v1/common.proto\032"
   "\025greptime/v1/row.proto\"W\n\017SketchTimeRang"
   "e\022\r\n\005start\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022(\n\ttime_un"
-  "it\030\003 \001(\0162\025.greptime.v1.TimeUnit\"\333\001\n\rSket"
+  "it\030\003 \001(\0162\025.greptime.v1.TimeUnit\"\366\001\n\rSket"
   "chRequest\022\021\n\tregion_id\030\001 \001(\004\0227\n\ntime_ran"
   "ge\030\002 \001(\0132#.greptime.v1.region.SketchTime"
   "Range\022\017\n\007columns\030\003 \003(\t\0220\n\007queries\030\004 \003(\0132"
   "\037.greptime.v1.region.SketchQuery\022;\n\010samp"
   "ling\030\005 \001(\0132).greptime.v1.region.SketchSa"
-  "mplingOptions\"8\n\025SketchSamplingOptions\022\021"
-  "\n\tmax_files\030\001 \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022Sket"
-  "chSamplingInfo\022\027\n\017candidate_files\030\001 \001(\004\022"
-  "\025\n\rsampled_files\030\002 \001(\004\022\023\n\013fingerprint\030\003 "
-  "\001(\004\022\030\n\020rows_squared_sum\030\004 \001(\001\022\025\n\rmax_fil"
-  "e_rows\030\005 \001(\004\"\302\002\n\020SketchTypedValue\022\?\n\007dec"
-  "imal\030\001 \001(\0132,.greptime.v1.region.SketchTy"
-  "pedValue.DecimalH\000\022A\n\010duration\030\002 \001(\0132-.g"
-  "reptime.v1.region.SketchTypedValue.Durat"
-  "ionH\000\032b\n\007Decimal\022&\n\005value\030\001 \001(\0132\027.grepti"
-  "me.v1.Decimal128\022/\n\004type\030\002 \001(\0132!.greptim"
-  "e.v1.DecimalTypeExtension\032>\n\010Duration\022\r\n"
-  "\005ticks\030\001 \001(\003\022#\n\004unit\030\002 \001(\0162\025.greptime.v1"
-  ".TimeUnitB\006\n\004kind\"6\n\020SketchRankBounds\022\r\n"
-  "\005below\030\001 \001(\001\022\023\n\013at_or_below\030\002 \001(\001\"\032\n\030Ske"
-  "tchDistinctCountQuery\"y\n\023SketchQuantileQ"
-  "uery\022\020\n\010fraction\030\001 \001(\001\0226\n\npopulation\030\002 \001"
-  "(\0162\".greptime.v1.region.RankPopulation\022\030"
-  "\n\020with_rank_bounds\030\003 \001(\010\"t\n\024SketchFreque"
-  "ncyQuery\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Va"
-  "lue\0229\n\013typed_value\030\002 \001(\0132$.greptime.v1.r"
-  "egion.SketchTypedValue\"\247\001\n\017SketchRankQue"
-  "ry\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Value\0226\n"
-  "\npopulation\030\002 \001(\0162\".greptime.v1.region.R"
-  "ankPopulation\0229\n\013typed_value\030\003 \001(\0132$.gre"
-  "ptime.v1.region.SketchTypedValue\"*\n\031Sket"
-  "chFrequentValuesQuery\022\r\n\005limit\030\001 \001(\r\"\331\002\n"
-  "\013SketchQuery\022F\n\016distinct_count\030\001 \001(\0132,.g"
-  "reptime.v1.region.SketchDistinctCountQue"
-  "ryH\000\022;\n\010quantile\030\002 \001(\0132\'.greptime.v1.reg"
-  "ion.SketchQuantileQueryH\000\022=\n\tfrequency\030\003"
-  " \001(\0132(.greptime.v1.region.SketchFrequenc"
-  "yQueryH\000\0223\n\004rank\030\004 \001(\0132#.greptime.v1.reg"
-  "ion.SketchRankQueryH\000\022H\n\017frequent_values"
-  "\030\005 \001(\0132-.greptime.v1.region.SketchFreque"
-  "ntValuesQueryH\000B\007\n\005query\"\217\001\n\014SketchBucke"
-  "t\0227\n\ntime_range\030\001 \001(\0132#.greptime.v1.regi"
-  "on.SketchTimeRange\022\025\n\rcovered_files\030\002 \001("
-  "\004\022\025\n\rmissing_files\030\003 \001(\004\022\030\n\020represented_"
-  "rows\030\004 \001(\004\"\231\001\n\tSketchGap\022\030\n\020source_regio"
-  "n_id\030\001 \001(\004\022\017\n\007file_id\030\002 \001(\014\022\032\n\rindex_ver"
-  "sion\030\003 \001(\004H\000\210\001\001\0223\n\006reason\030\004 \001(\0162#.grepti"
-  "me.v1.region.SketchGapReasonB\020\n\016_index_v"
-  "ersion\"H\n\023SketchDistinctCount\022\020\n\010estimat"
-  "e\030\001 \001(\001\022\037\n\027relative_standard_error\030\002 \001(\001"
-  "\"\221\002\n\016SketchQuantile\022!\n\005value\030\001 \001(\0132\022.gre"
-  "ptime.v1.Value\0229\n\013typed_value\030\002 \001(\0132$.gr"
-  "eptime.v1.region.SketchTypedValue\0229\n\013ran"
-  "k_bounds\030\003 \001(\0132$.greptime.v1.region.Sket"
-  "chRankBounds\022&\n\nnext_value\030\004 \001(\0132\022.grept"
-  "ime.v1.Value\022>\n\020typed_next_value\030\005 \001(\0132$"
-  ".greptime.v1.region.SketchTypedValue\"/\n\017"
-  "SketchFrequency\022\r\n\005lower\030\001 \001(\004\022\r\n\005upper\030"
-  "\002 \001(\004\"H\n\nSketchRank\022\020\n\010fraction\030\001 \001(\001\022\030\n"
-  "\013fraction_le\030\002 \001(\001H\000\210\001\001B\016\n\014_fraction_le\""
-  "\235\001\n\023SketchFrequentValue\022!\n\005value\030\001 \001(\0132\022"
-  ".greptime.v1.Value\022\023\n\013lower_count\030\002 \001(\004\022"
-  "\023\n\013upper_count\030\003 \001(\004\0229\n\013typed_value\030\004 \001("
-  "\0132$.greptime.v1.region.SketchTypedValue\""
-  "o\n\024SketchFrequentValues\0226\n\005items\030\001 \003(\0132\'"
-  ".greptime.v1.region.SketchFrequentValue\022"
-  "\037\n\027dominant_lower_fraction\030\002 \001(\001\"\300\002\n\013Ske"
-  "tchValue\022A\n\016distinct_count\030\001 \001(\0132\'.grept"
-  "ime.v1.region.SketchDistinctCountH\000\0226\n\010q"
-  "uantile\030\002 \001(\0132\".greptime.v1.region.Sketc"
-  "hQuantileH\000\0228\n\tfrequency\030\003 \001(\0132#.greptim"
-  "e.v1.region.SketchFrequencyH\000\022.\n\004rank\030\004 "
-  "\001(\0132\036.greptime.v1.region.SketchRankH\000\022C\n"
-  "\017frequent_values\030\005 \001(\0132(.greptime.v1.reg"
-  "ion.SketchFrequentValuesH\000B\007\n\005value\"\311\001\n\016"
-  "SketchCoverage\0220\n\006status\030\001 \001(\0162 .greptim"
-  "e.v1.region.SketchStatus\022\027\n\017candidate_fi"
-  "les\030\002 \001(\004\022\025\n\rsampled_files\030\003 \001(\004\022\025\n\rcove"
-  "red_files\030\004 \001(\004\022\030\n\020represented_rows\030\005 \001("
-  "\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001B\014\n\n_null_rows\""
-  "\262\002\n\022ColumnSketchResult\022\023\n\013column_name\030\001 "
-  "\001(\t\022\021\n\tcolumn_id\030\002 \001(\r\022.\n\005query\030\003 \001(\0132\037."
-  "greptime.v1.region.SketchQuery\0221\n\007bucket"
-  "s\030\004 \003(\0132 .greptime.v1.region.SketchBucke"
-  "t\022+\n\004gaps\030\005 \003(\0132\035.greptime.v1.region.Ske"
-  "tchGap\022.\n\005value\030\006 \001(\0132\037.greptime.v1.regi"
-  "on.SketchValue\0224\n\010coverage\030\007 \001(\0132\".grept"
-  "ime.v1.region.SketchCoverage\"\210\001\n\016SketchR"
-  "esponse\0227\n\007results\030\001 \003(\0132&.greptime.v1.r"
-  "egion.ColumnSketchResult\022=\n\rsampling_inf"
-  "o\030\002 \001(\0132&.greptime.v1.region.SketchSampl"
-  "ingInfo*X\n\016RankPopulation\022\034\n\030RANK_POPULA"
-  "TION_NON_NULL\020\000\022(\n$RANK_POPULATION_ALL_R"
-  "OWS_NULLS_FIRST\020\001*\313\001\n\017SketchGapReason\022#\n"
-  "\037SKETCH_GAP_REASON_MISSING_INDEX\020\000\022$\n SK"
-  "ETCH_GAP_REASON_NOT_CONFIGURED\020\001\022#\n\037SKET"
-  "CH_GAP_REASON_LEGACY_FORMAT\020\003\022$\n SKETCH_"
-  "GAP_REASON_SCOPE_MISMATCH\020\004\022\"\n\036SKETCH_GA"
-  "P_REASON_INCOMPATIBLE\020\005*\245\001\n\014SketchStatus"
-  "\022\035\n\031SKETCH_STATUS_UNAVAILABLE\020\000\022\024\n\020SKETC"
-  "H_STATUS_OK\020\001\022\027\n\023SKETCH_STATUS_EMPTY\020\002\022%"
-  "\n!SKETCH_STATUS_INCOMPLETE_COVERAGE\020\003\022 \n"
-  "\034SKETCH_STATUS_NOT_CONFIGURED\020\004B]\n\025io.gr"
-  "eptime.v1.regionB\006SketchZ<github.com/Gre"
-  "ptimeTeam/greptime-proto/go/greptime/v1/"
-  "regionb\006proto3"
+  "mplingOptions\022\031\n\021stop_on_first_gap\030\006 \001(\010"
+  "\"8\n\025SketchSamplingOptions\022\021\n\tmax_files\030\001"
+  " \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022SketchSamplingInf"
+  "o\022\027\n\017candidate_files\030\001 \001(\004\022\025\n\rsampled_fi"
+  "les\030\002 \001(\004\022\023\n\013fingerprint\030\003 \001(\004\022\030\n\020rows_s"
+  "quared_sum\030\004 \001(\001\022\025\n\rmax_file_rows\030\005 \001(\004\""
+  "\302\002\n\020SketchTypedValue\022\?\n\007decimal\030\001 \001(\0132,."
+  "greptime.v1.region.SketchTypedValue.Deci"
+  "malH\000\022A\n\010duration\030\002 \001(\0132-.greptime.v1.re"
+  "gion.SketchTypedValue.DurationH\000\032b\n\007Deci"
+  "mal\022&\n\005value\030\001 \001(\0132\027.greptime.v1.Decimal"
+  "128\022/\n\004type\030\002 \001(\0132!.greptime.v1.DecimalT"
+  "ypeExtension\032>\n\010Duration\022\r\n\005ticks\030\001 \001(\003\022"
+  "#\n\004unit\030\002 \001(\0162\025.greptime.v1.TimeUnitB\006\n\004"
+  "kind\"6\n\020SketchRankBounds\022\r\n\005below\030\001 \001(\001\022"
+  "\023\n\013at_or_below\030\002 \001(\001\"\032\n\030SketchDistinctCo"
+  "untQuery\"y\n\023SketchQuantileQuery\022\020\n\010fract"
+  "ion\030\001 \001(\001\0226\n\npopulation\030\002 \001(\0162\".greptime"
+  ".v1.region.RankPopulation\022\030\n\020with_rank_b"
+  "ounds\030\003 \001(\010\"t\n\024SketchFrequencyQuery\022!\n\005v"
+  "alue\030\001 \001(\0132\022.greptime.v1.Value\0229\n\013typed_"
+  "value\030\002 \001(\0132$.greptime.v1.region.SketchT"
+  "ypedValue\"\247\001\n\017SketchRankQuery\022!\n\005value\030\001"
+  " \001(\0132\022.greptime.v1.Value\0226\n\npopulation\030\002"
+  " \001(\0162\".greptime.v1.region.RankPopulation"
+  "\0229\n\013typed_value\030\003 \001(\0132$.greptime.v1.regi"
+  "on.SketchTypedValue\"*\n\031SketchFrequentVal"
+  "uesQuery\022\r\n\005limit\030\001 \001(\r\"\331\002\n\013SketchQuery\022"
+  "F\n\016distinct_count\030\001 \001(\0132,.greptime.v1.re"
+  "gion.SketchDistinctCountQueryH\000\022;\n\010quant"
+  "ile\030\002 \001(\0132\'.greptime.v1.region.SketchQua"
+  "ntileQueryH\000\022=\n\tfrequency\030\003 \001(\0132(.grepti"
+  "me.v1.region.SketchFrequencyQueryH\000\0223\n\004r"
+  "ank\030\004 \001(\0132#.greptime.v1.region.SketchRan"
+  "kQueryH\000\022H\n\017frequent_values\030\005 \001(\0132-.grep"
+  "time.v1.region.SketchFrequentValuesQuery"
+  "H\000B\007\n\005query\"\217\001\n\014SketchBucket\0227\n\ntime_ran"
+  "ge\030\001 \001(\0132#.greptime.v1.region.SketchTime"
+  "Range\022\025\n\rcovered_files\030\002 \001(\004\022\025\n\rmissing_"
+  "files\030\003 \001(\004\022\030\n\020represented_rows\030\004 \001(\004\"\231\001"
+  "\n\tSketchGap\022\030\n\020source_region_id\030\001 \001(\004\022\017\n"
+  "\007file_id\030\002 \001(\014\022\032\n\rindex_version\030\003 \001(\004H\000\210"
+  "\001\001\0223\n\006reason\030\004 \001(\0162#.greptime.v1.region."
+  "SketchGapReasonB\020\n\016_index_version\"H\n\023Ske"
+  "tchDistinctCount\022\020\n\010estimate\030\001 \001(\001\022\037\n\027re"
+  "lative_standard_error\030\002 \001(\001\"\221\002\n\016SketchQu"
+  "antile\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Valu"
+  "e\0229\n\013typed_value\030\002 \001(\0132$.greptime.v1.reg"
+  "ion.SketchTypedValue\0229\n\013rank_bounds\030\003 \001("
+  "\0132$.greptime.v1.region.SketchRankBounds\022"
+  "&\n\nnext_value\030\004 \001(\0132\022.greptime.v1.Value\022"
+  ">\n\020typed_next_value\030\005 \001(\0132$.greptime.v1."
+  "region.SketchTypedValue\"/\n\017SketchFrequen"
+  "cy\022\r\n\005lower\030\001 \001(\004\022\r\n\005upper\030\002 \001(\004\"H\n\nSket"
+  "chRank\022\020\n\010fraction\030\001 \001(\001\022\030\n\013fraction_le\030"
+  "\002 \001(\001H\000\210\001\001B\016\n\014_fraction_le\"\235\001\n\023SketchFre"
+  "quentValue\022!\n\005value\030\001 \001(\0132\022.greptime.v1."
+  "Value\022\023\n\013lower_count\030\002 \001(\004\022\023\n\013upper_coun"
+  "t\030\003 \001(\004\0229\n\013typed_value\030\004 \001(\0132$.greptime."
+  "v1.region.SketchTypedValue\"o\n\024SketchFreq"
+  "uentValues\0226\n\005items\030\001 \003(\0132\'.greptime.v1."
+  "region.SketchFrequentValue\022\037\n\027dominant_l"
+  "ower_fraction\030\002 \001(\001\"\300\002\n\013SketchValue\022A\n\016d"
+  "istinct_count\030\001 \001(\0132\'.greptime.v1.region"
+  ".SketchDistinctCountH\000\0226\n\010quantile\030\002 \001(\013"
+  "2\".greptime.v1.region.SketchQuantileH\000\0228"
+  "\n\tfrequency\030\003 \001(\0132#.greptime.v1.region.S"
+  "ketchFrequencyH\000\022.\n\004rank\030\004 \001(\0132\036.greptim"
+  "e.v1.region.SketchRankH\000\022C\n\017frequent_val"
+  "ues\030\005 \001(\0132(.greptime.v1.region.SketchFre"
+  "quentValuesH\000B\007\n\005value\"\311\001\n\016SketchCoverag"
+  "e\0220\n\006status\030\001 \001(\0162 .greptime.v1.region.S"
+  "ketchStatus\022\027\n\017candidate_files\030\002 \001(\004\022\025\n\r"
+  "sampled_files\030\003 \001(\004\022\025\n\rcovered_files\030\004 \001"
+  "(\004\022\030\n\020represented_rows\030\005 \001(\004\022\026\n\tnull_row"
+  "s\030\006 \001(\004H\000\210\001\001B\014\n\n_null_rows\"\262\002\n\022ColumnSke"
+  "tchResult\022\023\n\013column_name\030\001 \001(\t\022\021\n\tcolumn"
+  "_id\030\002 \001(\r\022.\n\005query\030\003 \001(\0132\037.greptime.v1.r"
+  "egion.SketchQuery\0221\n\007buckets\030\004 \003(\0132 .gre"
+  "ptime.v1.region.SketchBucket\022+\n\004gaps\030\005 \003"
+  "(\0132\035.greptime.v1.region.SketchGap\022.\n\005val"
+  "ue\030\006 \001(\0132\037.greptime.v1.region.SketchValu"
+  "e\0224\n\010coverage\030\007 \001(\0132\".greptime.v1.region"
+  ".SketchCoverage\"\210\001\n\016SketchResponse\0227\n\007re"
+  "sults\030\001 \003(\0132&.greptime.v1.region.ColumnS"
+  "ketchResult\022=\n\rsampling_info\030\002 \001(\0132&.gre"
+  "ptime.v1.region.SketchSamplingInfo*X\n\016Ra"
+  "nkPopulation\022\034\n\030RANK_POPULATION_NON_NULL"
+  "\020\000\022(\n$RANK_POPULATION_ALL_ROWS_NULLS_FIR"
+  "ST\020\001*\313\001\n\017SketchGapReason\022#\n\037SKETCH_GAP_R"
+  "EASON_MISSING_INDEX\020\000\022$\n SKETCH_GAP_REAS"
+  "ON_NOT_CONFIGURED\020\001\022#\n\037SKETCH_GAP_REASON"
+  "_LEGACY_FORMAT\020\003\022$\n SKETCH_GAP_REASON_SC"
+  "OPE_MISMATCH\020\004\022\"\n\036SKETCH_GAP_REASON_INCO"
+  "MPATIBLE\020\005*\245\001\n\014SketchStatus\022\035\n\031SKETCH_ST"
+  "ATUS_UNAVAILABLE\020\000\022\024\n\020SKETCH_STATUS_OK\020\001"
+  "\022\027\n\023SKETCH_STATUS_EMPTY\020\002\022%\n!SKETCH_STAT"
+  "US_INCOMPLETE_COVERAGE\020\003\022 \n\034SKETCH_STATU"
+  "S_NOT_CONFIGURED\020\004B]\n\025io.greptime.v1.reg"
+  "ionB\006SketchZ<github.com/GreptimeTeam/gre"
+  "ptime-proto/go/greptime/v1/regionb\006proto"
+  "3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_deps[2] = {
   &::descriptor_table_greptime_2fv1_2fcommon_2eproto,
@@ -852,7 +855,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2freg
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto = {
-    false, false, 4414, descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto,
+    false, false, 4441, descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto,
     "greptime/v1/region/sketch.proto",
     &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_deps, 2, 26,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets,
@@ -1186,6 +1189,7 @@ SketchRequest::SketchRequest(const SketchRequest& from)
     , decltype(_impl_.time_range_){nullptr}
     , decltype(_impl_.sampling_){nullptr}
     , decltype(_impl_.region_id_){}
+    , decltype(_impl_.stop_on_first_gap_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
@@ -1195,7 +1199,9 @@ SketchRequest::SketchRequest(const SketchRequest& from)
   if (from._internal_has_sampling()) {
     _this->_impl_.sampling_ = new ::greptime::v1::region::SketchSamplingOptions(*from._impl_.sampling_);
   }
-  _this->_impl_.region_id_ = from._impl_.region_id_;
+  ::memcpy(&_impl_.region_id_, &from._impl_.region_id_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.stop_on_first_gap_) -
+    reinterpret_cast<char*>(&_impl_.region_id_)) + sizeof(_impl_.stop_on_first_gap_));
   // @@protoc_insertion_point(copy_constructor:greptime.v1.region.SketchRequest)
 }
 
@@ -1209,6 +1215,7 @@ inline void SketchRequest::SharedCtor(
     , decltype(_impl_.time_range_){nullptr}
     , decltype(_impl_.sampling_){nullptr}
     , decltype(_impl_.region_id_){uint64_t{0u}}
+    , decltype(_impl_.stop_on_first_gap_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -1250,7 +1257,9 @@ void SketchRequest::Clear() {
     delete _impl_.sampling_;
   }
   _impl_.sampling_ = nullptr;
-  _impl_.region_id_ = uint64_t{0u};
+  ::memset(&_impl_.region_id_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.stop_on_first_gap_) -
+      reinterpret_cast<char*>(&_impl_.region_id_)) + sizeof(_impl_.stop_on_first_gap_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -1308,6 +1317,14 @@ const char* SketchRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext*
       case 5:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
           ptr = ctx->ParseMessage(_internal_mutable_sampling(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool stop_on_first_gap = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 48)) {
+          _impl_.stop_on_first_gap_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -1379,6 +1396,12 @@ uint8_t* SketchRequest::_InternalSerialize(
         _Internal::sampling(this).GetCachedSize(), target, stream);
   }
 
+  // bool stop_on_first_gap = 6;
+  if (this->_internal_stop_on_first_gap() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(6, this->_internal_stop_on_first_gap(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -1429,6 +1452,11 @@ size_t SketchRequest::ByteSizeLong() const {
     total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_region_id());
   }
 
+  // bool stop_on_first_gap = 6;
+  if (this->_internal_stop_on_first_gap() != 0) {
+    total_size += 1 + 1;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -1460,6 +1488,9 @@ void SketchRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::
   if (from._internal_region_id() != 0) {
     _this->_internal_set_region_id(from._internal_region_id());
   }
+  if (from._internal_stop_on_first_gap() != 0) {
+    _this->_internal_set_stop_on_first_gap(from._internal_stop_on_first_gap());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -1480,8 +1511,8 @@ void SketchRequest::InternalSwap(SketchRequest* other) {
   _impl_.columns_.InternalSwap(&other->_impl_.columns_);
   _impl_.queries_.InternalSwap(&other->_impl_.queries_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(SketchRequest, _impl_.region_id_)
-      + sizeof(SketchRequest::_impl_.region_id_)
+      PROTOBUF_FIELD_OFFSET(SketchRequest, _impl_.stop_on_first_gap_)
+      + sizeof(SketchRequest::_impl_.stop_on_first_gap_)
       - PROTOBUF_FIELD_OFFSET(SketchRequest, _impl_.time_range_)>(
           reinterpret_cast<char*>(&_impl_.time_range_),
           reinterpret_cast<char*>(&other->_impl_.time_range_));

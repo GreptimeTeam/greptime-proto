@@ -38,6 +38,9 @@ message SketchRequest {
   repeated SketchQuery queries = 4;
   // Absent means all candidate files are read.
   SketchSamplingOptions sampling = 5;
+  // For unsampled ranks and quantiles on one column: stop at the first coverage
+  // gap and return no estimate. Counts then describe only the examined prefix.
+  bool stop_on_first_gap = 6;
 }
 
 // Uniform file sampling without replacement, before reading index payloads.

@@ -543,6 +543,7 @@ class SketchRequest final :
     kTimeRangeFieldNumber = 2,
     kSamplingFieldNumber = 5,
     kRegionIdFieldNumber = 1,
+    kStopOnFirstGapFieldNumber = 6,
   };
   // repeated string columns = 3;
   int columns_size() const;
@@ -631,6 +632,15 @@ class SketchRequest final :
   void _internal_set_region_id(uint64_t value);
   public:
 
+  // bool stop_on_first_gap = 6;
+  void clear_stop_on_first_gap();
+  bool stop_on_first_gap() const;
+  void set_stop_on_first_gap(bool value);
+  private:
+  bool _internal_stop_on_first_gap() const;
+  void _internal_set_stop_on_first_gap(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:greptime.v1.region.SketchRequest)
  private:
   class _Internal;
@@ -644,6 +654,7 @@ class SketchRequest final :
     ::greptime::v1::region::SketchTimeRange* time_range_;
     ::greptime::v1::region::SketchSamplingOptions* sampling_;
     uint64_t region_id_;
+    bool stop_on_first_gap_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -5523,6 +5534,26 @@ inline void SketchRequest::set_allocated_sampling(::greptime::v1::region::Sketch
   }
   _impl_.sampling_ = sampling;
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchRequest.sampling)
+}
+
+// bool stop_on_first_gap = 6;
+inline void SketchRequest::clear_stop_on_first_gap() {
+  _impl_.stop_on_first_gap_ = false;
+}
+inline bool SketchRequest::_internal_stop_on_first_gap() const {
+  return _impl_.stop_on_first_gap_;
+}
+inline bool SketchRequest::stop_on_first_gap() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRequest.stop_on_first_gap)
+  return _internal_stop_on_first_gap();
+}
+inline void SketchRequest::_internal_set_stop_on_first_gap(bool value) {
+  
+  _impl_.stop_on_first_gap_ = value;
+}
+inline void SketchRequest::set_stop_on_first_gap(bool value) {
+  _internal_set_stop_on_first_gap(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchRequest.stop_on_first_gap)
 }
 
 // -------------------------------------------------------------------
