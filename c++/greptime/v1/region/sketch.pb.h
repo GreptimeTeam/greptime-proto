@@ -543,7 +543,6 @@ class SketchRequest final :
     kTimeRangeFieldNumber = 2,
     kSamplingFieldNumber = 5,
     kRegionIdFieldNumber = 1,
-    kMaxReadBytesFieldNumber = 6,
   };
   // repeated string columns = 3;
   int columns_size() const;
@@ -632,19 +631,6 @@ class SketchRequest final :
   void _internal_set_region_id(uint64_t value);
   public:
 
-  // optional uint64 max_read_bytes = 6;
-  bool has_max_read_bytes() const;
-  private:
-  bool _internal_has_max_read_bytes() const;
-  public:
-  void clear_max_read_bytes();
-  uint64_t max_read_bytes() const;
-  void set_max_read_bytes(uint64_t value);
-  private:
-  uint64_t _internal_max_read_bytes() const;
-  void _internal_set_max_read_bytes(uint64_t value);
-  public:
-
   // @@protoc_insertion_point(class_scope:greptime.v1.region.SketchRequest)
  private:
   class _Internal;
@@ -653,14 +639,12 @@ class SketchRequest final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
-    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
-    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> columns_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchQuery > queries_;
     ::greptime::v1::region::SketchTimeRange* time_range_;
     ::greptime::v1::region::SketchSamplingOptions* sampling_;
     uint64_t region_id_;
-    uint64_t max_read_bytes_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto;
@@ -5539,34 +5523,6 @@ inline void SketchRequest::set_allocated_sampling(::greptime::v1::region::Sketch
   }
   _impl_.sampling_ = sampling;
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchRequest.sampling)
-}
-
-// optional uint64 max_read_bytes = 6;
-inline bool SketchRequest::_internal_has_max_read_bytes() const {
-  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
-  return value;
-}
-inline bool SketchRequest::has_max_read_bytes() const {
-  return _internal_has_max_read_bytes();
-}
-inline void SketchRequest::clear_max_read_bytes() {
-  _impl_.max_read_bytes_ = uint64_t{0u};
-  _impl_._has_bits_[0] &= ~0x00000001u;
-}
-inline uint64_t SketchRequest::_internal_max_read_bytes() const {
-  return _impl_.max_read_bytes_;
-}
-inline uint64_t SketchRequest::max_read_bytes() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRequest.max_read_bytes)
-  return _internal_max_read_bytes();
-}
-inline void SketchRequest::_internal_set_max_read_bytes(uint64_t value) {
-  _impl_._has_bits_[0] |= 0x00000001u;
-  _impl_.max_read_bytes_ = value;
-}
-inline void SketchRequest::set_max_read_bytes(uint64_t value) {
-  _internal_set_max_read_bytes(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchRequest.max_read_bytes)
 }
 
 // -------------------------------------------------------------------

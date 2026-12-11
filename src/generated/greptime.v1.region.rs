@@ -39,9 +39,6 @@ pub struct SketchRequest {
     /// Absent means all candidate files are read.
     #[prost(message, optional, tag = "5")]
     pub sampling: ::core::option::Option<SketchSamplingOptions>,
-    /// Optional caller budget for cumulative metadata and payload bytes.
-    #[prost(uint64, optional, tag = "6")]
-    pub max_read_bytes: ::core::option::Option<u64>,
 }
 /// Uniform file sampling without replacement, before reading index payloads.
 #[allow(clippy::all)]

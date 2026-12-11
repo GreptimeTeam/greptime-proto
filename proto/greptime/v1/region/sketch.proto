@@ -38,8 +38,6 @@ message SketchRequest {
   repeated SketchQuery queries = 4;
   // Absent means all candidate files are read.
   SketchSamplingOptions sampling = 5;
-  // Optional caller budget for cumulative metadata and payload bytes.
-  optional uint64 max_read_bytes = 6;
 }
 
 // Uniform file sampling without replacement, before reading index payloads.
