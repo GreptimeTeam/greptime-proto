@@ -2900,21 +2900,6 @@ java.lang.String defaultValue);
      */
     io.greptime.v1.region.Sketch.SketchRequestOrBuilder getSketchQueryOrBuilder();
 
-    /**
-     * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-     * @return Whether the sketchStat field is set.
-     */
-    boolean hasSketchStat();
-    /**
-     * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-     * @return The sketchStat.
-     */
-    io.greptime.v1.region.Sketch.SketchRequest getSketchStat();
-    /**
-     * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-     */
-    io.greptime.v1.region.Sketch.SketchRequestOrBuilder getSketchStatOrBuilder();
-
     public io.greptime.v1.region.Server.RegionRequest.BodyCase getBodyCase();
   }
   /**
@@ -3297,20 +3282,6 @@ java.lang.String defaultValue);
               bodyCase_ = 25;
               break;
             }
-            case 210: {
-              io.greptime.v1.region.Sketch.SketchRequest.Builder subBuilder = null;
-              if (bodyCase_ == 26) {
-                subBuilder = ((io.greptime.v1.region.Sketch.SketchRequest) body_).toBuilder();
-              }
-              body_ =
-                  input.readMessage(io.greptime.v1.region.Sketch.SketchRequest.parser(), extensionRegistry);
-              if (subBuilder != null) {
-                subBuilder.mergeFrom((io.greptime.v1.region.Sketch.SketchRequest) body_);
-                body_ = subBuilder.buildPartial();
-              }
-              bodyCase_ = 26;
-              break;
-            }
             default: {
               if (!parseUnknownField(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -3373,7 +3344,6 @@ java.lang.String defaultValue);
       CANCEL_COMPACTION(23),
       DISCARD_PENDING_TAILS(24),
       SKETCH_QUERY(25),
-      SKETCH_STAT(26),
       BODY_NOT_SET(0);
       private final int value;
       private BodyCase(int value) {
@@ -3414,7 +3384,6 @@ java.lang.String defaultValue);
           case 23: return CANCEL_COMPACTION;
           case 24: return DISCARD_PENDING_TAILS;
           case 25: return SKETCH_QUERY;
-          case 26: return SKETCH_STAT;
           case 0: return BODY_NOT_SET;
           default: return null;
         }
@@ -4169,37 +4138,6 @@ java.lang.String defaultValue);
       return io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
     }
 
-    public static final int SKETCH_STAT_FIELD_NUMBER = 26;
-    /**
-     * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-     * @return Whether the sketchStat field is set.
-     */
-    @java.lang.Override
-    public boolean hasSketchStat() {
-      return bodyCase_ == 26;
-    }
-    /**
-     * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-     * @return The sketchStat.
-     */
-    @java.lang.Override
-    public io.greptime.v1.region.Sketch.SketchRequest getSketchStat() {
-      if (bodyCase_ == 26) {
-         return (io.greptime.v1.region.Sketch.SketchRequest) body_;
-      }
-      return io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
-    }
-    /**
-     * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-     */
-    @java.lang.Override
-    public io.greptime.v1.region.Sketch.SketchRequestOrBuilder getSketchStatOrBuilder() {
-      if (bodyCase_ == 26) {
-         return (io.greptime.v1.region.Sketch.SketchRequest) body_;
-      }
-      return io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
-    }
-
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -4285,9 +4223,6 @@ java.lang.String defaultValue);
       }
       if (bodyCase_ == 25) {
         output.writeMessage(25, (io.greptime.v1.region.Sketch.SketchRequest) body_);
-      }
-      if (bodyCase_ == 26) {
-        output.writeMessage(26, (io.greptime.v1.region.Sketch.SketchRequest) body_);
       }
       unknownFields.writeTo(output);
     }
@@ -4393,10 +4328,6 @@ java.lang.String defaultValue);
       if (bodyCase_ == 25) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(25, (io.greptime.v1.region.Sketch.SketchRequest) body_);
-      }
-      if (bodyCase_ == 26) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(26, (io.greptime.v1.region.Sketch.SketchRequest) body_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -4512,10 +4443,6 @@ java.lang.String defaultValue);
           if (!getSketchQuery()
               .equals(other.getSketchQuery())) return false;
           break;
-        case 26:
-          if (!getSketchStat()
-              .equals(other.getSketchStat())) return false;
-          break;
         case 0:
         default:
       }
@@ -4626,10 +4553,6 @@ java.lang.String defaultValue);
         case 25:
           hash = (37 * hash) + SKETCH_QUERY_FIELD_NUMBER;
           hash = (53 * hash) + getSketchQuery().hashCode();
-          break;
-        case 26:
-          hash = (37 * hash) + SKETCH_STAT_FIELD_NUMBER;
-          hash = (53 * hash) + getSketchStat().hashCode();
           break;
         case 0:
         default:
@@ -4967,13 +4890,6 @@ java.lang.String defaultValue);
             result.body_ = sketchQueryBuilder_.build();
           }
         }
-        if (bodyCase_ == 26) {
-          if (sketchStatBuilder_ == null) {
-            result.body_ = body_;
-          } else {
-            result.body_ = sketchStatBuilder_.build();
-          }
-        }
         result.bodyCase_ = bodyCase_;
         onBuilt();
         return result;
@@ -5117,10 +5033,6 @@ java.lang.String defaultValue);
           }
           case SKETCH_QUERY: {
             mergeSketchQuery(other.getSketchQuery());
-            break;
-          }
-          case SKETCH_STAT: {
-            mergeSketchStat(other.getSketchStat());
             break;
           }
           case BODY_NOT_SET: {
@@ -8554,148 +8466,6 @@ java.lang.String defaultValue);
         bodyCase_ = 25;
         onChanged();;
         return sketchQueryBuilder_;
-      }
-
-      private com.google.protobuf.SingleFieldBuilderV3<
-          io.greptime.v1.region.Sketch.SketchRequest, io.greptime.v1.region.Sketch.SketchRequest.Builder, io.greptime.v1.region.Sketch.SketchRequestOrBuilder> sketchStatBuilder_;
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       * @return Whether the sketchStat field is set.
-       */
-      @java.lang.Override
-      public boolean hasSketchStat() {
-        return bodyCase_ == 26;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       * @return The sketchStat.
-       */
-      @java.lang.Override
-      public io.greptime.v1.region.Sketch.SketchRequest getSketchStat() {
-        if (sketchStatBuilder_ == null) {
-          if (bodyCase_ == 26) {
-            return (io.greptime.v1.region.Sketch.SketchRequest) body_;
-          }
-          return io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
-        } else {
-          if (bodyCase_ == 26) {
-            return sketchStatBuilder_.getMessage();
-          }
-          return io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
-        }
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       */
-      public Builder setSketchStat(io.greptime.v1.region.Sketch.SketchRequest value) {
-        if (sketchStatBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          body_ = value;
-          onChanged();
-        } else {
-          sketchStatBuilder_.setMessage(value);
-        }
-        bodyCase_ = 26;
-        return this;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       */
-      public Builder setSketchStat(
-          io.greptime.v1.region.Sketch.SketchRequest.Builder builderForValue) {
-        if (sketchStatBuilder_ == null) {
-          body_ = builderForValue.build();
-          onChanged();
-        } else {
-          sketchStatBuilder_.setMessage(builderForValue.build());
-        }
-        bodyCase_ = 26;
-        return this;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       */
-      public Builder mergeSketchStat(io.greptime.v1.region.Sketch.SketchRequest value) {
-        if (sketchStatBuilder_ == null) {
-          if (bodyCase_ == 26 &&
-              body_ != io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance()) {
-            body_ = io.greptime.v1.region.Sketch.SketchRequest.newBuilder((io.greptime.v1.region.Sketch.SketchRequest) body_)
-                .mergeFrom(value).buildPartial();
-          } else {
-            body_ = value;
-          }
-          onChanged();
-        } else {
-          if (bodyCase_ == 26) {
-            sketchStatBuilder_.mergeFrom(value);
-          } else {
-            sketchStatBuilder_.setMessage(value);
-          }
-        }
-        bodyCase_ = 26;
-        return this;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       */
-      public Builder clearSketchStat() {
-        if (sketchStatBuilder_ == null) {
-          if (bodyCase_ == 26) {
-            bodyCase_ = 0;
-            body_ = null;
-            onChanged();
-          }
-        } else {
-          if (bodyCase_ == 26) {
-            bodyCase_ = 0;
-            body_ = null;
-          }
-          sketchStatBuilder_.clear();
-        }
-        return this;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       */
-      public io.greptime.v1.region.Sketch.SketchRequest.Builder getSketchStatBuilder() {
-        return getSketchStatFieldBuilder().getBuilder();
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       */
-      @java.lang.Override
-      public io.greptime.v1.region.Sketch.SketchRequestOrBuilder getSketchStatOrBuilder() {
-        if ((bodyCase_ == 26) && (sketchStatBuilder_ != null)) {
-          return sketchStatBuilder_.getMessageOrBuilder();
-        } else {
-          if (bodyCase_ == 26) {
-            return (io.greptime.v1.region.Sketch.SketchRequest) body_;
-          }
-          return io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
-        }
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRequest sketch_stat = 26;</code>
-       */
-      private com.google.protobuf.SingleFieldBuilderV3<
-          io.greptime.v1.region.Sketch.SketchRequest, io.greptime.v1.region.Sketch.SketchRequest.Builder, io.greptime.v1.region.Sketch.SketchRequestOrBuilder> 
-          getSketchStatFieldBuilder() {
-        if (sketchStatBuilder_ == null) {
-          if (!(bodyCase_ == 26)) {
-            body_ = io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
-          }
-          sketchStatBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
-              io.greptime.v1.region.Sketch.SketchRequest, io.greptime.v1.region.Sketch.SketchRequest.Builder, io.greptime.v1.region.Sketch.SketchRequestOrBuilder>(
-                  (io.greptime.v1.region.Sketch.SketchRequest) body_,
-                  getParentForChildren(),
-                  isClean());
-          body_ = null;
-        }
-        bodyCase_ = 26;
-        onChanged();;
-        return sketchStatBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -49474,7 +49244,7 @@ java.lang.String defaultValue);
       "\022\r\n\005value\030\002 \001(\t:\0028\001\"=\n\027CancelCompactionR" +
       "equest\022\021\n\tregion_id\030\001 \001(\004\022\017\n\007task_id\030\002 \001" +
       "(\t\"D\n\032DiscardPendingTailsRequest\022\021\n\tregi" +
-      "on_id\030\001 \001(\004\022\023\n\013datanode_id\030\002 \001(\004\"\320\013\n\rReg" +
+      "on_id\030\001 \001(\004\022\023\n\013datanode_id\030\002 \001(\004\"\226\013\n\rReg" +
       "ionRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v1" +
       ".region.RegionRequestHeader\0225\n\007inserts\030\003" +
       " \001(\0132\".greptime.v1.region.InsertRequests" +
@@ -49510,147 +49280,146 @@ java.lang.String defaultValue);
       "\025discard_pending_tails\030\030 \001(\0132..greptime." +
       "v1.region.DiscardPendingTailsRequestH\000\0229" +
       "\n\014sketch_query\030\031 \001(\0132!.greptime.v1.regio" +
-      "n.SketchRequestH\000\0228\n\013sketch_stat\030\032 \001(\0132!" +
-      ".greptime.v1.region.SketchRequestH\000B\006\n\004b" +
-      "ody\"\321\002\n\016RegionResponse\022+\n\006header\030\001 \001(\0132\033" +
-      ".greptime.v1.ResponseHeader\022\025\n\raffected_" +
-      "rows\030\002 \001(\004\022F\n\nextensions\030\003 \003(\01322.greptim" +
-      "e.v1.region.RegionResponse.ExtensionsEnt" +
-      "ry\022\020\n\010metadata\030\004 \001(\014\022:\n\010failures\030\005 \003(\0132(" +
-      ".greptime.v1.region.RegionRequestFailure" +
-      "\0222\n\006sketch\030\006 \001(\0132\".greptime.v1.region.Sk" +
-      "etchResponse\0321\n\017ExtensionsEntry\022\013\n\003key\030\001" +
-      " \001(\t\022\r\n\005value\030\002 \001(\014:\0028\001\"R\n\024RegionRequest" +
-      "Failure\022\025\n\rrequest_index\030\001 \001(\r\022#\n\006status" +
-      "\030\002 \001(\0132\023.greptime.v1.Status\"E\n\016InsertReq" +
-      "uests\0223\n\010requests\030\001 \003(\0132!.greptime.v1.re" +
-      "gion.InsertRequest\"E\n\016DeleteRequests\0223\n\010" +
-      "requests\030\001 \003(\0132!.greptime.v1.region.Dele" +
-      "teRequest\"\230\001\n\rInsertRequest\022\021\n\tregion_id" +
-      "\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021.greptime.v1.Rows\022" +
-      "A\n\026partition_expr_version\030\003 \001(\0132!.grepti" +
-      "me.v1.PartitionExprVersion\022\020\n\010skip_wal\030\004" +
-      " \001(\010\"\206\001\n\rDeleteRequest\022\021\n\tregion_id\030\001 \001(" +
-      "\004\022\037\n\004rows\030\002 \001(\0132\021.greptime.v1.Rows\022A\n\026pa" +
-      "rtition_expr_version\030\003 \001(\0132!.greptime.v1" +
-      ".PartitionExprVersion\"h\n\014QueryRequest\0227\n" +
-      "\006header\030\001 \001(\0132\'.greptime.v1.region.Regio" +
-      "nRequestHeader\022\021\n\tregion_id\030\002 \001(\004\022\014\n\004pla" +
-      "n\030\003 \001(\014\"E\n\016CreateRequests\0223\n\010requests\030\001 " +
-      "\003(\0132!.greptime.v1.region.CreateRequest\"\356" +
-      "\002\n\rCreateRequest\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006e" +
-      "ngine\030\002 \001(\t\0228\n\013column_defs\030\003 \003(\0132#.grept" +
-      "ime.v1.region.RegionColumnDef\022\023\n\013primary" +
-      "_key\030\004 \003(\r\022\014\n\004path\030\005 \001(\t\022?\n\007options\030\006 \003(" +
-      "\0132..greptime.v1.region.CreateRequest.Opt" +
-      "ionsEntry\022.\n\tpartition\030\007 \001(\0132\033.greptime." +
-      "v1.meta.Partition\022<\n\014requirements\030\010 \001(\0132" +
-      "&.greptime.v1.region.RegionRequirements\032" +
-      ".\n\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 " +
-      "\001(\t:\0028\001\",\n\022RegionRequirements\022\026\n\016object_" +
-      "storage\030\001 \001(\010\"A\n\014DropRequests\0221\n\010request" +
-      "s\030\001 \003(\0132\037.greptime.v1.region.DropRequest" +
-      "\"k\n\013DropRequest\022\021\n\tregion_id\030\001 \001(\004\022\021\n\tfa" +
-      "st_path\030\002 \001(\010\022\r\n\005force\030\003 \001(\010\022\024\n\014partial_" +
-      "drop\030\004 \001(\010\022\021\n\tsoft_drop\030\005 \001(\010\"\255\001\n\013OpenRe" +
-      "quest\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t" +
-      "\022\014\n\004path\030\003 \001(\t\022=\n\007options\030\004 \003(\0132,.grepti" +
-      "me.v1.region.OpenRequest.OptionsEntry\032.\n" +
-      "\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(" +
-      "\t:\0028\001\"\263\001\n\016CleanUpRequest\022\021\n\tregion_id\030\001 " +
-      "\001(\004\022\016\n\006engine\030\002 \001(\t\022\014\n\004path\030\003 \001(\t\022@\n\007opt" +
-      "ions\030\004 \003(\0132/.greptime.v1.region.CleanUpR" +
+      "n.SketchRequestH\000B\006\n\004body\"\321\002\n\016RegionResp" +
+      "onse\022+\n\006header\030\001 \001(\0132\033.greptime.v1.Respo" +
+      "nseHeader\022\025\n\raffected_rows\030\002 \001(\004\022F\n\nexte" +
+      "nsions\030\003 \003(\01322.greptime.v1.region.Region" +
+      "Response.ExtensionsEntry\022\020\n\010metadata\030\004 \001" +
+      "(\014\022:\n\010failures\030\005 \003(\0132(.greptime.v1.regio" +
+      "n.RegionRequestFailure\0222\n\006sketch\030\006 \001(\0132\"" +
+      ".greptime.v1.region.SketchResponse\0321\n\017Ex" +
+      "tensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(" +
+      "\014:\0028\001\"R\n\024RegionRequestFailure\022\025\n\rrequest" +
+      "_index\030\001 \001(\r\022#\n\006status\030\002 \001(\0132\023.greptime." +
+      "v1.Status\"E\n\016InsertRequests\0223\n\010requests\030" +
+      "\001 \003(\0132!.greptime.v1.region.InsertRequest" +
+      "\"E\n\016DeleteRequests\0223\n\010requests\030\001 \003(\0132!.g" +
+      "reptime.v1.region.DeleteRequest\"\230\001\n\rInse" +
+      "rtRequest\022\021\n\tregion_id\030\001 \001(\004\022\037\n\004rows\030\002 \001" +
+      "(\0132\021.greptime.v1.Rows\022A\n\026partition_expr_" +
+      "version\030\003 \001(\0132!.greptime.v1.PartitionExp" +
+      "rVersion\022\020\n\010skip_wal\030\004 \001(\010\"\206\001\n\rDeleteReq" +
+      "uest\022\021\n\tregion_id\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021." +
+      "greptime.v1.Rows\022A\n\026partition_expr_versi" +
+      "on\030\003 \001(\0132!.greptime.v1.PartitionExprVers" +
+      "ion\"h\n\014QueryRequest\0227\n\006header\030\001 \001(\0132\'.gr" +
+      "eptime.v1.region.RegionRequestHeader\022\021\n\t" +
+      "region_id\030\002 \001(\004\022\014\n\004plan\030\003 \001(\014\"E\n\016CreateR" +
+      "equests\0223\n\010requests\030\001 \003(\0132!.greptime.v1." +
+      "region.CreateRequest\"\356\002\n\rCreateRequest\022\021" +
+      "\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\0228\n\013col" +
+      "umn_defs\030\003 \003(\0132#.greptime.v1.region.Regi" +
+      "onColumnDef\022\023\n\013primary_key\030\004 \003(\r\022\014\n\004path" +
+      "\030\005 \001(\t\022?\n\007options\030\006 \003(\0132..greptime.v1.re" +
+      "gion.CreateRequest.OptionsEntry\022.\n\tparti" +
+      "tion\030\007 \001(\0132\033.greptime.v1.meta.Partition\022" +
+      "<\n\014requirements\030\010 \001(\0132&.greptime.v1.regi" +
+      "on.RegionRequirements\032.\n\014OptionsEntry\022\013\n" +
+      "\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\",\n\022RegionR" +
+      "equirements\022\026\n\016object_storage\030\001 \001(\010\"A\n\014D" +
+      "ropRequests\0221\n\010requests\030\001 \003(\0132\037.greptime" +
+      ".v1.region.DropRequest\"k\n\013DropRequest\022\021\n" +
+      "\tregion_id\030\001 \001(\004\022\021\n\tfast_path\030\002 \001(\010\022\r\n\005f" +
+      "orce\030\003 \001(\010\022\024\n\014partial_drop\030\004 \001(\010\022\021\n\tsoft" +
+      "_drop\030\005 \001(\010\"\255\001\n\013OpenRequest\022\021\n\tregion_id" +
+      "\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\022\014\n\004path\030\003 \001(\t\022=\n\007" +
+      "options\030\004 \003(\0132,.greptime.v1.region.OpenR" +
       "equest.OptionsEntry\032.\n\014OptionsEntry\022\013\n\003k" +
-      "ey\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"9\n\014CloseRequ" +
-      "est\022\021\n\tregion_id\030\001 \001(\004\022\026\n\016flush_on_close" +
-      "\030\002 \001(\010\"C\n\rAlterRequests\0222\n\010requests\030\001 \003(" +
-      "\0132 .greptime.v1.region.AlterRequest\"\204\006\n\014" +
-      "AlterRequest\022\021\n\tregion_id\030\001 \001(\004\0225\n\013add_c" +
-      "olumns\030\002 \001(\0132\036.greptime.v1.region.AddCol" +
-      "umnsH\000\0227\n\014drop_columns\030\003 \001(\0132\037.greptime." +
-      "v1.region.DropColumnsH\000\022=\n\023modify_column" +
-      "_types\030\005 \001(\0132\036.greptime.v1.ModifyColumnT" +
-      "ypesH\000\0229\n\021set_table_options\030\006 \001(\0132\034.grep" +
-      "time.v1.SetTableOptionsH\000\022=\n\023unset_table" +
-      "_options\030\t \001(\0132\036.greptime.v1.UnsetTableO" +
-      "ptionsH\000\022*\n\tset_index\030\n \001(\0132\025.greptime.v" +
-      "1.SetIndexH\000\022.\n\013unset_index\030\013 \001(\0132\027.grep" +
-      "time.v1.UnsetIndexH\000\0222\n\rdrop_defaults\030\014 " +
-      "\001(\0132\031.greptime.v1.DropDefaultsH\000\022.\n\013set_" +
-      "indexes\030\r \001(\0132\027.greptime.v1.SetIndexesH\000" +
-      "\0222\n\runset_indexes\030\016 \001(\0132\031.greptime.v1.Un" +
-      "setIndexesH\000\0220\n\014set_defaults\030\017 \001(\0132\030.gre" +
-      "ptime.v1.SetDefaultsH\000\0227\n\014sync_columns\030\020" +
-      " \001(\0132\037.greptime.v1.region.SyncColumnsH\000\022" +
-      "9\n\021set_json_settings\030\021 \001(\0132\034.greptime.v1" +
-      ".SetJsonSettingsH\000\022\026\n\016schema_version\030\004 \001" +
-      "(\004B\006\n\004kind\"G\n\013SyncColumns\0228\n\013column_defs" +
-      "\030\001 \003(\0132#.greptime.v1.region.RegionColumn" +
-      "Def\"@\n\nAddColumns\0222\n\013add_columns\030\001 \003(\0132\035" +
-      ".greptime.v1.region.AddColumn\"C\n\013DropCol" +
-      "umns\0224\n\014drop_columns\030\001 \003(\0132\036.greptime.v1" +
-      ".region.DropColumn\"v\n\tAddColumn\0227\n\ncolum" +
-      "n_def\030\001 \001(\0132#.greptime.v1.region.RegionC" +
-      "olumnDef\0220\n\010location\030\003 \001(\0132\036.greptime.v1" +
-      ".AddColumnLocation\"\032\n\nDropColumn\022\014\n\004name" +
-      "\030\001 \001(\t\"!\n\014FlushRequest\022\021\n\tregion_id\030\001 \001(" +
-      "\004\"\t\n\007Regular\"&\n\014StrictWindow\022\026\n\016window_s" +
-      "econds\030\001 \001(\003\"[\n\023CompactionTimeRange\022\r\n\005s" +
-      "tart\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022(\n\ttime_unit\030\003 \001" +
-      "(\0162\025.greptime.v1.TimeUnit\"\353\001\n\016CompactReq" +
-      "uest\022\021\n\tregion_id\030\001 \001(\004\022.\n\007regular\030\002 \001(\013" +
-      "2\033.greptime.v1.region.RegularH\000\0229\n\rstric" +
-      "t_window\030\003 \001(\0132 .greptime.v1.region.Stri" +
-      "ctWindowH\000\022\023\n\013parallelism\030\004 \001(\r\022;\n\ntime_" +
-      "range\030\005 \001(\0132\'.greptime.v1.region.Compact" +
-      "ionTimeRangeB\t\n\007options\"\270\001\n\017TruncateRequ" +
-      "est\022\021\n\tregion_id\030\001 \001(\004\022&\n\003all\030\002 \001(\0132\027.gr" +
-      "eptime.v1.region.AllH\000\022.\n\013time_ranges\030\003 " +
-      "\001(\0132\027.greptime.v1.TimeRangesH\000\0222\n\tunflus" +
-      "hed\030\004 \001(\0132\035.greptime.v1.region.Unflushed" +
-      "H\000B\006\n\004kind\"\005\n\003All\"\013\n\tUnflushed\"P\n\017Region" +
-      "ColumnDef\022*\n\ncolumn_def\030\001 \001(\0132\026.greptime" +
-      ".v1.ColumnDef\022\021\n\tcolumn_id\030\002 \001(\r\"\371\001\n\021Bul" +
-      "kInsertRequest\022\021\n\tregion_id\030\001 \001(\004\022*\n\tarr" +
-      "ow_ipc\030\002 \001(\0132\025.greptime.v1.ArrowIpcH\000\022A\n" +
-      "\026partition_expr_version\030\003 \001(\0132!.greptime" +
-      ".v1.PartitionExprVersion\022H\n\026aligned_sche" +
-      "ma_version\030\004 \001(\0132(.greptime.v1.region.Al" +
-      "ignedSchemaVersion\022\020\n\010skip_wal\030\005 \001(\010B\006\n\004" +
-      "body\".\n\024AlignedSchemaVersion\022\026\n\016schema_v" +
-      "ersion\030\001 \001(\004\"1\n\020MitoManifestInfo\022\035\n\025data" +
-      "_manifest_version\030\001 \001(\004\"V\n\022MetricManifes" +
-      "tInfo\022\035\n\025data_manifest_version\030\001 \001(\004\022!\n\031" +
-      "metadata_manifest_version\030\002 \001(\004\"\275\001\n\013Sync" +
-      "Request\022\021\n\tregion_id\030\001 \001(\004\022B\n\022mito_manif" +
-      "est_info\030\002 \001(\0132$.greptime.v1.region.Mito" +
-      "ManifestInfoH\000\022F\n\024metric_manifest_info\030\003" +
-      " \001(\0132&.greptime.v1.region.MetricManifest" +
-      "InfoH\000B\017\n\rmanifest_info\")\n\023ListMetadataR" +
-      "equest\022\022\n\nregion_ids\030\001 \003(\004\"\370\001\n\021BuildInde" +
-      "xRequest\022\021\n\tregion_id\030\001 \001(\004\022J\n\tsst_index" +
-      "\030\002 \001(\01325.greptime.v1.region.BuildIndexRe" +
-      "quest.SstIndexOptionsH\000\022P\n\014series_index\030" +
-      "\003 \001(\01328.greptime.v1.region.BuildIndexReq" +
-      "uest.SeriesIndexOptionsH\000\032\021\n\017SstIndexOpt" +
-      "ions\032\024\n\022SeriesIndexOptionsB\t\n\007options\"\031\n" +
-      "\tFileMetas\022\014\n\004data\030\001 \001(\014\"z\n\033ApplyStaging" +
-      "ManifestRequest\022\021\n\tregion_id\030\001 \001(\004\022\026\n\016pa" +
-      "rtition_expr\030\002 \001(\t\022\031\n\021central_region_id\030" +
-      "\003 \001(\004\022\025\n\rmanifest_path\030\004 \001(\t\"\266\001\n\026RemoteD" +
-      "ynFilterRequest\022\020\n\010query_id\030\001 \001(\t\022;\n\006upd" +
-      "ate\030\002 \001(\0132).greptime.v1.region.RemoteDyn" +
-      "FilterUpdateH\000\022C\n\nunregister\030\003 \001(\0132-.gre" +
-      "ptime.v1.region.RemoteDynFilterUnregiste" +
-      "rH\000B\010\n\006action\"d\n\025RemoteDynFilterUpdate\022\021" +
-      "\n\tfilter_id\030\001 \001(\t\022\017\n\007payload\030\002 \001(\014\022\022\n\nge" +
-      "neration\030\003 \001(\004\022\023\n\013is_complete\030\004 \001(\010\".\n\031R" +
-      "emoteDynFilterUnregister\022\021\n\tfilter_id\030\001 " +
-      "\001(\t2Y\n\006Region\022O\n\006Handle\022!.greptime.v1.re" +
-      "gion.RegionRequest\032\".greptime.v1.region." +
-      "RegionResponseB]\n\025io.greptime.v1.regionB" +
-      "\006ServerZ<github.com/GreptimeTeam/greptim" +
-      "e-proto/go/greptime/v1/regionb\006proto3"
+      "ey\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\263\001\n\016CleanUpR" +
+      "equest\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001(" +
+      "\t\022\014\n\004path\030\003 \001(\t\022@\n\007options\030\004 \003(\0132/.grept" +
+      "ime.v1.region.CleanUpRequest.OptionsEntr" +
+      "y\032.\n\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030" +
+      "\002 \001(\t:\0028\001\"9\n\014CloseRequest\022\021\n\tregion_id\030\001" +
+      " \001(\004\022\026\n\016flush_on_close\030\002 \001(\010\"C\n\rAlterReq" +
+      "uests\0222\n\010requests\030\001 \003(\0132 .greptime.v1.re" +
+      "gion.AlterRequest\"\204\006\n\014AlterRequest\022\021\n\tre" +
+      "gion_id\030\001 \001(\004\0225\n\013add_columns\030\002 \001(\0132\036.gre" +
+      "ptime.v1.region.AddColumnsH\000\0227\n\014drop_col" +
+      "umns\030\003 \001(\0132\037.greptime.v1.region.DropColu" +
+      "mnsH\000\022=\n\023modify_column_types\030\005 \001(\0132\036.gre" +
+      "ptime.v1.ModifyColumnTypesH\000\0229\n\021set_tabl" +
+      "e_options\030\006 \001(\0132\034.greptime.v1.SetTableOp" +
+      "tionsH\000\022=\n\023unset_table_options\030\t \001(\0132\036.g" +
+      "reptime.v1.UnsetTableOptionsH\000\022*\n\tset_in" +
+      "dex\030\n \001(\0132\025.greptime.v1.SetIndexH\000\022.\n\013un" +
+      "set_index\030\013 \001(\0132\027.greptime.v1.UnsetIndex" +
+      "H\000\0222\n\rdrop_defaults\030\014 \001(\0132\031.greptime.v1." +
+      "DropDefaultsH\000\022.\n\013set_indexes\030\r \001(\0132\027.gr" +
+      "eptime.v1.SetIndexesH\000\0222\n\runset_indexes\030" +
+      "\016 \001(\0132\031.greptime.v1.UnsetIndexesH\000\0220\n\014se" +
+      "t_defaults\030\017 \001(\0132\030.greptime.v1.SetDefaul" +
+      "tsH\000\0227\n\014sync_columns\030\020 \001(\0132\037.greptime.v1" +
+      ".region.SyncColumnsH\000\0229\n\021set_json_settin" +
+      "gs\030\021 \001(\0132\034.greptime.v1.SetJsonSettingsH\000" +
+      "\022\026\n\016schema_version\030\004 \001(\004B\006\n\004kind\"G\n\013Sync" +
+      "Columns\0228\n\013column_defs\030\001 \003(\0132#.greptime." +
+      "v1.region.RegionColumnDef\"@\n\nAddColumns\022" +
+      "2\n\013add_columns\030\001 \003(\0132\035.greptime.v1.regio" +
+      "n.AddColumn\"C\n\013DropColumns\0224\n\014drop_colum" +
+      "ns\030\001 \003(\0132\036.greptime.v1.region.DropColumn" +
+      "\"v\n\tAddColumn\0227\n\ncolumn_def\030\001 \001(\0132#.grep" +
+      "time.v1.region.RegionColumnDef\0220\n\010locati" +
+      "on\030\003 \001(\0132\036.greptime.v1.AddColumnLocation" +
+      "\"\032\n\nDropColumn\022\014\n\004name\030\001 \001(\t\"!\n\014FlushReq" +
+      "uest\022\021\n\tregion_id\030\001 \001(\004\"\t\n\007Regular\"&\n\014St" +
+      "rictWindow\022\026\n\016window_seconds\030\001 \001(\003\"[\n\023Co" +
+      "mpactionTimeRange\022\r\n\005start\030\001 \001(\003\022\013\n\003end\030" +
+      "\002 \001(\003\022(\n\ttime_unit\030\003 \001(\0162\025.greptime.v1.T" +
+      "imeUnit\"\353\001\n\016CompactRequest\022\021\n\tregion_id\030" +
+      "\001 \001(\004\022.\n\007regular\030\002 \001(\0132\033.greptime.v1.reg" +
+      "ion.RegularH\000\0229\n\rstrict_window\030\003 \001(\0132 .g" +
+      "reptime.v1.region.StrictWindowH\000\022\023\n\013para" +
+      "llelism\030\004 \001(\r\022;\n\ntime_range\030\005 \001(\0132\'.grep" +
+      "time.v1.region.CompactionTimeRangeB\t\n\007op" +
+      "tions\"\270\001\n\017TruncateRequest\022\021\n\tregion_id\030\001" +
+      " \001(\004\022&\n\003all\030\002 \001(\0132\027.greptime.v1.region.A" +
+      "llH\000\022.\n\013time_ranges\030\003 \001(\0132\027.greptime.v1." +
+      "TimeRangesH\000\0222\n\tunflushed\030\004 \001(\0132\035.grepti" +
+      "me.v1.region.UnflushedH\000B\006\n\004kind\"\005\n\003All\"" +
+      "\013\n\tUnflushed\"P\n\017RegionColumnDef\022*\n\ncolum" +
+      "n_def\030\001 \001(\0132\026.greptime.v1.ColumnDef\022\021\n\tc" +
+      "olumn_id\030\002 \001(\r\"\371\001\n\021BulkInsertRequest\022\021\n\t" +
+      "region_id\030\001 \001(\004\022*\n\tarrow_ipc\030\002 \001(\0132\025.gre" +
+      "ptime.v1.ArrowIpcH\000\022A\n\026partition_expr_ve" +
+      "rsion\030\003 \001(\0132!.greptime.v1.PartitionExprV" +
+      "ersion\022H\n\026aligned_schema_version\030\004 \001(\0132(" +
+      ".greptime.v1.region.AlignedSchemaVersion" +
+      "\022\020\n\010skip_wal\030\005 \001(\010B\006\n\004body\".\n\024AlignedSch" +
+      "emaVersion\022\026\n\016schema_version\030\001 \001(\004\"1\n\020Mi" +
+      "toManifestInfo\022\035\n\025data_manifest_version\030" +
+      "\001 \001(\004\"V\n\022MetricManifestInfo\022\035\n\025data_mani" +
+      "fest_version\030\001 \001(\004\022!\n\031metadata_manifest_" +
+      "version\030\002 \001(\004\"\275\001\n\013SyncRequest\022\021\n\tregion_" +
+      "id\030\001 \001(\004\022B\n\022mito_manifest_info\030\002 \001(\0132$.g" +
+      "reptime.v1.region.MitoManifestInfoH\000\022F\n\024" +
+      "metric_manifest_info\030\003 \001(\0132&.greptime.v1" +
+      ".region.MetricManifestInfoH\000B\017\n\rmanifest" +
+      "_info\")\n\023ListMetadataRequest\022\022\n\nregion_i" +
+      "ds\030\001 \003(\004\"\370\001\n\021BuildIndexRequest\022\021\n\tregion" +
+      "_id\030\001 \001(\004\022J\n\tsst_index\030\002 \001(\01325.greptime." +
+      "v1.region.BuildIndexRequest.SstIndexOpti" +
+      "onsH\000\022P\n\014series_index\030\003 \001(\01328.greptime.v" +
+      "1.region.BuildIndexRequest.SeriesIndexOp" +
+      "tionsH\000\032\021\n\017SstIndexOptions\032\024\n\022SeriesInde" +
+      "xOptionsB\t\n\007options\"\031\n\tFileMetas\022\014\n\004data" +
+      "\030\001 \001(\014\"z\n\033ApplyStagingManifestRequest\022\021\n" +
+      "\tregion_id\030\001 \001(\004\022\026\n\016partition_expr\030\002 \001(\t" +
+      "\022\031\n\021central_region_id\030\003 \001(\004\022\025\n\rmanifest_" +
+      "path\030\004 \001(\t\"\266\001\n\026RemoteDynFilterRequest\022\020\n" +
+      "\010query_id\030\001 \001(\t\022;\n\006update\030\002 \001(\0132).grepti" +
+      "me.v1.region.RemoteDynFilterUpdateH\000\022C\n\n" +
+      "unregister\030\003 \001(\0132-.greptime.v1.region.Re" +
+      "moteDynFilterUnregisterH\000B\010\n\006action\"d\n\025R" +
+      "emoteDynFilterUpdate\022\021\n\tfilter_id\030\001 \001(\t\022" +
+      "\017\n\007payload\030\002 \001(\014\022\022\n\ngeneration\030\003 \001(\004\022\023\n\013" +
+      "is_complete\030\004 \001(\010\".\n\031RemoteDynFilterUnre" +
+      "gister\022\021\n\tfilter_id\030\001 \001(\t2Y\n\006Region\022O\n\006H" +
+      "andle\022!.greptime.v1.region.RegionRequest" +
+      "\032\".greptime.v1.region.RegionResponseB]\n\025" +
+      "io.greptime.v1.regionB\006ServerZ<github.co" +
+      "m/GreptimeTeam/greptime-proto/go/greptim" +
+      "e/v1/regionb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -49690,7 +49459,7 @@ java.lang.String defaultValue);
     internal_static_greptime_v1_region_RegionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionRequest_descriptor,
-        new java.lang.String[] { "Header", "Inserts", "Deletes", "Create", "Drop", "Open", "Close", "Alter", "Flush", "Compact", "Truncate", "Creates", "Drops", "Alters", "BulkInsert", "Sync", "ListMetadata", "BuildIndex", "ApplyStagingManifest", "RemoteDynFilter", "CleanUp", "CancelCompaction", "DiscardPendingTails", "SketchQuery", "SketchStat", "Body", });
+        new java.lang.String[] { "Header", "Inserts", "Deletes", "Create", "Drop", "Open", "Close", "Alter", "Flush", "Compact", "Truncate", "Creates", "Drops", "Alters", "BulkInsert", "Sync", "ListMetadata", "BuildIndex", "ApplyStagingManifest", "RemoteDynFilter", "CleanUp", "CancelCompaction", "DiscardPendingTails", "SketchQuery", "Body", });
     internal_static_greptime_v1_region_RegionResponse_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_greptime_v1_region_RegionResponse_fieldAccessorTable = new

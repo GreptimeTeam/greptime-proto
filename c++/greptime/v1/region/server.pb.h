@@ -900,7 +900,6 @@ class RegionRequest final :
     kCancelCompaction = 23,
     kDiscardPendingTails = 24,
     kSketchQuery = 25,
-    kSketchStat = 26,
     BODY_NOT_SET = 0,
   };
 
@@ -1006,7 +1005,6 @@ class RegionRequest final :
     kCancelCompactionFieldNumber = 23,
     kDiscardPendingTailsFieldNumber = 24,
     kSketchQueryFieldNumber = 25,
-    kSketchStatFieldNumber = 26,
   };
   // .greptime.v1.region.RegionRequestHeader header = 1;
   bool has_header() const;
@@ -1440,24 +1438,6 @@ class RegionRequest final :
       ::greptime::v1::region::SketchRequest* sketch_query);
   ::greptime::v1::region::SketchRequest* unsafe_arena_release_sketch_query();
 
-  // .greptime.v1.region.SketchRequest sketch_stat = 26;
-  bool has_sketch_stat() const;
-  private:
-  bool _internal_has_sketch_stat() const;
-  public:
-  void clear_sketch_stat();
-  const ::greptime::v1::region::SketchRequest& sketch_stat() const;
-  PROTOBUF_NODISCARD ::greptime::v1::region::SketchRequest* release_sketch_stat();
-  ::greptime::v1::region::SketchRequest* mutable_sketch_stat();
-  void set_allocated_sketch_stat(::greptime::v1::region::SketchRequest* sketch_stat);
-  private:
-  const ::greptime::v1::region::SketchRequest& _internal_sketch_stat() const;
-  ::greptime::v1::region::SketchRequest* _internal_mutable_sketch_stat();
-  public:
-  void unsafe_arena_set_allocated_sketch_stat(
-      ::greptime::v1::region::SketchRequest* sketch_stat);
-  ::greptime::v1::region::SketchRequest* unsafe_arena_release_sketch_stat();
-
   void clear_body();
   BodyCase body_case() const;
   // @@protoc_insertion_point(class_scope:greptime.v1.region.RegionRequest)
@@ -1486,7 +1466,6 @@ class RegionRequest final :
   void set_has_cancel_compaction();
   void set_has_discard_pending_tails();
   void set_has_sketch_query();
-  void set_has_sketch_stat();
 
   inline bool has_body() const;
   inline void clear_has_body();
@@ -1522,7 +1501,6 @@ class RegionRequest final :
       ::greptime::v1::region::CancelCompactionRequest* cancel_compaction_;
       ::greptime::v1::region::DiscardPendingTailsRequest* discard_pending_tails_;
       ::greptime::v1::region::SketchRequest* sketch_query_;
-      ::greptime::v1::region::SketchRequest* sketch_stat_;
     } body_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t _oneof_case_[1];
@@ -11819,72 +11797,6 @@ inline ::greptime::v1::region::SketchRequest* RegionRequest::_internal_mutable_s
 inline ::greptime::v1::region::SketchRequest* RegionRequest::mutable_sketch_query() {
   ::greptime::v1::region::SketchRequest* _msg = _internal_mutable_sketch_query();
   // @@protoc_insertion_point(field_mutable:greptime.v1.region.RegionRequest.sketch_query)
-  return _msg;
-}
-
-// .greptime.v1.region.SketchRequest sketch_stat = 26;
-inline bool RegionRequest::_internal_has_sketch_stat() const {
-  return body_case() == kSketchStat;
-}
-inline bool RegionRequest::has_sketch_stat() const {
-  return _internal_has_sketch_stat();
-}
-inline void RegionRequest::set_has_sketch_stat() {
-  _impl_._oneof_case_[0] = kSketchStat;
-}
-inline ::greptime::v1::region::SketchRequest* RegionRequest::release_sketch_stat() {
-  // @@protoc_insertion_point(field_release:greptime.v1.region.RegionRequest.sketch_stat)
-  if (_internal_has_sketch_stat()) {
-    clear_has_body();
-    ::greptime::v1::region::SketchRequest* temp = _impl_.body_.sketch_stat_;
-    if (GetArenaForAllocation() != nullptr) {
-      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-    }
-    _impl_.body_.sketch_stat_ = nullptr;
-    return temp;
-  } else {
-    return nullptr;
-  }
-}
-inline const ::greptime::v1::region::SketchRequest& RegionRequest::_internal_sketch_stat() const {
-  return _internal_has_sketch_stat()
-      ? *_impl_.body_.sketch_stat_
-      : reinterpret_cast< ::greptime::v1::region::SketchRequest&>(::greptime::v1::region::_SketchRequest_default_instance_);
-}
-inline const ::greptime::v1::region::SketchRequest& RegionRequest::sketch_stat() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.RegionRequest.sketch_stat)
-  return _internal_sketch_stat();
-}
-inline ::greptime::v1::region::SketchRequest* RegionRequest::unsafe_arena_release_sketch_stat() {
-  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.region.RegionRequest.sketch_stat)
-  if (_internal_has_sketch_stat()) {
-    clear_has_body();
-    ::greptime::v1::region::SketchRequest* temp = _impl_.body_.sketch_stat_;
-    _impl_.body_.sketch_stat_ = nullptr;
-    return temp;
-  } else {
-    return nullptr;
-  }
-}
-inline void RegionRequest::unsafe_arena_set_allocated_sketch_stat(::greptime::v1::region::SketchRequest* sketch_stat) {
-  clear_body();
-  if (sketch_stat) {
-    set_has_sketch_stat();
-    _impl_.body_.sketch_stat_ = sketch_stat;
-  }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.RegionRequest.sketch_stat)
-}
-inline ::greptime::v1::region::SketchRequest* RegionRequest::_internal_mutable_sketch_stat() {
-  if (!_internal_has_sketch_stat()) {
-    clear_body();
-    set_has_sketch_stat();
-    _impl_.body_.sketch_stat_ = CreateMaybeMessage< ::greptime::v1::region::SketchRequest >(GetArenaForAllocation());
-  }
-  return _impl_.body_.sketch_stat_;
-}
-inline ::greptime::v1::region::SketchRequest* RegionRequest::mutable_sketch_stat() {
-  ::greptime::v1::region::SketchRequest* _msg = _internal_mutable_sketch_stat();
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.RegionRequest.sketch_stat)
   return _msg;
 }
 

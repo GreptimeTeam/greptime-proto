@@ -39,7 +39,7 @@ pub struct SketchRequest {
     /// Absent means all candidate files are read.
     #[prost(message, optional, tag = "5")]
     pub sampling: ::core::option::Option<SketchSamplingOptions>,
-    /// Cumulative metadata and payload budget; cannot raise the server limit.
+    /// Optional caller budget for cumulative metadata and payload bytes.
     #[prost(uint64, optional, tag = "6")]
     pub max_read_bytes: ::core::option::Option<u64>,
 }
@@ -262,6 +262,10 @@ pub struct SketchFrequentValue {
 pub struct SketchFrequentValues {
     #[prost(message, repeated, tag = "1")]
     pub items: ::prost::alloc::vec::Vec<SketchFrequentValue>,
+    /// Lower bound on the largest value's share of all persisted rows in the window,
+    /// including NULL. Zero when full, unsampled output-row coverage is not established.
+    #[prost(double, tag = "2")]
+    pub dominant_lower_fraction: f64,
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -303,8 +307,6 @@ pub struct SketchCoverage {
     pub represented_rows: u64,
     #[prost(uint64, optional, tag = "6")]
     pub null_rows: ::core::option::Option<u64>,
-    #[prost(enumeration = "SketchRowSource", tag = "7")]
-    pub row_source: i32,
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -319,7 +321,7 @@ pub struct ColumnSketchResult {
     pub buckets: ::prost::alloc::vec::Vec<SketchBucket>,
     #[prost(message, repeated, tag = "5")]
     pub gaps: ::prost::alloc::vec::Vec<SketchGap>,
-    /// Absent for stat requests or when no usable estimate exists.
+    /// Absent when no usable estimate exists.
     #[prost(message, optional, tag = "6")]
     pub value: ::core::option::Option<SketchValue>,
     /// Absent in older responses; absence is not complete coverage.
@@ -369,9 +371,8 @@ impl RankPopulation {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum SketchGapReason {
-    Unspecified = 0,
+    MissingIndex = 0,
     NotConfigured = 1,
-    MissingIndex = 2,
     LegacyFormat = 3,
     ScopeMismatch = 4,
     Incompatible = 5,
@@ -383,9 +384,8 @@ impl SketchGapReason {
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
     pub fn as_str_name(&self) -> &'static str {
         match self {
-            Self::Unspecified => "SKETCH_GAP_REASON_UNSPECIFIED",
-            Self::NotConfigured => "SKETCH_GAP_REASON_NOT_CONFIGURED",
             Self::MissingIndex => "SKETCH_GAP_REASON_MISSING_INDEX",
+            Self::NotConfigured => "SKETCH_GAP_REASON_NOT_CONFIGURED",
             Self::LegacyFormat => "SKETCH_GAP_REASON_LEGACY_FORMAT",
             Self::ScopeMismatch => "SKETCH_GAP_REASON_SCOPE_MISMATCH",
             Self::Incompatible => "SKETCH_GAP_REASON_INCOMPATIBLE",
@@ -394,9 +394,8 @@ impl SketchGapReason {
     /// Creates an enum from field names used in the ProtoBuf definition.
     pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
         match value {
-            "SKETCH_GAP_REASON_UNSPECIFIED" => Some(Self::Unspecified),
-            "SKETCH_GAP_REASON_NOT_CONFIGURED" => Some(Self::NotConfigured),
             "SKETCH_GAP_REASON_MISSING_INDEX" => Some(Self::MissingIndex),
+            "SKETCH_GAP_REASON_NOT_CONFIGURED" => Some(Self::NotConfigured),
             "SKETCH_GAP_REASON_LEGACY_FORMAT" => Some(Self::LegacyFormat),
             "SKETCH_GAP_REASON_SCOPE_MISMATCH" => Some(Self::ScopeMismatch),
             "SKETCH_GAP_REASON_INCOMPATIBLE" => Some(Self::Incompatible),
@@ -408,12 +407,11 @@ impl SketchGapReason {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
 pub enum SketchStatus {
-    Unspecified = 0,
+    Unavailable = 0,
     Ok = 1,
     Empty = 2,
     IncompleteCoverage = 3,
     NotConfigured = 4,
-    Unavailable = 5,
 }
 impl SketchStatus {
     /// String value of the enum field names used in the ProtoBuf definition.
@@ -422,54 +420,21 @@ impl SketchStatus {
     /// (if the ProtoBuf definition does not change) and safe for programmatic use.
     pub fn as_str_name(&self) -> &'static str {
         match self {
-            Self::Unspecified => "SKETCH_STATUS_UNSPECIFIED",
+            Self::Unavailable => "SKETCH_STATUS_UNAVAILABLE",
             Self::Ok => "SKETCH_STATUS_OK",
             Self::Empty => "SKETCH_STATUS_EMPTY",
             Self::IncompleteCoverage => "SKETCH_STATUS_INCOMPLETE_COVERAGE",
             Self::NotConfigured => "SKETCH_STATUS_NOT_CONFIGURED",
-            Self::Unavailable => "SKETCH_STATUS_UNAVAILABLE",
         }
     }
     /// Creates an enum from field names used in the ProtoBuf definition.
     pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
         match value {
-            "SKETCH_STATUS_UNSPECIFIED" => Some(Self::Unspecified),
+            "SKETCH_STATUS_UNAVAILABLE" => Some(Self::Unavailable),
             "SKETCH_STATUS_OK" => Some(Self::Ok),
             "SKETCH_STATUS_EMPTY" => Some(Self::Empty),
             "SKETCH_STATUS_INCOMPLETE_COVERAGE" => Some(Self::IncompleteCoverage),
             "SKETCH_STATUS_NOT_CONFIGURED" => Some(Self::NotConfigured),
-            "SKETCH_STATUS_UNAVAILABLE" => Some(Self::Unavailable),
-            _ => None,
-        }
-    }
-}
-#[allow(clippy::all)]
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
-#[repr(i32)]
-pub enum SketchRowSource {
-    Unspecified = 0,
-    OutputRows = 1,
-    /// At least one contributing sketch summarizes input rather than output rows.
-    InputRows = 2,
-}
-impl SketchRowSource {
-    /// String value of the enum field names used in the ProtoBuf definition.
-    ///
-    /// The values are not transformed in any way and thus are considered stable
-    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
-    pub fn as_str_name(&self) -> &'static str {
-        match self {
-            Self::Unspecified => "SKETCH_ROW_SOURCE_UNSPECIFIED",
-            Self::OutputRows => "SKETCH_ROW_SOURCE_OUTPUT_ROWS",
-            Self::InputRows => "SKETCH_ROW_SOURCE_INPUT_ROWS",
-        }
-    }
-    /// Creates an enum from field names used in the ProtoBuf definition.
-    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
-        match value {
-            "SKETCH_ROW_SOURCE_UNSPECIFIED" => Some(Self::Unspecified),
-            "SKETCH_ROW_SOURCE_OUTPUT_ROWS" => Some(Self::OutputRows),
-            "SKETCH_ROW_SOURCE_INPUT_ROWS" => Some(Self::InputRows),
             _ => None,
         }
     }
@@ -521,7 +486,7 @@ pub struct RegionRequest {
     /// query request is handled in flight services.
     #[prost(
         oneof = "region_request::Body",
-        tags = "3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26"
+        tags = "3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25"
     )]
     pub body: ::core::option::Option<region_request::Body>,
 }
@@ -578,8 +543,6 @@ pub mod region_request {
         DiscardPendingTails(super::DiscardPendingTailsRequest),
         #[prost(message, tag = "25")]
         SketchQuery(super::SketchRequest),
-        #[prost(message, tag = "26")]
-        SketchStat(super::SketchRequest),
     }
 }
 #[allow(clippy::all)]

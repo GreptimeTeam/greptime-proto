@@ -38,7 +38,7 @@ message SketchRequest {
   repeated SketchQuery queries = 4;
   // Absent means all candidate files are read.
   SketchSamplingOptions sampling = 5;
-  // Cumulative metadata and payload budget; cannot raise the server limit.
+  // Optional caller budget for cumulative metadata and payload bytes.
   optional uint64 max_read_bytes = 6;
 }
 
@@ -127,9 +127,8 @@ message SketchBucket {
 }
 
 enum SketchGapReason {
-  SKETCH_GAP_REASON_UNSPECIFIED = 0;
+  SKETCH_GAP_REASON_MISSING_INDEX = 0;
   SKETCH_GAP_REASON_NOT_CONFIGURED = 1;
-  SKETCH_GAP_REASON_MISSING_INDEX = 2;
   SKETCH_GAP_REASON_LEGACY_FORMAT = 3;
   SKETCH_GAP_REASON_SCOPE_MISMATCH = 4;
   SKETCH_GAP_REASON_INCOMPATIBLE = 5;
@@ -174,6 +173,9 @@ message SketchFrequentValue {
 }
 message SketchFrequentValues {
   repeated SketchFrequentValue items = 1;
+  // Lower bound on the largest value's share of all persisted rows in the window,
+  // including NULL. Zero when full, unsampled output-row coverage is not established.
+  double dominant_lower_fraction = 2;
 }
 message SketchValue {
   oneof value {
@@ -186,18 +188,11 @@ message SketchValue {
 }
 
 enum SketchStatus {
-  SKETCH_STATUS_UNSPECIFIED = 0;
+  SKETCH_STATUS_UNAVAILABLE = 0;
   SKETCH_STATUS_OK = 1;
   SKETCH_STATUS_EMPTY = 2;
   SKETCH_STATUS_INCOMPLETE_COVERAGE = 3;
   SKETCH_STATUS_NOT_CONFIGURED = 4;
-  SKETCH_STATUS_UNAVAILABLE = 5;
-}
-enum SketchRowSource {
-  SKETCH_ROW_SOURCE_UNSPECIFIED = 0;
-  SKETCH_ROW_SOURCE_OUTPUT_ROWS = 1;
-  // At least one contributing sketch summarizes input rather than output rows.
-  SKETCH_ROW_SOURCE_INPUT_ROWS = 2;
 }
 // Counts are per column and operation across distinct physical files, not sums
 // of bucket counts. Missing indexes never cause replacement sampling.
@@ -208,7 +203,6 @@ message SketchCoverage {
   uint64 covered_files = 4;
   uint64 represented_rows = 5;
   optional uint64 null_rows = 6;
-  SketchRowSource row_source = 7;
 }
 message ColumnSketchResult {
   string column_name = 1;
@@ -216,7 +210,7 @@ message ColumnSketchResult {
   SketchQuery query = 3;
   repeated SketchBucket buckets = 4;
   repeated SketchGap gaps = 5;
-  // Absent for stat requests or when no usable estimate exists.
+  // Absent when no usable estimate exists.
   SketchValue value = 6;
   // Absent in older responses; absence is not complete coverage.
   SketchCoverage coverage = 7;

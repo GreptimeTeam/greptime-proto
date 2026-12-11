@@ -190,9 +190,8 @@ inline bool RankPopulation_Parse(
     RankPopulation_descriptor(), name, value);
 }
 enum SketchGapReason : int {
-  SKETCH_GAP_REASON_UNSPECIFIED = 0,
+  SKETCH_GAP_REASON_MISSING_INDEX = 0,
   SKETCH_GAP_REASON_NOT_CONFIGURED = 1,
-  SKETCH_GAP_REASON_MISSING_INDEX = 2,
   SKETCH_GAP_REASON_LEGACY_FORMAT = 3,
   SKETCH_GAP_REASON_SCOPE_MISMATCH = 4,
   SKETCH_GAP_REASON_INCOMPATIBLE = 5,
@@ -200,7 +199,7 @@ enum SketchGapReason : int {
   SketchGapReason_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool SketchGapReason_IsValid(int value);
-constexpr SketchGapReason SketchGapReason_MIN = SKETCH_GAP_REASON_UNSPECIFIED;
+constexpr SketchGapReason SketchGapReason_MIN = SKETCH_GAP_REASON_MISSING_INDEX;
 constexpr SketchGapReason SketchGapReason_MAX = SKETCH_GAP_REASON_INCOMPATIBLE;
 constexpr int SketchGapReason_ARRAYSIZE = SketchGapReason_MAX + 1;
 
@@ -219,18 +218,17 @@ inline bool SketchGapReason_Parse(
     SketchGapReason_descriptor(), name, value);
 }
 enum SketchStatus : int {
-  SKETCH_STATUS_UNSPECIFIED = 0,
+  SKETCH_STATUS_UNAVAILABLE = 0,
   SKETCH_STATUS_OK = 1,
   SKETCH_STATUS_EMPTY = 2,
   SKETCH_STATUS_INCOMPLETE_COVERAGE = 3,
   SKETCH_STATUS_NOT_CONFIGURED = 4,
-  SKETCH_STATUS_UNAVAILABLE = 5,
   SketchStatus_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   SketchStatus_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool SketchStatus_IsValid(int value);
-constexpr SketchStatus SketchStatus_MIN = SKETCH_STATUS_UNSPECIFIED;
-constexpr SketchStatus SketchStatus_MAX = SKETCH_STATUS_UNAVAILABLE;
+constexpr SketchStatus SketchStatus_MIN = SKETCH_STATUS_UNAVAILABLE;
+constexpr SketchStatus SketchStatus_MAX = SKETCH_STATUS_NOT_CONFIGURED;
 constexpr int SketchStatus_ARRAYSIZE = SketchStatus_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* SketchStatus_descriptor();
@@ -246,32 +244,6 @@ inline bool SketchStatus_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, SketchStatus* value) {
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<SketchStatus>(
     SketchStatus_descriptor(), name, value);
-}
-enum SketchRowSource : int {
-  SKETCH_ROW_SOURCE_UNSPECIFIED = 0,
-  SKETCH_ROW_SOURCE_OUTPUT_ROWS = 1,
-  SKETCH_ROW_SOURCE_INPUT_ROWS = 2,
-  SketchRowSource_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
-  SketchRowSource_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
-};
-bool SketchRowSource_IsValid(int value);
-constexpr SketchRowSource SketchRowSource_MIN = SKETCH_ROW_SOURCE_UNSPECIFIED;
-constexpr SketchRowSource SketchRowSource_MAX = SKETCH_ROW_SOURCE_INPUT_ROWS;
-constexpr int SketchRowSource_ARRAYSIZE = SketchRowSource_MAX + 1;
-
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* SketchRowSource_descriptor();
-template<typename T>
-inline const std::string& SketchRowSource_Name(T enum_t_value) {
-  static_assert(::std::is_same<T, SketchRowSource>::value ||
-    ::std::is_integral<T>::value,
-    "Incorrect type passed to function SketchRowSource_Name.");
-  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
-    SketchRowSource_descriptor(), enum_t_value);
-}
-inline bool SketchRowSource_Parse(
-    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, SketchRowSource* value) {
-  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<SketchRowSource>(
-    SketchRowSource_descriptor(), name, value);
 }
 // ===================================================================
 
@@ -4224,6 +4196,7 @@ class SketchFrequentValues final :
 
   enum : int {
     kItemsFieldNumber = 1,
+    kDominantLowerFractionFieldNumber = 2,
   };
   // repeated .greptime.v1.region.SketchFrequentValue items = 1;
   int items_size() const;
@@ -4243,6 +4216,15 @@ class SketchFrequentValues final :
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchFrequentValue >&
       items() const;
 
+  // double dominant_lower_fraction = 2;
+  void clear_dominant_lower_fraction();
+  double dominant_lower_fraction() const;
+  void set_dominant_lower_fraction(double value);
+  private:
+  double _internal_dominant_lower_fraction() const;
+  void _internal_set_dominant_lower_fraction(double value);
+  public:
+
   // @@protoc_insertion_point(class_scope:greptime.v1.region.SketchFrequentValues)
  private:
   class _Internal;
@@ -4252,6 +4234,7 @@ class SketchFrequentValues final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchFrequentValue > items_;
+    double dominant_lower_fraction_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -4645,10 +4628,9 @@ class SketchCoverage final :
     kCandidateFilesFieldNumber = 2,
     kSampledFilesFieldNumber = 3,
     kCoveredFilesFieldNumber = 4,
-    kStatusFieldNumber = 1,
-    kRowSourceFieldNumber = 7,
     kRepresentedRowsFieldNumber = 5,
     kNullRowsFieldNumber = 6,
+    kStatusFieldNumber = 1,
   };
   // uint64 candidate_files = 2;
   void clear_candidate_files();
@@ -4677,24 +4659,6 @@ class SketchCoverage final :
   void _internal_set_covered_files(uint64_t value);
   public:
 
-  // .greptime.v1.region.SketchStatus status = 1;
-  void clear_status();
-  ::greptime::v1::region::SketchStatus status() const;
-  void set_status(::greptime::v1::region::SketchStatus value);
-  private:
-  ::greptime::v1::region::SketchStatus _internal_status() const;
-  void _internal_set_status(::greptime::v1::region::SketchStatus value);
-  public:
-
-  // .greptime.v1.region.SketchRowSource row_source = 7;
-  void clear_row_source();
-  ::greptime::v1::region::SketchRowSource row_source() const;
-  void set_row_source(::greptime::v1::region::SketchRowSource value);
-  private:
-  ::greptime::v1::region::SketchRowSource _internal_row_source() const;
-  void _internal_set_row_source(::greptime::v1::region::SketchRowSource value);
-  public:
-
   // uint64 represented_rows = 5;
   void clear_represented_rows();
   uint64_t represented_rows() const;
@@ -4717,6 +4681,15 @@ class SketchCoverage final :
   void _internal_set_null_rows(uint64_t value);
   public:
 
+  // .greptime.v1.region.SketchStatus status = 1;
+  void clear_status();
+  ::greptime::v1::region::SketchStatus status() const;
+  void set_status(::greptime::v1::region::SketchStatus value);
+  private:
+  ::greptime::v1::region::SketchStatus _internal_status() const;
+  void _internal_set_status(::greptime::v1::region::SketchStatus value);
+  public:
+
   // @@protoc_insertion_point(class_scope:greptime.v1.region.SketchCoverage)
  private:
   class _Internal;
@@ -4730,10 +4703,9 @@ class SketchCoverage final :
     uint64_t candidate_files_;
     uint64_t sampled_files_;
     uint64_t covered_files_;
-    int status_;
-    int row_source_;
     uint64_t represented_rows_;
     uint64_t null_rows_;
+    int status_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto;
@@ -8144,6 +8116,26 @@ SketchFrequentValues::items() const {
   return _impl_.items_;
 }
 
+// double dominant_lower_fraction = 2;
+inline void SketchFrequentValues::clear_dominant_lower_fraction() {
+  _impl_.dominant_lower_fraction_ = 0;
+}
+inline double SketchFrequentValues::_internal_dominant_lower_fraction() const {
+  return _impl_.dominant_lower_fraction_;
+}
+inline double SketchFrequentValues::dominant_lower_fraction() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchFrequentValues.dominant_lower_fraction)
+  return _internal_dominant_lower_fraction();
+}
+inline void SketchFrequentValues::_internal_set_dominant_lower_fraction(double value) {
+  
+  _impl_.dominant_lower_fraction_ = value;
+}
+inline void SketchFrequentValues::set_dominant_lower_fraction(double value) {
+  _internal_set_dominant_lower_fraction(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchFrequentValues.dominant_lower_fraction)
+}
+
 // -------------------------------------------------------------------
 
 // SketchValue
@@ -8657,26 +8649,6 @@ inline void SketchCoverage::_internal_set_null_rows(uint64_t value) {
 inline void SketchCoverage::set_null_rows(uint64_t value) {
   _internal_set_null_rows(value);
   // @@protoc_insertion_point(field_set:greptime.v1.region.SketchCoverage.null_rows)
-}
-
-// .greptime.v1.region.SketchRowSource row_source = 7;
-inline void SketchCoverage::clear_row_source() {
-  _impl_.row_source_ = 0;
-}
-inline ::greptime::v1::region::SketchRowSource SketchCoverage::_internal_row_source() const {
-  return static_cast< ::greptime::v1::region::SketchRowSource >(_impl_.row_source_);
-}
-inline ::greptime::v1::region::SketchRowSource SketchCoverage::row_source() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchCoverage.row_source)
-  return _internal_row_source();
-}
-inline void SketchCoverage::_internal_set_row_source(::greptime::v1::region::SketchRowSource value) {
-  
-  _impl_.row_source_ = value;
-}
-inline void SketchCoverage::set_row_source(::greptime::v1::region::SketchRowSource value) {
-  _internal_set_row_source(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchCoverage.row_source)
 }
 
 // -------------------------------------------------------------------
@@ -9313,11 +9285,6 @@ template <> struct is_proto_enum< ::greptime::v1::region::SketchStatus> : ::std:
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::greptime::v1::region::SketchStatus>() {
   return ::greptime::v1::region::SketchStatus_descriptor();
-}
-template <> struct is_proto_enum< ::greptime::v1::region::SketchRowSource> : ::std::true_type {};
-template <>
-inline const EnumDescriptor* GetEnumDescriptor< ::greptime::v1::region::SketchRowSource>() {
-  return ::greptime::v1::region::SketchRowSource_descriptor();
 }
 
 PROTOBUF_NAMESPACE_CLOSE

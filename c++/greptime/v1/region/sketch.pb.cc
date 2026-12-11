@@ -338,6 +338,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 PROTOBUF_CONSTEXPR SketchFrequentValues::SketchFrequentValues(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.items_)*/{}
+  , /*decltype(_impl_.dominant_lower_fraction_)*/0
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct SketchFrequentValuesDefaultTypeInternal {
   PROTOBUF_CONSTEXPR SketchFrequentValuesDefaultTypeInternal()
@@ -369,10 +370,9 @@ PROTOBUF_CONSTEXPR SketchCoverage::SketchCoverage(
   , /*decltype(_impl_.candidate_files_)*/uint64_t{0u}
   , /*decltype(_impl_.sampled_files_)*/uint64_t{0u}
   , /*decltype(_impl_.covered_files_)*/uint64_t{0u}
-  , /*decltype(_impl_.status_)*/0
-  , /*decltype(_impl_.row_source_)*/0
   , /*decltype(_impl_.represented_rows_)*/uint64_t{0u}
-  , /*decltype(_impl_.null_rows_)*/uint64_t{0u}} {}
+  , /*decltype(_impl_.null_rows_)*/uint64_t{0u}
+  , /*decltype(_impl_.status_)*/0} {}
 struct SketchCoverageDefaultTypeInternal {
   PROTOBUF_CONSTEXPR SketchCoverageDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -419,7 +419,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace v1
 }  // namespace greptime
 static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[26];
-static const ::_pb::EnumDescriptor* file_level_enum_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto[4];
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto[3];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto = nullptr;
 
 const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -631,6 +631,7 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchFrequentValues, _impl_.items_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchFrequentValues, _impl_.dominant_lower_fraction_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchValue, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -655,14 +656,12 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchCoverage, _impl_.covered_files_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchCoverage, _impl_.represented_rows_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchCoverage, _impl_.null_rows_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchCoverage, _impl_.row_source_),
   ~0u,
   ~0u,
   ~0u,
   ~0u,
   ~0u,
   0,
-  ~0u,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -708,10 +707,10 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 181, 189, -1, sizeof(::greptime::v1::region::SketchRank)},
   { 191, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValue)},
   { 201, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValues)},
-  { 208, -1, -1, sizeof(::greptime::v1::region::SketchValue)},
-  { 220, 233, -1, sizeof(::greptime::v1::region::SketchCoverage)},
-  { 240, -1, -1, sizeof(::greptime::v1::region::ColumnSketchResult)},
-  { 253, -1, -1, sizeof(::greptime::v1::region::SketchResponse)},
+  { 209, -1, -1, sizeof(::greptime::v1::region::SketchValue)},
+  { 221, 233, -1, sizeof(::greptime::v1::region::SketchCoverage)},
+  { 239, -1, -1, sizeof(::greptime::v1::region::ColumnSketchResult)},
+  { 252, -1, -1, sizeof(::greptime::v1::region::SketchResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -814,53 +813,48 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto[] P
   "\030\001 \001(\0132\022.greptime.v1.Value\022\023\n\013lower_coun"
   "t\030\002 \001(\004\022\023\n\013upper_count\030\003 \001(\004\0229\n\013typed_va"
   "lue\030\004 \001(\0132$.greptime.v1.region.SketchTyp"
-  "edValue\"N\n\024SketchFrequentValues\0226\n\005items"
+  "edValue\"o\n\024SketchFrequentValues\0226\n\005items"
   "\030\001 \003(\0132\'.greptime.v1.region.SketchFreque"
-  "ntValue\"\300\002\n\013SketchValue\022A\n\016distinct_coun"
-  "t\030\001 \001(\0132\'.greptime.v1.region.SketchDisti"
-  "nctCountH\000\0226\n\010quantile\030\002 \001(\0132\".greptime."
-  "v1.region.SketchQuantileH\000\0228\n\tfrequency\030"
-  "\003 \001(\0132#.greptime.v1.region.SketchFrequen"
-  "cyH\000\022.\n\004rank\030\004 \001(\0132\036.greptime.v1.region."
-  "SketchRankH\000\022C\n\017frequent_values\030\005 \001(\0132(."
-  "greptime.v1.region.SketchFrequentValuesH"
-  "\000B\007\n\005value\"\202\002\n\016SketchCoverage\0220\n\006status\030"
-  "\001 \001(\0162 .greptime.v1.region.SketchStatus\022"
-  "\027\n\017candidate_files\030\002 \001(\004\022\025\n\rsampled_file"
-  "s\030\003 \001(\004\022\025\n\rcovered_files\030\004 \001(\004\022\030\n\020repres"
-  "ented_rows\030\005 \001(\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001"
-  "\0227\n\nrow_source\030\007 \001(\0162#.greptime.v1.regio"
-  "n.SketchRowSourceB\014\n\n_null_rows\"\262\002\n\022Colu"
-  "mnSketchResult\022\023\n\013column_name\030\001 \001(\t\022\021\n\tc"
-  "olumn_id\030\002 \001(\r\022.\n\005query\030\003 \001(\0132\037.greptime"
-  ".v1.region.SketchQuery\0221\n\007buckets\030\004 \003(\0132"
-  " .greptime.v1.region.SketchBucket\022+\n\004gap"
-  "s\030\005 \003(\0132\035.greptime.v1.region.SketchGap\022."
-  "\n\005value\030\006 \001(\0132\037.greptime.v1.region.Sketc"
-  "hValue\0224\n\010coverage\030\007 \001(\0132\".greptime.v1.r"
-  "egion.SketchCoverage\"\210\001\n\016SketchResponse\022"
-  "7\n\007results\030\001 \003(\0132&.greptime.v1.region.Co"
-  "lumnSketchResult\022=\n\rsampling_info\030\002 \001(\0132"
-  "&.greptime.v1.region.SketchSamplingInfo*"
-  "X\n\016RankPopulation\022\034\n\030RANK_POPULATION_NON"
-  "_NULL\020\000\022(\n$RANK_POPULATION_ALL_ROWS_NULL"
-  "S_FIRST\020\001*\356\001\n\017SketchGapReason\022!\n\035SKETCH_"
-  "GAP_REASON_UNSPECIFIED\020\000\022$\n SKETCH_GAP_R"
-  "EASON_NOT_CONFIGURED\020\001\022#\n\037SKETCH_GAP_REA"
-  "SON_MISSING_INDEX\020\002\022#\n\037SKETCH_GAP_REASON"
-  "_LEGACY_FORMAT\020\003\022$\n SKETCH_GAP_REASON_SC"
-  "OPE_MISMATCH\020\004\022\"\n\036SKETCH_GAP_REASON_INCO"
-  "MPATIBLE\020\005*\304\001\n\014SketchStatus\022\035\n\031SKETCH_ST"
-  "ATUS_UNSPECIFIED\020\000\022\024\n\020SKETCH_STATUS_OK\020\001"
-  "\022\027\n\023SKETCH_STATUS_EMPTY\020\002\022%\n!SKETCH_STAT"
-  "US_INCOMPLETE_COVERAGE\020\003\022 \n\034SKETCH_STATU"
-  "S_NOT_CONFIGURED\020\004\022\035\n\031SKETCH_STATUS_UNAV"
-  "AILABLE\020\005*y\n\017SketchRowSource\022!\n\035SKETCH_R"
-  "OW_SOURCE_UNSPECIFIED\020\000\022!\n\035SKETCH_ROW_SO"
-  "URCE_OUTPUT_ROWS\020\001\022 \n\034SKETCH_ROW_SOURCE_"
-  "INPUT_ROWS\020\002B]\n\025io.greptime.v1.regionB\006S"
-  "ketchZ<github.com/GreptimeTeam/greptime-"
-  "proto/go/greptime/v1/regionb\006proto3"
+  "ntValue\022\037\n\027dominant_lower_fraction\030\002 \001(\001"
+  "\"\300\002\n\013SketchValue\022A\n\016distinct_count\030\001 \001(\013"
+  "2\'.greptime.v1.region.SketchDistinctCoun"
+  "tH\000\0226\n\010quantile\030\002 \001(\0132\".greptime.v1.regi"
+  "on.SketchQuantileH\000\0228\n\tfrequency\030\003 \001(\0132#"
+  ".greptime.v1.region.SketchFrequencyH\000\022.\n"
+  "\004rank\030\004 \001(\0132\036.greptime.v1.region.SketchR"
+  "ankH\000\022C\n\017frequent_values\030\005 \001(\0132(.greptim"
+  "e.v1.region.SketchFrequentValuesH\000B\007\n\005va"
+  "lue\"\311\001\n\016SketchCoverage\0220\n\006status\030\001 \001(\0162 "
+  ".greptime.v1.region.SketchStatus\022\027\n\017cand"
+  "idate_files\030\002 \001(\004\022\025\n\rsampled_files\030\003 \001(\004"
+  "\022\025\n\rcovered_files\030\004 \001(\004\022\030\n\020represented_r"
+  "ows\030\005 \001(\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001B\014\n\n_nu"
+  "ll_rows\"\262\002\n\022ColumnSketchResult\022\023\n\013column"
+  "_name\030\001 \001(\t\022\021\n\tcolumn_id\030\002 \001(\r\022.\n\005query\030"
+  "\003 \001(\0132\037.greptime.v1.region.SketchQuery\0221"
+  "\n\007buckets\030\004 \003(\0132 .greptime.v1.region.Ske"
+  "tchBucket\022+\n\004gaps\030\005 \003(\0132\035.greptime.v1.re"
+  "gion.SketchGap\022.\n\005value\030\006 \001(\0132\037.greptime"
+  ".v1.region.SketchValue\0224\n\010coverage\030\007 \001(\013"
+  "2\".greptime.v1.region.SketchCoverage\"\210\001\n"
+  "\016SketchResponse\0227\n\007results\030\001 \003(\0132&.grept"
+  "ime.v1.region.ColumnSketchResult\022=\n\rsamp"
+  "ling_info\030\002 \001(\0132&.greptime.v1.region.Ske"
+  "tchSamplingInfo*X\n\016RankPopulation\022\034\n\030RAN"
+  "K_POPULATION_NON_NULL\020\000\022(\n$RANK_POPULATI"
+  "ON_ALL_ROWS_NULLS_FIRST\020\001*\313\001\n\017SketchGapR"
+  "eason\022#\n\037SKETCH_GAP_REASON_MISSING_INDEX"
+  "\020\000\022$\n SKETCH_GAP_REASON_NOT_CONFIGURED\020\001"
+  "\022#\n\037SKETCH_GAP_REASON_LEGACY_FORMAT\020\003\022$\n"
+  " SKETCH_GAP_REASON_SCOPE_MISMATCH\020\004\022\"\n\036S"
+  "KETCH_GAP_REASON_INCOMPATIBLE\020\005*\245\001\n\014Sket"
+  "chStatus\022\035\n\031SKETCH_STATUS_UNAVAILABLE\020\000\022"
+  "\024\n\020SKETCH_STATUS_OK\020\001\022\027\n\023SKETCH_STATUS_E"
+  "MPTY\020\002\022%\n!SKETCH_STATUS_INCOMPLETE_COVER"
+  "AGE\020\003\022 \n\034SKETCH_STATUS_NOT_CONFIGURED\020\004B"
+  "]\n\025io.greptime.v1.regionB\006SketchZ<github"
+  ".com/GreptimeTeam/greptime-proto/go/grep"
+  "time/v1/regionb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_deps[2] = {
   &::descriptor_table_greptime_2fv1_2fcommon_2eproto,
@@ -868,7 +862,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2freg
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto = {
-    false, false, 4675, descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto,
+    false, false, 4462, descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto,
     "greptime/v1/region/sketch.proto",
     &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_deps, 2, 26,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets,
@@ -906,7 +900,6 @@ bool SketchGapReason_IsValid(int value) {
   switch (value) {
     case 0:
     case 1:
-    case 2:
     case 3:
     case 4:
     case 5:
@@ -927,22 +920,6 @@ bool SketchStatus_IsValid(int value) {
     case 2:
     case 3:
     case 4:
-    case 5:
-      return true;
-    default:
-      return false;
-  }
-}
-
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* SketchRowSource_descriptor() {
-  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto);
-  return file_level_enum_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto[3];
-}
-bool SketchRowSource_IsValid(int value) {
-  switch (value) {
-    case 0:
-    case 1:
-    case 2:
       return true;
     default:
       return false;
@@ -6485,9 +6462,11 @@ SketchFrequentValues::SketchFrequentValues(const SketchFrequentValues& from)
   SketchFrequentValues* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.items_){from._impl_.items_}
+    , decltype(_impl_.dominant_lower_fraction_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _this->_impl_.dominant_lower_fraction_ = from._impl_.dominant_lower_fraction_;
   // @@protoc_insertion_point(copy_constructor:greptime.v1.region.SketchFrequentValues)
 }
 
@@ -6497,6 +6476,7 @@ inline void SketchFrequentValues::SharedCtor(
   (void)is_message_owned;
   new (&_impl_) Impl_{
       decltype(_impl_.items_){arena}
+    , decltype(_impl_.dominant_lower_fraction_){0}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -6526,6 +6506,7 @@ void SketchFrequentValues::Clear() {
   (void) cached_has_bits;
 
   _impl_.items_.Clear();
+  _impl_.dominant_lower_fraction_ = 0;
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -6545,6 +6526,14 @@ const char* SketchFrequentValues::_InternalParse(const char* ptr, ::_pbi::ParseC
             CHK_(ptr);
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<10>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // double dominant_lower_fraction = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 17)) {
+          _impl_.dominant_lower_fraction_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<double>(ptr);
+          ptr += sizeof(double);
         } else
           goto handle_unusual;
         continue;
@@ -6585,6 +6574,16 @@ uint8_t* SketchFrequentValues::_InternalSerialize(
         InternalWriteMessage(1, repfield, repfield.GetCachedSize(), target, stream);
   }
 
+  // double dominant_lower_fraction = 2;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_dominant_lower_fraction = this->_internal_dominant_lower_fraction();
+  uint64_t raw_dominant_lower_fraction;
+  memcpy(&raw_dominant_lower_fraction, &tmp_dominant_lower_fraction, sizeof(tmp_dominant_lower_fraction));
+  if (raw_dominant_lower_fraction != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteDoubleToArray(2, this->_internal_dominant_lower_fraction(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -6608,6 +6607,15 @@ size_t SketchFrequentValues::ByteSizeLong() const {
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
 
+  // double dominant_lower_fraction = 2;
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_dominant_lower_fraction = this->_internal_dominant_lower_fraction();
+  uint64_t raw_dominant_lower_fraction;
+  memcpy(&raw_dominant_lower_fraction, &tmp_dominant_lower_fraction, sizeof(tmp_dominant_lower_fraction));
+  if (raw_dominant_lower_fraction != 0) {
+    total_size += 1 + 8;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -6627,6 +6635,13 @@ void SketchFrequentValues::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, c
   (void) cached_has_bits;
 
   _this->_impl_.items_.MergeFrom(from._impl_.items_);
+  static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
+  double tmp_dominant_lower_fraction = from._internal_dominant_lower_fraction();
+  uint64_t raw_dominant_lower_fraction;
+  memcpy(&raw_dominant_lower_fraction, &tmp_dominant_lower_fraction, sizeof(tmp_dominant_lower_fraction));
+  if (raw_dominant_lower_fraction != 0) {
+    _this->_internal_set_dominant_lower_fraction(from._internal_dominant_lower_fraction());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -6645,6 +6660,7 @@ void SketchFrequentValues::InternalSwap(SketchFrequentValues* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   _impl_.items_.InternalSwap(&other->_impl_.items_);
+  swap(_impl_.dominant_lower_fraction_, other->_impl_.dominant_lower_fraction_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchFrequentValues::GetMetadata() const {
@@ -7157,15 +7173,14 @@ SketchCoverage::SketchCoverage(const SketchCoverage& from)
     , decltype(_impl_.candidate_files_){}
     , decltype(_impl_.sampled_files_){}
     , decltype(_impl_.covered_files_){}
-    , decltype(_impl_.status_){}
-    , decltype(_impl_.row_source_){}
     , decltype(_impl_.represented_rows_){}
-    , decltype(_impl_.null_rows_){}};
+    , decltype(_impl_.null_rows_){}
+    , decltype(_impl_.status_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   ::memcpy(&_impl_.candidate_files_, &from._impl_.candidate_files_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.null_rows_) -
-    reinterpret_cast<char*>(&_impl_.candidate_files_)) + sizeof(_impl_.null_rows_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.status_) -
+    reinterpret_cast<char*>(&_impl_.candidate_files_)) + sizeof(_impl_.status_));
   // @@protoc_insertion_point(copy_constructor:greptime.v1.region.SketchCoverage)
 }
 
@@ -7179,10 +7194,9 @@ inline void SketchCoverage::SharedCtor(
     , decltype(_impl_.candidate_files_){uint64_t{0u}}
     , decltype(_impl_.sampled_files_){uint64_t{0u}}
     , decltype(_impl_.covered_files_){uint64_t{0u}}
-    , decltype(_impl_.status_){0}
-    , decltype(_impl_.row_source_){0}
     , decltype(_impl_.represented_rows_){uint64_t{0u}}
     , decltype(_impl_.null_rows_){uint64_t{0u}}
+    , decltype(_impl_.status_){0}
   };
 }
 
@@ -7213,6 +7227,7 @@ void SketchCoverage::Clear() {
       reinterpret_cast<char*>(&_impl_.represented_rows_) -
       reinterpret_cast<char*>(&_impl_.candidate_files_)) + sizeof(_impl_.represented_rows_));
   _impl_.null_rows_ = uint64_t{0u};
+  _impl_.status_ = 0;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
@@ -7271,15 +7286,6 @@ const char* SketchCoverage::_InternalParse(const char* ptr, ::_pbi::ParseContext
           _Internal::set_has_null_rows(&has_bits);
           _impl_.null_rows_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
-        } else
-          goto handle_unusual;
-        continue;
-      // .greptime.v1.region.SketchRowSource row_source = 7;
-      case 7:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 56)) {
-          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
-          CHK_(ptr);
-          _internal_set_row_source(static_cast<::greptime::v1::region::SketchRowSource>(val));
         } else
           goto handle_unusual;
         continue;
@@ -7350,13 +7356,6 @@ uint8_t* SketchCoverage::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt64ToArray(6, this->_internal_null_rows(), target);
   }
 
-  // .greptime.v1.region.SketchRowSource row_source = 7;
-  if (this->_internal_row_source() != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteEnumToArray(
-      7, this->_internal_row_source(), target);
-  }
-
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -7388,18 +7387,6 @@ size_t SketchCoverage::ByteSizeLong() const {
     total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_covered_files());
   }
 
-  // .greptime.v1.region.SketchStatus status = 1;
-  if (this->_internal_status() != 0) {
-    total_size += 1 +
-      ::_pbi::WireFormatLite::EnumSize(this->_internal_status());
-  }
-
-  // .greptime.v1.region.SketchRowSource row_source = 7;
-  if (this->_internal_row_source() != 0) {
-    total_size += 1 +
-      ::_pbi::WireFormatLite::EnumSize(this->_internal_row_source());
-  }
-
   // uint64 represented_rows = 5;
   if (this->_internal_represented_rows() != 0) {
     total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_represented_rows());
@@ -7409,6 +7396,12 @@ size_t SketchCoverage::ByteSizeLong() const {
   cached_has_bits = _impl_._has_bits_[0];
   if (cached_has_bits & 0x00000001u) {
     total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_null_rows());
+  }
+
+  // .greptime.v1.region.SketchStatus status = 1;
+  if (this->_internal_status() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_status());
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
@@ -7438,17 +7431,14 @@ void SketchCoverage::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const :
   if (from._internal_covered_files() != 0) {
     _this->_internal_set_covered_files(from._internal_covered_files());
   }
-  if (from._internal_status() != 0) {
-    _this->_internal_set_status(from._internal_status());
-  }
-  if (from._internal_row_source() != 0) {
-    _this->_internal_set_row_source(from._internal_row_source());
-  }
   if (from._internal_represented_rows() != 0) {
     _this->_internal_set_represented_rows(from._internal_represented_rows());
   }
   if (from._internal_has_null_rows()) {
     _this->_internal_set_null_rows(from._internal_null_rows());
+  }
+  if (from._internal_status() != 0) {
+    _this->_internal_set_status(from._internal_status());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -7469,8 +7459,8 @@ void SketchCoverage::InternalSwap(SketchCoverage* other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(SketchCoverage, _impl_.null_rows_)
-      + sizeof(SketchCoverage::_impl_.null_rows_)
+      PROTOBUF_FIELD_OFFSET(SketchCoverage, _impl_.status_)
+      + sizeof(SketchCoverage::_impl_.status_)
       - PROTOBUF_FIELD_OFFSET(SketchCoverage, _impl_.candidate_files_)>(
           reinterpret_cast<char*>(&_impl_.candidate_files_),
           reinterpret_cast<char*>(&other->_impl_.candidate_files_));

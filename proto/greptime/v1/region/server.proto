@@ -83,7 +83,6 @@ message RegionRequest {
     CancelCompactionRequest cancel_compaction = 23;
     DiscardPendingTailsRequest discard_pending_tails = 24;
     SketchRequest sketch_query = 25;
-    SketchRequest sketch_stat = 26;
   }
 }
 

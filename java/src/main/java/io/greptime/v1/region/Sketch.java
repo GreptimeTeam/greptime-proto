@@ -136,17 +136,13 @@ public final class Sketch {
   public enum SketchGapReason
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
-     * <code>SKETCH_GAP_REASON_UNSPECIFIED = 0;</code>
+     * <code>SKETCH_GAP_REASON_MISSING_INDEX = 0;</code>
      */
-    SKETCH_GAP_REASON_UNSPECIFIED(0),
+    SKETCH_GAP_REASON_MISSING_INDEX(0),
     /**
      * <code>SKETCH_GAP_REASON_NOT_CONFIGURED = 1;</code>
      */
     SKETCH_GAP_REASON_NOT_CONFIGURED(1),
-    /**
-     * <code>SKETCH_GAP_REASON_MISSING_INDEX = 2;</code>
-     */
-    SKETCH_GAP_REASON_MISSING_INDEX(2),
     /**
      * <code>SKETCH_GAP_REASON_LEGACY_FORMAT = 3;</code>
      */
@@ -163,17 +159,13 @@ public final class Sketch {
     ;
 
     /**
-     * <code>SKETCH_GAP_REASON_UNSPECIFIED = 0;</code>
+     * <code>SKETCH_GAP_REASON_MISSING_INDEX = 0;</code>
      */
-    public static final int SKETCH_GAP_REASON_UNSPECIFIED_VALUE = 0;
+    public static final int SKETCH_GAP_REASON_MISSING_INDEX_VALUE = 0;
     /**
      * <code>SKETCH_GAP_REASON_NOT_CONFIGURED = 1;</code>
      */
     public static final int SKETCH_GAP_REASON_NOT_CONFIGURED_VALUE = 1;
-    /**
-     * <code>SKETCH_GAP_REASON_MISSING_INDEX = 2;</code>
-     */
-    public static final int SKETCH_GAP_REASON_MISSING_INDEX_VALUE = 2;
     /**
      * <code>SKETCH_GAP_REASON_LEGACY_FORMAT = 3;</code>
      */
@@ -212,9 +204,8 @@ public final class Sketch {
      */
     public static SketchGapReason forNumber(int value) {
       switch (value) {
-        case 0: return SKETCH_GAP_REASON_UNSPECIFIED;
+        case 0: return SKETCH_GAP_REASON_MISSING_INDEX;
         case 1: return SKETCH_GAP_REASON_NOT_CONFIGURED;
-        case 2: return SKETCH_GAP_REASON_MISSING_INDEX;
         case 3: return SKETCH_GAP_REASON_LEGACY_FORMAT;
         case 4: return SKETCH_GAP_REASON_SCOPE_MISMATCH;
         case 5: return SKETCH_GAP_REASON_INCOMPATIBLE;
@@ -280,9 +271,9 @@ public final class Sketch {
   public enum SketchStatus
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
-     * <code>SKETCH_STATUS_UNSPECIFIED = 0;</code>
+     * <code>SKETCH_STATUS_UNAVAILABLE = 0;</code>
      */
-    SKETCH_STATUS_UNSPECIFIED(0),
+    SKETCH_STATUS_UNAVAILABLE(0),
     /**
      * <code>SKETCH_STATUS_OK = 1;</code>
      */
@@ -299,17 +290,13 @@ public final class Sketch {
      * <code>SKETCH_STATUS_NOT_CONFIGURED = 4;</code>
      */
     SKETCH_STATUS_NOT_CONFIGURED(4),
-    /**
-     * <code>SKETCH_STATUS_UNAVAILABLE = 5;</code>
-     */
-    SKETCH_STATUS_UNAVAILABLE(5),
     UNRECOGNIZED(-1),
     ;
 
     /**
-     * <code>SKETCH_STATUS_UNSPECIFIED = 0;</code>
+     * <code>SKETCH_STATUS_UNAVAILABLE = 0;</code>
      */
-    public static final int SKETCH_STATUS_UNSPECIFIED_VALUE = 0;
+    public static final int SKETCH_STATUS_UNAVAILABLE_VALUE = 0;
     /**
      * <code>SKETCH_STATUS_OK = 1;</code>
      */
@@ -326,10 +313,6 @@ public final class Sketch {
      * <code>SKETCH_STATUS_NOT_CONFIGURED = 4;</code>
      */
     public static final int SKETCH_STATUS_NOT_CONFIGURED_VALUE = 4;
-    /**
-     * <code>SKETCH_STATUS_UNAVAILABLE = 5;</code>
-     */
-    public static final int SKETCH_STATUS_UNAVAILABLE_VALUE = 5;
 
 
     public final int getNumber() {
@@ -356,12 +339,11 @@ public final class Sketch {
      */
     public static SketchStatus forNumber(int value) {
       switch (value) {
-        case 0: return SKETCH_STATUS_UNSPECIFIED;
+        case 0: return SKETCH_STATUS_UNAVAILABLE;
         case 1: return SKETCH_STATUS_OK;
         case 2: return SKETCH_STATUS_EMPTY;
         case 3: return SKETCH_STATUS_INCOMPLETE_COVERAGE;
         case 4: return SKETCH_STATUS_NOT_CONFIGURED;
-        case 5: return SKETCH_STATUS_UNAVAILABLE;
         default: return null;
       }
     }
@@ -416,131 +398,6 @@ public final class Sketch {
     }
 
     // @@protoc_insertion_point(enum_scope:greptime.v1.region.SketchStatus)
-  }
-
-  /**
-   * Protobuf enum {@code greptime.v1.region.SketchRowSource}
-   */
-  public enum SketchRowSource
-      implements com.google.protobuf.ProtocolMessageEnum {
-    /**
-     * <code>SKETCH_ROW_SOURCE_UNSPECIFIED = 0;</code>
-     */
-    SKETCH_ROW_SOURCE_UNSPECIFIED(0),
-    /**
-     * <code>SKETCH_ROW_SOURCE_OUTPUT_ROWS = 1;</code>
-     */
-    SKETCH_ROW_SOURCE_OUTPUT_ROWS(1),
-    /**
-     * <pre>
-     * At least one contributing sketch summarizes input rather than output rows.
-     * </pre>
-     *
-     * <code>SKETCH_ROW_SOURCE_INPUT_ROWS = 2;</code>
-     */
-    SKETCH_ROW_SOURCE_INPUT_ROWS(2),
-    UNRECOGNIZED(-1),
-    ;
-
-    /**
-     * <code>SKETCH_ROW_SOURCE_UNSPECIFIED = 0;</code>
-     */
-    public static final int SKETCH_ROW_SOURCE_UNSPECIFIED_VALUE = 0;
-    /**
-     * <code>SKETCH_ROW_SOURCE_OUTPUT_ROWS = 1;</code>
-     */
-    public static final int SKETCH_ROW_SOURCE_OUTPUT_ROWS_VALUE = 1;
-    /**
-     * <pre>
-     * At least one contributing sketch summarizes input rather than output rows.
-     * </pre>
-     *
-     * <code>SKETCH_ROW_SOURCE_INPUT_ROWS = 2;</code>
-     */
-    public static final int SKETCH_ROW_SOURCE_INPUT_ROWS_VALUE = 2;
-
-
-    public final int getNumber() {
-      if (this == UNRECOGNIZED) {
-        throw new java.lang.IllegalArgumentException(
-            "Can't get the number of an unknown enum value.");
-      }
-      return value;
-    }
-
-    /**
-     * @param value The numeric wire value of the corresponding enum entry.
-     * @return The enum associated with the given numeric wire value.
-     * @deprecated Use {@link #forNumber(int)} instead.
-     */
-    @java.lang.Deprecated
-    public static SketchRowSource valueOf(int value) {
-      return forNumber(value);
-    }
-
-    /**
-     * @param value The numeric wire value of the corresponding enum entry.
-     * @return The enum associated with the given numeric wire value.
-     */
-    public static SketchRowSource forNumber(int value) {
-      switch (value) {
-        case 0: return SKETCH_ROW_SOURCE_UNSPECIFIED;
-        case 1: return SKETCH_ROW_SOURCE_OUTPUT_ROWS;
-        case 2: return SKETCH_ROW_SOURCE_INPUT_ROWS;
-        default: return null;
-      }
-    }
-
-    public static com.google.protobuf.Internal.EnumLiteMap<SketchRowSource>
-        internalGetValueMap() {
-      return internalValueMap;
-    }
-    private static final com.google.protobuf.Internal.EnumLiteMap<
-        SketchRowSource> internalValueMap =
-          new com.google.protobuf.Internal.EnumLiteMap<SketchRowSource>() {
-            public SketchRowSource findValueByNumber(int number) {
-              return SketchRowSource.forNumber(number);
-            }
-          };
-
-    public final com.google.protobuf.Descriptors.EnumValueDescriptor
-        getValueDescriptor() {
-      if (this == UNRECOGNIZED) {
-        throw new java.lang.IllegalStateException(
-            "Can't get the descriptor of an unrecognized enum value.");
-      }
-      return getDescriptor().getValues().get(ordinal());
-    }
-    public final com.google.protobuf.Descriptors.EnumDescriptor
-        getDescriptorForType() {
-      return getDescriptor();
-    }
-    public static final com.google.protobuf.Descriptors.EnumDescriptor
-        getDescriptor() {
-      return io.greptime.v1.region.Sketch.getDescriptor().getEnumTypes().get(3);
-    }
-
-    private static final SketchRowSource[] VALUES = values();
-
-    public static SketchRowSource valueOf(
-        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
-      if (desc.getType() != getDescriptor()) {
-        throw new java.lang.IllegalArgumentException(
-          "EnumValueDescriptor is not for this type.");
-      }
-      if (desc.getIndex() == -1) {
-        return UNRECOGNIZED;
-      }
-      return VALUES[desc.getIndex()];
-    }
-
-    private final int value;
-
-    private SketchRowSource(int value) {
-      this.value = value;
-    }
-
-    // @@protoc_insertion_point(enum_scope:greptime.v1.region.SketchRowSource)
   }
 
   public interface SketchTimeRangeOrBuilder extends
@@ -1323,7 +1180,7 @@ public final class Sketch {
 
     /**
      * <pre>
-     * Cumulative metadata and payload budget; cannot raise the server limit.
+     * Optional caller budget for cumulative metadata and payload bytes.
      * </pre>
      *
      * <code>optional uint64 max_read_bytes = 6;</code>
@@ -1332,7 +1189,7 @@ public final class Sketch {
     boolean hasMaxReadBytes();
     /**
      * <pre>
-     * Cumulative metadata and payload budget; cannot raise the server limit.
+     * Optional caller budget for cumulative metadata and payload bytes.
      * </pre>
      *
      * <code>optional uint64 max_read_bytes = 6;</code>
@@ -1641,7 +1498,7 @@ public final class Sketch {
     private long maxReadBytes_;
     /**
      * <pre>
-     * Cumulative metadata and payload budget; cannot raise the server limit.
+     * Optional caller budget for cumulative metadata and payload bytes.
      * </pre>
      *
      * <code>optional uint64 max_read_bytes = 6;</code>
@@ -1653,7 +1510,7 @@ public final class Sketch {
     }
     /**
      * <pre>
-     * Cumulative metadata and payload budget; cannot raise the server limit.
+     * Optional caller budget for cumulative metadata and payload bytes.
      * </pre>
      *
      * <code>optional uint64 max_read_bytes = 6;</code>
@@ -2808,7 +2665,7 @@ public final class Sketch {
       private long maxReadBytes_ ;
       /**
        * <pre>
-       * Cumulative metadata and payload budget; cannot raise the server limit.
+       * Optional caller budget for cumulative metadata and payload bytes.
        * </pre>
        *
        * <code>optional uint64 max_read_bytes = 6;</code>
@@ -2820,7 +2677,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Cumulative metadata and payload budget; cannot raise the server limit.
+       * Optional caller budget for cumulative metadata and payload bytes.
        * </pre>
        *
        * <code>optional uint64 max_read_bytes = 6;</code>
@@ -2832,7 +2689,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Cumulative metadata and payload budget; cannot raise the server limit.
+       * Optional caller budget for cumulative metadata and payload bytes.
        * </pre>
        *
        * <code>optional uint64 max_read_bytes = 6;</code>
@@ -2847,7 +2704,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Cumulative metadata and payload budget; cannot raise the server limit.
+       * Optional caller budget for cumulative metadata and payload bytes.
        * </pre>
        *
        * <code>optional uint64 max_read_bytes = 6;</code>
@@ -13459,7 +13316,7 @@ public final class Sketch {
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeUInt64(3, indexVersion_);
       }
-      if (reason_ != io.greptime.v1.region.Sketch.SketchGapReason.SKETCH_GAP_REASON_UNSPECIFIED.getNumber()) {
+      if (reason_ != io.greptime.v1.region.Sketch.SketchGapReason.SKETCH_GAP_REASON_MISSING_INDEX.getNumber()) {
         output.writeEnum(4, reason_);
       }
       unknownFields.writeTo(output);
@@ -13483,7 +13340,7 @@ public final class Sketch {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(3, indexVersion_);
       }
-      if (reason_ != io.greptime.v1.region.Sketch.SketchGapReason.SKETCH_GAP_REASON_UNSPECIFIED.getNumber()) {
+      if (reason_ != io.greptime.v1.region.Sketch.SketchGapReason.SKETCH_GAP_REASON_MISSING_INDEX.getNumber()) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(4, reason_);
       }
@@ -18355,6 +18212,17 @@ public final class Sketch {
      */
     io.greptime.v1.region.Sketch.SketchFrequentValueOrBuilder getItemsOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * Lower bound on the largest value's share of all persisted rows in the window,
+     * including NULL. Zero when full, unsampled output-row coverage is not established.
+     * </pre>
+     *
+     * <code>double dominant_lower_fraction = 2;</code>
+     * @return The dominantLowerFraction.
+     */
+    double getDominantLowerFraction();
   }
   /**
    * Protobuf type {@code greptime.v1.region.SketchFrequentValues}
@@ -18410,6 +18278,11 @@ public final class Sketch {
               }
               items_.add(
                   input.readMessage(io.greptime.v1.region.Sketch.SketchFrequentValue.parser(), extensionRegistry));
+              break;
+            }
+            case 17: {
+
+              dominantLowerFraction_ = input.readDouble();
               break;
             }
             default: {
@@ -18489,6 +18362,22 @@ public final class Sketch {
       return items_.get(index);
     }
 
+    public static final int DOMINANT_LOWER_FRACTION_FIELD_NUMBER = 2;
+    private double dominantLowerFraction_;
+    /**
+     * <pre>
+     * Lower bound on the largest value's share of all persisted rows in the window,
+     * including NULL. Zero when full, unsampled output-row coverage is not established.
+     * </pre>
+     *
+     * <code>double dominant_lower_fraction = 2;</code>
+     * @return The dominantLowerFraction.
+     */
+    @java.lang.Override
+    public double getDominantLowerFraction() {
+      return dominantLowerFraction_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -18506,6 +18395,9 @@ public final class Sketch {
       for (int i = 0; i < items_.size(); i++) {
         output.writeMessage(1, items_.get(i));
       }
+      if (java.lang.Double.doubleToRawLongBits(dominantLowerFraction_) != 0) {
+        output.writeDouble(2, dominantLowerFraction_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -18518,6 +18410,10 @@ public final class Sketch {
       for (int i = 0; i < items_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, items_.get(i));
+      }
+      if (java.lang.Double.doubleToRawLongBits(dominantLowerFraction_) != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeDoubleSize(2, dominantLowerFraction_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -18536,6 +18432,9 @@ public final class Sketch {
 
       if (!getItemsList()
           .equals(other.getItemsList())) return false;
+      if (java.lang.Double.doubleToLongBits(getDominantLowerFraction())
+          != java.lang.Double.doubleToLongBits(
+              other.getDominantLowerFraction())) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -18551,6 +18450,9 @@ public final class Sketch {
         hash = (37 * hash) + ITEMS_FIELD_NUMBER;
         hash = (53 * hash) + getItemsList().hashCode();
       }
+      hash = (37 * hash) + DOMINANT_LOWER_FRACTION_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          java.lang.Double.doubleToLongBits(getDominantLowerFraction()));
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -18691,6 +18593,8 @@ public final class Sketch {
         } else {
           itemsBuilder_.clear();
         }
+        dominantLowerFraction_ = 0D;
+
         return this;
       }
 
@@ -18727,6 +18631,7 @@ public final class Sketch {
         } else {
           result.items_ = itemsBuilder_.build();
         }
+        result.dominantLowerFraction_ = dominantLowerFraction_;
         onBuilt();
         return result;
       }
@@ -18800,6 +18705,9 @@ public final class Sketch {
               itemsBuilder_.addAllMessages(other.items_);
             }
           }
+        }
+        if (other.getDominantLowerFraction() != 0D) {
+          setDominantLowerFraction(other.getDominantLowerFraction());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -19069,6 +18977,52 @@ public final class Sketch {
           items_ = null;
         }
         return itemsBuilder_;
+      }
+
+      private double dominantLowerFraction_ ;
+      /**
+       * <pre>
+       * Lower bound on the largest value's share of all persisted rows in the window,
+       * including NULL. Zero when full, unsampled output-row coverage is not established.
+       * </pre>
+       *
+       * <code>double dominant_lower_fraction = 2;</code>
+       * @return The dominantLowerFraction.
+       */
+      @java.lang.Override
+      public double getDominantLowerFraction() {
+        return dominantLowerFraction_;
+      }
+      /**
+       * <pre>
+       * Lower bound on the largest value's share of all persisted rows in the window,
+       * including NULL. Zero when full, unsampled output-row coverage is not established.
+       * </pre>
+       *
+       * <code>double dominant_lower_fraction = 2;</code>
+       * @param value The dominantLowerFraction to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDominantLowerFraction(double value) {
+        
+        dominantLowerFraction_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Lower bound on the largest value's share of all persisted rows in the window,
+       * including NULL. Zero when full, unsampled output-row coverage is not established.
+       * </pre>
+       *
+       * <code>double dominant_lower_fraction = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearDominantLowerFraction() {
+        
+        dominantLowerFraction_ = 0D;
+        onChanged();
+        return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -20813,17 +20767,6 @@ public final class Sketch {
      * @return The nullRows.
      */
     long getNullRows();
-
-    /**
-     * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-     * @return The enum numeric value on the wire for rowSource.
-     */
-    int getRowSourceValue();
-    /**
-     * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-     * @return The rowSource.
-     */
-    io.greptime.v1.region.Sketch.SketchRowSource getRowSource();
   }
   /**
    * <pre>
@@ -20844,7 +20787,6 @@ public final class Sketch {
     }
     private SketchCoverage() {
       status_ = 0;
-      rowSource_ = 0;
     }
 
     @java.lang.Override
@@ -20907,12 +20849,6 @@ public final class Sketch {
             case 48: {
               bitField0_ |= 0x00000001;
               nullRows_ = input.readUInt64();
-              break;
-            }
-            case 56: {
-              int rawValue = input.readEnum();
-
-              rowSource_ = rawValue;
               break;
             }
             default: {
@@ -21032,25 +20968,6 @@ public final class Sketch {
       return nullRows_;
     }
 
-    public static final int ROW_SOURCE_FIELD_NUMBER = 7;
-    private int rowSource_;
-    /**
-     * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-     * @return The enum numeric value on the wire for rowSource.
-     */
-    @java.lang.Override public int getRowSourceValue() {
-      return rowSource_;
-    }
-    /**
-     * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-     * @return The rowSource.
-     */
-    @java.lang.Override public io.greptime.v1.region.Sketch.SketchRowSource getRowSource() {
-      @SuppressWarnings("deprecation")
-      io.greptime.v1.region.Sketch.SketchRowSource result = io.greptime.v1.region.Sketch.SketchRowSource.valueOf(rowSource_);
-      return result == null ? io.greptime.v1.region.Sketch.SketchRowSource.UNRECOGNIZED : result;
-    }
-
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -21065,7 +20982,7 @@ public final class Sketch {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
-      if (status_ != io.greptime.v1.region.Sketch.SketchStatus.SKETCH_STATUS_UNSPECIFIED.getNumber()) {
+      if (status_ != io.greptime.v1.region.Sketch.SketchStatus.SKETCH_STATUS_UNAVAILABLE.getNumber()) {
         output.writeEnum(1, status_);
       }
       if (candidateFiles_ != 0L) {
@@ -21083,9 +21000,6 @@ public final class Sketch {
       if (((bitField0_ & 0x00000001) != 0)) {
         output.writeUInt64(6, nullRows_);
       }
-      if (rowSource_ != io.greptime.v1.region.Sketch.SketchRowSource.SKETCH_ROW_SOURCE_UNSPECIFIED.getNumber()) {
-        output.writeEnum(7, rowSource_);
-      }
       unknownFields.writeTo(output);
     }
 
@@ -21095,7 +21009,7 @@ public final class Sketch {
       if (size != -1) return size;
 
       size = 0;
-      if (status_ != io.greptime.v1.region.Sketch.SketchStatus.SKETCH_STATUS_UNSPECIFIED.getNumber()) {
+      if (status_ != io.greptime.v1.region.Sketch.SketchStatus.SKETCH_STATUS_UNAVAILABLE.getNumber()) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(1, status_);
       }
@@ -21118,10 +21032,6 @@ public final class Sketch {
       if (((bitField0_ & 0x00000001) != 0)) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(6, nullRows_);
-      }
-      if (rowSource_ != io.greptime.v1.region.Sketch.SketchRowSource.SKETCH_ROW_SOURCE_UNSPECIFIED.getNumber()) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeEnumSize(7, rowSource_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -21152,7 +21062,6 @@ public final class Sketch {
         if (getNullRows()
             != other.getNullRows()) return false;
       }
-      if (rowSource_ != other.rowSource_) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -21183,8 +21092,6 @@ public final class Sketch {
         hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
             getNullRows());
       }
-      hash = (37 * hash) + ROW_SOURCE_FIELD_NUMBER;
-      hash = (53 * hash) + rowSource_;
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -21335,8 +21242,6 @@ public final class Sketch {
 
         nullRows_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000001);
-        rowSource_ = 0;
-
         return this;
       }
 
@@ -21374,7 +21279,6 @@ public final class Sketch {
           result.nullRows_ = nullRows_;
           to_bitField0_ |= 0x00000001;
         }
-        result.rowSource_ = rowSource_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -21441,9 +21345,6 @@ public final class Sketch {
         }
         if (other.hasNullRows()) {
           setNullRows(other.getNullRows());
-        }
-        if (other.rowSource_ != 0) {
-          setRowSourceValue(other.getRowSourceValue());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -21691,60 +21592,6 @@ public final class Sketch {
         onChanged();
         return this;
       }
-
-      private int rowSource_ = 0;
-      /**
-       * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-       * @return The enum numeric value on the wire for rowSource.
-       */
-      @java.lang.Override public int getRowSourceValue() {
-        return rowSource_;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-       * @param value The enum numeric value on the wire for rowSource to set.
-       * @return This builder for chaining.
-       */
-      public Builder setRowSourceValue(int value) {
-        
-        rowSource_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-       * @return The rowSource.
-       */
-      @java.lang.Override
-      public io.greptime.v1.region.Sketch.SketchRowSource getRowSource() {
-        @SuppressWarnings("deprecation")
-        io.greptime.v1.region.Sketch.SketchRowSource result = io.greptime.v1.region.Sketch.SketchRowSource.valueOf(rowSource_);
-        return result == null ? io.greptime.v1.region.Sketch.SketchRowSource.UNRECOGNIZED : result;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-       * @param value The rowSource to set.
-       * @return This builder for chaining.
-       */
-      public Builder setRowSource(io.greptime.v1.region.Sketch.SketchRowSource value) {
-        if (value == null) {
-          throw new NullPointerException();
-        }
-        
-        rowSource_ = value.getNumber();
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>.greptime.v1.region.SketchRowSource row_source = 7;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearRowSource() {
-        
-        rowSource_ = 0;
-        onChanged();
-        return this;
-      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -21885,7 +21732,7 @@ public final class Sketch {
 
     /**
      * <pre>
-     * Absent for stat requests or when no usable estimate exists.
+     * Absent when no usable estimate exists.
      * </pre>
      *
      * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -21894,7 +21741,7 @@ public final class Sketch {
     boolean hasValue();
     /**
      * <pre>
-     * Absent for stat requests or when no usable estimate exists.
+     * Absent when no usable estimate exists.
      * </pre>
      *
      * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -21903,7 +21750,7 @@ public final class Sketch {
     io.greptime.v1.region.Sketch.SketchValue getValue();
     /**
      * <pre>
-     * Absent for stat requests or when no usable estimate exists.
+     * Absent when no usable estimate exists.
      * </pre>
      *
      * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -22253,7 +22100,7 @@ public final class Sketch {
     private io.greptime.v1.region.Sketch.SketchValue value_;
     /**
      * <pre>
-     * Absent for stat requests or when no usable estimate exists.
+     * Absent when no usable estimate exists.
      * </pre>
      *
      * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -22265,7 +22112,7 @@ public final class Sketch {
     }
     /**
      * <pre>
-     * Absent for stat requests or when no usable estimate exists.
+     * Absent when no usable estimate exists.
      * </pre>
      *
      * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -22277,7 +22124,7 @@ public final class Sketch {
     }
     /**
      * <pre>
-     * Absent for stat requests or when no usable estimate exists.
+     * Absent when no usable estimate exists.
      * </pre>
      *
      * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23557,7 +23404,7 @@ public final class Sketch {
           io.greptime.v1.region.Sketch.SketchValue, io.greptime.v1.region.Sketch.SketchValue.Builder, io.greptime.v1.region.Sketch.SketchValueOrBuilder> valueBuilder_;
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23568,7 +23415,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23583,7 +23430,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23603,7 +23450,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23621,7 +23468,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23643,7 +23490,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23661,7 +23508,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23673,7 +23520,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -23688,7 +23535,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Absent for stat requests or when no usable estimate exists.
+       * Absent when no usable estimate exists.
        * </pre>
        *
        * <code>.greptime.v1.region.SketchValue value = 6;</code>
@@ -25191,53 +25038,48 @@ public final class Sketch {
       "\030\001 \001(\0132\022.greptime.v1.Value\022\023\n\013lower_coun" +
       "t\030\002 \001(\004\022\023\n\013upper_count\030\003 \001(\004\0229\n\013typed_va" +
       "lue\030\004 \001(\0132$.greptime.v1.region.SketchTyp" +
-      "edValue\"N\n\024SketchFrequentValues\0226\n\005items" +
+      "edValue\"o\n\024SketchFrequentValues\0226\n\005items" +
       "\030\001 \003(\0132\'.greptime.v1.region.SketchFreque" +
-      "ntValue\"\300\002\n\013SketchValue\022A\n\016distinct_coun" +
-      "t\030\001 \001(\0132\'.greptime.v1.region.SketchDisti" +
-      "nctCountH\000\0226\n\010quantile\030\002 \001(\0132\".greptime." +
-      "v1.region.SketchQuantileH\000\0228\n\tfrequency\030" +
-      "\003 \001(\0132#.greptime.v1.region.SketchFrequen" +
-      "cyH\000\022.\n\004rank\030\004 \001(\0132\036.greptime.v1.region." +
-      "SketchRankH\000\022C\n\017frequent_values\030\005 \001(\0132(." +
-      "greptime.v1.region.SketchFrequentValuesH" +
-      "\000B\007\n\005value\"\202\002\n\016SketchCoverage\0220\n\006status\030" +
-      "\001 \001(\0162 .greptime.v1.region.SketchStatus\022" +
-      "\027\n\017candidate_files\030\002 \001(\004\022\025\n\rsampled_file" +
-      "s\030\003 \001(\004\022\025\n\rcovered_files\030\004 \001(\004\022\030\n\020repres" +
-      "ented_rows\030\005 \001(\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001" +
-      "\0227\n\nrow_source\030\007 \001(\0162#.greptime.v1.regio" +
-      "n.SketchRowSourceB\014\n\n_null_rows\"\262\002\n\022Colu" +
-      "mnSketchResult\022\023\n\013column_name\030\001 \001(\t\022\021\n\tc" +
-      "olumn_id\030\002 \001(\r\022.\n\005query\030\003 \001(\0132\037.greptime" +
-      ".v1.region.SketchQuery\0221\n\007buckets\030\004 \003(\0132" +
-      " .greptime.v1.region.SketchBucket\022+\n\004gap" +
-      "s\030\005 \003(\0132\035.greptime.v1.region.SketchGap\022." +
-      "\n\005value\030\006 \001(\0132\037.greptime.v1.region.Sketc" +
-      "hValue\0224\n\010coverage\030\007 \001(\0132\".greptime.v1.r" +
-      "egion.SketchCoverage\"\210\001\n\016SketchResponse\022" +
-      "7\n\007results\030\001 \003(\0132&.greptime.v1.region.Co" +
-      "lumnSketchResult\022=\n\rsampling_info\030\002 \001(\0132" +
-      "&.greptime.v1.region.SketchSamplingInfo*" +
-      "X\n\016RankPopulation\022\034\n\030RANK_POPULATION_NON" +
-      "_NULL\020\000\022(\n$RANK_POPULATION_ALL_ROWS_NULL" +
-      "S_FIRST\020\001*\356\001\n\017SketchGapReason\022!\n\035SKETCH_" +
-      "GAP_REASON_UNSPECIFIED\020\000\022$\n SKETCH_GAP_R" +
-      "EASON_NOT_CONFIGURED\020\001\022#\n\037SKETCH_GAP_REA" +
-      "SON_MISSING_INDEX\020\002\022#\n\037SKETCH_GAP_REASON" +
-      "_LEGACY_FORMAT\020\003\022$\n SKETCH_GAP_REASON_SC" +
-      "OPE_MISMATCH\020\004\022\"\n\036SKETCH_GAP_REASON_INCO" +
-      "MPATIBLE\020\005*\304\001\n\014SketchStatus\022\035\n\031SKETCH_ST" +
-      "ATUS_UNSPECIFIED\020\000\022\024\n\020SKETCH_STATUS_OK\020\001" +
-      "\022\027\n\023SKETCH_STATUS_EMPTY\020\002\022%\n!SKETCH_STAT" +
-      "US_INCOMPLETE_COVERAGE\020\003\022 \n\034SKETCH_STATU" +
-      "S_NOT_CONFIGURED\020\004\022\035\n\031SKETCH_STATUS_UNAV" +
-      "AILABLE\020\005*y\n\017SketchRowSource\022!\n\035SKETCH_R" +
-      "OW_SOURCE_UNSPECIFIED\020\000\022!\n\035SKETCH_ROW_SO" +
-      "URCE_OUTPUT_ROWS\020\001\022 \n\034SKETCH_ROW_SOURCE_" +
-      "INPUT_ROWS\020\002B]\n\025io.greptime.v1.regionB\006S" +
-      "ketchZ<github.com/GreptimeTeam/greptime-" +
-      "proto/go/greptime/v1/regionb\006proto3"
+      "ntValue\022\037\n\027dominant_lower_fraction\030\002 \001(\001" +
+      "\"\300\002\n\013SketchValue\022A\n\016distinct_count\030\001 \001(\013" +
+      "2\'.greptime.v1.region.SketchDistinctCoun" +
+      "tH\000\0226\n\010quantile\030\002 \001(\0132\".greptime.v1.regi" +
+      "on.SketchQuantileH\000\0228\n\tfrequency\030\003 \001(\0132#" +
+      ".greptime.v1.region.SketchFrequencyH\000\022.\n" +
+      "\004rank\030\004 \001(\0132\036.greptime.v1.region.SketchR" +
+      "ankH\000\022C\n\017frequent_values\030\005 \001(\0132(.greptim" +
+      "e.v1.region.SketchFrequentValuesH\000B\007\n\005va" +
+      "lue\"\311\001\n\016SketchCoverage\0220\n\006status\030\001 \001(\0162 " +
+      ".greptime.v1.region.SketchStatus\022\027\n\017cand" +
+      "idate_files\030\002 \001(\004\022\025\n\rsampled_files\030\003 \001(\004" +
+      "\022\025\n\rcovered_files\030\004 \001(\004\022\030\n\020represented_r" +
+      "ows\030\005 \001(\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001B\014\n\n_nu" +
+      "ll_rows\"\262\002\n\022ColumnSketchResult\022\023\n\013column" +
+      "_name\030\001 \001(\t\022\021\n\tcolumn_id\030\002 \001(\r\022.\n\005query\030" +
+      "\003 \001(\0132\037.greptime.v1.region.SketchQuery\0221" +
+      "\n\007buckets\030\004 \003(\0132 .greptime.v1.region.Ske" +
+      "tchBucket\022+\n\004gaps\030\005 \003(\0132\035.greptime.v1.re" +
+      "gion.SketchGap\022.\n\005value\030\006 \001(\0132\037.greptime" +
+      ".v1.region.SketchValue\0224\n\010coverage\030\007 \001(\013" +
+      "2\".greptime.v1.region.SketchCoverage\"\210\001\n" +
+      "\016SketchResponse\0227\n\007results\030\001 \003(\0132&.grept" +
+      "ime.v1.region.ColumnSketchResult\022=\n\rsamp" +
+      "ling_info\030\002 \001(\0132&.greptime.v1.region.Ske" +
+      "tchSamplingInfo*X\n\016RankPopulation\022\034\n\030RAN" +
+      "K_POPULATION_NON_NULL\020\000\022(\n$RANK_POPULATI" +
+      "ON_ALL_ROWS_NULLS_FIRST\020\001*\313\001\n\017SketchGapR" +
+      "eason\022#\n\037SKETCH_GAP_REASON_MISSING_INDEX" +
+      "\020\000\022$\n SKETCH_GAP_REASON_NOT_CONFIGURED\020\001" +
+      "\022#\n\037SKETCH_GAP_REASON_LEGACY_FORMAT\020\003\022$\n" +
+      " SKETCH_GAP_REASON_SCOPE_MISMATCH\020\004\022\"\n\036S" +
+      "KETCH_GAP_REASON_INCOMPATIBLE\020\005*\245\001\n\014Sket" +
+      "chStatus\022\035\n\031SKETCH_STATUS_UNAVAILABLE\020\000\022" +
+      "\024\n\020SKETCH_STATUS_OK\020\001\022\027\n\023SKETCH_STATUS_E" +
+      "MPTY\020\002\022%\n!SKETCH_STATUS_INCOMPLETE_COVER" +
+      "AGE\020\003\022 \n\034SKETCH_STATUS_NOT_CONFIGURED\020\004B" +
+      "]\n\025io.greptime.v1.regionB\006SketchZ<github" +
+      ".com/GreptimeTeam/greptime-proto/go/grep" +
+      "time/v1/regionb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -25376,7 +25218,7 @@ public final class Sketch {
     internal_static_greptime_v1_region_SketchFrequentValues_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SketchFrequentValues_descriptor,
-        new java.lang.String[] { "Items", });
+        new java.lang.String[] { "Items", "DominantLowerFraction", });
     internal_static_greptime_v1_region_SketchValue_descriptor =
       getDescriptor().getMessageTypes().get(20);
     internal_static_greptime_v1_region_SketchValue_fieldAccessorTable = new
@@ -25388,7 +25230,7 @@ public final class Sketch {
     internal_static_greptime_v1_region_SketchCoverage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SketchCoverage_descriptor,
-        new java.lang.String[] { "Status", "CandidateFiles", "SampledFiles", "CoveredFiles", "RepresentedRows", "NullRows", "RowSource", "NullRows", });
+        new java.lang.String[] { "Status", "CandidateFiles", "SampledFiles", "CoveredFiles", "RepresentedRows", "NullRows", "NullRows", });
     internal_static_greptime_v1_region_ColumnSketchResult_descriptor =
       getDescriptor().getMessageTypes().get(22);
     internal_static_greptime_v1_region_ColumnSketchResult_fieldAccessorTable = new
