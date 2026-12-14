@@ -40,11 +40,11 @@ pub struct SketchRequest {
     pub region_id: u64,
     #[prost(message, optional, tag = "2")]
     pub time_range: ::core::option::Option<SketchTimeRange>,
-    /// Absent means all candidate files are read.
-    #[prost(message, optional, tag = "5")]
-    pub sampling: ::core::option::Option<SketchSamplingOptions>,
-    #[prost(message, repeated, tag = "6")]
+    #[prost(message, repeated, tag = "3")]
     pub items: ::prost::alloc::vec::Vec<ColumnSketchQuery>,
+    /// Absent means all candidate files are read.
+    #[prost(message, optional, tag = "4")]
+    pub sampling: ::core::option::Option<SketchSamplingOptions>,
 }
 /// Uniform file sampling without replacement, before reading index payloads.
 #[allow(clippy::all)]
@@ -329,14 +329,14 @@ pub struct SketchResultGroup {
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ColumnSketchResult {
-    #[prost(message, optional, tag = "3")]
+    /// Index into SketchResponse.groups for this item's column and algorithm.
+    #[prost(uint32, tag = "1")]
+    pub group_index: u32,
+    #[prost(message, optional, tag = "2")]
     pub query: ::core::option::Option<SketchQuery>,
     /// Absent when no usable estimate exists.
-    #[prost(message, optional, tag = "6")]
+    #[prost(message, optional, tag = "3")]
     pub value: ::core::option::Option<SketchValue>,
-    /// Index into SketchResponse.groups for this item's column and algorithm.
-    #[prost(uint32, tag = "8")]
-    pub group_index: u32,
 }
 /// Results are ordered by request item, including repeated items.
 /// Statistics cover persisted physical rows, not the current logical distribution.

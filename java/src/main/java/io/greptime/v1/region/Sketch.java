@@ -1876,11 +1876,35 @@ public final class Sketch {
     io.greptime.v1.region.Sketch.SketchTimeRangeOrBuilder getTimeRangeOrBuilder();
 
     /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> 
+        getItemsList();
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    io.greptime.v1.region.Sketch.ColumnSketchQuery getItems(int index);
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    int getItemsCount();
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    java.util.List<? extends io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
+        getItemsOrBuilderList();
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder getItemsOrBuilder(
+        int index);
+
+    /**
      * <pre>
      * Absent means all candidate files are read.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
      * @return Whether the sampling field is set.
      */
     boolean hasSampling();
@@ -1889,7 +1913,7 @@ public final class Sketch {
      * Absent means all candidate files are read.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
      * @return The sampling.
      */
     io.greptime.v1.region.Sketch.SketchSamplingOptions getSampling();
@@ -1898,33 +1922,9 @@ public final class Sketch {
      * Absent means all candidate files are read.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
      */
     io.greptime.v1.region.Sketch.SketchSamplingOptionsOrBuilder getSamplingOrBuilder();
-
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> 
-        getItemsList();
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    io.greptime.v1.region.Sketch.ColumnSketchQuery getItems(int index);
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    int getItemsCount();
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    java.util.List<? extends io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
-        getItemsOrBuilderList();
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder getItemsOrBuilder(
-        int index);
   }
   /**
    * <pre>
@@ -1995,7 +1995,16 @@ public final class Sketch {
 
               break;
             }
-            case 42: {
+            case 26: {
+              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
+                items_ = new java.util.ArrayList<io.greptime.v1.region.Sketch.ColumnSketchQuery>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              items_.add(
+                  input.readMessage(io.greptime.v1.region.Sketch.ColumnSketchQuery.parser(), extensionRegistry));
+              break;
+            }
+            case 34: {
               io.greptime.v1.region.Sketch.SketchSamplingOptions.Builder subBuilder = null;
               if (sampling_ != null) {
                 subBuilder = sampling_.toBuilder();
@@ -2006,15 +2015,6 @@ public final class Sketch {
                 sampling_ = subBuilder.buildPartial();
               }
 
-              break;
-            }
-            case 50: {
-              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
-                items_ = new java.util.ArrayList<io.greptime.v1.region.Sketch.ColumnSketchQuery>();
-                mutable_bitField0_ |= 0x00000001;
-              }
-              items_.add(
-                  input.readMessage(io.greptime.v1.region.Sketch.ColumnSketchQuery.parser(), extensionRegistry));
               break;
             }
             default: {
@@ -2091,14 +2091,54 @@ public final class Sketch {
       return getTimeRange();
     }
 
-    public static final int SAMPLING_FIELD_NUMBER = 5;
+    public static final int ITEMS_FIELD_NUMBER = 3;
+    private java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> items_;
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    @java.lang.Override
+    public java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> getItemsList() {
+      return items_;
+    }
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
+        getItemsOrBuilderList() {
+      return items_;
+    }
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    @java.lang.Override
+    public int getItemsCount() {
+      return items_.size();
+    }
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Sketch.ColumnSketchQuery getItems(int index) {
+      return items_.get(index);
+    }
+    /**
+     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder getItemsOrBuilder(
+        int index) {
+      return items_.get(index);
+    }
+
+    public static final int SAMPLING_FIELD_NUMBER = 4;
     private io.greptime.v1.region.Sketch.SketchSamplingOptions sampling_;
     /**
      * <pre>
      * Absent means all candidate files are read.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
      * @return Whether the sampling field is set.
      */
     @java.lang.Override
@@ -2110,7 +2150,7 @@ public final class Sketch {
      * Absent means all candidate files are read.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
      * @return The sampling.
      */
     @java.lang.Override
@@ -2122,51 +2162,11 @@ public final class Sketch {
      * Absent means all candidate files are read.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+     * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
      */
     @java.lang.Override
     public io.greptime.v1.region.Sketch.SketchSamplingOptionsOrBuilder getSamplingOrBuilder() {
       return getSampling();
-    }
-
-    public static final int ITEMS_FIELD_NUMBER = 6;
-    private java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> items_;
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    @java.lang.Override
-    public java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> getItemsList() {
-      return items_;
-    }
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    @java.lang.Override
-    public java.util.List<? extends io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
-        getItemsOrBuilderList() {
-      return items_;
-    }
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    @java.lang.Override
-    public int getItemsCount() {
-      return items_.size();
-    }
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    @java.lang.Override
-    public io.greptime.v1.region.Sketch.ColumnSketchQuery getItems(int index) {
-      return items_.get(index);
-    }
-    /**
-     * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-     */
-    @java.lang.Override
-    public io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder getItemsOrBuilder(
-        int index) {
-      return items_.get(index);
     }
 
     private byte memoizedIsInitialized = -1;
@@ -2189,11 +2189,11 @@ public final class Sketch {
       if (timeRange_ != null) {
         output.writeMessage(2, getTimeRange());
       }
-      if (sampling_ != null) {
-        output.writeMessage(5, getSampling());
-      }
       for (int i = 0; i < items_.size(); i++) {
-        output.writeMessage(6, items_.get(i));
+        output.writeMessage(3, items_.get(i));
+      }
+      if (sampling_ != null) {
+        output.writeMessage(4, getSampling());
       }
       unknownFields.writeTo(output);
     }
@@ -2212,13 +2212,13 @@ public final class Sketch {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getTimeRange());
       }
-      if (sampling_ != null) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(5, getSampling());
-      }
       for (int i = 0; i < items_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(6, items_.get(i));
+          .computeMessageSize(3, items_.get(i));
+      }
+      if (sampling_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, getSampling());
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -2242,13 +2242,13 @@ public final class Sketch {
         if (!getTimeRange()
             .equals(other.getTimeRange())) return false;
       }
+      if (!getItemsList()
+          .equals(other.getItemsList())) return false;
       if (hasSampling() != other.hasSampling()) return false;
       if (hasSampling()) {
         if (!getSampling()
             .equals(other.getSampling())) return false;
       }
-      if (!getItemsList()
-          .equals(other.getItemsList())) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -2267,13 +2267,13 @@ public final class Sketch {
         hash = (37 * hash) + TIME_RANGE_FIELD_NUMBER;
         hash = (53 * hash) + getTimeRange().hashCode();
       }
-      if (hasSampling()) {
-        hash = (37 * hash) + SAMPLING_FIELD_NUMBER;
-        hash = (53 * hash) + getSampling().hashCode();
-      }
       if (getItemsCount() > 0) {
         hash = (37 * hash) + ITEMS_FIELD_NUMBER;
         hash = (53 * hash) + getItemsList().hashCode();
+      }
+      if (hasSampling()) {
+        hash = (37 * hash) + SAMPLING_FIELD_NUMBER;
+        hash = (53 * hash) + getSampling().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -2421,17 +2421,17 @@ public final class Sketch {
           timeRange_ = null;
           timeRangeBuilder_ = null;
         }
-        if (samplingBuilder_ == null) {
-          sampling_ = null;
-        } else {
-          sampling_ = null;
-          samplingBuilder_ = null;
-        }
         if (itemsBuilder_ == null) {
           items_ = java.util.Collections.emptyList();
           bitField0_ = (bitField0_ & ~0x00000001);
         } else {
           itemsBuilder_.clear();
+        }
+        if (samplingBuilder_ == null) {
+          sampling_ = null;
+        } else {
+          sampling_ = null;
+          samplingBuilder_ = null;
         }
         return this;
       }
@@ -2466,11 +2466,6 @@ public final class Sketch {
         } else {
           result.timeRange_ = timeRangeBuilder_.build();
         }
-        if (samplingBuilder_ == null) {
-          result.sampling_ = sampling_;
-        } else {
-          result.sampling_ = samplingBuilder_.build();
-        }
         if (itemsBuilder_ == null) {
           if (((bitField0_ & 0x00000001) != 0)) {
             items_ = java.util.Collections.unmodifiableList(items_);
@@ -2479,6 +2474,11 @@ public final class Sketch {
           result.items_ = items_;
         } else {
           result.items_ = itemsBuilder_.build();
+        }
+        if (samplingBuilder_ == null) {
+          result.sampling_ = sampling_;
+        } else {
+          result.sampling_ = samplingBuilder_.build();
         }
         onBuilt();
         return result;
@@ -2534,9 +2534,6 @@ public final class Sketch {
         if (other.hasTimeRange()) {
           mergeTimeRange(other.getTimeRange());
         }
-        if (other.hasSampling()) {
-          mergeSampling(other.getSampling());
-        }
         if (itemsBuilder_ == null) {
           if (!other.items_.isEmpty()) {
             if (items_.isEmpty()) {
@@ -2562,6 +2559,9 @@ public final class Sketch {
               itemsBuilder_.addAllMessages(other.items_);
             }
           }
+        }
+        if (other.hasSampling()) {
+          mergeSampling(other.getSampling());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -2743,6 +2743,246 @@ public final class Sketch {
         return timeRangeBuilder_;
       }
 
+      private java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> items_ =
+        java.util.Collections.emptyList();
+      private void ensureItemsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          items_ = new java.util.ArrayList<io.greptime.v1.region.Sketch.ColumnSketchQuery>(items_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.region.Sketch.ColumnSketchQuery, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder, io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> itemsBuilder_;
+
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> getItemsList() {
+        if (itemsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(items_);
+        } else {
+          return itemsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public int getItemsCount() {
+        if (itemsBuilder_ == null) {
+          return items_.size();
+        } else {
+          return itemsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public io.greptime.v1.region.Sketch.ColumnSketchQuery getItems(int index) {
+        if (itemsBuilder_ == null) {
+          return items_.get(index);
+        } else {
+          return itemsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder setItems(
+          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery value) {
+        if (itemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureItemsIsMutable();
+          items_.set(index, value);
+          onChanged();
+        } else {
+          itemsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder setItems(
+          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder builderForValue) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          itemsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder addItems(io.greptime.v1.region.Sketch.ColumnSketchQuery value) {
+        if (itemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureItemsIsMutable();
+          items_.add(value);
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder addItems(
+          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery value) {
+        if (itemsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureItemsIsMutable();
+          items_.add(index, value);
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder addItems(
+          io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder builderForValue) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.add(builderForValue.build());
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder addItems(
+          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder builderForValue) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          itemsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder addAllItems(
+          java.lang.Iterable<? extends io.greptime.v1.region.Sketch.ColumnSketchQuery> values) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, items_);
+          onChanged();
+        } else {
+          itemsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder clearItems() {
+        if (itemsBuilder_ == null) {
+          items_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          itemsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public Builder removeItems(int index) {
+        if (itemsBuilder_ == null) {
+          ensureItemsIsMutable();
+          items_.remove(index);
+          onChanged();
+        } else {
+          itemsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder getItemsBuilder(
+          int index) {
+        return getItemsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder getItemsOrBuilder(
+          int index) {
+        if (itemsBuilder_ == null) {
+          return items_.get(index);  } else {
+          return itemsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public java.util.List<? extends io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
+           getItemsOrBuilderList() {
+        if (itemsBuilder_ != null) {
+          return itemsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(items_);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder addItemsBuilder() {
+        return getItemsFieldBuilder().addBuilder(
+            io.greptime.v1.region.Sketch.ColumnSketchQuery.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder addItemsBuilder(
+          int index) {
+        return getItemsFieldBuilder().addBuilder(
+            index, io.greptime.v1.region.Sketch.ColumnSketchQuery.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 3;</code>
+       */
+      public java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder> 
+           getItemsBuilderList() {
+        return getItemsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.region.Sketch.ColumnSketchQuery, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder, io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
+          getItemsFieldBuilder() {
+        if (itemsBuilder_ == null) {
+          itemsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              io.greptime.v1.region.Sketch.ColumnSketchQuery, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder, io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder>(
+                  items_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          items_ = null;
+        }
+        return itemsBuilder_;
+      }
+
       private io.greptime.v1.region.Sketch.SketchSamplingOptions sampling_;
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.region.Sketch.SketchSamplingOptions, io.greptime.v1.region.Sketch.SketchSamplingOptions.Builder, io.greptime.v1.region.Sketch.SketchSamplingOptionsOrBuilder> samplingBuilder_;
@@ -2751,7 +2991,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        * @return Whether the sampling field is set.
        */
       public boolean hasSampling() {
@@ -2762,7 +3002,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        * @return The sampling.
        */
       public io.greptime.v1.region.Sketch.SketchSamplingOptions getSampling() {
@@ -2777,7 +3017,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        */
       public Builder setSampling(io.greptime.v1.region.Sketch.SketchSamplingOptions value) {
         if (samplingBuilder_ == null) {
@@ -2797,7 +3037,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        */
       public Builder setSampling(
           io.greptime.v1.region.Sketch.SketchSamplingOptions.Builder builderForValue) {
@@ -2815,7 +3055,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        */
       public Builder mergeSampling(io.greptime.v1.region.Sketch.SketchSamplingOptions value) {
         if (samplingBuilder_ == null) {
@@ -2837,7 +3077,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        */
       public Builder clearSampling() {
         if (samplingBuilder_ == null) {
@@ -2855,7 +3095,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        */
       public io.greptime.v1.region.Sketch.SketchSamplingOptions.Builder getSamplingBuilder() {
         
@@ -2867,7 +3107,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        */
       public io.greptime.v1.region.Sketch.SketchSamplingOptionsOrBuilder getSamplingOrBuilder() {
         if (samplingBuilder_ != null) {
@@ -2882,7 +3122,7 @@ public final class Sketch {
        * Absent means all candidate files are read.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 5;</code>
+       * <code>.greptime.v1.region.SketchSamplingOptions sampling = 4;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.region.Sketch.SketchSamplingOptions, io.greptime.v1.region.Sketch.SketchSamplingOptions.Builder, io.greptime.v1.region.Sketch.SketchSamplingOptionsOrBuilder> 
@@ -2896,246 +3136,6 @@ public final class Sketch {
           sampling_ = null;
         }
         return samplingBuilder_;
-      }
-
-      private java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> items_ =
-        java.util.Collections.emptyList();
-      private void ensureItemsIsMutable() {
-        if (!((bitField0_ & 0x00000001) != 0)) {
-          items_ = new java.util.ArrayList<io.greptime.v1.region.Sketch.ColumnSketchQuery>(items_);
-          bitField0_ |= 0x00000001;
-         }
-      }
-
-      private com.google.protobuf.RepeatedFieldBuilderV3<
-          io.greptime.v1.region.Sketch.ColumnSketchQuery, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder, io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> itemsBuilder_;
-
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery> getItemsList() {
-        if (itemsBuilder_ == null) {
-          return java.util.Collections.unmodifiableList(items_);
-        } else {
-          return itemsBuilder_.getMessageList();
-        }
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public int getItemsCount() {
-        if (itemsBuilder_ == null) {
-          return items_.size();
-        } else {
-          return itemsBuilder_.getCount();
-        }
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public io.greptime.v1.region.Sketch.ColumnSketchQuery getItems(int index) {
-        if (itemsBuilder_ == null) {
-          return items_.get(index);
-        } else {
-          return itemsBuilder_.getMessage(index);
-        }
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder setItems(
-          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery value) {
-        if (itemsBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureItemsIsMutable();
-          items_.set(index, value);
-          onChanged();
-        } else {
-          itemsBuilder_.setMessage(index, value);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder setItems(
-          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder builderForValue) {
-        if (itemsBuilder_ == null) {
-          ensureItemsIsMutable();
-          items_.set(index, builderForValue.build());
-          onChanged();
-        } else {
-          itemsBuilder_.setMessage(index, builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder addItems(io.greptime.v1.region.Sketch.ColumnSketchQuery value) {
-        if (itemsBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureItemsIsMutable();
-          items_.add(value);
-          onChanged();
-        } else {
-          itemsBuilder_.addMessage(value);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder addItems(
-          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery value) {
-        if (itemsBuilder_ == null) {
-          if (value == null) {
-            throw new NullPointerException();
-          }
-          ensureItemsIsMutable();
-          items_.add(index, value);
-          onChanged();
-        } else {
-          itemsBuilder_.addMessage(index, value);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder addItems(
-          io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder builderForValue) {
-        if (itemsBuilder_ == null) {
-          ensureItemsIsMutable();
-          items_.add(builderForValue.build());
-          onChanged();
-        } else {
-          itemsBuilder_.addMessage(builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder addItems(
-          int index, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder builderForValue) {
-        if (itemsBuilder_ == null) {
-          ensureItemsIsMutable();
-          items_.add(index, builderForValue.build());
-          onChanged();
-        } else {
-          itemsBuilder_.addMessage(index, builderForValue.build());
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder addAllItems(
-          java.lang.Iterable<? extends io.greptime.v1.region.Sketch.ColumnSketchQuery> values) {
-        if (itemsBuilder_ == null) {
-          ensureItemsIsMutable();
-          com.google.protobuf.AbstractMessageLite.Builder.addAll(
-              values, items_);
-          onChanged();
-        } else {
-          itemsBuilder_.addAllMessages(values);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder clearItems() {
-        if (itemsBuilder_ == null) {
-          items_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00000001);
-          onChanged();
-        } else {
-          itemsBuilder_.clear();
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public Builder removeItems(int index) {
-        if (itemsBuilder_ == null) {
-          ensureItemsIsMutable();
-          items_.remove(index);
-          onChanged();
-        } else {
-          itemsBuilder_.remove(index);
-        }
-        return this;
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder getItemsBuilder(
-          int index) {
-        return getItemsFieldBuilder().getBuilder(index);
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder getItemsOrBuilder(
-          int index) {
-        if (itemsBuilder_ == null) {
-          return items_.get(index);  } else {
-          return itemsBuilder_.getMessageOrBuilder(index);
-        }
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public java.util.List<? extends io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
-           getItemsOrBuilderList() {
-        if (itemsBuilder_ != null) {
-          return itemsBuilder_.getMessageOrBuilderList();
-        } else {
-          return java.util.Collections.unmodifiableList(items_);
-        }
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder addItemsBuilder() {
-        return getItemsFieldBuilder().addBuilder(
-            io.greptime.v1.region.Sketch.ColumnSketchQuery.getDefaultInstance());
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder addItemsBuilder(
-          int index) {
-        return getItemsFieldBuilder().addBuilder(
-            index, io.greptime.v1.region.Sketch.ColumnSketchQuery.getDefaultInstance());
-      }
-      /**
-       * <code>repeated .greptime.v1.region.ColumnSketchQuery items = 6;</code>
-       */
-      public java.util.List<io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder> 
-           getItemsBuilderList() {
-        return getItemsFieldBuilder().getBuilderList();
-      }
-      private com.google.protobuf.RepeatedFieldBuilderV3<
-          io.greptime.v1.region.Sketch.ColumnSketchQuery, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder, io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder> 
-          getItemsFieldBuilder() {
-        if (itemsBuilder_ == null) {
-          itemsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
-              io.greptime.v1.region.Sketch.ColumnSketchQuery, io.greptime.v1.region.Sketch.ColumnSketchQuery.Builder, io.greptime.v1.region.Sketch.ColumnSketchQueryOrBuilder>(
-                  items_,
-                  ((bitField0_ & 0x00000001) != 0),
-                  getParentForChildren(),
-                  isClean());
-          items_ = null;
-        }
-        return itemsBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -23669,17 +23669,27 @@ public final class Sketch {
       com.google.protobuf.MessageOrBuilder {
 
     /**
-     * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+     * <pre>
+     * Index into SketchResponse.groups for this item's column and algorithm.
+     * </pre>
+     *
+     * <code>uint32 group_index = 1;</code>
+     * @return The groupIndex.
+     */
+    int getGroupIndex();
+
+    /**
+     * <code>.greptime.v1.region.SketchQuery query = 2;</code>
      * @return Whether the query field is set.
      */
     boolean hasQuery();
     /**
-     * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+     * <code>.greptime.v1.region.SketchQuery query = 2;</code>
      * @return The query.
      */
     io.greptime.v1.region.Sketch.SketchQuery getQuery();
     /**
-     * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+     * <code>.greptime.v1.region.SketchQuery query = 2;</code>
      */
     io.greptime.v1.region.Sketch.SketchQueryOrBuilder getQueryOrBuilder();
 
@@ -23688,7 +23698,7 @@ public final class Sketch {
      * Absent when no usable estimate exists.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchValue value = 6;</code>
+     * <code>.greptime.v1.region.SketchValue value = 3;</code>
      * @return Whether the value field is set.
      */
     boolean hasValue();
@@ -23697,7 +23707,7 @@ public final class Sketch {
      * Absent when no usable estimate exists.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchValue value = 6;</code>
+     * <code>.greptime.v1.region.SketchValue value = 3;</code>
      * @return The value.
      */
     io.greptime.v1.region.Sketch.SketchValue getValue();
@@ -23706,19 +23716,9 @@ public final class Sketch {
      * Absent when no usable estimate exists.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchValue value = 6;</code>
+     * <code>.greptime.v1.region.SketchValue value = 3;</code>
      */
     io.greptime.v1.region.Sketch.SketchValueOrBuilder getValueOrBuilder();
-
-    /**
-     * <pre>
-     * Index into SketchResponse.groups for this item's column and algorithm.
-     * </pre>
-     *
-     * <code>uint32 group_index = 8;</code>
-     * @return The groupIndex.
-     */
-    int getGroupIndex();
   }
   /**
    * Protobuf type {@code greptime.v1.region.ColumnSketchResult}
@@ -23765,7 +23765,12 @@ public final class Sketch {
             case 0:
               done = true;
               break;
-            case 26: {
+            case 8: {
+
+              groupIndex_ = input.readUInt32();
+              break;
+            }
+            case 18: {
               io.greptime.v1.region.Sketch.SketchQuery.Builder subBuilder = null;
               if (query_ != null) {
                 subBuilder = query_.toBuilder();
@@ -23778,7 +23783,7 @@ public final class Sketch {
 
               break;
             }
-            case 50: {
+            case 26: {
               io.greptime.v1.region.Sketch.SketchValue.Builder subBuilder = null;
               if (value_ != null) {
                 subBuilder = value_.toBuilder();
@@ -23789,11 +23794,6 @@ public final class Sketch {
                 value_ = subBuilder.buildPartial();
               }
 
-              break;
-            }
-            case 64: {
-
-              groupIndex_ = input.readUInt32();
               break;
             }
             default: {
@@ -23830,10 +23830,25 @@ public final class Sketch {
               io.greptime.v1.region.Sketch.ColumnSketchResult.class, io.greptime.v1.region.Sketch.ColumnSketchResult.Builder.class);
     }
 
-    public static final int QUERY_FIELD_NUMBER = 3;
+    public static final int GROUP_INDEX_FIELD_NUMBER = 1;
+    private int groupIndex_;
+    /**
+     * <pre>
+     * Index into SketchResponse.groups for this item's column and algorithm.
+     * </pre>
+     *
+     * <code>uint32 group_index = 1;</code>
+     * @return The groupIndex.
+     */
+    @java.lang.Override
+    public int getGroupIndex() {
+      return groupIndex_;
+    }
+
+    public static final int QUERY_FIELD_NUMBER = 2;
     private io.greptime.v1.region.Sketch.SketchQuery query_;
     /**
-     * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+     * <code>.greptime.v1.region.SketchQuery query = 2;</code>
      * @return Whether the query field is set.
      */
     @java.lang.Override
@@ -23841,7 +23856,7 @@ public final class Sketch {
       return query_ != null;
     }
     /**
-     * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+     * <code>.greptime.v1.region.SketchQuery query = 2;</code>
      * @return The query.
      */
     @java.lang.Override
@@ -23849,21 +23864,21 @@ public final class Sketch {
       return query_ == null ? io.greptime.v1.region.Sketch.SketchQuery.getDefaultInstance() : query_;
     }
     /**
-     * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+     * <code>.greptime.v1.region.SketchQuery query = 2;</code>
      */
     @java.lang.Override
     public io.greptime.v1.region.Sketch.SketchQueryOrBuilder getQueryOrBuilder() {
       return getQuery();
     }
 
-    public static final int VALUE_FIELD_NUMBER = 6;
+    public static final int VALUE_FIELD_NUMBER = 3;
     private io.greptime.v1.region.Sketch.SketchValue value_;
     /**
      * <pre>
      * Absent when no usable estimate exists.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchValue value = 6;</code>
+     * <code>.greptime.v1.region.SketchValue value = 3;</code>
      * @return Whether the value field is set.
      */
     @java.lang.Override
@@ -23875,7 +23890,7 @@ public final class Sketch {
      * Absent when no usable estimate exists.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchValue value = 6;</code>
+     * <code>.greptime.v1.region.SketchValue value = 3;</code>
      * @return The value.
      */
     @java.lang.Override
@@ -23887,26 +23902,11 @@ public final class Sketch {
      * Absent when no usable estimate exists.
      * </pre>
      *
-     * <code>.greptime.v1.region.SketchValue value = 6;</code>
+     * <code>.greptime.v1.region.SketchValue value = 3;</code>
      */
     @java.lang.Override
     public io.greptime.v1.region.Sketch.SketchValueOrBuilder getValueOrBuilder() {
       return getValue();
-    }
-
-    public static final int GROUP_INDEX_FIELD_NUMBER = 8;
-    private int groupIndex_;
-    /**
-     * <pre>
-     * Index into SketchResponse.groups for this item's column and algorithm.
-     * </pre>
-     *
-     * <code>uint32 group_index = 8;</code>
-     * @return The groupIndex.
-     */
-    @java.lang.Override
-    public int getGroupIndex() {
-      return groupIndex_;
     }
 
     private byte memoizedIsInitialized = -1;
@@ -23923,14 +23923,14 @@ public final class Sketch {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (groupIndex_ != 0) {
+        output.writeUInt32(1, groupIndex_);
+      }
       if (query_ != null) {
-        output.writeMessage(3, getQuery());
+        output.writeMessage(2, getQuery());
       }
       if (value_ != null) {
-        output.writeMessage(6, getValue());
-      }
-      if (groupIndex_ != 0) {
-        output.writeUInt32(8, groupIndex_);
+        output.writeMessage(3, getValue());
       }
       unknownFields.writeTo(output);
     }
@@ -23941,17 +23941,17 @@ public final class Sketch {
       if (size != -1) return size;
 
       size = 0;
+      if (groupIndex_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, groupIndex_);
+      }
       if (query_ != null) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(3, getQuery());
+          .computeMessageSize(2, getQuery());
       }
       if (value_ != null) {
         size += com.google.protobuf.CodedOutputStream
-          .computeMessageSize(6, getValue());
-      }
-      if (groupIndex_ != 0) {
-        size += com.google.protobuf.CodedOutputStream
-          .computeUInt32Size(8, groupIndex_);
+          .computeMessageSize(3, getValue());
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -23968,6 +23968,8 @@ public final class Sketch {
       }
       io.greptime.v1.region.Sketch.ColumnSketchResult other = (io.greptime.v1.region.Sketch.ColumnSketchResult) obj;
 
+      if (getGroupIndex()
+          != other.getGroupIndex()) return false;
       if (hasQuery() != other.hasQuery()) return false;
       if (hasQuery()) {
         if (!getQuery()
@@ -23978,8 +23980,6 @@ public final class Sketch {
         if (!getValue()
             .equals(other.getValue())) return false;
       }
-      if (getGroupIndex()
-          != other.getGroupIndex()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -23991,6 +23991,8 @@ public final class Sketch {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + GROUP_INDEX_FIELD_NUMBER;
+      hash = (53 * hash) + getGroupIndex();
       if (hasQuery()) {
         hash = (37 * hash) + QUERY_FIELD_NUMBER;
         hash = (53 * hash) + getQuery().hashCode();
@@ -23999,8 +24001,6 @@ public final class Sketch {
         hash = (37 * hash) + VALUE_FIELD_NUMBER;
         hash = (53 * hash) + getValue().hashCode();
       }
-      hash = (37 * hash) + GROUP_INDEX_FIELD_NUMBER;
-      hash = (53 * hash) + getGroupIndex();
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -24134,6 +24134,8 @@ public final class Sketch {
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        groupIndex_ = 0;
+
         if (queryBuilder_ == null) {
           query_ = null;
         } else {
@@ -24146,8 +24148,6 @@ public final class Sketch {
           value_ = null;
           valueBuilder_ = null;
         }
-        groupIndex_ = 0;
-
         return this;
       }
 
@@ -24174,6 +24174,7 @@ public final class Sketch {
       @java.lang.Override
       public io.greptime.v1.region.Sketch.ColumnSketchResult buildPartial() {
         io.greptime.v1.region.Sketch.ColumnSketchResult result = new io.greptime.v1.region.Sketch.ColumnSketchResult(this);
+        result.groupIndex_ = groupIndex_;
         if (queryBuilder_ == null) {
           result.query_ = query_;
         } else {
@@ -24184,7 +24185,6 @@ public final class Sketch {
         } else {
           result.value_ = valueBuilder_.build();
         }
-        result.groupIndex_ = groupIndex_;
         onBuilt();
         return result;
       }
@@ -24233,14 +24233,14 @@ public final class Sketch {
 
       public Builder mergeFrom(io.greptime.v1.region.Sketch.ColumnSketchResult other) {
         if (other == io.greptime.v1.region.Sketch.ColumnSketchResult.getDefaultInstance()) return this;
+        if (other.getGroupIndex() != 0) {
+          setGroupIndex(other.getGroupIndex());
+        }
         if (other.hasQuery()) {
           mergeQuery(other.getQuery());
         }
         if (other.hasValue()) {
           mergeValue(other.getValue());
-        }
-        if (other.getGroupIndex() != 0) {
-          setGroupIndex(other.getGroupIndex());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -24271,18 +24271,61 @@ public final class Sketch {
         return this;
       }
 
+      private int groupIndex_ ;
+      /**
+       * <pre>
+       * Index into SketchResponse.groups for this item's column and algorithm.
+       * </pre>
+       *
+       * <code>uint32 group_index = 1;</code>
+       * @return The groupIndex.
+       */
+      @java.lang.Override
+      public int getGroupIndex() {
+        return groupIndex_;
+      }
+      /**
+       * <pre>
+       * Index into SketchResponse.groups for this item's column and algorithm.
+       * </pre>
+       *
+       * <code>uint32 group_index = 1;</code>
+       * @param value The groupIndex to set.
+       * @return This builder for chaining.
+       */
+      public Builder setGroupIndex(int value) {
+        
+        groupIndex_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Index into SketchResponse.groups for this item's column and algorithm.
+       * </pre>
+       *
+       * <code>uint32 group_index = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearGroupIndex() {
+        
+        groupIndex_ = 0;
+        onChanged();
+        return this;
+      }
+
       private io.greptime.v1.region.Sketch.SketchQuery query_;
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.region.Sketch.SketchQuery, io.greptime.v1.region.Sketch.SketchQuery.Builder, io.greptime.v1.region.Sketch.SketchQueryOrBuilder> queryBuilder_;
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        * @return Whether the query field is set.
        */
       public boolean hasQuery() {
         return queryBuilder_ != null || query_ != null;
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        * @return The query.
        */
       public io.greptime.v1.region.Sketch.SketchQuery getQuery() {
@@ -24293,7 +24336,7 @@ public final class Sketch {
         }
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        */
       public Builder setQuery(io.greptime.v1.region.Sketch.SketchQuery value) {
         if (queryBuilder_ == null) {
@@ -24309,7 +24352,7 @@ public final class Sketch {
         return this;
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        */
       public Builder setQuery(
           io.greptime.v1.region.Sketch.SketchQuery.Builder builderForValue) {
@@ -24323,7 +24366,7 @@ public final class Sketch {
         return this;
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        */
       public Builder mergeQuery(io.greptime.v1.region.Sketch.SketchQuery value) {
         if (queryBuilder_ == null) {
@@ -24341,7 +24384,7 @@ public final class Sketch {
         return this;
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        */
       public Builder clearQuery() {
         if (queryBuilder_ == null) {
@@ -24355,7 +24398,7 @@ public final class Sketch {
         return this;
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        */
       public io.greptime.v1.region.Sketch.SketchQuery.Builder getQueryBuilder() {
         
@@ -24363,7 +24406,7 @@ public final class Sketch {
         return getQueryFieldBuilder().getBuilder();
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        */
       public io.greptime.v1.region.Sketch.SketchQueryOrBuilder getQueryOrBuilder() {
         if (queryBuilder_ != null) {
@@ -24374,7 +24417,7 @@ public final class Sketch {
         }
       }
       /**
-       * <code>.greptime.v1.region.SketchQuery query = 3;</code>
+       * <code>.greptime.v1.region.SketchQuery query = 2;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.region.Sketch.SketchQuery, io.greptime.v1.region.Sketch.SketchQuery.Builder, io.greptime.v1.region.Sketch.SketchQueryOrBuilder> 
@@ -24398,7 +24441,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        * @return Whether the value field is set.
        */
       public boolean hasValue() {
@@ -24409,7 +24452,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        * @return The value.
        */
       public io.greptime.v1.region.Sketch.SketchValue getValue() {
@@ -24424,7 +24467,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        */
       public Builder setValue(io.greptime.v1.region.Sketch.SketchValue value) {
         if (valueBuilder_ == null) {
@@ -24444,7 +24487,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        */
       public Builder setValue(
           io.greptime.v1.region.Sketch.SketchValue.Builder builderForValue) {
@@ -24462,7 +24505,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        */
       public Builder mergeValue(io.greptime.v1.region.Sketch.SketchValue value) {
         if (valueBuilder_ == null) {
@@ -24484,7 +24527,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        */
       public Builder clearValue() {
         if (valueBuilder_ == null) {
@@ -24502,7 +24545,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        */
       public io.greptime.v1.region.Sketch.SketchValue.Builder getValueBuilder() {
         
@@ -24514,7 +24557,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        */
       public io.greptime.v1.region.Sketch.SketchValueOrBuilder getValueOrBuilder() {
         if (valueBuilder_ != null) {
@@ -24529,7 +24572,7 @@ public final class Sketch {
        * Absent when no usable estimate exists.
        * </pre>
        *
-       * <code>.greptime.v1.region.SketchValue value = 6;</code>
+       * <code>.greptime.v1.region.SketchValue value = 3;</code>
        */
       private com.google.protobuf.SingleFieldBuilderV3<
           io.greptime.v1.region.Sketch.SketchValue, io.greptime.v1.region.Sketch.SketchValue.Builder, io.greptime.v1.region.Sketch.SketchValueOrBuilder> 
@@ -24543,49 +24586,6 @@ public final class Sketch {
           value_ = null;
         }
         return valueBuilder_;
-      }
-
-      private int groupIndex_ ;
-      /**
-       * <pre>
-       * Index into SketchResponse.groups for this item's column and algorithm.
-       * </pre>
-       *
-       * <code>uint32 group_index = 8;</code>
-       * @return The groupIndex.
-       */
-      @java.lang.Override
-      public int getGroupIndex() {
-        return groupIndex_;
-      }
-      /**
-       * <pre>
-       * Index into SketchResponse.groups for this item's column and algorithm.
-       * </pre>
-       *
-       * <code>uint32 group_index = 8;</code>
-       * @param value The groupIndex to set.
-       * @return This builder for chaining.
-       */
-      public Builder setGroupIndex(int value) {
-        
-        groupIndex_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <pre>
-       * Index into SketchResponse.groups for this item's column and algorithm.
-       * </pre>
-       *
-       * <code>uint32 group_index = 8;</code>
-       * @return This builder for chaining.
-       */
-      public Builder clearGroupIndex() {
-        
-        groupIndex_ = 0;
-        onChanged();
-        return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -26238,10 +26238,10 @@ public final class Sketch {
       "2\037.greptime.v1.region.SketchQuery\"\316\001\n\rSk" +
       "etchRequest\022\021\n\tregion_id\030\001 \001(\004\0227\n\ntime_r" +
       "ange\030\002 \001(\0132#.greptime.v1.region.SketchTi" +
-      "meRange\022;\n\010sampling\030\005 \001(\0132).greptime.v1." +
-      "region.SketchSamplingOptions\0224\n\005items\030\006 " +
-      "\003(\0132%.greptime.v1.region.ColumnSketchQue" +
-      "ry\"8\n\025SketchSamplingOptions\022\021\n\tmax_files" +
+      "meRange\0224\n\005items\030\003 \003(\0132%.greptime.v1.reg" +
+      "ion.ColumnSketchQuery\022;\n\010sampling\030\004 \001(\0132" +
+      ").greptime.v1.region.SketchSamplingOptio" +
+      "ns\"8\n\025SketchSamplingOptions\022\021\n\tmax_files" +
       "\030\001 \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022SketchSamplingI" +
       "nfo\022\027\n\017candidate_files\030\001 \001(\004\022\025\n\rsampled_" +
       "files\030\002 \001(\004\022\023\n\013fingerprint\030\003 \001(\004\022\030\n\020rows" +
@@ -26321,10 +26321,10 @@ public final class Sketch {
       "v1.region.SketchCoverage\0221\n\007buckets\030\004 \003(" +
       "\0132 .greptime.v1.region.SketchBucket\022+\n\004g" +
       "aps\030\005 \003(\0132\035.greptime.v1.region.SketchGap" +
-      "\"\211\001\n\022ColumnSketchResult\022.\n\005query\030\003 \001(\0132\037" +
-      ".greptime.v1.region.SketchQuery\022.\n\005value" +
-      "\030\006 \001(\0132\037.greptime.v1.region.SketchValue\022" +
-      "\023\n\013group_index\030\010 \001(\r\"\277\001\n\016SketchResponse\022" +
+      "\"\211\001\n\022ColumnSketchResult\022\023\n\013group_index\030\001" +
+      " \001(\r\022.\n\005query\030\002 \001(\0132\037.greptime.v1.region" +
+      ".SketchQuery\022.\n\005value\030\003 \001(\0132\037.greptime.v" +
+      "1.region.SketchValue\"\277\001\n\016SketchResponse\022" +
       "7\n\007results\030\001 \003(\0132&.greptime.v1.region.Co" +
       "lumnSketchResult\022=\n\rsampling_info\030\002 \001(\0132" +
       "&.greptime.v1.region.SketchSamplingInfo\022" +
@@ -26368,7 +26368,7 @@ public final class Sketch {
     internal_static_greptime_v1_region_SketchRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SketchRequest_descriptor,
-        new java.lang.String[] { "RegionId", "TimeRange", "Sampling", "Items", });
+        new java.lang.String[] { "RegionId", "TimeRange", "Items", "Sampling", });
     internal_static_greptime_v1_region_SketchSamplingOptions_descriptor =
       getDescriptor().getMessageTypes().get(3);
     internal_static_greptime_v1_region_SketchSamplingOptions_fieldAccessorTable = new
@@ -26512,7 +26512,7 @@ public final class Sketch {
     internal_static_greptime_v1_region_ColumnSketchResult_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_ColumnSketchResult_descriptor,
-        new java.lang.String[] { "Query", "Value", "GroupIndex", });
+        new java.lang.String[] { "GroupIndex", "Query", "Value", });
     internal_static_greptime_v1_region_SketchResponse_descriptor =
       getDescriptor().getMessageTypes().get(25);
     internal_static_greptime_v1_region_SketchResponse_fieldAccessorTable = new

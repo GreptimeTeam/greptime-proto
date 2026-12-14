@@ -473,8 +473,8 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.region_id_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.time_range_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.sampling_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.items_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.sampling_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchSamplingOptions, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -704,9 +704,9 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.group_index_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.query_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.value_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.group_index_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResponse, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -789,10 +789,10 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto[] P
   "2\037.greptime.v1.region.SketchQuery\"\316\001\n\rSk"
   "etchRequest\022\021\n\tregion_id\030\001 \001(\004\0227\n\ntime_r"
   "ange\030\002 \001(\0132#.greptime.v1.region.SketchTi"
-  "meRange\022;\n\010sampling\030\005 \001(\0132).greptime.v1."
-  "region.SketchSamplingOptions\0224\n\005items\030\006 "
-  "\003(\0132%.greptime.v1.region.ColumnSketchQue"
-  "ry\"8\n\025SketchSamplingOptions\022\021\n\tmax_files"
+  "meRange\0224\n\005items\030\003 \003(\0132%.greptime.v1.reg"
+  "ion.ColumnSketchQuery\022;\n\010sampling\030\004 \001(\0132"
+  ").greptime.v1.region.SketchSamplingOptio"
+  "ns\"8\n\025SketchSamplingOptions\022\021\n\tmax_files"
   "\030\001 \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022SketchSamplingI"
   "nfo\022\027\n\017candidate_files\030\001 \001(\004\022\025\n\rsampled_"
   "files\030\002 \001(\004\022\023\n\013fingerprint\030\003 \001(\004\022\030\n\020rows"
@@ -872,10 +872,10 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto[] P
   "v1.region.SketchCoverage\0221\n\007buckets\030\004 \003("
   "\0132 .greptime.v1.region.SketchBucket\022+\n\004g"
   "aps\030\005 \003(\0132\035.greptime.v1.region.SketchGap"
-  "\"\211\001\n\022ColumnSketchResult\022.\n\005query\030\003 \001(\0132\037"
-  ".greptime.v1.region.SketchQuery\022.\n\005value"
-  "\030\006 \001(\0132\037.greptime.v1.region.SketchValue\022"
-  "\023\n\013group_index\030\010 \001(\r\"\277\001\n\016SketchResponse\022"
+  "\"\211\001\n\022ColumnSketchResult\022\023\n\013group_index\030\001"
+  " \001(\r\022.\n\005query\030\002 \001(\0132\037.greptime.v1.region"
+  ".SketchQuery\022.\n\005value\030\003 \001(\0132\037.greptime.v"
+  "1.region.SketchValue\"\277\001\n\016SketchResponse\022"
   "7\n\007results\030\001 \003(\0132&.greptime.v1.region.Co"
   "lumnSketchResult\022=\n\rsampling_info\030\002 \001(\0132"
   "&.greptime.v1.region.SketchSamplingInfo\022"
@@ -1567,24 +1567,24 @@ const char* SketchRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext*
         } else
           goto handle_unusual;
         continue;
-      // .greptime.v1.region.SketchSamplingOptions sampling = 5;
-      case 5:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
-          ptr = ctx->ParseMessage(_internal_mutable_sampling(), ptr);
-          CHK_(ptr);
-        } else
-          goto handle_unusual;
-        continue;
-      // repeated .greptime.v1.region.ColumnSketchQuery items = 6;
-      case 6:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+      // repeated .greptime.v1.region.ColumnSketchQuery items = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
           ptr -= 1;
           do {
             ptr += 1;
             ptr = ctx->ParseMessage(_internal_add_items(), ptr);
             CHK_(ptr);
             if (!ctx->DataAvailable(ptr)) break;
-          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<50>(ptr));
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<26>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // .greptime.v1.region.SketchSamplingOptions sampling = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          ptr = ctx->ParseMessage(_internal_mutable_sampling(), ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -1630,19 +1630,19 @@ uint8_t* SketchRequest::_InternalSerialize(
         _Internal::time_range(this).GetCachedSize(), target, stream);
   }
 
-  // .greptime.v1.region.SketchSamplingOptions sampling = 5;
-  if (this->_internal_has_sampling()) {
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(5, _Internal::sampling(this),
-        _Internal::sampling(this).GetCachedSize(), target, stream);
-  }
-
-  // repeated .greptime.v1.region.ColumnSketchQuery items = 6;
+  // repeated .greptime.v1.region.ColumnSketchQuery items = 3;
   for (unsigned i = 0,
       n = static_cast<unsigned>(this->_internal_items_size()); i < n; i++) {
     const auto& repfield = this->_internal_items(i);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-        InternalWriteMessage(6, repfield, repfield.GetCachedSize(), target, stream);
+        InternalWriteMessage(3, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  // .greptime.v1.region.SketchSamplingOptions sampling = 4;
+  if (this->_internal_has_sampling()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(4, _Internal::sampling(this),
+        _Internal::sampling(this).GetCachedSize(), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -1661,7 +1661,7 @@ size_t SketchRequest::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // repeated .greptime.v1.region.ColumnSketchQuery items = 6;
+  // repeated .greptime.v1.region.ColumnSketchQuery items = 3;
   total_size += 1UL * this->_internal_items_size();
   for (const auto& msg : this->_impl_.items_) {
     total_size +=
@@ -1675,7 +1675,7 @@ size_t SketchRequest::ByteSizeLong() const {
         *_impl_.time_range_);
   }
 
-  // .greptime.v1.region.SketchSamplingOptions sampling = 5;
+  // .greptime.v1.region.SketchSamplingOptions sampling = 4;
   if (this->_internal_has_sampling()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
@@ -8120,26 +8120,26 @@ const char* ColumnSketchResult::_InternalParse(const char* ptr, ::_pbi::ParseCon
     uint32_t tag;
     ptr = ::_pbi::ReadTag(ptr, &tag);
     switch (tag >> 3) {
-      // .greptime.v1.region.SketchQuery query = 3;
-      case 3:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+      // uint32 group_index = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.group_index_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .greptime.v1.region.SketchQuery query = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
           ptr = ctx->ParseMessage(_internal_mutable_query(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
-      // .greptime.v1.region.SketchValue value = 6;
-      case 6:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+      // .greptime.v1.region.SketchValue value = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
           ptr = ctx->ParseMessage(_internal_mutable_value(), ptr);
-          CHK_(ptr);
-        } else
-          goto handle_unusual;
-        continue;
-      // uint32 group_index = 8;
-      case 8:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
-          _impl_.group_index_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -8173,24 +8173,24 @@ uint8_t* ColumnSketchResult::_InternalSerialize(
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // .greptime.v1.region.SketchQuery query = 3;
+  // uint32 group_index = 1;
+  if (this->_internal_group_index() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(1, this->_internal_group_index(), target);
+  }
+
+  // .greptime.v1.region.SketchQuery query = 2;
   if (this->_internal_has_query()) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(3, _Internal::query(this),
+      InternalWriteMessage(2, _Internal::query(this),
         _Internal::query(this).GetCachedSize(), target, stream);
   }
 
-  // .greptime.v1.region.SketchValue value = 6;
+  // .greptime.v1.region.SketchValue value = 3;
   if (this->_internal_has_value()) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(6, _Internal::value(this),
+      InternalWriteMessage(3, _Internal::value(this),
         _Internal::value(this).GetCachedSize(), target, stream);
-  }
-
-  // uint32 group_index = 8;
-  if (this->_internal_group_index() != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(8, this->_internal_group_index(), target);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -8209,21 +8209,21 @@ size_t ColumnSketchResult::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // .greptime.v1.region.SketchQuery query = 3;
+  // .greptime.v1.region.SketchQuery query = 2;
   if (this->_internal_has_query()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *_impl_.query_);
   }
 
-  // .greptime.v1.region.SketchValue value = 6;
+  // .greptime.v1.region.SketchValue value = 3;
   if (this->_internal_has_value()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *_impl_.value_);
   }
 
-  // uint32 group_index = 8;
+  // uint32 group_index = 1;
   if (this->_internal_group_index() != 0) {
     total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_group_index());
   }

@@ -719,12 +719,12 @@ class SketchRequest final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kItemsFieldNumber = 6,
+    kItemsFieldNumber = 3,
     kTimeRangeFieldNumber = 2,
-    kSamplingFieldNumber = 5,
+    kSamplingFieldNumber = 4,
     kRegionIdFieldNumber = 1,
   };
-  // repeated .greptime.v1.region.ColumnSketchQuery items = 6;
+  // repeated .greptime.v1.region.ColumnSketchQuery items = 3;
   int items_size() const;
   private:
   int _internal_items_size() const;
@@ -760,7 +760,7 @@ class SketchRequest final :
       ::greptime::v1::region::SketchTimeRange* time_range);
   ::greptime::v1::region::SketchTimeRange* unsafe_arena_release_time_range();
 
-  // .greptime.v1.region.SketchSamplingOptions sampling = 5;
+  // .greptime.v1.region.SketchSamplingOptions sampling = 4;
   bool has_sampling() const;
   private:
   bool _internal_has_sampling() const;
@@ -5196,11 +5196,11 @@ class ColumnSketchResult final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kQueryFieldNumber = 3,
-    kValueFieldNumber = 6,
-    kGroupIndexFieldNumber = 8,
+    kQueryFieldNumber = 2,
+    kValueFieldNumber = 3,
+    kGroupIndexFieldNumber = 1,
   };
-  // .greptime.v1.region.SketchQuery query = 3;
+  // .greptime.v1.region.SketchQuery query = 2;
   bool has_query() const;
   private:
   bool _internal_has_query() const;
@@ -5218,7 +5218,7 @@ class ColumnSketchResult final :
       ::greptime::v1::region::SketchQuery* query);
   ::greptime::v1::region::SketchQuery* unsafe_arena_release_query();
 
-  // .greptime.v1.region.SketchValue value = 6;
+  // .greptime.v1.region.SketchValue value = 3;
   bool has_value() const;
   private:
   bool _internal_has_value() const;
@@ -5236,7 +5236,7 @@ class ColumnSketchResult final :
       ::greptime::v1::region::SketchValue* value);
   ::greptime::v1::region::SketchValue* unsafe_arena_release_value();
 
-  // uint32 group_index = 8;
+  // uint32 group_index = 1;
   void clear_group_index();
   uint32_t group_index() const;
   void set_group_index(uint32_t value);
@@ -5787,7 +5787,47 @@ inline void SketchRequest::set_allocated_time_range(::greptime::v1::region::Sket
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchRequest.time_range)
 }
 
-// .greptime.v1.region.SketchSamplingOptions sampling = 5;
+// repeated .greptime.v1.region.ColumnSketchQuery items = 3;
+inline int SketchRequest::_internal_items_size() const {
+  return _impl_.items_.size();
+}
+inline int SketchRequest::items_size() const {
+  return _internal_items_size();
+}
+inline void SketchRequest::clear_items() {
+  _impl_.items_.Clear();
+}
+inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::mutable_items(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchRequest.items)
+  return _impl_.items_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >*
+SketchRequest::mutable_items() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchRequest.items)
+  return &_impl_.items_;
+}
+inline const ::greptime::v1::region::ColumnSketchQuery& SketchRequest::_internal_items(int index) const {
+  return _impl_.items_.Get(index);
+}
+inline const ::greptime::v1::region::ColumnSketchQuery& SketchRequest::items(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRequest.items)
+  return _internal_items(index);
+}
+inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::_internal_add_items() {
+  return _impl_.items_.Add();
+}
+inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::add_items() {
+  ::greptime::v1::region::ColumnSketchQuery* _add = _internal_add_items();
+  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchRequest.items)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >&
+SketchRequest::items() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchRequest.items)
+  return _impl_.items_;
+}
+
+// .greptime.v1.region.SketchSamplingOptions sampling = 4;
 inline bool SketchRequest::_internal_has_sampling() const {
   return this != internal_default_instance() && _impl_.sampling_ != nullptr;
 }
@@ -5875,46 +5915,6 @@ inline void SketchRequest::set_allocated_sampling(::greptime::v1::region::Sketch
   }
   _impl_.sampling_ = sampling;
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchRequest.sampling)
-}
-
-// repeated .greptime.v1.region.ColumnSketchQuery items = 6;
-inline int SketchRequest::_internal_items_size() const {
-  return _impl_.items_.size();
-}
-inline int SketchRequest::items_size() const {
-  return _internal_items_size();
-}
-inline void SketchRequest::clear_items() {
-  _impl_.items_.Clear();
-}
-inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::mutable_items(int index) {
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchRequest.items)
-  return _impl_.items_.Mutable(index);
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >*
-SketchRequest::mutable_items() {
-  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchRequest.items)
-  return &_impl_.items_;
-}
-inline const ::greptime::v1::region::ColumnSketchQuery& SketchRequest::_internal_items(int index) const {
-  return _impl_.items_.Get(index);
-}
-inline const ::greptime::v1::region::ColumnSketchQuery& SketchRequest::items(int index) const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRequest.items)
-  return _internal_items(index);
-}
-inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::_internal_add_items() {
-  return _impl_.items_.Add();
-}
-inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::add_items() {
-  ::greptime::v1::region::ColumnSketchQuery* _add = _internal_add_items();
-  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchRequest.items)
-  return _add;
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >&
-SketchRequest::items() const {
-  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchRequest.items)
-  return _impl_.items_;
 }
 
 // -------------------------------------------------------------------
@@ -9247,7 +9247,27 @@ SketchResultGroup::gaps() const {
 
 // ColumnSketchResult
 
-// .greptime.v1.region.SketchQuery query = 3;
+// uint32 group_index = 1;
+inline void ColumnSketchResult::clear_group_index() {
+  _impl_.group_index_ = 0u;
+}
+inline uint32_t ColumnSketchResult::_internal_group_index() const {
+  return _impl_.group_index_;
+}
+inline uint32_t ColumnSketchResult::group_index() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.group_index)
+  return _internal_group_index();
+}
+inline void ColumnSketchResult::_internal_set_group_index(uint32_t value) {
+  
+  _impl_.group_index_ = value;
+}
+inline void ColumnSketchResult::set_group_index(uint32_t value) {
+  _internal_set_group_index(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.ColumnSketchResult.group_index)
+}
+
+// .greptime.v1.region.SketchQuery query = 2;
 inline bool ColumnSketchResult::_internal_has_query() const {
   return this != internal_default_instance() && _impl_.query_ != nullptr;
 }
@@ -9337,7 +9357,7 @@ inline void ColumnSketchResult::set_allocated_query(::greptime::v1::region::Sket
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchResult.query)
 }
 
-// .greptime.v1.region.SketchValue value = 6;
+// .greptime.v1.region.SketchValue value = 3;
 inline bool ColumnSketchResult::_internal_has_value() const {
   return this != internal_default_instance() && _impl_.value_ != nullptr;
 }
@@ -9425,26 +9445,6 @@ inline void ColumnSketchResult::set_allocated_value(::greptime::v1::region::Sket
   }
   _impl_.value_ = value;
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchResult.value)
-}
-
-// uint32 group_index = 8;
-inline void ColumnSketchResult::clear_group_index() {
-  _impl_.group_index_ = 0u;
-}
-inline uint32_t ColumnSketchResult::_internal_group_index() const {
-  return _impl_.group_index_;
-}
-inline uint32_t ColumnSketchResult::group_index() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.group_index)
-  return _internal_group_index();
-}
-inline void ColumnSketchResult::_internal_set_group_index(uint32_t value) {
-  
-  _impl_.group_index_ = value;
-}
-inline void ColumnSketchResult::set_group_index(uint32_t value) {
-  _internal_set_group_index(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.region.ColumnSketchResult.group_index)
 }
 
 // -------------------------------------------------------------------

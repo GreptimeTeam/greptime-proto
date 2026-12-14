@@ -39,9 +39,9 @@ message ColumnSketchQuery {
 message SketchRequest {
   uint64 region_id = 1;
   SketchTimeRange time_range = 2;
+  repeated ColumnSketchQuery items = 3;
   // Absent means all candidate files are read.
-  SketchSamplingOptions sampling = 5;
-  repeated ColumnSketchQuery items = 6;
+  SketchSamplingOptions sampling = 4;
 }
 
 // Uniform file sampling without replacement, before reading index payloads.
@@ -215,11 +215,11 @@ message SketchResultGroup {
   repeated SketchGap gaps = 5;
 }
 message ColumnSketchResult {
-  SketchQuery query = 3;
-  // Absent when no usable estimate exists.
-  SketchValue value = 6;
   // Index into SketchResponse.groups for this item's column and algorithm.
-  uint32 group_index = 8;
+  uint32 group_index = 1;
+  SketchQuery query = 2;
+  // Absent when no usable estimate exists.
+  SketchValue value = 3;
 }
 // Results are ordered by request item, including repeated items.
 // Statistics cover persisted physical rows, not the current logical distribution.
