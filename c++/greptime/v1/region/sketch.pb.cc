@@ -38,10 +38,23 @@ struct SketchTimeRangeDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SketchTimeRangeDefaultTypeInternal _SketchTimeRange_default_instance_;
+PROTOBUF_CONSTEXPR ColumnSketchQuery::ColumnSketchQuery(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.column_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.op_)*/nullptr
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct ColumnSketchQueryDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ColumnSketchQueryDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ColumnSketchQueryDefaultTypeInternal() {}
+  union {
+    ColumnSketchQuery _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ColumnSketchQueryDefaultTypeInternal _ColumnSketchQuery_default_instance_;
 PROTOBUF_CONSTEXPR SketchRequest::SketchRequest(
     ::_pbi::ConstantInitialized): _impl_{
-    /*decltype(_impl_.columns_)*/{}
-  , /*decltype(_impl_.queries_)*/{}
+    /*decltype(_impl_.items_)*/{}
   , /*decltype(_impl_.time_range_)*/nullptr
   , /*decltype(_impl_.sampling_)*/nullptr
   , /*decltype(_impl_.region_id_)*/uint64_t{0u}
@@ -380,15 +393,28 @@ struct SketchCoverageDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SketchCoverageDefaultTypeInternal _SketchCoverage_default_instance_;
-PROTOBUF_CONSTEXPR ColumnSketchResult::ColumnSketchResult(
+PROTOBUF_CONSTEXPR SketchResultGroup::SketchResultGroup(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.buckets_)*/{}
   , /*decltype(_impl_.gaps_)*/{}
   , /*decltype(_impl_.column_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
-  , /*decltype(_impl_.query_)*/nullptr
-  , /*decltype(_impl_.value_)*/nullptr
   , /*decltype(_impl_.coverage_)*/nullptr
   , /*decltype(_impl_.column_id_)*/0u
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct SketchResultGroupDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SketchResultGroupDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SketchResultGroupDefaultTypeInternal() {}
+  union {
+    SketchResultGroup _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SketchResultGroupDefaultTypeInternal _SketchResultGroup_default_instance_;
+PROTOBUF_CONSTEXPR ColumnSketchResult::ColumnSketchResult(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.query_)*/nullptr
+  , /*decltype(_impl_.value_)*/nullptr
+  , /*decltype(_impl_.group_index_)*/0u
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct ColumnSketchResultDefaultTypeInternal {
   PROTOBUF_CONSTEXPR ColumnSketchResultDefaultTypeInternal()
@@ -402,6 +428,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 PROTOBUF_CONSTEXPR SketchResponse::SketchResponse(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.results_)*/{}
+  , /*decltype(_impl_.groups_)*/{}
   , /*decltype(_impl_.sampling_info_)*/nullptr
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct SketchResponseDefaultTypeInternal {
@@ -416,7 +443,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace region
 }  // namespace v1
 }  // namespace greptime
-static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[26];
+static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[28];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto[3];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto = nullptr;
 
@@ -431,6 +458,14 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchTimeRange, _impl_.end_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchTimeRange, _impl_.time_unit_),
   ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchQuery, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchQuery, _impl_.column_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchQuery, _impl_.op_),
+  ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
@@ -438,8 +473,7 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.region_id_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.time_range_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.columns_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.queries_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.items_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchRequest, _impl_.sampling_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchSamplingOptions, _internal_metadata_),
@@ -654,18 +688,25 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   ~0u,
   0,
   ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResultGroup, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResultGroup, _impl_.column_name_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResultGroup, _impl_.column_id_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResultGroup, _impl_.coverage_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResultGroup, _impl_.buckets_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResultGroup, _impl_.gaps_),
+  ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _internal_metadata_),
   ~0u,  // no _extensions_
   ~0u,  // no _oneof_case_
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.column_name_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.column_id_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.group_index_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.query_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.buckets_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.gaps_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.value_),
-  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ColumnSketchResult, _impl_.coverage_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResponse, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -674,38 +715,42 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets[] PR
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResponse, _impl_.results_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResponse, _impl_.sampling_info_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::SketchResponse, _impl_.groups_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::greptime::v1::region::SketchTimeRange)},
-  { 9, -1, -1, sizeof(::greptime::v1::region::SketchRequest)},
-  { 20, -1, -1, sizeof(::greptime::v1::region::SketchSamplingOptions)},
-  { 28, -1, -1, sizeof(::greptime::v1::region::SketchSamplingInfo)},
-  { 39, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Decimal)},
-  { 47, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Duration)},
-  { 55, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue)},
-  { 64, -1, -1, sizeof(::greptime::v1::region::SketchRankBounds)},
-  { 72, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCountQuery)},
-  { 78, -1, -1, sizeof(::greptime::v1::region::SketchQuantileQuery)},
-  { 87, -1, -1, sizeof(::greptime::v1::region::SketchFrequencyQuery)},
-  { 95, -1, -1, sizeof(::greptime::v1::region::SketchRankQuery)},
-  { 104, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValuesQuery)},
-  { 111, -1, -1, sizeof(::greptime::v1::region::SketchQuery)},
-  { 123, -1, -1, sizeof(::greptime::v1::region::SketchBucket)},
-  { 133, 143, -1, sizeof(::greptime::v1::region::SketchGap)},
-  { 147, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCount)},
-  { 155, -1, -1, sizeof(::greptime::v1::region::SketchQuantile)},
-  { 166, -1, -1, sizeof(::greptime::v1::region::SketchFrequency)},
-  { 174, 182, -1, sizeof(::greptime::v1::region::SketchRank)},
-  { 184, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValue)},
-  { 194, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValues)},
-  { 202, -1, -1, sizeof(::greptime::v1::region::SketchValue)},
-  { 214, 226, -1, sizeof(::greptime::v1::region::SketchCoverage)},
-  { 232, -1, -1, sizeof(::greptime::v1::region::ColumnSketchResult)},
-  { 245, -1, -1, sizeof(::greptime::v1::region::SketchResponse)},
+  { 9, -1, -1, sizeof(::greptime::v1::region::ColumnSketchQuery)},
+  { 17, -1, -1, sizeof(::greptime::v1::region::SketchRequest)},
+  { 27, -1, -1, sizeof(::greptime::v1::region::SketchSamplingOptions)},
+  { 35, -1, -1, sizeof(::greptime::v1::region::SketchSamplingInfo)},
+  { 46, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Decimal)},
+  { 54, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue_Duration)},
+  { 62, -1, -1, sizeof(::greptime::v1::region::SketchTypedValue)},
+  { 71, -1, -1, sizeof(::greptime::v1::region::SketchRankBounds)},
+  { 79, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCountQuery)},
+  { 85, -1, -1, sizeof(::greptime::v1::region::SketchQuantileQuery)},
+  { 94, -1, -1, sizeof(::greptime::v1::region::SketchFrequencyQuery)},
+  { 102, -1, -1, sizeof(::greptime::v1::region::SketchRankQuery)},
+  { 111, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValuesQuery)},
+  { 118, -1, -1, sizeof(::greptime::v1::region::SketchQuery)},
+  { 130, -1, -1, sizeof(::greptime::v1::region::SketchBucket)},
+  { 140, 150, -1, sizeof(::greptime::v1::region::SketchGap)},
+  { 154, -1, -1, sizeof(::greptime::v1::region::SketchDistinctCount)},
+  { 162, -1, -1, sizeof(::greptime::v1::region::SketchQuantile)},
+  { 173, -1, -1, sizeof(::greptime::v1::region::SketchFrequency)},
+  { 181, 189, -1, sizeof(::greptime::v1::region::SketchRank)},
+  { 191, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValue)},
+  { 201, -1, -1, sizeof(::greptime::v1::region::SketchFrequentValues)},
+  { 209, -1, -1, sizeof(::greptime::v1::region::SketchValue)},
+  { 221, 233, -1, sizeof(::greptime::v1::region::SketchCoverage)},
+  { 239, -1, -1, sizeof(::greptime::v1::region::SketchResultGroup)},
+  { 250, -1, -1, sizeof(::greptime::v1::region::ColumnSketchResult)},
+  { 259, -1, -1, sizeof(::greptime::v1::region::SketchResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::greptime::v1::region::_SketchTimeRange_default_instance_._instance,
+  &::greptime::v1::region::_ColumnSketchQuery_default_instance_._instance,
   &::greptime::v1::region::_SketchRequest_default_instance_._instance,
   &::greptime::v1::region::_SketchSamplingOptions_default_instance_._instance,
   &::greptime::v1::region::_SketchSamplingInfo_default_instance_._instance,
@@ -729,6 +774,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::greptime::v1::region::_SketchFrequentValues_default_instance_._instance,
   &::greptime::v1::region::_SketchValue_default_instance_._instance,
   &::greptime::v1::region::_SketchCoverage_default_instance_._instance,
+  &::greptime::v1::region::_SketchResultGroup_default_instance_._instance,
   &::greptime::v1::region::_ColumnSketchResult_default_instance_._instance,
   &::greptime::v1::region::_SketchResponse_default_instance_._instance,
 };
@@ -738,113 +784,117 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto[] P
   "ime.v1.region\032\030greptime/v1/common.proto\032"
   "\025greptime/v1/row.proto\"W\n\017SketchTimeRang"
   "e\022\r\n\005start\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022(\n\ttime_un"
-  "it\030\003 \001(\0162\025.greptime.v1.TimeUnit\"\333\001\n\rSket"
-  "chRequest\022\021\n\tregion_id\030\001 \001(\004\0227\n\ntime_ran"
-  "ge\030\002 \001(\0132#.greptime.v1.region.SketchTime"
-  "Range\022\017\n\007columns\030\003 \003(\t\0220\n\007queries\030\004 \003(\0132"
-  "\037.greptime.v1.region.SketchQuery\022;\n\010samp"
-  "ling\030\005 \001(\0132).greptime.v1.region.SketchSa"
-  "mplingOptions\"8\n\025SketchSamplingOptions\022\021"
-  "\n\tmax_files\030\001 \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022Sket"
-  "chSamplingInfo\022\027\n\017candidate_files\030\001 \001(\004\022"
-  "\025\n\rsampled_files\030\002 \001(\004\022\023\n\013fingerprint\030\003 "
-  "\001(\004\022\030\n\020rows_squared_sum\030\004 \001(\001\022\025\n\rmax_fil"
-  "e_rows\030\005 \001(\004\"\302\002\n\020SketchTypedValue\022\?\n\007dec"
-  "imal\030\001 \001(\0132,.greptime.v1.region.SketchTy"
-  "pedValue.DecimalH\000\022A\n\010duration\030\002 \001(\0132-.g"
-  "reptime.v1.region.SketchTypedValue.Durat"
-  "ionH\000\032b\n\007Decimal\022&\n\005value\030\001 \001(\0132\027.grepti"
-  "me.v1.Decimal128\022/\n\004type\030\002 \001(\0132!.greptim"
-  "e.v1.DecimalTypeExtension\032>\n\010Duration\022\r\n"
-  "\005ticks\030\001 \001(\003\022#\n\004unit\030\002 \001(\0162\025.greptime.v1"
-  ".TimeUnitB\006\n\004kind\"6\n\020SketchRankBounds\022\r\n"
-  "\005below\030\001 \001(\001\022\023\n\013at_or_below\030\002 \001(\001\"\032\n\030Ske"
-  "tchDistinctCountQuery\"y\n\023SketchQuantileQ"
-  "uery\022\020\n\010fraction\030\001 \001(\001\0226\n\npopulation\030\002 \001"
-  "(\0162\".greptime.v1.region.RankPopulation\022\030"
-  "\n\020with_rank_bounds\030\003 \001(\010\"t\n\024SketchFreque"
-  "ncyQuery\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Va"
+  "it\030\003 \001(\0162\025.greptime.v1.TimeUnit\"P\n\021Colum"
+  "nSketchQuery\022\016\n\006column\030\001 \001(\t\022+\n\002op\030\002 \001(\013"
+  "2\037.greptime.v1.region.SketchQuery\"\316\001\n\rSk"
+  "etchRequest\022\021\n\tregion_id\030\001 \001(\004\0227\n\ntime_r"
+  "ange\030\002 \001(\0132#.greptime.v1.region.SketchTi"
+  "meRange\0224\n\005items\030\003 \003(\0132%.greptime.v1.reg"
+  "ion.ColumnSketchQuery\022;\n\010sampling\030\004 \001(\0132"
+  ").greptime.v1.region.SketchSamplingOptio"
+  "ns\"8\n\025SketchSamplingOptions\022\021\n\tmax_files"
+  "\030\001 \001(\r\022\014\n\004seed\030\002 \001(\004\"\212\001\n\022SketchSamplingI"
+  "nfo\022\027\n\017candidate_files\030\001 \001(\004\022\025\n\rsampled_"
+  "files\030\002 \001(\004\022\023\n\013fingerprint\030\003 \001(\004\022\030\n\020rows"
+  "_squared_sum\030\004 \001(\001\022\025\n\rmax_file_rows\030\005 \001("
+  "\004\"\302\002\n\020SketchTypedValue\022\?\n\007decimal\030\001 \001(\0132"
+  ",.greptime.v1.region.SketchTypedValue.De"
+  "cimalH\000\022A\n\010duration\030\002 \001(\0132-.greptime.v1."
+  "region.SketchTypedValue.DurationH\000\032b\n\007De"
+  "cimal\022&\n\005value\030\001 \001(\0132\027.greptime.v1.Decim"
+  "al128\022/\n\004type\030\002 \001(\0132!.greptime.v1.Decima"
+  "lTypeExtension\032>\n\010Duration\022\r\n\005ticks\030\001 \001("
+  "\003\022#\n\004unit\030\002 \001(\0162\025.greptime.v1.TimeUnitB\006"
+  "\n\004kind\"6\n\020SketchRankBounds\022\r\n\005below\030\001 \001("
+  "\001\022\023\n\013at_or_below\030\002 \001(\001\"\032\n\030SketchDistinct"
+  "CountQuery\"y\n\023SketchQuantileQuery\022\020\n\010fra"
+  "ction\030\001 \001(\001\0226\n\npopulation\030\002 \001(\0162\".grepti"
+  "me.v1.region.RankPopulation\022\030\n\020with_rank"
+  "_bounds\030\003 \001(\010\"t\n\024SketchFrequencyQuery\022!\n"
+  "\005value\030\001 \001(\0132\022.greptime.v1.Value\0229\n\013type"
+  "d_value\030\002 \001(\0132$.greptime.v1.region.Sketc"
+  "hTypedValue\"\247\001\n\017SketchRankQuery\022!\n\005value"
+  "\030\001 \001(\0132\022.greptime.v1.Value\0226\n\npopulation"
+  "\030\002 \001(\0162\".greptime.v1.region.RankPopulati"
+  "on\0229\n\013typed_value\030\003 \001(\0132$.greptime.v1.re"
+  "gion.SketchTypedValue\"*\n\031SketchFrequentV"
+  "aluesQuery\022\r\n\005limit\030\001 \001(\r\"\331\002\n\013SketchQuer"
+  "y\022F\n\016distinct_count\030\001 \001(\0132,.greptime.v1."
+  "region.SketchDistinctCountQueryH\000\022;\n\010qua"
+  "ntile\030\002 \001(\0132\'.greptime.v1.region.SketchQ"
+  "uantileQueryH\000\022=\n\tfrequency\030\003 \001(\0132(.grep"
+  "time.v1.region.SketchFrequencyQueryH\000\0223\n"
+  "\004rank\030\004 \001(\0132#.greptime.v1.region.SketchR"
+  "ankQueryH\000\022H\n\017frequent_values\030\005 \001(\0132-.gr"
+  "eptime.v1.region.SketchFrequentValuesQue"
+  "ryH\000B\007\n\005query\"\217\001\n\014SketchBucket\0227\n\ntime_r"
+  "ange\030\001 \001(\0132#.greptime.v1.region.SketchTi"
+  "meRange\022\025\n\rcovered_files\030\002 \001(\004\022\025\n\rmissin"
+  "g_files\030\003 \001(\004\022\030\n\020represented_rows\030\004 \001(\004\""
+  "\231\001\n\tSketchGap\022\030\n\020source_region_id\030\001 \001(\004\022"
+  "\017\n\007file_id\030\002 \001(\014\022\032\n\rindex_version\030\003 \001(\004H"
+  "\000\210\001\001\0223\n\006reason\030\004 \001(\0162#.greptime.v1.regio"
+  "n.SketchGapReasonB\020\n\016_index_version\"H\n\023S"
+  "ketchDistinctCount\022\020\n\010estimate\030\001 \001(\001\022\037\n\027"
+  "relative_standard_error\030\002 \001(\001\"\221\002\n\016Sketch"
+  "Quantile\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Va"
   "lue\0229\n\013typed_value\030\002 \001(\0132$.greptime.v1.r"
-  "egion.SketchTypedValue\"\247\001\n\017SketchRankQue"
-  "ry\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Value\0226\n"
-  "\npopulation\030\002 \001(\0162\".greptime.v1.region.R"
-  "ankPopulation\0229\n\013typed_value\030\003 \001(\0132$.gre"
-  "ptime.v1.region.SketchTypedValue\"*\n\031Sket"
-  "chFrequentValuesQuery\022\r\n\005limit\030\001 \001(\r\"\331\002\n"
-  "\013SketchQuery\022F\n\016distinct_count\030\001 \001(\0132,.g"
-  "reptime.v1.region.SketchDistinctCountQue"
-  "ryH\000\022;\n\010quantile\030\002 \001(\0132\'.greptime.v1.reg"
-  "ion.SketchQuantileQueryH\000\022=\n\tfrequency\030\003"
-  " \001(\0132(.greptime.v1.region.SketchFrequenc"
-  "yQueryH\000\0223\n\004rank\030\004 \001(\0132#.greptime.v1.reg"
-  "ion.SketchRankQueryH\000\022H\n\017frequent_values"
-  "\030\005 \001(\0132-.greptime.v1.region.SketchFreque"
-  "ntValuesQueryH\000B\007\n\005query\"\217\001\n\014SketchBucke"
-  "t\0227\n\ntime_range\030\001 \001(\0132#.greptime.v1.regi"
-  "on.SketchTimeRange\022\025\n\rcovered_files\030\002 \001("
-  "\004\022\025\n\rmissing_files\030\003 \001(\004\022\030\n\020represented_"
-  "rows\030\004 \001(\004\"\231\001\n\tSketchGap\022\030\n\020source_regio"
-  "n_id\030\001 \001(\004\022\017\n\007file_id\030\002 \001(\014\022\032\n\rindex_ver"
-  "sion\030\003 \001(\004H\000\210\001\001\0223\n\006reason\030\004 \001(\0162#.grepti"
-  "me.v1.region.SketchGapReasonB\020\n\016_index_v"
-  "ersion\"H\n\023SketchDistinctCount\022\020\n\010estimat"
-  "e\030\001 \001(\001\022\037\n\027relative_standard_error\030\002 \001(\001"
-  "\"\221\002\n\016SketchQuantile\022!\n\005value\030\001 \001(\0132\022.gre"
-  "ptime.v1.Value\0229\n\013typed_value\030\002 \001(\0132$.gr"
-  "eptime.v1.region.SketchTypedValue\0229\n\013ran"
-  "k_bounds\030\003 \001(\0132$.greptime.v1.region.Sket"
-  "chRankBounds\022&\n\nnext_value\030\004 \001(\0132\022.grept"
-  "ime.v1.Value\022>\n\020typed_next_value\030\005 \001(\0132$"
-  ".greptime.v1.region.SketchTypedValue\"/\n\017"
-  "SketchFrequency\022\r\n\005lower\030\001 \001(\004\022\r\n\005upper\030"
-  "\002 \001(\004\"H\n\nSketchRank\022\020\n\010fraction\030\001 \001(\001\022\030\n"
-  "\013fraction_le\030\002 \001(\001H\000\210\001\001B\016\n\014_fraction_le\""
-  "\235\001\n\023SketchFrequentValue\022!\n\005value\030\001 \001(\0132\022"
-  ".greptime.v1.Value\022\023\n\013lower_count\030\002 \001(\004\022"
-  "\023\n\013upper_count\030\003 \001(\004\0229\n\013typed_value\030\004 \001("
-  "\0132$.greptime.v1.region.SketchTypedValue\""
-  "o\n\024SketchFrequentValues\0226\n\005items\030\001 \003(\0132\'"
-  ".greptime.v1.region.SketchFrequentValue\022"
-  "\037\n\027dominant_lower_fraction\030\002 \001(\001\"\300\002\n\013Ske"
-  "tchValue\022A\n\016distinct_count\030\001 \001(\0132\'.grept"
-  "ime.v1.region.SketchDistinctCountH\000\0226\n\010q"
-  "uantile\030\002 \001(\0132\".greptime.v1.region.Sketc"
-  "hQuantileH\000\0228\n\tfrequency\030\003 \001(\0132#.greptim"
-  "e.v1.region.SketchFrequencyH\000\022.\n\004rank\030\004 "
-  "\001(\0132\036.greptime.v1.region.SketchRankH\000\022C\n"
-  "\017frequent_values\030\005 \001(\0132(.greptime.v1.reg"
-  "ion.SketchFrequentValuesH\000B\007\n\005value\"\311\001\n\016"
-  "SketchCoverage\0220\n\006status\030\001 \001(\0162 .greptim"
-  "e.v1.region.SketchStatus\022\027\n\017candidate_fi"
-  "les\030\002 \001(\004\022\025\n\rsampled_files\030\003 \001(\004\022\025\n\rcove"
-  "red_files\030\004 \001(\004\022\030\n\020represented_rows\030\005 \001("
-  "\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001B\014\n\n_null_rows\""
-  "\262\002\n\022ColumnSketchResult\022\023\n\013column_name\030\001 "
-  "\001(\t\022\021\n\tcolumn_id\030\002 \001(\r\022.\n\005query\030\003 \001(\0132\037."
-  "greptime.v1.region.SketchQuery\0221\n\007bucket"
-  "s\030\004 \003(\0132 .greptime.v1.region.SketchBucke"
-  "t\022+\n\004gaps\030\005 \003(\0132\035.greptime.v1.region.Ske"
-  "tchGap\022.\n\005value\030\006 \001(\0132\037.greptime.v1.regi"
-  "on.SketchValue\0224\n\010coverage\030\007 \001(\0132\".grept"
-  "ime.v1.region.SketchCoverage\"\210\001\n\016SketchR"
-  "esponse\0227\n\007results\030\001 \003(\0132&.greptime.v1.r"
-  "egion.ColumnSketchResult\022=\n\rsampling_inf"
-  "o\030\002 \001(\0132&.greptime.v1.region.SketchSampl"
-  "ingInfo*X\n\016RankPopulation\022\034\n\030RANK_POPULA"
-  "TION_NON_NULL\020\000\022(\n$RANK_POPULATION_ALL_R"
-  "OWS_NULLS_FIRST\020\001*\313\001\n\017SketchGapReason\022#\n"
-  "\037SKETCH_GAP_REASON_MISSING_INDEX\020\000\022$\n SK"
-  "ETCH_GAP_REASON_NOT_CONFIGURED\020\001\022#\n\037SKET"
-  "CH_GAP_REASON_LEGACY_FORMAT\020\003\022$\n SKETCH_"
-  "GAP_REASON_SCOPE_MISMATCH\020\004\022\"\n\036SKETCH_GA"
-  "P_REASON_INCOMPATIBLE\020\005*\245\001\n\014SketchStatus"
-  "\022\035\n\031SKETCH_STATUS_UNAVAILABLE\020\000\022\024\n\020SKETC"
-  "H_STATUS_OK\020\001\022\027\n\023SKETCH_STATUS_EMPTY\020\002\022%"
-  "\n!SKETCH_STATUS_INCOMPLETE_COVERAGE\020\003\022 \n"
-  "\034SKETCH_STATUS_NOT_CONFIGURED\020\004B]\n\025io.gr"
-  "eptime.v1.regionB\006SketchZ<github.com/Gre"
-  "ptimeTeam/greptime-proto/go/greptime/v1/"
-  "regionb\006proto3"
+  "egion.SketchTypedValue\0229\n\013rank_bounds\030\003 "
+  "\001(\0132$.greptime.v1.region.SketchRankBound"
+  "s\022&\n\nnext_value\030\004 \001(\0132\022.greptime.v1.Valu"
+  "e\022>\n\020typed_next_value\030\005 \001(\0132$.greptime.v"
+  "1.region.SketchTypedValue\"/\n\017SketchFrequ"
+  "ency\022\r\n\005lower\030\001 \001(\004\022\r\n\005upper\030\002 \001(\004\"H\n\nSk"
+  "etchRank\022\020\n\010fraction\030\001 \001(\001\022\030\n\013fraction_l"
+  "e\030\002 \001(\001H\000\210\001\001B\016\n\014_fraction_le\"\235\001\n\023SketchF"
+  "requentValue\022!\n\005value\030\001 \001(\0132\022.greptime.v"
+  "1.Value\022\023\n\013lower_count\030\002 \001(\004\022\023\n\013upper_co"
+  "unt\030\003 \001(\004\0229\n\013typed_value\030\004 \001(\0132$.greptim"
+  "e.v1.region.SketchTypedValue\"o\n\024SketchFr"
+  "equentValues\0226\n\005items\030\001 \003(\0132\'.greptime.v"
+  "1.region.SketchFrequentValue\022\037\n\027dominant"
+  "_lower_fraction\030\002 \001(\001\"\300\002\n\013SketchValue\022A\n"
+  "\016distinct_count\030\001 \001(\0132\'.greptime.v1.regi"
+  "on.SketchDistinctCountH\000\0226\n\010quantile\030\002 \001"
+  "(\0132\".greptime.v1.region.SketchQuantileH\000"
+  "\0228\n\tfrequency\030\003 \001(\0132#.greptime.v1.region"
+  ".SketchFrequencyH\000\022.\n\004rank\030\004 \001(\0132\036.grept"
+  "ime.v1.region.SketchRankH\000\022C\n\017frequent_v"
+  "alues\030\005 \001(\0132(.greptime.v1.region.SketchF"
+  "requentValuesH\000B\007\n\005value\"\311\001\n\016SketchCover"
+  "age\0220\n\006status\030\001 \001(\0162 .greptime.v1.region"
+  ".SketchStatus\022\027\n\017candidate_files\030\002 \001(\004\022\025"
+  "\n\rsampled_files\030\003 \001(\004\022\025\n\rcovered_files\030\004"
+  " \001(\004\022\030\n\020represented_rows\030\005 \001(\004\022\026\n\tnull_r"
+  "ows\030\006 \001(\004H\000\210\001\001B\014\n\n_null_rows\"\321\001\n\021SketchR"
+  "esultGroup\022\023\n\013column_name\030\001 \001(\t\022\021\n\tcolum"
+  "n_id\030\002 \001(\r\0224\n\010coverage\030\003 \001(\0132\".greptime."
+  "v1.region.SketchCoverage\0221\n\007buckets\030\004 \003("
+  "\0132 .greptime.v1.region.SketchBucket\022+\n\004g"
+  "aps\030\005 \003(\0132\035.greptime.v1.region.SketchGap"
+  "\"\211\001\n\022ColumnSketchResult\022\023\n\013group_index\030\001"
+  " \001(\r\022.\n\005query\030\002 \001(\0132\037.greptime.v1.region"
+  ".SketchQuery\022.\n\005value\030\003 \001(\0132\037.greptime.v"
+  "1.region.SketchValue\"\277\001\n\016SketchResponse\022"
+  "7\n\007results\030\001 \003(\0132&.greptime.v1.region.Co"
+  "lumnSketchResult\022=\n\rsampling_info\030\002 \001(\0132"
+  "&.greptime.v1.region.SketchSamplingInfo\022"
+  "5\n\006groups\030\003 \003(\0132%.greptime.v1.region.Ske"
+  "tchResultGroup*X\n\016RankPopulation\022\034\n\030RANK"
+  "_POPULATION_NON_NULL\020\000\022(\n$RANK_POPULATIO"
+  "N_ALL_ROWS_NULLS_FIRST\020\001*\313\001\n\017SketchGapRe"
+  "ason\022#\n\037SKETCH_GAP_REASON_MISSING_INDEX\020"
+  "\000\022$\n SKETCH_GAP_REASON_NOT_CONFIGURED\020\001\022"
+  "#\n\037SKETCH_GAP_REASON_LEGACY_FORMAT\020\003\022$\n "
+  "SKETCH_GAP_REASON_SCOPE_MISMATCH\020\004\022\"\n\036SK"
+  "ETCH_GAP_REASON_INCOMPATIBLE\020\005*\245\001\n\014Sketc"
+  "hStatus\022\035\n\031SKETCH_STATUS_UNAVAILABLE\020\000\022\024"
+  "\n\020SKETCH_STATUS_OK\020\001\022\027\n\023SKETCH_STATUS_EM"
+  "PTY\020\002\022%\n!SKETCH_STATUS_INCOMPLETE_COVERA"
+  "GE\020\003\022 \n\034SKETCH_STATUS_NOT_CONFIGURED\020\004B]"
+  "\n\025io.greptime.v1.regionB\006SketchZ<github."
+  "com/GreptimeTeam/greptime-proto/go/grept"
+  "ime/v1/regionb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_deps[2] = {
   &::descriptor_table_greptime_2fv1_2fcommon_2eproto,
@@ -852,9 +902,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2freg
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto = {
-    false, false, 4414, descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto,
+    false, false, 4581, descriptor_table_protodef_greptime_2fv1_2fregion_2fsketch_2eproto,
     "greptime/v1/region/sketch.proto",
-    &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_deps, 2, 26,
+    &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_deps, 2, 28,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto::offsets,
     file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto, file_level_enum_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto,
     file_level_service_descriptors_greptime_2fv1_2fregion_2fsketch_2eproto,
@@ -1157,6 +1207,251 @@ void SketchTimeRange::InternalSwap(SketchTimeRange* other) {
 
 // ===================================================================
 
+class ColumnSketchQuery::_Internal {
+ public:
+  static const ::greptime::v1::region::SketchQuery& op(const ColumnSketchQuery* msg);
+};
+
+const ::greptime::v1::region::SketchQuery&
+ColumnSketchQuery::_Internal::op(const ColumnSketchQuery* msg) {
+  return *msg->_impl_.op_;
+}
+ColumnSketchQuery::ColumnSketchQuery(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:greptime.v1.region.ColumnSketchQuery)
+}
+ColumnSketchQuery::ColumnSketchQuery(const ColumnSketchQuery& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  ColumnSketchQuery* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.column_){}
+    , decltype(_impl_.op_){nullptr}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.column_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.column_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_column().empty()) {
+    _this->_impl_.column_.Set(from._internal_column(), 
+      _this->GetArenaForAllocation());
+  }
+  if (from._internal_has_op()) {
+    _this->_impl_.op_ = new ::greptime::v1::region::SketchQuery(*from._impl_.op_);
+  }
+  // @@protoc_insertion_point(copy_constructor:greptime.v1.region.ColumnSketchQuery)
+}
+
+inline void ColumnSketchQuery::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.column_){}
+    , decltype(_impl_.op_){nullptr}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.column_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.column_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+ColumnSketchQuery::~ColumnSketchQuery() {
+  // @@protoc_insertion_point(destructor:greptime.v1.region.ColumnSketchQuery)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void ColumnSketchQuery::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.column_.Destroy();
+  if (this != internal_default_instance()) delete _impl_.op_;
+}
+
+void ColumnSketchQuery::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void ColumnSketchQuery::Clear() {
+// @@protoc_insertion_point(message_clear_start:greptime.v1.region.ColumnSketchQuery)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.column_.ClearToEmpty();
+  if (GetArenaForAllocation() == nullptr && _impl_.op_ != nullptr) {
+    delete _impl_.op_;
+  }
+  _impl_.op_ = nullptr;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* ColumnSketchQuery::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string column = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_column();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "greptime.v1.region.ColumnSketchQuery.column"));
+        } else
+          goto handle_unusual;
+        continue;
+      // .greptime.v1.region.SketchQuery op = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr = ctx->ParseMessage(_internal_mutable_op(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* ColumnSketchQuery::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:greptime.v1.region.ColumnSketchQuery)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string column = 1;
+  if (!this->_internal_column().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_column().data(), static_cast<int>(this->_internal_column().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "greptime.v1.region.ColumnSketchQuery.column");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_column(), target);
+  }
+
+  // .greptime.v1.region.SketchQuery op = 2;
+  if (this->_internal_has_op()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(2, _Internal::op(this),
+        _Internal::op(this).GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:greptime.v1.region.ColumnSketchQuery)
+  return target;
+}
+
+size_t ColumnSketchQuery::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:greptime.v1.region.ColumnSketchQuery)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string column = 1;
+  if (!this->_internal_column().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_column());
+  }
+
+  // .greptime.v1.region.SketchQuery op = 2;
+  if (this->_internal_has_op()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.op_);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData ColumnSketchQuery::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    ColumnSketchQuery::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ColumnSketchQuery::GetClassData() const { return &_class_data_; }
+
+
+void ColumnSketchQuery::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<ColumnSketchQuery*>(&to_msg);
+  auto& from = static_cast<const ColumnSketchQuery&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:greptime.v1.region.ColumnSketchQuery)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_column().empty()) {
+    _this->_internal_set_column(from._internal_column());
+  }
+  if (from._internal_has_op()) {
+    _this->_internal_mutable_op()->::greptime::v1::region::SketchQuery::MergeFrom(
+        from._internal_op());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ColumnSketchQuery::CopyFrom(const ColumnSketchQuery& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:greptime.v1.region.ColumnSketchQuery)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ColumnSketchQuery::IsInitialized() const {
+  return true;
+}
+
+void ColumnSketchQuery::InternalSwap(ColumnSketchQuery* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.column_, lhs_arena,
+      &other->_impl_.column_, rhs_arena
+  );
+  swap(_impl_.op_, other->_impl_.op_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata ColumnSketchQuery::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[1]);
+}
+
+// ===================================================================
+
 class SketchRequest::_Internal {
  public:
   static const ::greptime::v1::region::SketchTimeRange& time_range(const SketchRequest* msg);
@@ -1181,8 +1476,7 @@ SketchRequest::SketchRequest(const SketchRequest& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
   SketchRequest* const _this = this; (void)_this;
   new (&_impl_) Impl_{
-      decltype(_impl_.columns_){from._impl_.columns_}
-    , decltype(_impl_.queries_){from._impl_.queries_}
+      decltype(_impl_.items_){from._impl_.items_}
     , decltype(_impl_.time_range_){nullptr}
     , decltype(_impl_.sampling_){nullptr}
     , decltype(_impl_.region_id_){}
@@ -1204,8 +1498,7 @@ inline void SketchRequest::SharedCtor(
   (void)arena;
   (void)is_message_owned;
   new (&_impl_) Impl_{
-      decltype(_impl_.columns_){arena}
-    , decltype(_impl_.queries_){arena}
+      decltype(_impl_.items_){arena}
     , decltype(_impl_.time_range_){nullptr}
     , decltype(_impl_.sampling_){nullptr}
     , decltype(_impl_.region_id_){uint64_t{0u}}
@@ -1224,8 +1517,7 @@ SketchRequest::~SketchRequest() {
 
 inline void SketchRequest::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
-  _impl_.columns_.~RepeatedPtrField();
-  _impl_.queries_.~RepeatedPtrField();
+  _impl_.items_.~RepeatedPtrField();
   if (this != internal_default_instance()) delete _impl_.time_range_;
   if (this != internal_default_instance()) delete _impl_.sampling_;
 }
@@ -1240,8 +1532,7 @@ void SketchRequest::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  _impl_.columns_.Clear();
-  _impl_.queries_.Clear();
+  _impl_.items_.Clear();
   if (GetArenaForAllocation() == nullptr && _impl_.time_range_ != nullptr) {
     delete _impl_.time_range_;
   }
@@ -1276,37 +1567,22 @@ const char* SketchRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext*
         } else
           goto handle_unusual;
         continue;
-      // repeated string columns = 3;
+      // repeated .greptime.v1.region.ColumnSketchQuery items = 3;
       case 3:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
           ptr -= 1;
           do {
             ptr += 1;
-            auto str = _internal_add_columns();
-            ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+            ptr = ctx->ParseMessage(_internal_add_items(), ptr);
             CHK_(ptr);
-            CHK_(::_pbi::VerifyUTF8(str, "greptime.v1.region.SketchRequest.columns"));
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<26>(ptr));
         } else
           goto handle_unusual;
         continue;
-      // repeated .greptime.v1.region.SketchQuery queries = 4;
+      // .greptime.v1.region.SketchSamplingOptions sampling = 4;
       case 4:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
-          ptr -= 1;
-          do {
-            ptr += 1;
-            ptr = ctx->ParseMessage(_internal_add_queries(), ptr);
-            CHK_(ptr);
-            if (!ctx->DataAvailable(ptr)) break;
-          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<34>(ptr));
-        } else
-          goto handle_unusual;
-        continue;
-      // .greptime.v1.region.SketchSamplingOptions sampling = 5;
-      case 5:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
           ptr = ctx->ParseMessage(_internal_mutable_sampling(), ptr);
           CHK_(ptr);
         } else
@@ -1354,28 +1630,18 @@ uint8_t* SketchRequest::_InternalSerialize(
         _Internal::time_range(this).GetCachedSize(), target, stream);
   }
 
-  // repeated string columns = 3;
-  for (int i = 0, n = this->_internal_columns_size(); i < n; i++) {
-    const auto& s = this->_internal_columns(i);
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      s.data(), static_cast<int>(s.length()),
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "greptime.v1.region.SketchRequest.columns");
-    target = stream->WriteString(3, s, target);
-  }
-
-  // repeated .greptime.v1.region.SketchQuery queries = 4;
+  // repeated .greptime.v1.region.ColumnSketchQuery items = 3;
   for (unsigned i = 0,
-      n = static_cast<unsigned>(this->_internal_queries_size()); i < n; i++) {
-    const auto& repfield = this->_internal_queries(i);
+      n = static_cast<unsigned>(this->_internal_items_size()); i < n; i++) {
+    const auto& repfield = this->_internal_items(i);
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-        InternalWriteMessage(4, repfield, repfield.GetCachedSize(), target, stream);
+        InternalWriteMessage(3, repfield, repfield.GetCachedSize(), target, stream);
   }
 
-  // .greptime.v1.region.SketchSamplingOptions sampling = 5;
+  // .greptime.v1.region.SketchSamplingOptions sampling = 4;
   if (this->_internal_has_sampling()) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(5, _Internal::sampling(this),
+      InternalWriteMessage(4, _Internal::sampling(this),
         _Internal::sampling(this).GetCachedSize(), target, stream);
   }
 
@@ -1395,17 +1661,9 @@ size_t SketchRequest::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // repeated string columns = 3;
-  total_size += 1 *
-      ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(_impl_.columns_.size());
-  for (int i = 0, n = _impl_.columns_.size(); i < n; i++) {
-    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-      _impl_.columns_.Get(i));
-  }
-
-  // repeated .greptime.v1.region.SketchQuery queries = 4;
-  total_size += 1UL * this->_internal_queries_size();
-  for (const auto& msg : this->_impl_.queries_) {
+  // repeated .greptime.v1.region.ColumnSketchQuery items = 3;
+  total_size += 1UL * this->_internal_items_size();
+  for (const auto& msg : this->_impl_.items_) {
     total_size +=
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
@@ -1417,7 +1675,7 @@ size_t SketchRequest::ByteSizeLong() const {
         *_impl_.time_range_);
   }
 
-  // .greptime.v1.region.SketchSamplingOptions sampling = 5;
+  // .greptime.v1.region.SketchSamplingOptions sampling = 4;
   if (this->_internal_has_sampling()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
@@ -1447,8 +1705,7 @@ void SketchRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  _this->_impl_.columns_.MergeFrom(from._impl_.columns_);
-  _this->_impl_.queries_.MergeFrom(from._impl_.queries_);
+  _this->_impl_.items_.MergeFrom(from._impl_.items_);
   if (from._internal_has_time_range()) {
     _this->_internal_mutable_time_range()->::greptime::v1::region::SketchTimeRange::MergeFrom(
         from._internal_time_range());
@@ -1477,8 +1734,7 @@ bool SketchRequest::IsInitialized() const {
 void SketchRequest::InternalSwap(SketchRequest* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  _impl_.columns_.InternalSwap(&other->_impl_.columns_);
-  _impl_.queries_.InternalSwap(&other->_impl_.queries_);
+  _impl_.items_.InternalSwap(&other->_impl_.items_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(SketchRequest, _impl_.region_id_)
       + sizeof(SketchRequest::_impl_.region_id_)
@@ -1490,7 +1746,7 @@ void SketchRequest::InternalSwap(SketchRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[1]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[2]);
 }
 
 // ===================================================================
@@ -1701,7 +1957,7 @@ void SketchSamplingOptions::InternalSwap(SketchSamplingOptions* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchSamplingOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[2]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[3]);
 }
 
 // ===================================================================
@@ -1996,7 +2252,7 @@ void SketchSamplingInfo::InternalSwap(SketchSamplingInfo* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchSamplingInfo::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[3]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[4]);
 }
 
 // ===================================================================
@@ -2247,7 +2503,7 @@ void SketchTypedValue_Decimal::InternalSwap(SketchTypedValue_Decimal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchTypedValue_Decimal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[4]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[5]);
 }
 
 // ===================================================================
@@ -2461,7 +2717,7 @@ void SketchTypedValue_Duration::InternalSwap(SketchTypedValue_Duration* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchTypedValue_Duration::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[5]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[6]);
 }
 
 // ===================================================================
@@ -2766,7 +3022,7 @@ void SketchTypedValue::InternalSwap(SketchTypedValue* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchTypedValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[6]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[7]);
 }
 
 // ===================================================================
@@ -3001,7 +3257,7 @@ void SketchRankBounds::InternalSwap(SketchRankBounds* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchRankBounds::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[7]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[8]);
 }
 
 // ===================================================================
@@ -3041,7 +3297,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SketchDistinctCountQuery::GetC
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchDistinctCountQuery::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[8]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[9]);
 }
 
 // ===================================================================
@@ -3291,7 +3547,7 @@ void SketchQuantileQuery::InternalSwap(SketchQuantileQuery* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchQuantileQuery::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[9]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[10]);
 }
 
 // ===================================================================
@@ -3536,7 +3792,7 @@ void SketchFrequencyQuery::InternalSwap(SketchFrequencyQuery* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchFrequencyQuery::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[10]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[11]);
 }
 
 // ===================================================================
@@ -3810,7 +4066,7 @@ void SketchRankQuery::InternalSwap(SketchRankQuery* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchRankQuery::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[11]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[12]);
 }
 
 // ===================================================================
@@ -3988,7 +4244,7 @@ void SketchFrequentValuesQuery::InternalSwap(SketchFrequentValuesQuery* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchFrequentValuesQuery::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[12]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[13]);
 }
 
 // ===================================================================
@@ -4467,7 +4723,7 @@ void SketchQuery::InternalSwap(SketchQuery* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchQuery::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[13]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[14]);
 }
 
 // ===================================================================
@@ -4743,7 +4999,7 @@ void SketchBucket::InternalSwap(SketchBucket* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchBucket::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[14]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[15]);
 }
 
 // ===================================================================
@@ -5040,7 +5296,7 @@ void SketchGap::InternalSwap(SketchGap* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchGap::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[15]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[16]);
 }
 
 // ===================================================================
@@ -5275,7 +5531,7 @@ void SketchDistinctCount::InternalSwap(SketchDistinctCount* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchDistinctCount::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[16]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[17]);
 }
 
 // ===================================================================
@@ -5649,7 +5905,7 @@ void SketchQuantile::InternalSwap(SketchQuantile* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchQuantile::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[17]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[18]);
 }
 
 // ===================================================================
@@ -5860,7 +6116,7 @@ void SketchFrequency::InternalSwap(SketchFrequency* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchFrequency::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[18]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[19]);
 }
 
 // ===================================================================
@@ -6094,7 +6350,7 @@ void SketchRank::InternalSwap(SketchRank* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchRank::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[19]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[20]);
 }
 
 // ===================================================================
@@ -6393,7 +6649,7 @@ void SketchFrequentValue::InternalSwap(SketchFrequentValue* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchFrequentValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[20]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[21]);
 }
 
 // ===================================================================
@@ -6617,7 +6873,7 @@ void SketchFrequentValues::InternalSwap(SketchFrequentValues* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchFrequentValues::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[21]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[22]);
 }
 
 // ===================================================================
@@ -7096,7 +7352,7 @@ void SketchValue::InternalSwap(SketchValue* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchValue::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[22]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[23]);
 }
 
 // ===================================================================
@@ -7420,45 +7676,33 @@ void SketchCoverage::InternalSwap(SketchCoverage* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchCoverage::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[23]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[24]);
 }
 
 // ===================================================================
 
-class ColumnSketchResult::_Internal {
+class SketchResultGroup::_Internal {
  public:
-  static const ::greptime::v1::region::SketchQuery& query(const ColumnSketchResult* msg);
-  static const ::greptime::v1::region::SketchValue& value(const ColumnSketchResult* msg);
-  static const ::greptime::v1::region::SketchCoverage& coverage(const ColumnSketchResult* msg);
+  static const ::greptime::v1::region::SketchCoverage& coverage(const SketchResultGroup* msg);
 };
 
-const ::greptime::v1::region::SketchQuery&
-ColumnSketchResult::_Internal::query(const ColumnSketchResult* msg) {
-  return *msg->_impl_.query_;
-}
-const ::greptime::v1::region::SketchValue&
-ColumnSketchResult::_Internal::value(const ColumnSketchResult* msg) {
-  return *msg->_impl_.value_;
-}
 const ::greptime::v1::region::SketchCoverage&
-ColumnSketchResult::_Internal::coverage(const ColumnSketchResult* msg) {
+SketchResultGroup::_Internal::coverage(const SketchResultGroup* msg) {
   return *msg->_impl_.coverage_;
 }
-ColumnSketchResult::ColumnSketchResult(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+SketchResultGroup::SketchResultGroup(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
   SharedCtor(arena, is_message_owned);
-  // @@protoc_insertion_point(arena_constructor:greptime.v1.region.ColumnSketchResult)
+  // @@protoc_insertion_point(arena_constructor:greptime.v1.region.SketchResultGroup)
 }
-ColumnSketchResult::ColumnSketchResult(const ColumnSketchResult& from)
+SketchResultGroup::SketchResultGroup(const SketchResultGroup& from)
   : ::PROTOBUF_NAMESPACE_ID::Message() {
-  ColumnSketchResult* const _this = this; (void)_this;
+  SketchResultGroup* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.buckets_){from._impl_.buckets_}
     , decltype(_impl_.gaps_){from._impl_.gaps_}
     , decltype(_impl_.column_name_){}
-    , decltype(_impl_.query_){nullptr}
-    , decltype(_impl_.value_){nullptr}
     , decltype(_impl_.coverage_){nullptr}
     , decltype(_impl_.column_id_){}
     , /*decltype(_impl_._cached_size_)*/{}};
@@ -7472,20 +7716,14 @@ ColumnSketchResult::ColumnSketchResult(const ColumnSketchResult& from)
     _this->_impl_.column_name_.Set(from._internal_column_name(), 
       _this->GetArenaForAllocation());
   }
-  if (from._internal_has_query()) {
-    _this->_impl_.query_ = new ::greptime::v1::region::SketchQuery(*from._impl_.query_);
-  }
-  if (from._internal_has_value()) {
-    _this->_impl_.value_ = new ::greptime::v1::region::SketchValue(*from._impl_.value_);
-  }
   if (from._internal_has_coverage()) {
     _this->_impl_.coverage_ = new ::greptime::v1::region::SketchCoverage(*from._impl_.coverage_);
   }
   _this->_impl_.column_id_ = from._impl_.column_id_;
-  // @@protoc_insertion_point(copy_constructor:greptime.v1.region.ColumnSketchResult)
+  // @@protoc_insertion_point(copy_constructor:greptime.v1.region.SketchResultGroup)
 }
 
-inline void ColumnSketchResult::SharedCtor(
+inline void SketchResultGroup::SharedCtor(
     ::_pb::Arena* arena, bool is_message_owned) {
   (void)arena;
   (void)is_message_owned;
@@ -7493,8 +7731,6 @@ inline void ColumnSketchResult::SharedCtor(
       decltype(_impl_.buckets_){arena}
     , decltype(_impl_.gaps_){arena}
     , decltype(_impl_.column_name_){}
-    , decltype(_impl_.query_){nullptr}
-    , decltype(_impl_.value_){nullptr}
     , decltype(_impl_.coverage_){nullptr}
     , decltype(_impl_.column_id_){0u}
     , /*decltype(_impl_._cached_size_)*/{}
@@ -7505,8 +7741,8 @@ inline void ColumnSketchResult::SharedCtor(
   #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 }
 
-ColumnSketchResult::~ColumnSketchResult() {
-  // @@protoc_insertion_point(destructor:greptime.v1.region.ColumnSketchResult)
+SketchResultGroup::~SketchResultGroup() {
+  // @@protoc_insertion_point(destructor:greptime.v1.region.SketchResultGroup)
   if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
   (void)arena;
     return;
@@ -7514,22 +7750,20 @@ ColumnSketchResult::~ColumnSketchResult() {
   SharedDtor();
 }
 
-inline void ColumnSketchResult::SharedDtor() {
+inline void SketchResultGroup::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.buckets_.~RepeatedPtrField();
   _impl_.gaps_.~RepeatedPtrField();
   _impl_.column_name_.Destroy();
-  if (this != internal_default_instance()) delete _impl_.query_;
-  if (this != internal_default_instance()) delete _impl_.value_;
   if (this != internal_default_instance()) delete _impl_.coverage_;
 }
 
-void ColumnSketchResult::SetCachedSize(int size) const {
+void SketchResultGroup::SetCachedSize(int size) const {
   _impl_._cached_size_.Set(size);
 }
 
-void ColumnSketchResult::Clear() {
-// @@protoc_insertion_point(message_clear_start:greptime.v1.region.ColumnSketchResult)
+void SketchResultGroup::Clear() {
+// @@protoc_insertion_point(message_clear_start:greptime.v1.region.SketchResultGroup)
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
@@ -7537,14 +7771,6 @@ void ColumnSketchResult::Clear() {
   _impl_.buckets_.Clear();
   _impl_.gaps_.Clear();
   _impl_.column_name_.ClearToEmpty();
-  if (GetArenaForAllocation() == nullptr && _impl_.query_ != nullptr) {
-    delete _impl_.query_;
-  }
-  _impl_.query_ = nullptr;
-  if (GetArenaForAllocation() == nullptr && _impl_.value_ != nullptr) {
-    delete _impl_.value_;
-  }
-  _impl_.value_ = nullptr;
   if (GetArenaForAllocation() == nullptr && _impl_.coverage_ != nullptr) {
     delete _impl_.coverage_;
   }
@@ -7553,7 +7779,7 @@ void ColumnSketchResult::Clear() {
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
-const char* ColumnSketchResult::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+const char* SketchResultGroup::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
 #define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
   while (!ctx->Done(&ptr)) {
     uint32_t tag;
@@ -7565,7 +7791,7 @@ const char* ColumnSketchResult::_InternalParse(const char* ptr, ::_pbi::ParseCon
           auto str = _internal_mutable_column_name();
           ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
-          CHK_(::_pbi::VerifyUTF8(str, "greptime.v1.region.ColumnSketchResult.column_name"));
+          CHK_(::_pbi::VerifyUTF8(str, "greptime.v1.region.SketchResultGroup.column_name"));
         } else
           goto handle_unusual;
         continue;
@@ -7577,10 +7803,10 @@ const char* ColumnSketchResult::_InternalParse(const char* ptr, ::_pbi::ParseCon
         } else
           goto handle_unusual;
         continue;
-      // .greptime.v1.region.SketchQuery query = 3;
+      // .greptime.v1.region.SketchCoverage coverage = 3;
       case 3:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
-          ptr = ctx->ParseMessage(_internal_mutable_query(), ptr);
+          ptr = ctx->ParseMessage(_internal_mutable_coverage(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -7611,18 +7837,309 @@ const char* ColumnSketchResult::_InternalParse(const char* ptr, ::_pbi::ParseCon
         } else
           goto handle_unusual;
         continue;
-      // .greptime.v1.region.SketchValue value = 6;
-      case 6:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
-          ptr = ctx->ParseMessage(_internal_mutable_value(), ptr);
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* SketchResultGroup::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:greptime.v1.region.SketchResultGroup)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string column_name = 1;
+  if (!this->_internal_column_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_column_name().data(), static_cast<int>(this->_internal_column_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "greptime.v1.region.SketchResultGroup.column_name");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_column_name(), target);
+  }
+
+  // uint32 column_id = 2;
+  if (this->_internal_column_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_column_id(), target);
+  }
+
+  // .greptime.v1.region.SketchCoverage coverage = 3;
+  if (this->_internal_has_coverage()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(3, _Internal::coverage(this),
+        _Internal::coverage(this).GetCachedSize(), target, stream);
+  }
+
+  // repeated .greptime.v1.region.SketchBucket buckets = 4;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_buckets_size()); i < n; i++) {
+    const auto& repfield = this->_internal_buckets(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(4, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  // repeated .greptime.v1.region.SketchGap gaps = 5;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_gaps_size()); i < n; i++) {
+    const auto& repfield = this->_internal_gaps(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(5, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:greptime.v1.region.SketchResultGroup)
+  return target;
+}
+
+size_t SketchResultGroup::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:greptime.v1.region.SketchResultGroup)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .greptime.v1.region.SketchBucket buckets = 4;
+  total_size += 1UL * this->_internal_buckets_size();
+  for (const auto& msg : this->_impl_.buckets_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // repeated .greptime.v1.region.SketchGap gaps = 5;
+  total_size += 1UL * this->_internal_gaps_size();
+  for (const auto& msg : this->_impl_.gaps_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // string column_name = 1;
+  if (!this->_internal_column_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_column_name());
+  }
+
+  // .greptime.v1.region.SketchCoverage coverage = 3;
+  if (this->_internal_has_coverage()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.coverage_);
+  }
+
+  // uint32 column_id = 2;
+  if (this->_internal_column_id() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_column_id());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData SketchResultGroup::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    SketchResultGroup::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*SketchResultGroup::GetClassData() const { return &_class_data_; }
+
+
+void SketchResultGroup::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<SketchResultGroup*>(&to_msg);
+  auto& from = static_cast<const SketchResultGroup&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:greptime.v1.region.SketchResultGroup)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.buckets_.MergeFrom(from._impl_.buckets_);
+  _this->_impl_.gaps_.MergeFrom(from._impl_.gaps_);
+  if (!from._internal_column_name().empty()) {
+    _this->_internal_set_column_name(from._internal_column_name());
+  }
+  if (from._internal_has_coverage()) {
+    _this->_internal_mutable_coverage()->::greptime::v1::region::SketchCoverage::MergeFrom(
+        from._internal_coverage());
+  }
+  if (from._internal_column_id() != 0) {
+    _this->_internal_set_column_id(from._internal_column_id());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void SketchResultGroup::CopyFrom(const SketchResultGroup& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:greptime.v1.region.SketchResultGroup)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool SketchResultGroup::IsInitialized() const {
+  return true;
+}
+
+void SketchResultGroup::InternalSwap(SketchResultGroup* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.buckets_.InternalSwap(&other->_impl_.buckets_);
+  _impl_.gaps_.InternalSwap(&other->_impl_.gaps_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.column_name_, lhs_arena,
+      &other->_impl_.column_name_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(SketchResultGroup, _impl_.column_id_)
+      + sizeof(SketchResultGroup::_impl_.column_id_)
+      - PROTOBUF_FIELD_OFFSET(SketchResultGroup, _impl_.coverage_)>(
+          reinterpret_cast<char*>(&_impl_.coverage_),
+          reinterpret_cast<char*>(&other->_impl_.coverage_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata SketchResultGroup::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[25]);
+}
+
+// ===================================================================
+
+class ColumnSketchResult::_Internal {
+ public:
+  static const ::greptime::v1::region::SketchQuery& query(const ColumnSketchResult* msg);
+  static const ::greptime::v1::region::SketchValue& value(const ColumnSketchResult* msg);
+};
+
+const ::greptime::v1::region::SketchQuery&
+ColumnSketchResult::_Internal::query(const ColumnSketchResult* msg) {
+  return *msg->_impl_.query_;
+}
+const ::greptime::v1::region::SketchValue&
+ColumnSketchResult::_Internal::value(const ColumnSketchResult* msg) {
+  return *msg->_impl_.value_;
+}
+ColumnSketchResult::ColumnSketchResult(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:greptime.v1.region.ColumnSketchResult)
+}
+ColumnSketchResult::ColumnSketchResult(const ColumnSketchResult& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  ColumnSketchResult* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.query_){nullptr}
+    , decltype(_impl_.value_){nullptr}
+    , decltype(_impl_.group_index_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_query()) {
+    _this->_impl_.query_ = new ::greptime::v1::region::SketchQuery(*from._impl_.query_);
+  }
+  if (from._internal_has_value()) {
+    _this->_impl_.value_ = new ::greptime::v1::region::SketchValue(*from._impl_.value_);
+  }
+  _this->_impl_.group_index_ = from._impl_.group_index_;
+  // @@protoc_insertion_point(copy_constructor:greptime.v1.region.ColumnSketchResult)
+}
+
+inline void ColumnSketchResult::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.query_){nullptr}
+    , decltype(_impl_.value_){nullptr}
+    , decltype(_impl_.group_index_){0u}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+ColumnSketchResult::~ColumnSketchResult() {
+  // @@protoc_insertion_point(destructor:greptime.v1.region.ColumnSketchResult)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void ColumnSketchResult::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete _impl_.query_;
+  if (this != internal_default_instance()) delete _impl_.value_;
+}
+
+void ColumnSketchResult::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void ColumnSketchResult::Clear() {
+// @@protoc_insertion_point(message_clear_start:greptime.v1.region.ColumnSketchResult)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  if (GetArenaForAllocation() == nullptr && _impl_.query_ != nullptr) {
+    delete _impl_.query_;
+  }
+  _impl_.query_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && _impl_.value_ != nullptr) {
+    delete _impl_.value_;
+  }
+  _impl_.value_ = nullptr;
+  _impl_.group_index_ = 0u;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* ColumnSketchResult::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint32 group_index = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.group_index_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
-      // .greptime.v1.region.SketchCoverage coverage = 7;
-      case 7:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 58)) {
-          ptr = ctx->ParseMessage(_internal_mutable_coverage(), ptr);
+      // .greptime.v1.region.SketchQuery query = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr = ctx->ParseMessage(_internal_mutable_query(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .greptime.v1.region.SketchValue value = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          ptr = ctx->ParseMessage(_internal_mutable_value(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -7656,57 +8173,24 @@ uint8_t* ColumnSketchResult::_InternalSerialize(
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  // string column_name = 1;
-  if (!this->_internal_column_name().empty()) {
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      this->_internal_column_name().data(), static_cast<int>(this->_internal_column_name().length()),
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "greptime.v1.region.ColumnSketchResult.column_name");
-    target = stream->WriteStringMaybeAliased(
-        1, this->_internal_column_name(), target);
-  }
-
-  // uint32 column_id = 2;
-  if (this->_internal_column_id() != 0) {
+  // uint32 group_index = 1;
+  if (this->_internal_group_index() != 0) {
     target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_column_id(), target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(1, this->_internal_group_index(), target);
   }
 
-  // .greptime.v1.region.SketchQuery query = 3;
+  // .greptime.v1.region.SketchQuery query = 2;
   if (this->_internal_has_query()) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(3, _Internal::query(this),
+      InternalWriteMessage(2, _Internal::query(this),
         _Internal::query(this).GetCachedSize(), target, stream);
   }
 
-  // repeated .greptime.v1.region.SketchBucket buckets = 4;
-  for (unsigned i = 0,
-      n = static_cast<unsigned>(this->_internal_buckets_size()); i < n; i++) {
-    const auto& repfield = this->_internal_buckets(i);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-        InternalWriteMessage(4, repfield, repfield.GetCachedSize(), target, stream);
-  }
-
-  // repeated .greptime.v1.region.SketchGap gaps = 5;
-  for (unsigned i = 0,
-      n = static_cast<unsigned>(this->_internal_gaps_size()); i < n; i++) {
-    const auto& repfield = this->_internal_gaps(i);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-        InternalWriteMessage(5, repfield, repfield.GetCachedSize(), target, stream);
-  }
-
-  // .greptime.v1.region.SketchValue value = 6;
+  // .greptime.v1.region.SketchValue value = 3;
   if (this->_internal_has_value()) {
     target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(6, _Internal::value(this),
+      InternalWriteMessage(3, _Internal::value(this),
         _Internal::value(this).GetCachedSize(), target, stream);
-  }
-
-  // .greptime.v1.region.SketchCoverage coverage = 7;
-  if (this->_internal_has_coverage()) {
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-      InternalWriteMessage(7, _Internal::coverage(this),
-        _Internal::coverage(this).GetCachedSize(), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -7725,51 +8209,23 @@ size_t ColumnSketchResult::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  // repeated .greptime.v1.region.SketchBucket buckets = 4;
-  total_size += 1UL * this->_internal_buckets_size();
-  for (const auto& msg : this->_impl_.buckets_) {
-    total_size +=
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
-  }
-
-  // repeated .greptime.v1.region.SketchGap gaps = 5;
-  total_size += 1UL * this->_internal_gaps_size();
-  for (const auto& msg : this->_impl_.gaps_) {
-    total_size +=
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
-  }
-
-  // string column_name = 1;
-  if (!this->_internal_column_name().empty()) {
-    total_size += 1 +
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-        this->_internal_column_name());
-  }
-
-  // .greptime.v1.region.SketchQuery query = 3;
+  // .greptime.v1.region.SketchQuery query = 2;
   if (this->_internal_has_query()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *_impl_.query_);
   }
 
-  // .greptime.v1.region.SketchValue value = 6;
+  // .greptime.v1.region.SketchValue value = 3;
   if (this->_internal_has_value()) {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *_impl_.value_);
   }
 
-  // .greptime.v1.region.SketchCoverage coverage = 7;
-  if (this->_internal_has_coverage()) {
-    total_size += 1 +
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
-        *_impl_.coverage_);
-  }
-
-  // uint32 column_id = 2;
-  if (this->_internal_column_id() != 0) {
-    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_column_id());
+  // uint32 group_index = 1;
+  if (this->_internal_group_index() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_group_index());
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
@@ -7790,11 +8246,6 @@ void ColumnSketchResult::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, con
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
-  _this->_impl_.buckets_.MergeFrom(from._impl_.buckets_);
-  _this->_impl_.gaps_.MergeFrom(from._impl_.gaps_);
-  if (!from._internal_column_name().empty()) {
-    _this->_internal_set_column_name(from._internal_column_name());
-  }
   if (from._internal_has_query()) {
     _this->_internal_mutable_query()->::greptime::v1::region::SketchQuery::MergeFrom(
         from._internal_query());
@@ -7803,12 +8254,8 @@ void ColumnSketchResult::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, con
     _this->_internal_mutable_value()->::greptime::v1::region::SketchValue::MergeFrom(
         from._internal_value());
   }
-  if (from._internal_has_coverage()) {
-    _this->_internal_mutable_coverage()->::greptime::v1::region::SketchCoverage::MergeFrom(
-        from._internal_coverage());
-  }
-  if (from._internal_column_id() != 0) {
-    _this->_internal_set_column_id(from._internal_column_id());
+  if (from._internal_group_index() != 0) {
+    _this->_internal_set_group_index(from._internal_group_index());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -7826,18 +8273,10 @@ bool ColumnSketchResult::IsInitialized() const {
 
 void ColumnSketchResult::InternalSwap(ColumnSketchResult* other) {
   using std::swap;
-  auto* lhs_arena = GetArenaForAllocation();
-  auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  _impl_.buckets_.InternalSwap(&other->_impl_.buckets_);
-  _impl_.gaps_.InternalSwap(&other->_impl_.gaps_);
-  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
-      &_impl_.column_name_, lhs_arena,
-      &other->_impl_.column_name_, rhs_arena
-  );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(ColumnSketchResult, _impl_.column_id_)
-      + sizeof(ColumnSketchResult::_impl_.column_id_)
+      PROTOBUF_FIELD_OFFSET(ColumnSketchResult, _impl_.group_index_)
+      + sizeof(ColumnSketchResult::_impl_.group_index_)
       - PROTOBUF_FIELD_OFFSET(ColumnSketchResult, _impl_.query_)>(
           reinterpret_cast<char*>(&_impl_.query_),
           reinterpret_cast<char*>(&other->_impl_.query_));
@@ -7846,7 +8285,7 @@ void ColumnSketchResult::InternalSwap(ColumnSketchResult* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ColumnSketchResult::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[24]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[26]);
 }
 
 // ===================================================================
@@ -7871,6 +8310,7 @@ SketchResponse::SketchResponse(const SketchResponse& from)
   SketchResponse* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.results_){from._impl_.results_}
+    , decltype(_impl_.groups_){from._impl_.groups_}
     , decltype(_impl_.sampling_info_){nullptr}
     , /*decltype(_impl_._cached_size_)*/{}};
 
@@ -7887,6 +8327,7 @@ inline void SketchResponse::SharedCtor(
   (void)is_message_owned;
   new (&_impl_) Impl_{
       decltype(_impl_.results_){arena}
+    , decltype(_impl_.groups_){arena}
     , decltype(_impl_.sampling_info_){nullptr}
     , /*decltype(_impl_._cached_size_)*/{}
   };
@@ -7904,6 +8345,7 @@ SketchResponse::~SketchResponse() {
 inline void SketchResponse::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.results_.~RepeatedPtrField();
+  _impl_.groups_.~RepeatedPtrField();
   if (this != internal_default_instance()) delete _impl_.sampling_info_;
 }
 
@@ -7918,6 +8360,7 @@ void SketchResponse::Clear() {
   (void) cached_has_bits;
 
   _impl_.results_.Clear();
+  _impl_.groups_.Clear();
   if (GetArenaForAllocation() == nullptr && _impl_.sampling_info_ != nullptr) {
     delete _impl_.sampling_info_;
   }
@@ -7949,6 +8392,19 @@ const char* SketchResponse::_InternalParse(const char* ptr, ::_pbi::ParseContext
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
           ptr = ctx->ParseMessage(_internal_mutable_sampling_info(), ptr);
           CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated .greptime.v1.region.SketchResultGroup groups = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_groups(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<26>(ptr));
         } else
           goto handle_unusual;
         continue;
@@ -7996,6 +8452,14 @@ uint8_t* SketchResponse::_InternalSerialize(
         _Internal::sampling_info(this).GetCachedSize(), target, stream);
   }
 
+  // repeated .greptime.v1.region.SketchResultGroup groups = 3;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_groups_size()); i < n; i++) {
+    const auto& repfield = this->_internal_groups(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(3, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -8015,6 +8479,13 @@ size_t SketchResponse::ByteSizeLong() const {
   // repeated .greptime.v1.region.ColumnSketchResult results = 1;
   total_size += 1UL * this->_internal_results_size();
   for (const auto& msg : this->_impl_.results_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // repeated .greptime.v1.region.SketchResultGroup groups = 3;
+  total_size += 1UL * this->_internal_groups_size();
+  for (const auto& msg : this->_impl_.groups_) {
     total_size +=
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
@@ -8045,6 +8516,7 @@ void SketchResponse::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const :
   (void) cached_has_bits;
 
   _this->_impl_.results_.MergeFrom(from._impl_.results_);
+  _this->_impl_.groups_.MergeFrom(from._impl_.groups_);
   if (from._internal_has_sampling_info()) {
     _this->_internal_mutable_sampling_info()->::greptime::v1::region::SketchSamplingInfo::MergeFrom(
         from._internal_sampling_info());
@@ -8067,13 +8539,14 @@ void SketchResponse::InternalSwap(SketchResponse* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   _impl_.results_.InternalSwap(&other->_impl_.results_);
+  _impl_.groups_.InternalSwap(&other->_impl_.groups_);
   swap(_impl_.sampling_info_, other->_impl_.sampling_info_);
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata SketchResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fsketch_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[25]);
+      file_level_metadata_greptime_2fv1_2fregion_2fsketch_2eproto[27]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -8084,6 +8557,10 @@ PROTOBUF_NAMESPACE_OPEN
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::SketchTimeRange*
 Arena::CreateMaybeMessage< ::greptime::v1::region::SketchTimeRange >(Arena* arena) {
   return Arena::CreateMessageInternal< ::greptime::v1::region::SketchTimeRange >(arena);
+}
+template<> PROTOBUF_NOINLINE ::greptime::v1::region::ColumnSketchQuery*
+Arena::CreateMaybeMessage< ::greptime::v1::region::ColumnSketchQuery >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::greptime::v1::region::ColumnSketchQuery >(arena);
 }
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::SketchRequest*
 Arena::CreateMaybeMessage< ::greptime::v1::region::SketchRequest >(Arena* arena) {
@@ -8176,6 +8653,10 @@ Arena::CreateMaybeMessage< ::greptime::v1::region::SketchValue >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::SketchCoverage*
 Arena::CreateMaybeMessage< ::greptime::v1::region::SketchCoverage >(Arena* arena) {
   return Arena::CreateMessageInternal< ::greptime::v1::region::SketchCoverage >(arena);
+}
+template<> PROTOBUF_NOINLINE ::greptime::v1::region::SketchResultGroup*
+Arena::CreateMaybeMessage< ::greptime::v1::region::SketchResultGroup >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::greptime::v1::region::SketchResultGroup >(arena);
 }
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::ColumnSketchResult*
 Arena::CreateMaybeMessage< ::greptime::v1::region::ColumnSketchResult >(Arena* arena) {
