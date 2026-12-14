@@ -51,6 +51,9 @@ extern const ::PROTOBUF_NAMESPACE_ID::internal::DescriptorTable descriptor_table
 namespace greptime {
 namespace v1 {
 namespace region {
+class ColumnSketchQuery;
+struct ColumnSketchQueryDefaultTypeInternal;
+extern ColumnSketchQueryDefaultTypeInternal _ColumnSketchQuery_default_instance_;
 class ColumnSketchResult;
 struct ColumnSketchResultDefaultTypeInternal;
 extern ColumnSketchResultDefaultTypeInternal _ColumnSketchResult_default_instance_;
@@ -108,6 +111,9 @@ extern SketchRequestDefaultTypeInternal _SketchRequest_default_instance_;
 class SketchResponse;
 struct SketchResponseDefaultTypeInternal;
 extern SketchResponseDefaultTypeInternal _SketchResponse_default_instance_;
+class SketchResultGroup;
+struct SketchResultGroupDefaultTypeInternal;
+extern SketchResultGroupDefaultTypeInternal _SketchResultGroup_default_instance_;
 class SketchSamplingInfo;
 struct SketchSamplingInfoDefaultTypeInternal;
 extern SketchSamplingInfoDefaultTypeInternal _SketchSamplingInfo_default_instance_;
@@ -133,6 +139,7 @@ extern SketchValueDefaultTypeInternal _SketchValue_default_instance_;
 }  // namespace v1
 }  // namespace greptime
 PROTOBUF_NAMESPACE_OPEN
+template<> ::greptime::v1::region::ColumnSketchQuery* Arena::CreateMaybeMessage<::greptime::v1::region::ColumnSketchQuery>(Arena*);
 template<> ::greptime::v1::region::ColumnSketchResult* Arena::CreateMaybeMessage<::greptime::v1::region::ColumnSketchResult>(Arena*);
 template<> ::greptime::v1::region::SketchBucket* Arena::CreateMaybeMessage<::greptime::v1::region::SketchBucket>(Arena*);
 template<> ::greptime::v1::region::SketchCoverage* Arena::CreateMaybeMessage<::greptime::v1::region::SketchCoverage>(Arena*);
@@ -152,6 +159,7 @@ template<> ::greptime::v1::region::SketchRankBounds* Arena::CreateMaybeMessage<:
 template<> ::greptime::v1::region::SketchRankQuery* Arena::CreateMaybeMessage<::greptime::v1::region::SketchRankQuery>(Arena*);
 template<> ::greptime::v1::region::SketchRequest* Arena::CreateMaybeMessage<::greptime::v1::region::SketchRequest>(Arena*);
 template<> ::greptime::v1::region::SketchResponse* Arena::CreateMaybeMessage<::greptime::v1::region::SketchResponse>(Arena*);
+template<> ::greptime::v1::region::SketchResultGroup* Arena::CreateMaybeMessage<::greptime::v1::region::SketchResultGroup>(Arena*);
 template<> ::greptime::v1::region::SketchSamplingInfo* Arena::CreateMaybeMessage<::greptime::v1::region::SketchSamplingInfo>(Arena*);
 template<> ::greptime::v1::region::SketchSamplingOptions* Arena::CreateMaybeMessage<::greptime::v1::region::SketchSamplingOptions>(Arena*);
 template<> ::greptime::v1::region::SketchTimeRange* Arena::CreateMaybeMessage<::greptime::v1::region::SketchTimeRange>(Arena*);
@@ -417,6 +425,179 @@ class SketchTimeRange final :
 };
 // -------------------------------------------------------------------
 
+class ColumnSketchQuery final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.ColumnSketchQuery) */ {
+ public:
+  inline ColumnSketchQuery() : ColumnSketchQuery(nullptr) {}
+  ~ColumnSketchQuery() override;
+  explicit PROTOBUF_CONSTEXPR ColumnSketchQuery(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ColumnSketchQuery(const ColumnSketchQuery& from);
+  ColumnSketchQuery(ColumnSketchQuery&& from) noexcept
+    : ColumnSketchQuery() {
+    *this = ::std::move(from);
+  }
+
+  inline ColumnSketchQuery& operator=(const ColumnSketchQuery& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ColumnSketchQuery& operator=(ColumnSketchQuery&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ColumnSketchQuery& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ColumnSketchQuery* internal_default_instance() {
+    return reinterpret_cast<const ColumnSketchQuery*>(
+               &_ColumnSketchQuery_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    1;
+
+  friend void swap(ColumnSketchQuery& a, ColumnSketchQuery& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ColumnSketchQuery* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ColumnSketchQuery* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ColumnSketchQuery* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ColumnSketchQuery>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ColumnSketchQuery& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ColumnSketchQuery& from) {
+    ColumnSketchQuery::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ColumnSketchQuery* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.ColumnSketchQuery";
+  }
+  protected:
+  explicit ColumnSketchQuery(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kColumnFieldNumber = 1,
+    kOpFieldNumber = 2,
+  };
+  // string column = 1;
+  void clear_column();
+  const std::string& column() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_column(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_column();
+  PROTOBUF_NODISCARD std::string* release_column();
+  void set_allocated_column(std::string* column);
+  private:
+  const std::string& _internal_column() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_column(const std::string& value);
+  std::string* _internal_mutable_column();
+  public:
+
+  // .greptime.v1.region.SketchQuery op = 2;
+  bool has_op() const;
+  private:
+  bool _internal_has_op() const;
+  public:
+  void clear_op();
+  const ::greptime::v1::region::SketchQuery& op() const;
+  PROTOBUF_NODISCARD ::greptime::v1::region::SketchQuery* release_op();
+  ::greptime::v1::region::SketchQuery* mutable_op();
+  void set_allocated_op(::greptime::v1::region::SketchQuery* op);
+  private:
+  const ::greptime::v1::region::SketchQuery& _internal_op() const;
+  ::greptime::v1::region::SketchQuery* _internal_mutable_op();
+  public:
+  void unsafe_arena_set_allocated_op(
+      ::greptime::v1::region::SketchQuery* op);
+  ::greptime::v1::region::SketchQuery* unsafe_arena_release_op();
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.ColumnSketchQuery)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_;
+    ::greptime::v1::region::SketchQuery* op_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto;
+};
+// -------------------------------------------------------------------
+
 class SketchRequest final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.SketchRequest) */ {
  public:
@@ -465,7 +646,7 @@ class SketchRequest final :
                &_SketchRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    1;
+    2;
 
   friend void swap(SketchRequest& a, SketchRequest& b) {
     a.Swap(&b);
@@ -538,53 +719,28 @@ class SketchRequest final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kColumnsFieldNumber = 3,
-    kQueriesFieldNumber = 4,
+    kItemsFieldNumber = 6,
     kTimeRangeFieldNumber = 2,
     kSamplingFieldNumber = 5,
     kRegionIdFieldNumber = 1,
   };
-  // repeated string columns = 3;
-  int columns_size() const;
+  // repeated .greptime.v1.region.ColumnSketchQuery items = 6;
+  int items_size() const;
   private:
-  int _internal_columns_size() const;
+  int _internal_items_size() const;
   public:
-  void clear_columns();
-  const std::string& columns(int index) const;
-  std::string* mutable_columns(int index);
-  void set_columns(int index, const std::string& value);
-  void set_columns(int index, std::string&& value);
-  void set_columns(int index, const char* value);
-  void set_columns(int index, const char* value, size_t size);
-  std::string* add_columns();
-  void add_columns(const std::string& value);
-  void add_columns(std::string&& value);
-  void add_columns(const char* value);
-  void add_columns(const char* value, size_t size);
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& columns() const;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_columns();
+  void clear_items();
+  ::greptime::v1::region::ColumnSketchQuery* mutable_items(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >*
+      mutable_items();
   private:
-  const std::string& _internal_columns(int index) const;
-  std::string* _internal_add_columns();
+  const ::greptime::v1::region::ColumnSketchQuery& _internal_items(int index) const;
+  ::greptime::v1::region::ColumnSketchQuery* _internal_add_items();
   public:
-
-  // repeated .greptime.v1.region.SketchQuery queries = 4;
-  int queries_size() const;
-  private:
-  int _internal_queries_size() const;
-  public:
-  void clear_queries();
-  ::greptime::v1::region::SketchQuery* mutable_queries(int index);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchQuery >*
-      mutable_queries();
-  private:
-  const ::greptime::v1::region::SketchQuery& _internal_queries(int index) const;
-  ::greptime::v1::region::SketchQuery* _internal_add_queries();
-  public:
-  const ::greptime::v1::region::SketchQuery& queries(int index) const;
-  ::greptime::v1::region::SketchQuery* add_queries();
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchQuery >&
-      queries() const;
+  const ::greptime::v1::region::ColumnSketchQuery& items(int index) const;
+  ::greptime::v1::region::ColumnSketchQuery* add_items();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >&
+      items() const;
 
   // .greptime.v1.region.SketchTimeRange time_range = 2;
   bool has_time_range() const;
@@ -639,8 +795,7 @@ class SketchRequest final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> columns_;
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchQuery > queries_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery > items_;
     ::greptime::v1::region::SketchTimeRange* time_range_;
     ::greptime::v1::region::SketchSamplingOptions* sampling_;
     uint64_t region_id_;
@@ -699,7 +854,7 @@ class SketchSamplingOptions final :
                &_SketchSamplingOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    2;
+    3;
 
   friend void swap(SketchSamplingOptions& a, SketchSamplingOptions& b) {
     a.Swap(&b);
@@ -858,7 +1013,7 @@ class SketchSamplingInfo final :
                &_SketchSamplingInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    4;
 
   friend void swap(SketchSamplingInfo& a, SketchSamplingInfo& b) {
     a.Swap(&b);
@@ -1050,7 +1205,7 @@ class SketchTypedValue_Decimal final :
                &_SketchTypedValue_Decimal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(SketchTypedValue_Decimal& a, SketchTypedValue_Decimal& b) {
     a.Swap(&b);
@@ -1227,7 +1382,7 @@ class SketchTypedValue_Duration final :
                &_SketchTypedValue_Duration_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    6;
 
   friend void swap(SketchTypedValue_Duration& a, SketchTypedValue_Duration& b) {
     a.Swap(&b);
@@ -1392,7 +1547,7 @@ class SketchTypedValue final :
                &_SketchTypedValue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(SketchTypedValue& a, SketchTypedValue& b) {
     a.Swap(&b);
@@ -1585,7 +1740,7 @@ class SketchRankBounds final :
                &_SketchRankBounds_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(SketchRankBounds& a, SketchRankBounds& b) {
     a.Swap(&b);
@@ -1743,7 +1898,7 @@ class SketchDistinctCountQuery final :
                &_SketchDistinctCountQuery_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(SketchDistinctCountQuery& a, SketchDistinctCountQuery& b) {
     a.Swap(&b);
@@ -1862,7 +2017,7 @@ class SketchQuantileQuery final :
                &_SketchQuantileQuery_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(SketchQuantileQuery& a, SketchQuantileQuery& b) {
     a.Swap(&b);
@@ -2032,7 +2187,7 @@ class SketchFrequencyQuery final :
                &_SketchFrequencyQuery_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(SketchFrequencyQuery& a, SketchFrequencyQuery& b) {
     a.Swap(&b);
@@ -2209,7 +2364,7 @@ class SketchRankQuery final :
                &_SketchRankQuery_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(SketchRankQuery& a, SketchRankQuery& b) {
     a.Swap(&b);
@@ -2397,7 +2552,7 @@ class SketchFrequentValuesQuery final :
                &_SketchFrequentValuesQuery_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(SketchFrequentValuesQuery& a, SketchFrequentValuesQuery& b) {
     a.Swap(&b);
@@ -2554,7 +2709,7 @@ class SketchQuery final :
                &_SketchQuery_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(SketchQuery& a, SketchQuery& b) {
     a.Swap(&b);
@@ -2807,7 +2962,7 @@ class SketchBucket final :
                &_SketchBucket_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(SketchBucket& a, SketchBucket& b) {
     a.Swap(&b);
@@ -2997,7 +3152,7 @@ class SketchGap final :
                &_SketchGap_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(SketchGap& a, SketchGap& b) {
     a.Swap(&b);
@@ -3188,7 +3343,7 @@ class SketchDistinctCount final :
                &_SketchDistinctCount_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(SketchDistinctCount& a, SketchDistinctCount& b) {
     a.Swap(&b);
@@ -3347,7 +3502,7 @@ class SketchQuantile final :
                &_SketchQuantile_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(SketchQuantile& a, SketchQuantile& b) {
     a.Swap(&b);
@@ -3584,7 +3739,7 @@ class SketchFrequency final :
                &_SketchFrequency_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(SketchFrequency& a, SketchFrequency& b) {
     a.Swap(&b);
@@ -3743,7 +3898,7 @@ class SketchRank final :
                &_SketchRank_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(SketchRank& a, SketchRank& b) {
     a.Swap(&b);
@@ -3907,7 +4062,7 @@ class SketchFrequentValue final :
                &_SketchFrequentValue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(SketchFrequentValue& a, SketchFrequentValue& b) {
     a.Swap(&b);
@@ -4106,7 +4261,7 @@ class SketchFrequentValues final :
                &_SketchFrequentValues_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    22;
 
   friend void swap(SketchFrequentValues& a, SketchFrequentValues& b) {
     a.Swap(&b);
@@ -4283,7 +4438,7 @@ class SketchValue final :
                &_SketchValue_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(SketchValue& a, SketchValue& b) {
     a.Swap(&b);
@@ -4536,7 +4691,7 @@ class SketchCoverage final :
                &_SketchCoverage_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(SketchCoverage& a, SketchCoverage& b) {
     a.Swap(&b);
@@ -4696,6 +4851,230 @@ class SketchCoverage final :
 };
 // -------------------------------------------------------------------
 
+class SketchResultGroup final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.SketchResultGroup) */ {
+ public:
+  inline SketchResultGroup() : SketchResultGroup(nullptr) {}
+  ~SketchResultGroup() override;
+  explicit PROTOBUF_CONSTEXPR SketchResultGroup(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  SketchResultGroup(const SketchResultGroup& from);
+  SketchResultGroup(SketchResultGroup&& from) noexcept
+    : SketchResultGroup() {
+    *this = ::std::move(from);
+  }
+
+  inline SketchResultGroup& operator=(const SketchResultGroup& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SketchResultGroup& operator=(SketchResultGroup&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SketchResultGroup& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SketchResultGroup* internal_default_instance() {
+    return reinterpret_cast<const SketchResultGroup*>(
+               &_SketchResultGroup_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    25;
+
+  friend void swap(SketchResultGroup& a, SketchResultGroup& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(SketchResultGroup* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SketchResultGroup* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SketchResultGroup* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<SketchResultGroup>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const SketchResultGroup& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const SketchResultGroup& from) {
+    SketchResultGroup::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(SketchResultGroup* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.SketchResultGroup";
+  }
+  protected:
+  explicit SketchResultGroup(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kBucketsFieldNumber = 4,
+    kGapsFieldNumber = 5,
+    kColumnNameFieldNumber = 1,
+    kCoverageFieldNumber = 3,
+    kColumnIdFieldNumber = 2,
+  };
+  // repeated .greptime.v1.region.SketchBucket buckets = 4;
+  int buckets_size() const;
+  private:
+  int _internal_buckets_size() const;
+  public:
+  void clear_buckets();
+  ::greptime::v1::region::SketchBucket* mutable_buckets(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >*
+      mutable_buckets();
+  private:
+  const ::greptime::v1::region::SketchBucket& _internal_buckets(int index) const;
+  ::greptime::v1::region::SketchBucket* _internal_add_buckets();
+  public:
+  const ::greptime::v1::region::SketchBucket& buckets(int index) const;
+  ::greptime::v1::region::SketchBucket* add_buckets();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >&
+      buckets() const;
+
+  // repeated .greptime.v1.region.SketchGap gaps = 5;
+  int gaps_size() const;
+  private:
+  int _internal_gaps_size() const;
+  public:
+  void clear_gaps();
+  ::greptime::v1::region::SketchGap* mutable_gaps(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >*
+      mutable_gaps();
+  private:
+  const ::greptime::v1::region::SketchGap& _internal_gaps(int index) const;
+  ::greptime::v1::region::SketchGap* _internal_add_gaps();
+  public:
+  const ::greptime::v1::region::SketchGap& gaps(int index) const;
+  ::greptime::v1::region::SketchGap* add_gaps();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >&
+      gaps() const;
+
+  // string column_name = 1;
+  void clear_column_name();
+  const std::string& column_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_column_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_column_name();
+  PROTOBUF_NODISCARD std::string* release_column_name();
+  void set_allocated_column_name(std::string* column_name);
+  private:
+  const std::string& _internal_column_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_column_name(const std::string& value);
+  std::string* _internal_mutable_column_name();
+  public:
+
+  // .greptime.v1.region.SketchCoverage coverage = 3;
+  bool has_coverage() const;
+  private:
+  bool _internal_has_coverage() const;
+  public:
+  void clear_coverage();
+  const ::greptime::v1::region::SketchCoverage& coverage() const;
+  PROTOBUF_NODISCARD ::greptime::v1::region::SketchCoverage* release_coverage();
+  ::greptime::v1::region::SketchCoverage* mutable_coverage();
+  void set_allocated_coverage(::greptime::v1::region::SketchCoverage* coverage);
+  private:
+  const ::greptime::v1::region::SketchCoverage& _internal_coverage() const;
+  ::greptime::v1::region::SketchCoverage* _internal_mutable_coverage();
+  public:
+  void unsafe_arena_set_allocated_coverage(
+      ::greptime::v1::region::SketchCoverage* coverage);
+  ::greptime::v1::region::SketchCoverage* unsafe_arena_release_coverage();
+
+  // uint32 column_id = 2;
+  void clear_column_id();
+  uint32_t column_id() const;
+  void set_column_id(uint32_t value);
+  private:
+  uint32_t _internal_column_id() const;
+  void _internal_set_column_id(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.SketchResultGroup)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket > buckets_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap > gaps_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
+    ::greptime::v1::region::SketchCoverage* coverage_;
+    uint32_t column_id_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fsketch_2eproto;
+};
+// -------------------------------------------------------------------
+
 class ColumnSketchResult final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.ColumnSketchResult) */ {
  public:
@@ -4744,7 +5123,7 @@ class ColumnSketchResult final :
                &_ColumnSketchResult_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    26;
 
   friend void swap(ColumnSketchResult& a, ColumnSketchResult& b) {
     a.Swap(&b);
@@ -4817,64 +5196,10 @@ class ColumnSketchResult final :
   // accessors -------------------------------------------------------
 
   enum : int {
-    kBucketsFieldNumber = 4,
-    kGapsFieldNumber = 5,
-    kColumnNameFieldNumber = 1,
     kQueryFieldNumber = 3,
     kValueFieldNumber = 6,
-    kCoverageFieldNumber = 7,
-    kColumnIdFieldNumber = 2,
+    kGroupIndexFieldNumber = 8,
   };
-  // repeated .greptime.v1.region.SketchBucket buckets = 4;
-  int buckets_size() const;
-  private:
-  int _internal_buckets_size() const;
-  public:
-  void clear_buckets();
-  ::greptime::v1::region::SketchBucket* mutable_buckets(int index);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >*
-      mutable_buckets();
-  private:
-  const ::greptime::v1::region::SketchBucket& _internal_buckets(int index) const;
-  ::greptime::v1::region::SketchBucket* _internal_add_buckets();
-  public:
-  const ::greptime::v1::region::SketchBucket& buckets(int index) const;
-  ::greptime::v1::region::SketchBucket* add_buckets();
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >&
-      buckets() const;
-
-  // repeated .greptime.v1.region.SketchGap gaps = 5;
-  int gaps_size() const;
-  private:
-  int _internal_gaps_size() const;
-  public:
-  void clear_gaps();
-  ::greptime::v1::region::SketchGap* mutable_gaps(int index);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >*
-      mutable_gaps();
-  private:
-  const ::greptime::v1::region::SketchGap& _internal_gaps(int index) const;
-  ::greptime::v1::region::SketchGap* _internal_add_gaps();
-  public:
-  const ::greptime::v1::region::SketchGap& gaps(int index) const;
-  ::greptime::v1::region::SketchGap* add_gaps();
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >&
-      gaps() const;
-
-  // string column_name = 1;
-  void clear_column_name();
-  const std::string& column_name() const;
-  template <typename ArgT0 = const std::string&, typename... ArgT>
-  void set_column_name(ArgT0&& arg0, ArgT... args);
-  std::string* mutable_column_name();
-  PROTOBUF_NODISCARD std::string* release_column_name();
-  void set_allocated_column_name(std::string* column_name);
-  private:
-  const std::string& _internal_column_name() const;
-  inline PROTOBUF_ALWAYS_INLINE void _internal_set_column_name(const std::string& value);
-  std::string* _internal_mutable_column_name();
-  public:
-
   // .greptime.v1.region.SketchQuery query = 3;
   bool has_query() const;
   private:
@@ -4911,31 +5236,13 @@ class ColumnSketchResult final :
       ::greptime::v1::region::SketchValue* value);
   ::greptime::v1::region::SketchValue* unsafe_arena_release_value();
 
-  // .greptime.v1.region.SketchCoverage coverage = 7;
-  bool has_coverage() const;
+  // uint32 group_index = 8;
+  void clear_group_index();
+  uint32_t group_index() const;
+  void set_group_index(uint32_t value);
   private:
-  bool _internal_has_coverage() const;
-  public:
-  void clear_coverage();
-  const ::greptime::v1::region::SketchCoverage& coverage() const;
-  PROTOBUF_NODISCARD ::greptime::v1::region::SketchCoverage* release_coverage();
-  ::greptime::v1::region::SketchCoverage* mutable_coverage();
-  void set_allocated_coverage(::greptime::v1::region::SketchCoverage* coverage);
-  private:
-  const ::greptime::v1::region::SketchCoverage& _internal_coverage() const;
-  ::greptime::v1::region::SketchCoverage* _internal_mutable_coverage();
-  public:
-  void unsafe_arena_set_allocated_coverage(
-      ::greptime::v1::region::SketchCoverage* coverage);
-  ::greptime::v1::region::SketchCoverage* unsafe_arena_release_coverage();
-
-  // uint32 column_id = 2;
-  void clear_column_id();
-  uint32_t column_id() const;
-  void set_column_id(uint32_t value);
-  private:
-  uint32_t _internal_column_id() const;
-  void _internal_set_column_id(uint32_t value);
+  uint32_t _internal_group_index() const;
+  void _internal_set_group_index(uint32_t value);
   public:
 
   // @@protoc_insertion_point(class_scope:greptime.v1.region.ColumnSketchResult)
@@ -4946,13 +5253,9 @@ class ColumnSketchResult final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket > buckets_;
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap > gaps_;
-    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr column_name_;
     ::greptime::v1::region::SketchQuery* query_;
     ::greptime::v1::region::SketchValue* value_;
-    ::greptime::v1::region::SketchCoverage* coverage_;
-    uint32_t column_id_;
+    uint32_t group_index_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -5008,7 +5311,7 @@ class SketchResponse final :
                &_SketchResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    27;
 
   friend void swap(SketchResponse& a, SketchResponse& b) {
     a.Swap(&b);
@@ -5082,6 +5385,7 @@ class SketchResponse final :
 
   enum : int {
     kResultsFieldNumber = 1,
+    kGroupsFieldNumber = 3,
     kSamplingInfoFieldNumber = 2,
   };
   // repeated .greptime.v1.region.ColumnSketchResult results = 1;
@@ -5101,6 +5405,24 @@ class SketchResponse final :
   ::greptime::v1::region::ColumnSketchResult* add_results();
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchResult >&
       results() const;
+
+  // repeated .greptime.v1.region.SketchResultGroup groups = 3;
+  int groups_size() const;
+  private:
+  int _internal_groups_size() const;
+  public:
+  void clear_groups();
+  ::greptime::v1::region::SketchResultGroup* mutable_groups(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchResultGroup >*
+      mutable_groups();
+  private:
+  const ::greptime::v1::region::SketchResultGroup& _internal_groups(int index) const;
+  ::greptime::v1::region::SketchResultGroup* _internal_add_groups();
+  public:
+  const ::greptime::v1::region::SketchResultGroup& groups(int index) const;
+  ::greptime::v1::region::SketchResultGroup* add_groups();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchResultGroup >&
+      groups() const;
 
   // .greptime.v1.region.SketchSamplingInfo sampling_info = 2;
   bool has_sampling_info() const;
@@ -5129,6 +5451,7 @@ class SketchResponse final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchResult > results_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchResultGroup > groups_;
     ::greptime::v1::region::SketchSamplingInfo* sampling_info_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
@@ -5204,6 +5527,150 @@ inline void SketchTimeRange::_internal_set_time_unit(::greptime::v1::TimeUnit va
 inline void SketchTimeRange::set_time_unit(::greptime::v1::TimeUnit value) {
   _internal_set_time_unit(value);
   // @@protoc_insertion_point(field_set:greptime.v1.region.SketchTimeRange.time_unit)
+}
+
+// -------------------------------------------------------------------
+
+// ColumnSketchQuery
+
+// string column = 1;
+inline void ColumnSketchQuery::clear_column() {
+  _impl_.column_.ClearToEmpty();
+}
+inline const std::string& ColumnSketchQuery::column() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchQuery.column)
+  return _internal_column();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ColumnSketchQuery::set_column(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.column_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:greptime.v1.region.ColumnSketchQuery.column)
+}
+inline std::string* ColumnSketchQuery::mutable_column() {
+  std::string* _s = _internal_mutable_column();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.ColumnSketchQuery.column)
+  return _s;
+}
+inline const std::string& ColumnSketchQuery::_internal_column() const {
+  return _impl_.column_.Get();
+}
+inline void ColumnSketchQuery::_internal_set_column(const std::string& value) {
+  
+  _impl_.column_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ColumnSketchQuery::_internal_mutable_column() {
+  
+  return _impl_.column_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ColumnSketchQuery::release_column() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.ColumnSketchQuery.column)
+  return _impl_.column_.Release();
+}
+inline void ColumnSketchQuery::set_allocated_column(std::string* column) {
+  if (column != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.column_.SetAllocated(column, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.column_.IsDefault()) {
+    _impl_.column_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchQuery.column)
+}
+
+// .greptime.v1.region.SketchQuery op = 2;
+inline bool ColumnSketchQuery::_internal_has_op() const {
+  return this != internal_default_instance() && _impl_.op_ != nullptr;
+}
+inline bool ColumnSketchQuery::has_op() const {
+  return _internal_has_op();
+}
+inline void ColumnSketchQuery::clear_op() {
+  if (GetArenaForAllocation() == nullptr && _impl_.op_ != nullptr) {
+    delete _impl_.op_;
+  }
+  _impl_.op_ = nullptr;
+}
+inline const ::greptime::v1::region::SketchQuery& ColumnSketchQuery::_internal_op() const {
+  const ::greptime::v1::region::SketchQuery* p = _impl_.op_;
+  return p != nullptr ? *p : reinterpret_cast<const ::greptime::v1::region::SketchQuery&>(
+      ::greptime::v1::region::_SketchQuery_default_instance_);
+}
+inline const ::greptime::v1::region::SketchQuery& ColumnSketchQuery::op() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchQuery.op)
+  return _internal_op();
+}
+inline void ColumnSketchQuery::unsafe_arena_set_allocated_op(
+    ::greptime::v1::region::SketchQuery* op) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.op_);
+  }
+  _impl_.op_ = op;
+  if (op) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.ColumnSketchQuery.op)
+}
+inline ::greptime::v1::region::SketchQuery* ColumnSketchQuery::release_op() {
+  
+  ::greptime::v1::region::SketchQuery* temp = _impl_.op_;
+  _impl_.op_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::greptime::v1::region::SketchQuery* ColumnSketchQuery::unsafe_arena_release_op() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.ColumnSketchQuery.op)
+  
+  ::greptime::v1::region::SketchQuery* temp = _impl_.op_;
+  _impl_.op_ = nullptr;
+  return temp;
+}
+inline ::greptime::v1::region::SketchQuery* ColumnSketchQuery::_internal_mutable_op() {
+  
+  if (_impl_.op_ == nullptr) {
+    auto* p = CreateMaybeMessage<::greptime::v1::region::SketchQuery>(GetArenaForAllocation());
+    _impl_.op_ = p;
+  }
+  return _impl_.op_;
+}
+inline ::greptime::v1::region::SketchQuery* ColumnSketchQuery::mutable_op() {
+  ::greptime::v1::region::SketchQuery* _msg = _internal_mutable_op();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.ColumnSketchQuery.op)
+  return _msg;
+}
+inline void ColumnSketchQuery::set_allocated_op(::greptime::v1::region::SketchQuery* op) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.op_;
+  }
+  if (op) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(op);
+    if (message_arena != submessage_arena) {
+      op = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, op, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.op_ = op;
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchQuery.op)
 }
 
 // -------------------------------------------------------------------
@@ -5320,121 +5787,6 @@ inline void SketchRequest::set_allocated_time_range(::greptime::v1::region::Sket
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchRequest.time_range)
 }
 
-// repeated string columns = 3;
-inline int SketchRequest::_internal_columns_size() const {
-  return _impl_.columns_.size();
-}
-inline int SketchRequest::columns_size() const {
-  return _internal_columns_size();
-}
-inline void SketchRequest::clear_columns() {
-  _impl_.columns_.Clear();
-}
-inline std::string* SketchRequest::add_columns() {
-  std::string* _s = _internal_add_columns();
-  // @@protoc_insertion_point(field_add_mutable:greptime.v1.region.SketchRequest.columns)
-  return _s;
-}
-inline const std::string& SketchRequest::_internal_columns(int index) const {
-  return _impl_.columns_.Get(index);
-}
-inline const std::string& SketchRequest::columns(int index) const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRequest.columns)
-  return _internal_columns(index);
-}
-inline std::string* SketchRequest::mutable_columns(int index) {
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchRequest.columns)
-  return _impl_.columns_.Mutable(index);
-}
-inline void SketchRequest::set_columns(int index, const std::string& value) {
-  _impl_.columns_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchRequest.columns)
-}
-inline void SketchRequest::set_columns(int index, std::string&& value) {
-  _impl_.columns_.Mutable(index)->assign(std::move(value));
-  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchRequest.columns)
-}
-inline void SketchRequest::set_columns(int index, const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.columns_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set_char:greptime.v1.region.SketchRequest.columns)
-}
-inline void SketchRequest::set_columns(int index, const char* value, size_t size) {
-  _impl_.columns_.Mutable(index)->assign(
-    reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:greptime.v1.region.SketchRequest.columns)
-}
-inline std::string* SketchRequest::_internal_add_columns() {
-  return _impl_.columns_.Add();
-}
-inline void SketchRequest::add_columns(const std::string& value) {
-  _impl_.columns_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchRequest.columns)
-}
-inline void SketchRequest::add_columns(std::string&& value) {
-  _impl_.columns_.Add(std::move(value));
-  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchRequest.columns)
-}
-inline void SketchRequest::add_columns(const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.columns_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add_char:greptime.v1.region.SketchRequest.columns)
-}
-inline void SketchRequest::add_columns(const char* value, size_t size) {
-  _impl_.columns_.Add()->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_add_pointer:greptime.v1.region.SketchRequest.columns)
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
-SketchRequest::columns() const {
-  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchRequest.columns)
-  return _impl_.columns_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
-SketchRequest::mutable_columns() {
-  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchRequest.columns)
-  return &_impl_.columns_;
-}
-
-// repeated .greptime.v1.region.SketchQuery queries = 4;
-inline int SketchRequest::_internal_queries_size() const {
-  return _impl_.queries_.size();
-}
-inline int SketchRequest::queries_size() const {
-  return _internal_queries_size();
-}
-inline void SketchRequest::clear_queries() {
-  _impl_.queries_.Clear();
-}
-inline ::greptime::v1::region::SketchQuery* SketchRequest::mutable_queries(int index) {
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchRequest.queries)
-  return _impl_.queries_.Mutable(index);
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchQuery >*
-SketchRequest::mutable_queries() {
-  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchRequest.queries)
-  return &_impl_.queries_;
-}
-inline const ::greptime::v1::region::SketchQuery& SketchRequest::_internal_queries(int index) const {
-  return _impl_.queries_.Get(index);
-}
-inline const ::greptime::v1::region::SketchQuery& SketchRequest::queries(int index) const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRequest.queries)
-  return _internal_queries(index);
-}
-inline ::greptime::v1::region::SketchQuery* SketchRequest::_internal_add_queries() {
-  return _impl_.queries_.Add();
-}
-inline ::greptime::v1::region::SketchQuery* SketchRequest::add_queries() {
-  ::greptime::v1::region::SketchQuery* _add = _internal_add_queries();
-  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchRequest.queries)
-  return _add;
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchQuery >&
-SketchRequest::queries() const {
-  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchRequest.queries)
-  return _impl_.queries_;
-}
-
 // .greptime.v1.region.SketchSamplingOptions sampling = 5;
 inline bool SketchRequest::_internal_has_sampling() const {
   return this != internal_default_instance() && _impl_.sampling_ != nullptr;
@@ -5523,6 +5875,46 @@ inline void SketchRequest::set_allocated_sampling(::greptime::v1::region::Sketch
   }
   _impl_.sampling_ = sampling;
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchRequest.sampling)
+}
+
+// repeated .greptime.v1.region.ColumnSketchQuery items = 6;
+inline int SketchRequest::_internal_items_size() const {
+  return _impl_.items_.size();
+}
+inline int SketchRequest::items_size() const {
+  return _internal_items_size();
+}
+inline void SketchRequest::clear_items() {
+  _impl_.items_.Clear();
+}
+inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::mutable_items(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchRequest.items)
+  return _impl_.items_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >*
+SketchRequest::mutable_items() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchRequest.items)
+  return &_impl_.items_;
+}
+inline const ::greptime::v1::region::ColumnSketchQuery& SketchRequest::_internal_items(int index) const {
+  return _impl_.items_.Get(index);
+}
+inline const ::greptime::v1::region::ColumnSketchQuery& SketchRequest::items(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRequest.items)
+  return _internal_items(index);
+}
+inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::_internal_add_items() {
+  return _impl_.items_.Add();
+}
+inline ::greptime::v1::region::ColumnSketchQuery* SketchRequest::add_items() {
+  ::greptime::v1::region::ColumnSketchQuery* _add = _internal_add_items();
+  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchRequest.items)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ColumnSketchQuery >&
+SketchRequest::items() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchRequest.items)
+  return _impl_.items_;
 }
 
 // -------------------------------------------------------------------
@@ -8609,44 +9001,44 @@ inline void SketchCoverage::set_null_rows(uint64_t value) {
 
 // -------------------------------------------------------------------
 
-// ColumnSketchResult
+// SketchResultGroup
 
 // string column_name = 1;
-inline void ColumnSketchResult::clear_column_name() {
+inline void SketchResultGroup::clear_column_name() {
   _impl_.column_name_.ClearToEmpty();
 }
-inline const std::string& ColumnSketchResult::column_name() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.column_name)
+inline const std::string& SketchResultGroup::column_name() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchResultGroup.column_name)
   return _internal_column_name();
 }
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
-void ColumnSketchResult::set_column_name(ArgT0&& arg0, ArgT... args) {
+void SketchResultGroup::set_column_name(ArgT0&& arg0, ArgT... args) {
  
  _impl_.column_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
-  // @@protoc_insertion_point(field_set:greptime.v1.region.ColumnSketchResult.column_name)
+  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchResultGroup.column_name)
 }
-inline std::string* ColumnSketchResult::mutable_column_name() {
+inline std::string* SketchResultGroup::mutable_column_name() {
   std::string* _s = _internal_mutable_column_name();
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.ColumnSketchResult.column_name)
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchResultGroup.column_name)
   return _s;
 }
-inline const std::string& ColumnSketchResult::_internal_column_name() const {
+inline const std::string& SketchResultGroup::_internal_column_name() const {
   return _impl_.column_name_.Get();
 }
-inline void ColumnSketchResult::_internal_set_column_name(const std::string& value) {
+inline void SketchResultGroup::_internal_set_column_name(const std::string& value) {
   
   _impl_.column_name_.Set(value, GetArenaForAllocation());
 }
-inline std::string* ColumnSketchResult::_internal_mutable_column_name() {
+inline std::string* SketchResultGroup::_internal_mutable_column_name() {
   
   return _impl_.column_name_.Mutable(GetArenaForAllocation());
 }
-inline std::string* ColumnSketchResult::release_column_name() {
-  // @@protoc_insertion_point(field_release:greptime.v1.region.ColumnSketchResult.column_name)
+inline std::string* SketchResultGroup::release_column_name() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.SketchResultGroup.column_name)
   return _impl_.column_name_.Release();
 }
-inline void ColumnSketchResult::set_allocated_column_name(std::string* column_name) {
+inline void SketchResultGroup::set_allocated_column_name(std::string* column_name) {
   if (column_name != nullptr) {
     
   } else {
@@ -8658,28 +9050,202 @@ inline void ColumnSketchResult::set_allocated_column_name(std::string* column_na
     _impl_.column_name_.Set("", GetArenaForAllocation());
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
-  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchResult.column_name)
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchResultGroup.column_name)
 }
 
 // uint32 column_id = 2;
-inline void ColumnSketchResult::clear_column_id() {
+inline void SketchResultGroup::clear_column_id() {
   _impl_.column_id_ = 0u;
 }
-inline uint32_t ColumnSketchResult::_internal_column_id() const {
+inline uint32_t SketchResultGroup::_internal_column_id() const {
   return _impl_.column_id_;
 }
-inline uint32_t ColumnSketchResult::column_id() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.column_id)
+inline uint32_t SketchResultGroup::column_id() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchResultGroup.column_id)
   return _internal_column_id();
 }
-inline void ColumnSketchResult::_internal_set_column_id(uint32_t value) {
+inline void SketchResultGroup::_internal_set_column_id(uint32_t value) {
   
   _impl_.column_id_ = value;
 }
-inline void ColumnSketchResult::set_column_id(uint32_t value) {
+inline void SketchResultGroup::set_column_id(uint32_t value) {
   _internal_set_column_id(value);
-  // @@protoc_insertion_point(field_set:greptime.v1.region.ColumnSketchResult.column_id)
+  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchResultGroup.column_id)
 }
+
+// .greptime.v1.region.SketchCoverage coverage = 3;
+inline bool SketchResultGroup::_internal_has_coverage() const {
+  return this != internal_default_instance() && _impl_.coverage_ != nullptr;
+}
+inline bool SketchResultGroup::has_coverage() const {
+  return _internal_has_coverage();
+}
+inline void SketchResultGroup::clear_coverage() {
+  if (GetArenaForAllocation() == nullptr && _impl_.coverage_ != nullptr) {
+    delete _impl_.coverage_;
+  }
+  _impl_.coverage_ = nullptr;
+}
+inline const ::greptime::v1::region::SketchCoverage& SketchResultGroup::_internal_coverage() const {
+  const ::greptime::v1::region::SketchCoverage* p = _impl_.coverage_;
+  return p != nullptr ? *p : reinterpret_cast<const ::greptime::v1::region::SketchCoverage&>(
+      ::greptime::v1::region::_SketchCoverage_default_instance_);
+}
+inline const ::greptime::v1::region::SketchCoverage& SketchResultGroup::coverage() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchResultGroup.coverage)
+  return _internal_coverage();
+}
+inline void SketchResultGroup::unsafe_arena_set_allocated_coverage(
+    ::greptime::v1::region::SketchCoverage* coverage) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.coverage_);
+  }
+  _impl_.coverage_ = coverage;
+  if (coverage) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.SketchResultGroup.coverage)
+}
+inline ::greptime::v1::region::SketchCoverage* SketchResultGroup::release_coverage() {
+  
+  ::greptime::v1::region::SketchCoverage* temp = _impl_.coverage_;
+  _impl_.coverage_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::greptime::v1::region::SketchCoverage* SketchResultGroup::unsafe_arena_release_coverage() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.SketchResultGroup.coverage)
+  
+  ::greptime::v1::region::SketchCoverage* temp = _impl_.coverage_;
+  _impl_.coverage_ = nullptr;
+  return temp;
+}
+inline ::greptime::v1::region::SketchCoverage* SketchResultGroup::_internal_mutable_coverage() {
+  
+  if (_impl_.coverage_ == nullptr) {
+    auto* p = CreateMaybeMessage<::greptime::v1::region::SketchCoverage>(GetArenaForAllocation());
+    _impl_.coverage_ = p;
+  }
+  return _impl_.coverage_;
+}
+inline ::greptime::v1::region::SketchCoverage* SketchResultGroup::mutable_coverage() {
+  ::greptime::v1::region::SketchCoverage* _msg = _internal_mutable_coverage();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchResultGroup.coverage)
+  return _msg;
+}
+inline void SketchResultGroup::set_allocated_coverage(::greptime::v1::region::SketchCoverage* coverage) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.coverage_;
+  }
+  if (coverage) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(coverage);
+    if (message_arena != submessage_arena) {
+      coverage = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, coverage, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.coverage_ = coverage;
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchResultGroup.coverage)
+}
+
+// repeated .greptime.v1.region.SketchBucket buckets = 4;
+inline int SketchResultGroup::_internal_buckets_size() const {
+  return _impl_.buckets_.size();
+}
+inline int SketchResultGroup::buckets_size() const {
+  return _internal_buckets_size();
+}
+inline void SketchResultGroup::clear_buckets() {
+  _impl_.buckets_.Clear();
+}
+inline ::greptime::v1::region::SketchBucket* SketchResultGroup::mutable_buckets(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchResultGroup.buckets)
+  return _impl_.buckets_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >*
+SketchResultGroup::mutable_buckets() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchResultGroup.buckets)
+  return &_impl_.buckets_;
+}
+inline const ::greptime::v1::region::SketchBucket& SketchResultGroup::_internal_buckets(int index) const {
+  return _impl_.buckets_.Get(index);
+}
+inline const ::greptime::v1::region::SketchBucket& SketchResultGroup::buckets(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchResultGroup.buckets)
+  return _internal_buckets(index);
+}
+inline ::greptime::v1::region::SketchBucket* SketchResultGroup::_internal_add_buckets() {
+  return _impl_.buckets_.Add();
+}
+inline ::greptime::v1::region::SketchBucket* SketchResultGroup::add_buckets() {
+  ::greptime::v1::region::SketchBucket* _add = _internal_add_buckets();
+  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchResultGroup.buckets)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >&
+SketchResultGroup::buckets() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchResultGroup.buckets)
+  return _impl_.buckets_;
+}
+
+// repeated .greptime.v1.region.SketchGap gaps = 5;
+inline int SketchResultGroup::_internal_gaps_size() const {
+  return _impl_.gaps_.size();
+}
+inline int SketchResultGroup::gaps_size() const {
+  return _internal_gaps_size();
+}
+inline void SketchResultGroup::clear_gaps() {
+  _impl_.gaps_.Clear();
+}
+inline ::greptime::v1::region::SketchGap* SketchResultGroup::mutable_gaps(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchResultGroup.gaps)
+  return _impl_.gaps_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >*
+SketchResultGroup::mutable_gaps() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchResultGroup.gaps)
+  return &_impl_.gaps_;
+}
+inline const ::greptime::v1::region::SketchGap& SketchResultGroup::_internal_gaps(int index) const {
+  return _impl_.gaps_.Get(index);
+}
+inline const ::greptime::v1::region::SketchGap& SketchResultGroup::gaps(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchResultGroup.gaps)
+  return _internal_gaps(index);
+}
+inline ::greptime::v1::region::SketchGap* SketchResultGroup::_internal_add_gaps() {
+  return _impl_.gaps_.Add();
+}
+inline ::greptime::v1::region::SketchGap* SketchResultGroup::add_gaps() {
+  ::greptime::v1::region::SketchGap* _add = _internal_add_gaps();
+  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchResultGroup.gaps)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >&
+SketchResultGroup::gaps() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchResultGroup.gaps)
+  return _impl_.gaps_;
+}
+
+// -------------------------------------------------------------------
+
+// ColumnSketchResult
 
 // .greptime.v1.region.SketchQuery query = 3;
 inline bool ColumnSketchResult::_internal_has_query() const {
@@ -8769,86 +9335,6 @@ inline void ColumnSketchResult::set_allocated_query(::greptime::v1::region::Sket
   }
   _impl_.query_ = query;
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchResult.query)
-}
-
-// repeated .greptime.v1.region.SketchBucket buckets = 4;
-inline int ColumnSketchResult::_internal_buckets_size() const {
-  return _impl_.buckets_.size();
-}
-inline int ColumnSketchResult::buckets_size() const {
-  return _internal_buckets_size();
-}
-inline void ColumnSketchResult::clear_buckets() {
-  _impl_.buckets_.Clear();
-}
-inline ::greptime::v1::region::SketchBucket* ColumnSketchResult::mutable_buckets(int index) {
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.ColumnSketchResult.buckets)
-  return _impl_.buckets_.Mutable(index);
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >*
-ColumnSketchResult::mutable_buckets() {
-  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.ColumnSketchResult.buckets)
-  return &_impl_.buckets_;
-}
-inline const ::greptime::v1::region::SketchBucket& ColumnSketchResult::_internal_buckets(int index) const {
-  return _impl_.buckets_.Get(index);
-}
-inline const ::greptime::v1::region::SketchBucket& ColumnSketchResult::buckets(int index) const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.buckets)
-  return _internal_buckets(index);
-}
-inline ::greptime::v1::region::SketchBucket* ColumnSketchResult::_internal_add_buckets() {
-  return _impl_.buckets_.Add();
-}
-inline ::greptime::v1::region::SketchBucket* ColumnSketchResult::add_buckets() {
-  ::greptime::v1::region::SketchBucket* _add = _internal_add_buckets();
-  // @@protoc_insertion_point(field_add:greptime.v1.region.ColumnSketchResult.buckets)
-  return _add;
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchBucket >&
-ColumnSketchResult::buckets() const {
-  // @@protoc_insertion_point(field_list:greptime.v1.region.ColumnSketchResult.buckets)
-  return _impl_.buckets_;
-}
-
-// repeated .greptime.v1.region.SketchGap gaps = 5;
-inline int ColumnSketchResult::_internal_gaps_size() const {
-  return _impl_.gaps_.size();
-}
-inline int ColumnSketchResult::gaps_size() const {
-  return _internal_gaps_size();
-}
-inline void ColumnSketchResult::clear_gaps() {
-  _impl_.gaps_.Clear();
-}
-inline ::greptime::v1::region::SketchGap* ColumnSketchResult::mutable_gaps(int index) {
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.ColumnSketchResult.gaps)
-  return _impl_.gaps_.Mutable(index);
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >*
-ColumnSketchResult::mutable_gaps() {
-  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.ColumnSketchResult.gaps)
-  return &_impl_.gaps_;
-}
-inline const ::greptime::v1::region::SketchGap& ColumnSketchResult::_internal_gaps(int index) const {
-  return _impl_.gaps_.Get(index);
-}
-inline const ::greptime::v1::region::SketchGap& ColumnSketchResult::gaps(int index) const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.gaps)
-  return _internal_gaps(index);
-}
-inline ::greptime::v1::region::SketchGap* ColumnSketchResult::_internal_add_gaps() {
-  return _impl_.gaps_.Add();
-}
-inline ::greptime::v1::region::SketchGap* ColumnSketchResult::add_gaps() {
-  ::greptime::v1::region::SketchGap* _add = _internal_add_gaps();
-  // @@protoc_insertion_point(field_add:greptime.v1.region.ColumnSketchResult.gaps)
-  return _add;
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchGap >&
-ColumnSketchResult::gaps() const {
-  // @@protoc_insertion_point(field_list:greptime.v1.region.ColumnSketchResult.gaps)
-  return _impl_.gaps_;
 }
 
 // .greptime.v1.region.SketchValue value = 6;
@@ -8941,94 +9427,24 @@ inline void ColumnSketchResult::set_allocated_value(::greptime::v1::region::Sket
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchResult.value)
 }
 
-// .greptime.v1.region.SketchCoverage coverage = 7;
-inline bool ColumnSketchResult::_internal_has_coverage() const {
-  return this != internal_default_instance() && _impl_.coverage_ != nullptr;
+// uint32 group_index = 8;
+inline void ColumnSketchResult::clear_group_index() {
+  _impl_.group_index_ = 0u;
 }
-inline bool ColumnSketchResult::has_coverage() const {
-  return _internal_has_coverage();
+inline uint32_t ColumnSketchResult::_internal_group_index() const {
+  return _impl_.group_index_;
 }
-inline void ColumnSketchResult::clear_coverage() {
-  if (GetArenaForAllocation() == nullptr && _impl_.coverage_ != nullptr) {
-    delete _impl_.coverage_;
-  }
-  _impl_.coverage_ = nullptr;
+inline uint32_t ColumnSketchResult::group_index() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.group_index)
+  return _internal_group_index();
 }
-inline const ::greptime::v1::region::SketchCoverage& ColumnSketchResult::_internal_coverage() const {
-  const ::greptime::v1::region::SketchCoverage* p = _impl_.coverage_;
-  return p != nullptr ? *p : reinterpret_cast<const ::greptime::v1::region::SketchCoverage&>(
-      ::greptime::v1::region::_SketchCoverage_default_instance_);
-}
-inline const ::greptime::v1::region::SketchCoverage& ColumnSketchResult::coverage() const {
-  // @@protoc_insertion_point(field_get:greptime.v1.region.ColumnSketchResult.coverage)
-  return _internal_coverage();
-}
-inline void ColumnSketchResult::unsafe_arena_set_allocated_coverage(
-    ::greptime::v1::region::SketchCoverage* coverage) {
-  if (GetArenaForAllocation() == nullptr) {
-    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.coverage_);
-  }
-  _impl_.coverage_ = coverage;
-  if (coverage) {
-    
-  } else {
-    
-  }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.ColumnSketchResult.coverage)
-}
-inline ::greptime::v1::region::SketchCoverage* ColumnSketchResult::release_coverage() {
+inline void ColumnSketchResult::_internal_set_group_index(uint32_t value) {
   
-  ::greptime::v1::region::SketchCoverage* temp = _impl_.coverage_;
-  _impl_.coverage_ = nullptr;
-#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
-  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
-  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  if (GetArenaForAllocation() == nullptr) { delete old; }
-#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
-  if (GetArenaForAllocation() != nullptr) {
-    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
-  }
-#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
-  return temp;
+  _impl_.group_index_ = value;
 }
-inline ::greptime::v1::region::SketchCoverage* ColumnSketchResult::unsafe_arena_release_coverage() {
-  // @@protoc_insertion_point(field_release:greptime.v1.region.ColumnSketchResult.coverage)
-  
-  ::greptime::v1::region::SketchCoverage* temp = _impl_.coverage_;
-  _impl_.coverage_ = nullptr;
-  return temp;
-}
-inline ::greptime::v1::region::SketchCoverage* ColumnSketchResult::_internal_mutable_coverage() {
-  
-  if (_impl_.coverage_ == nullptr) {
-    auto* p = CreateMaybeMessage<::greptime::v1::region::SketchCoverage>(GetArenaForAllocation());
-    _impl_.coverage_ = p;
-  }
-  return _impl_.coverage_;
-}
-inline ::greptime::v1::region::SketchCoverage* ColumnSketchResult::mutable_coverage() {
-  ::greptime::v1::region::SketchCoverage* _msg = _internal_mutable_coverage();
-  // @@protoc_insertion_point(field_mutable:greptime.v1.region.ColumnSketchResult.coverage)
-  return _msg;
-}
-inline void ColumnSketchResult::set_allocated_coverage(::greptime::v1::region::SketchCoverage* coverage) {
-  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
-  if (message_arena == nullptr) {
-    delete _impl_.coverage_;
-  }
-  if (coverage) {
-    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
-        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(coverage);
-    if (message_arena != submessage_arena) {
-      coverage = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
-          message_arena, coverage, submessage_arena);
-    }
-    
-  } else {
-    
-  }
-  _impl_.coverage_ = coverage;
-  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ColumnSketchResult.coverage)
+inline void ColumnSketchResult::set_group_index(uint32_t value) {
+  _internal_set_group_index(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.ColumnSketchResult.group_index)
 }
 
 // -------------------------------------------------------------------
@@ -9165,9 +9581,53 @@ inline void SketchResponse::set_allocated_sampling_info(::greptime::v1::region::
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchResponse.sampling_info)
 }
 
+// repeated .greptime.v1.region.SketchResultGroup groups = 3;
+inline int SketchResponse::_internal_groups_size() const {
+  return _impl_.groups_.size();
+}
+inline int SketchResponse::groups_size() const {
+  return _internal_groups_size();
+}
+inline void SketchResponse::clear_groups() {
+  _impl_.groups_.Clear();
+}
+inline ::greptime::v1::region::SketchResultGroup* SketchResponse::mutable_groups(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.SketchResponse.groups)
+  return _impl_.groups_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchResultGroup >*
+SketchResponse::mutable_groups() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SketchResponse.groups)
+  return &_impl_.groups_;
+}
+inline const ::greptime::v1::region::SketchResultGroup& SketchResponse::_internal_groups(int index) const {
+  return _impl_.groups_.Get(index);
+}
+inline const ::greptime::v1::region::SketchResultGroup& SketchResponse::groups(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchResponse.groups)
+  return _internal_groups(index);
+}
+inline ::greptime::v1::region::SketchResultGroup* SketchResponse::_internal_add_groups() {
+  return _impl_.groups_.Add();
+}
+inline ::greptime::v1::region::SketchResultGroup* SketchResponse::add_groups() {
+  ::greptime::v1::region::SketchResultGroup* _add = _internal_add_groups();
+  // @@protoc_insertion_point(field_add:greptime.v1.region.SketchResponse.groups)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::SketchResultGroup >&
+SketchResponse::groups() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.SketchResponse.groups)
+  return _impl_.groups_;
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
