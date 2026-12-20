@@ -285,6 +285,8 @@ message JsonFulltextIndexOptions {
   FulltextBackend backend = 3;
   uint32 granularity = 4;
   double false_positive_rate = 5;
+  // Whether the index records term positions (inverted backend only).
+  bool positions = 6;
 }
 
 message JsonSkippingIndexOptions {
@@ -362,6 +364,8 @@ message SetFulltext {
   uint64 granularity = 6;
   // The false positive rate for the fulltext index (for bloom backend only).
   double false_positive_rate = 7;
+  // Whether the index records term positions (inverted backend only).
+  bool positions = 8;
 }
 
 message UnsetFulltext {

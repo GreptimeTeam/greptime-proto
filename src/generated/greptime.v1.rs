@@ -1318,6 +1318,9 @@ pub struct JsonFulltextIndexOptions {
     pub granularity: u32,
     #[prost(double, tag = "5")]
     pub false_positive_rate: f64,
+    /// Whether the index records term positions (inverted backend only).
+    #[prost(bool, tag = "6")]
+    pub positions: bool,
 }
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, ::prost::Message)]
@@ -1456,6 +1459,9 @@ pub struct SetFulltext {
     /// The false positive rate for the fulltext index (for bloom backend only).
     #[prost(double, tag = "7")]
     pub false_positive_rate: f64,
+    /// Whether the index records term positions (inverted backend only).
+    #[prost(bool, tag = "8")]
+    pub positions: bool,
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
