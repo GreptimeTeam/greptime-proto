@@ -56,6 +56,46 @@ mod test {
     }
 
     #[test]
+    fn test_scan_bounds_v1_packed_ids_and_scalar_presence() {
+        use crate::v1::region::{
+            BatchScanBoundsRequest, BatchScanBoundsResponse, ScanBoundsEnvelope,
+        };
+        use crate::v1::SemanticType;
+
+        // A v1 command with packed region IDs, a TAG binding and no work limit.
+        let cmd = [
+            0x08, 1, 0x12, 14, 0x10, 0, 0x1a, 2, 0, 1, 0x2a, 4, 0x08, 0, 0x10, 0, 0x38, 0,
+        ];
+        let envelope = ScanBoundsEnvelope::decode(&cmd[..]).unwrap();
+        assert_eq!(envelope.version, 1);
+        let request = BatchScanBoundsRequest::decode(envelope.payload.clone()).unwrap();
+        assert_eq!(request.table_id, Some(0));
+        assert_eq!(request.region_ids, [0, 1]);
+        assert_eq!(request.column_bindings[0].column_id, Some(0));
+        assert_eq!(
+            request.column_bindings[0].semantic_type,
+            Some(SemanticType::Tag as i32)
+        );
+        assert_eq!(request.timeout_micros, Some(0));
+        assert_eq!(request.max_work_units, None);
+        assert_eq!(request.encode_to_vec(), envelope.payload);
+        assert_eq!(envelope.encode_to_vec(), cmd);
+
+        // Region 0 has zero bounds, region 1 has unknown bounds, and work is explicitly zero.
+        let payload = [
+            0x0a, 8, 0x08, 0, 0x12, 4, 0x08, 0, 0x10, 0, 0x0a, 2, 0x08, 1, 0x10, 0,
+        ];
+        let response = BatchScanBoundsResponse::decode(&payload[..]).unwrap();
+        assert_eq!(response.regions[0].region_id, Some(0));
+        let bounds = response.regions[0].bounds.unwrap();
+        assert_eq!(bounds.max_rows, Some(0));
+        assert_eq!(bounds.scan_cost_bytes, Some(0));
+        assert_eq!(response.regions[1].bounds, None);
+        assert_eq!(response.consumed_work_units, Some(0));
+        assert_eq!(response.encode_to_vec(), payload);
+    }
+
+    #[test]
     fn test_discard_pending_tails_wire_compatibility() {
         use crate::v1::region::{CancelCompactionRequest, DiscardPendingTailsRequest};
 
