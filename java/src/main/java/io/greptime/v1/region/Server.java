@@ -53170,7 +53170,7 @@ java.lang.String defaultValue);
 
     /**
      * <pre>
-     * Absent when the upper bounds are unknown.
+     * Absent when scan bounds are unavailable.
      * </pre>
      *
      * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53179,7 +53179,7 @@ java.lang.String defaultValue);
     boolean hasBounds();
     /**
      * <pre>
-     * Absent when the upper bounds are unknown.
+     * Absent when scan bounds are unavailable.
      * </pre>
      *
      * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53188,7 +53188,7 @@ java.lang.String defaultValue);
     io.greptime.v1.region.Server.RegionScanBounds getBounds();
     /**
      * <pre>
-     * Absent when the upper bounds are unknown.
+     * Absent when scan bounds are unavailable.
      * </pre>
      *
      * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53325,7 +53325,7 @@ java.lang.String defaultValue);
     private io.greptime.v1.region.Server.RegionScanBounds bounds_;
     /**
      * <pre>
-     * Absent when the upper bounds are unknown.
+     * Absent when scan bounds are unavailable.
      * </pre>
      *
      * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53337,7 +53337,7 @@ java.lang.String defaultValue);
     }
     /**
      * <pre>
-     * Absent when the upper bounds are unknown.
+     * Absent when scan bounds are unavailable.
      * </pre>
      *
      * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53349,7 +53349,7 @@ java.lang.String defaultValue);
     }
     /**
      * <pre>
-     * Absent when the upper bounds are unknown.
+     * Absent when scan bounds are unavailable.
      * </pre>
      *
      * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53764,7 +53764,7 @@ java.lang.String defaultValue);
           io.greptime.v1.region.Server.RegionScanBounds, io.greptime.v1.region.Server.RegionScanBounds.Builder, io.greptime.v1.region.Server.RegionScanBoundsOrBuilder> boundsBuilder_;
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53775,7 +53775,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53790,7 +53790,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53810,7 +53810,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53828,7 +53828,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53850,7 +53850,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53868,7 +53868,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53880,7 +53880,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53895,7 +53895,7 @@ java.lang.String defaultValue);
       }
       /**
        * <pre>
-       * Absent when the upper bounds are unknown.
+       * Absent when scan bounds are unavailable.
        * </pre>
        *
        * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
@@ -53994,7 +53994,9 @@ java.lang.String defaultValue);
   }
   /**
    * <pre>
-   * Both upper bounds are required in v1. Explicit zeros describe an empty scan.
+   * Both fields are required in v1. Explicit zeros describe an empty scan.
+   * max_rows is an upper bound on physical rows.
+   * scan_cost_bytes is an estimate used only for costing.
    * </pre>
    *
    * Protobuf type {@code greptime.v1.region.RegionScanBounds}
@@ -54305,7 +54307,9 @@ java.lang.String defaultValue);
     }
     /**
      * <pre>
-     * Both upper bounds are required in v1. Explicit zeros describe an empty scan.
+     * Both fields are required in v1. Explicit zeros describe an empty scan.
+     * max_rows is an upper bound on physical rows.
+     * scan_cost_bytes is an estimate used only for costing.
      * </pre>
      *
      * Protobuf type {@code greptime.v1.region.RegionScanBounds}

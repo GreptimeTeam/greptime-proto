@@ -454,11 +454,13 @@ message BatchScanBoundsResponse {
 message RegionScanBoundsEntry {
   // Required in v1.
   optional uint64 region_id = 1;
-  // Absent when the upper bounds are unknown.
+  // Absent when scan bounds are unavailable.
   RegionScanBounds bounds = 2;
 }
 
-// Both upper bounds are required in v1. Explicit zeros describe an empty scan.
+// Both fields are required in v1. Explicit zeros describe an empty scan.
+// max_rows is an upper bound on physical rows.
+// scan_cost_bytes is an estimate used only for costing.
 message RegionScanBounds {
   optional uint64 max_rows = 1;
   optional uint64 scan_cost_bytes = 2;

@@ -3786,7 +3786,7 @@ type RegionScanBoundsEntry struct {
 
 	// Required in v1.
 	RegionId *uint64 `protobuf:"varint,1,opt,name=region_id,json=regionId,proto3,oneof" json:"region_id,omitempty"`
-	// Absent when the upper bounds are unknown.
+	// Absent when scan bounds are unavailable.
 	Bounds *RegionScanBounds `protobuf:"bytes,2,opt,name=bounds,proto3" json:"bounds,omitempty"`
 }
 
@@ -3836,7 +3836,9 @@ func (x *RegionScanBoundsEntry) GetBounds() *RegionScanBounds {
 	return nil
 }
 
-// Both upper bounds are required in v1. Explicit zeros describe an empty scan.
+// Both fields are required in v1. Explicit zeros describe an empty scan.
+// max_rows is an upper bound on physical rows.
+// scan_cost_bytes is an estimate used only for costing.
 type RegionScanBounds struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

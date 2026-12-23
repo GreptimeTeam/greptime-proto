@@ -1168,11 +1168,13 @@ pub struct RegionScanBoundsEntry {
     /// Required in v1.
     #[prost(uint64, optional, tag = "1")]
     pub region_id: ::core::option::Option<u64>,
-    /// Absent when the upper bounds are unknown.
+    /// Absent when scan bounds are unavailable.
     #[prost(message, optional, tag = "2")]
     pub bounds: ::core::option::Option<RegionScanBounds>,
 }
-/// Both upper bounds are required in v1. Explicit zeros describe an empty scan.
+/// Both fields are required in v1. Explicit zeros describe an empty scan.
+/// max_rows is an upper bound on physical rows.
+/// scan_cost_bytes is an estimate used only for costing.
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RegionScanBounds {
