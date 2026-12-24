@@ -141,13 +141,16 @@ pub struct SketchFrequencyQuery {
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct SketchRankQuery {
-    /// Non-null rank operand.
+    /// Non-null operand in the output domain of the transform.
     #[prost(message, optional, tag = "1")]
     pub value: ::core::option::Option<super::Value>,
     #[prost(enumeration = "RankPopulation", tag = "2")]
     pub population: i32,
     #[prost(message, optional, tag = "3")]
     pub typed_value: ::core::option::Option<SketchTypedValue>,
+    /// Clients must check the echoed operation before using a transformed rank.
+    #[prost(enumeration = "RankTransform", tag = "4")]
+    pub transform: i32,
 }
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
@@ -375,6 +378,35 @@ impl RankPopulation {
         match value {
             "RANK_POPULATION_NON_NULL" => Some(Self::NonNull),
             "RANK_POPULATION_ALL_ROWS_NULLS_FIRST" => Some(Self::AllRowsNullsFirst),
+            _ => None,
+        }
+    }
+}
+/// Applied to non-null column values before comparing them with the rank operand.
+#[allow(clippy::all)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum RankTransform {
+    Identity = 0,
+    /// Compare signed iceberg_hash values with an INT32 operand.
+    IcebergHash = 1,
+}
+impl RankTransform {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::Identity => "RANK_TRANSFORM_IDENTITY",
+            Self::IcebergHash => "RANK_TRANSFORM_ICEBERG_HASH",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "RANK_TRANSFORM_IDENTITY" => Some(Self::Identity),
+            "RANK_TRANSFORM_ICEBERG_HASH" => Some(Self::IcebergHash),
             _ => None,
         }
     }
@@ -1114,6 +1146,7 @@ pub mod region_client {
         missing_docs,
         clippy::wildcard_imports,
         clippy::let_unit_value,
+        clippy::double_must_use,
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
@@ -1228,6 +1261,7 @@ pub mod region_server {
         missing_docs,
         clippy::wildcard_imports,
         clippy::let_unit_value,
+        clippy::double_must_use,
     )]
     use tonic::codegen::*;
     /// Generated trait containing gRPC methods that should be implemented for use with RegionServer.

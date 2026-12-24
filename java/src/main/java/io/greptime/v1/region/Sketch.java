@@ -131,6 +131,126 @@ public final class Sketch {
   }
 
   /**
+   * <pre>
+   * Applied to non-null column values before comparing them with the rank operand.
+   * </pre>
+   *
+   * Protobuf enum {@code greptime.v1.region.RankTransform}
+   */
+  public enum RankTransform
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <code>RANK_TRANSFORM_IDENTITY = 0;</code>
+     */
+    RANK_TRANSFORM_IDENTITY(0),
+    /**
+     * <pre>
+     * Compare signed iceberg_hash values with an INT32 operand.
+     * </pre>
+     *
+     * <code>RANK_TRANSFORM_ICEBERG_HASH = 1;</code>
+     */
+    RANK_TRANSFORM_ICEBERG_HASH(1),
+    UNRECOGNIZED(-1),
+    ;
+
+    /**
+     * <code>RANK_TRANSFORM_IDENTITY = 0;</code>
+     */
+    public static final int RANK_TRANSFORM_IDENTITY_VALUE = 0;
+    /**
+     * <pre>
+     * Compare signed iceberg_hash values with an INT32 operand.
+     * </pre>
+     *
+     * <code>RANK_TRANSFORM_ICEBERG_HASH = 1;</code>
+     */
+    public static final int RANK_TRANSFORM_ICEBERG_HASH_VALUE = 1;
+
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static RankTransform valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static RankTransform forNumber(int value) {
+      switch (value) {
+        case 0: return RANK_TRANSFORM_IDENTITY;
+        case 1: return RANK_TRANSFORM_ICEBERG_HASH;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<RankTransform>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        RankTransform> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<RankTransform>() {
+            public RankTransform findValueByNumber(int number) {
+              return RankTransform.forNumber(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Sketch.getDescriptor().getEnumTypes().get(1);
+    }
+
+    private static final RankTransform[] VALUES = values();
+
+    public static RankTransform valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private RankTransform(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:greptime.v1.region.RankTransform)
+  }
+
+  /**
    * Protobuf enum {@code greptime.v1.region.SketchGapReason}
    */
   public enum SketchGapReason
@@ -239,7 +359,7 @@ public final class Sketch {
     }
     public static final com.google.protobuf.Descriptors.EnumDescriptor
         getDescriptor() {
-      return io.greptime.v1.region.Sketch.getDescriptor().getEnumTypes().get(1);
+      return io.greptime.v1.region.Sketch.getDescriptor().getEnumTypes().get(2);
     }
 
     private static final SketchGapReason[] VALUES = values();
@@ -374,7 +494,7 @@ public final class Sketch {
     }
     public static final com.google.protobuf.Descriptors.EnumDescriptor
         getDescriptor() {
-      return io.greptime.v1.region.Sketch.getDescriptor().getEnumTypes().get(2);
+      return io.greptime.v1.region.Sketch.getDescriptor().getEnumTypes().get(3);
     }
 
     private static final SketchStatus[] VALUES = values();
@@ -9494,7 +9614,7 @@ public final class Sketch {
 
     /**
      * <pre>
-     * Non-null rank operand.
+     * Non-null operand in the output domain of the transform.
      * </pre>
      *
      * <code>.greptime.v1.Value value = 1;</code>
@@ -9503,7 +9623,7 @@ public final class Sketch {
     boolean hasValue();
     /**
      * <pre>
-     * Non-null rank operand.
+     * Non-null operand in the output domain of the transform.
      * </pre>
      *
      * <code>.greptime.v1.Value value = 1;</code>
@@ -9512,7 +9632,7 @@ public final class Sketch {
     io.greptime.v1.RowData.Value getValue();
     /**
      * <pre>
-     * Non-null rank operand.
+     * Non-null operand in the output domain of the transform.
      * </pre>
      *
      * <code>.greptime.v1.Value value = 1;</code>
@@ -9544,6 +9664,25 @@ public final class Sketch {
      * <code>.greptime.v1.region.SketchTypedValue typed_value = 3;</code>
      */
     io.greptime.v1.region.Sketch.SketchTypedValueOrBuilder getTypedValueOrBuilder();
+
+    /**
+     * <pre>
+     * Clients must check the echoed operation before using a transformed rank.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+     * @return The enum numeric value on the wire for transform.
+     */
+    int getTransformValue();
+    /**
+     * <pre>
+     * Clients must check the echoed operation before using a transformed rank.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+     * @return The transform.
+     */
+    io.greptime.v1.region.Sketch.RankTransform getTransform();
   }
   /**
    * Protobuf type {@code greptime.v1.region.SketchRankQuery}
@@ -9559,6 +9698,7 @@ public final class Sketch {
     }
     private SketchRankQuery() {
       population_ = 0;
+      transform_ = 0;
     }
 
     @java.lang.Override
@@ -9623,6 +9763,12 @@ public final class Sketch {
 
               break;
             }
+            case 32: {
+              int rawValue = input.readEnum();
+
+              transform_ = rawValue;
+              break;
+            }
             default: {
               if (!parseUnknownField(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -9661,7 +9807,7 @@ public final class Sketch {
     private io.greptime.v1.RowData.Value value_;
     /**
      * <pre>
-     * Non-null rank operand.
+     * Non-null operand in the output domain of the transform.
      * </pre>
      *
      * <code>.greptime.v1.Value value = 1;</code>
@@ -9673,7 +9819,7 @@ public final class Sketch {
     }
     /**
      * <pre>
-     * Non-null rank operand.
+     * Non-null operand in the output domain of the transform.
      * </pre>
      *
      * <code>.greptime.v1.Value value = 1;</code>
@@ -9685,7 +9831,7 @@ public final class Sketch {
     }
     /**
      * <pre>
-     * Non-null rank operand.
+     * Non-null operand in the output domain of the transform.
      * </pre>
      *
      * <code>.greptime.v1.Value value = 1;</code>
@@ -9740,6 +9886,33 @@ public final class Sketch {
       return getTypedValue();
     }
 
+    public static final int TRANSFORM_FIELD_NUMBER = 4;
+    private int transform_;
+    /**
+     * <pre>
+     * Clients must check the echoed operation before using a transformed rank.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+     * @return The enum numeric value on the wire for transform.
+     */
+    @java.lang.Override public int getTransformValue() {
+      return transform_;
+    }
+    /**
+     * <pre>
+     * Clients must check the echoed operation before using a transformed rank.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+     * @return The transform.
+     */
+    @java.lang.Override public io.greptime.v1.region.Sketch.RankTransform getTransform() {
+      @SuppressWarnings("deprecation")
+      io.greptime.v1.region.Sketch.RankTransform result = io.greptime.v1.region.Sketch.RankTransform.valueOf(transform_);
+      return result == null ? io.greptime.v1.region.Sketch.RankTransform.UNRECOGNIZED : result;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -9763,6 +9936,9 @@ public final class Sketch {
       if (typedValue_ != null) {
         output.writeMessage(3, getTypedValue());
       }
+      if (transform_ != io.greptime.v1.region.Sketch.RankTransform.RANK_TRANSFORM_IDENTITY.getNumber()) {
+        output.writeEnum(4, transform_);
+      }
       unknownFields.writeTo(output);
     }
 
@@ -9783,6 +9959,10 @@ public final class Sketch {
       if (typedValue_ != null) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, getTypedValue());
+      }
+      if (transform_ != io.greptime.v1.region.Sketch.RankTransform.RANK_TRANSFORM_IDENTITY.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(4, transform_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -9810,6 +9990,7 @@ public final class Sketch {
         if (!getTypedValue()
             .equals(other.getTypedValue())) return false;
       }
+      if (transform_ != other.transform_) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -9831,6 +10012,8 @@ public final class Sketch {
         hash = (37 * hash) + TYPED_VALUE_FIELD_NUMBER;
         hash = (53 * hash) + getTypedValue().hashCode();
       }
+      hash = (37 * hash) + TRANSFORM_FIELD_NUMBER;
+      hash = (53 * hash) + transform_;
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -9978,6 +10161,8 @@ public final class Sketch {
           typedValue_ = null;
           typedValueBuilder_ = null;
         }
+        transform_ = 0;
+
         return this;
       }
 
@@ -10015,6 +10200,7 @@ public final class Sketch {
         } else {
           result.typedValue_ = typedValueBuilder_.build();
         }
+        result.transform_ = transform_;
         onBuilt();
         return result;
       }
@@ -10072,6 +10258,9 @@ public final class Sketch {
         if (other.hasTypedValue()) {
           mergeTypedValue(other.getTypedValue());
         }
+        if (other.transform_ != 0) {
+          setTransformValue(other.getTransformValue());
+        }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
         return this;
@@ -10106,7 +10295,7 @@ public final class Sketch {
           io.greptime.v1.RowData.Value, io.greptime.v1.RowData.Value.Builder, io.greptime.v1.RowData.ValueOrBuilder> valueBuilder_;
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10117,7 +10306,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10132,7 +10321,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10152,7 +10341,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10170,7 +10359,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10192,7 +10381,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10210,7 +10399,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10222,7 +10411,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10237,7 +10426,7 @@ public final class Sketch {
       }
       /**
        * <pre>
-       * Non-null rank operand.
+       * Non-null operand in the output domain of the transform.
        * </pre>
        *
        * <code>.greptime.v1.Value value = 1;</code>
@@ -10427,6 +10616,80 @@ public final class Sketch {
           typedValue_ = null;
         }
         return typedValueBuilder_;
+      }
+
+      private int transform_ = 0;
+      /**
+       * <pre>
+       * Clients must check the echoed operation before using a transformed rank.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+       * @return The enum numeric value on the wire for transform.
+       */
+      @java.lang.Override public int getTransformValue() {
+        return transform_;
+      }
+      /**
+       * <pre>
+       * Clients must check the echoed operation before using a transformed rank.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+       * @param value The enum numeric value on the wire for transform to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTransformValue(int value) {
+        
+        transform_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Clients must check the echoed operation before using a transformed rank.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+       * @return The transform.
+       */
+      @java.lang.Override
+      public io.greptime.v1.region.Sketch.RankTransform getTransform() {
+        @SuppressWarnings("deprecation")
+        io.greptime.v1.region.Sketch.RankTransform result = io.greptime.v1.region.Sketch.RankTransform.valueOf(transform_);
+        return result == null ? io.greptime.v1.region.Sketch.RankTransform.UNRECOGNIZED : result;
+      }
+      /**
+       * <pre>
+       * Clients must check the echoed operation before using a transformed rank.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+       * @param value The transform to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTransform(io.greptime.v1.region.Sketch.RankTransform value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        
+        transform_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Clients must check the echoed operation before using a transformed rank.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RankTransform transform = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTransform() {
+        
+        transform_ = 0;
+        onChanged();
+        return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -26262,88 +26525,91 @@ public final class Sketch {
       "_bounds\030\003 \001(\010\"t\n\024SketchFrequencyQuery\022!\n" +
       "\005value\030\001 \001(\0132\022.greptime.v1.Value\0229\n\013type" +
       "d_value\030\002 \001(\0132$.greptime.v1.region.Sketc" +
-      "hTypedValue\"\247\001\n\017SketchRankQuery\022!\n\005value" +
+      "hTypedValue\"\335\001\n\017SketchRankQuery\022!\n\005value" +
       "\030\001 \001(\0132\022.greptime.v1.Value\0226\n\npopulation" +
       "\030\002 \001(\0162\".greptime.v1.region.RankPopulati" +
       "on\0229\n\013typed_value\030\003 \001(\0132$.greptime.v1.re" +
-      "gion.SketchTypedValue\"*\n\031SketchFrequentV" +
-      "aluesQuery\022\r\n\005limit\030\001 \001(\r\"\331\002\n\013SketchQuer" +
-      "y\022F\n\016distinct_count\030\001 \001(\0132,.greptime.v1." +
-      "region.SketchDistinctCountQueryH\000\022;\n\010qua" +
-      "ntile\030\002 \001(\0132\'.greptime.v1.region.SketchQ" +
-      "uantileQueryH\000\022=\n\tfrequency\030\003 \001(\0132(.grep" +
-      "time.v1.region.SketchFrequencyQueryH\000\0223\n" +
-      "\004rank\030\004 \001(\0132#.greptime.v1.region.SketchR" +
-      "ankQueryH\000\022H\n\017frequent_values\030\005 \001(\0132-.gr" +
-      "eptime.v1.region.SketchFrequentValuesQue" +
-      "ryH\000B\007\n\005query\"\217\001\n\014SketchBucket\0227\n\ntime_r" +
-      "ange\030\001 \001(\0132#.greptime.v1.region.SketchTi" +
-      "meRange\022\025\n\rcovered_files\030\002 \001(\004\022\025\n\rmissin" +
-      "g_files\030\003 \001(\004\022\030\n\020represented_rows\030\004 \001(\004\"" +
-      "\231\001\n\tSketchGap\022\030\n\020source_region_id\030\001 \001(\004\022" +
-      "\017\n\007file_id\030\002 \001(\014\022\032\n\rindex_version\030\003 \001(\004H" +
-      "\000\210\001\001\0223\n\006reason\030\004 \001(\0162#.greptime.v1.regio" +
-      "n.SketchGapReasonB\020\n\016_index_version\"H\n\023S" +
-      "ketchDistinctCount\022\020\n\010estimate\030\001 \001(\001\022\037\n\027" +
-      "relative_standard_error\030\002 \001(\001\"\221\002\n\016Sketch" +
-      "Quantile\022!\n\005value\030\001 \001(\0132\022.greptime.v1.Va" +
-      "lue\0229\n\013typed_value\030\002 \001(\0132$.greptime.v1.r" +
-      "egion.SketchTypedValue\0229\n\013rank_bounds\030\003 " +
-      "\001(\0132$.greptime.v1.region.SketchRankBound" +
-      "s\022&\n\nnext_value\030\004 \001(\0132\022.greptime.v1.Valu" +
-      "e\022>\n\020typed_next_value\030\005 \001(\0132$.greptime.v" +
-      "1.region.SketchTypedValue\"/\n\017SketchFrequ" +
-      "ency\022\r\n\005lower\030\001 \001(\004\022\r\n\005upper\030\002 \001(\004\"H\n\nSk" +
-      "etchRank\022\020\n\010fraction\030\001 \001(\001\022\030\n\013fraction_l" +
-      "e\030\002 \001(\001H\000\210\001\001B\016\n\014_fraction_le\"\235\001\n\023SketchF" +
-      "requentValue\022!\n\005value\030\001 \001(\0132\022.greptime.v" +
-      "1.Value\022\023\n\013lower_count\030\002 \001(\004\022\023\n\013upper_co" +
-      "unt\030\003 \001(\004\0229\n\013typed_value\030\004 \001(\0132$.greptim" +
-      "e.v1.region.SketchTypedValue\"o\n\024SketchFr" +
-      "equentValues\0226\n\005items\030\001 \003(\0132\'.greptime.v" +
-      "1.region.SketchFrequentValue\022\037\n\027dominant" +
-      "_lower_fraction\030\002 \001(\001\"\300\002\n\013SketchValue\022A\n" +
-      "\016distinct_count\030\001 \001(\0132\'.greptime.v1.regi" +
-      "on.SketchDistinctCountH\000\0226\n\010quantile\030\002 \001" +
-      "(\0132\".greptime.v1.region.SketchQuantileH\000" +
-      "\0228\n\tfrequency\030\003 \001(\0132#.greptime.v1.region" +
-      ".SketchFrequencyH\000\022.\n\004rank\030\004 \001(\0132\036.grept" +
-      "ime.v1.region.SketchRankH\000\022C\n\017frequent_v" +
-      "alues\030\005 \001(\0132(.greptime.v1.region.SketchF" +
-      "requentValuesH\000B\007\n\005value\"\311\001\n\016SketchCover" +
-      "age\0220\n\006status\030\001 \001(\0162 .greptime.v1.region" +
-      ".SketchStatus\022\027\n\017candidate_files\030\002 \001(\004\022\025" +
-      "\n\rsampled_files\030\003 \001(\004\022\025\n\rcovered_files\030\004" +
-      " \001(\004\022\030\n\020represented_rows\030\005 \001(\004\022\026\n\tnull_r" +
-      "ows\030\006 \001(\004H\000\210\001\001B\014\n\n_null_rows\"\321\001\n\021SketchR" +
-      "esultGroup\022\023\n\013column_name\030\001 \001(\t\022\021\n\tcolum" +
-      "n_id\030\002 \001(\r\0224\n\010coverage\030\003 \001(\0132\".greptime." +
-      "v1.region.SketchCoverage\0221\n\007buckets\030\004 \003(" +
-      "\0132 .greptime.v1.region.SketchBucket\022+\n\004g" +
-      "aps\030\005 \003(\0132\035.greptime.v1.region.SketchGap" +
-      "\"\211\001\n\022ColumnSketchResult\022\023\n\013group_index\030\001" +
-      " \001(\r\022.\n\005query\030\002 \001(\0132\037.greptime.v1.region" +
-      ".SketchQuery\022.\n\005value\030\003 \001(\0132\037.greptime.v" +
-      "1.region.SketchValue\"\277\001\n\016SketchResponse\022" +
-      "7\n\007results\030\001 \003(\0132&.greptime.v1.region.Co" +
-      "lumnSketchResult\022=\n\rsampling_info\030\002 \001(\0132" +
-      "&.greptime.v1.region.SketchSamplingInfo\022" +
-      "5\n\006groups\030\003 \003(\0132%.greptime.v1.region.Ske" +
-      "tchResultGroup*X\n\016RankPopulation\022\034\n\030RANK" +
-      "_POPULATION_NON_NULL\020\000\022(\n$RANK_POPULATIO" +
-      "N_ALL_ROWS_NULLS_FIRST\020\001*\313\001\n\017SketchGapRe" +
-      "ason\022#\n\037SKETCH_GAP_REASON_MISSING_INDEX\020" +
-      "\000\022$\n SKETCH_GAP_REASON_NOT_CONFIGURED\020\001\022" +
-      "#\n\037SKETCH_GAP_REASON_LEGACY_FORMAT\020\003\022$\n " +
-      "SKETCH_GAP_REASON_SCOPE_MISMATCH\020\004\022\"\n\036SK" +
-      "ETCH_GAP_REASON_INCOMPATIBLE\020\005*\245\001\n\014Sketc" +
-      "hStatus\022\035\n\031SKETCH_STATUS_UNAVAILABLE\020\000\022\024" +
-      "\n\020SKETCH_STATUS_OK\020\001\022\027\n\023SKETCH_STATUS_EM" +
-      "PTY\020\002\022%\n!SKETCH_STATUS_INCOMPLETE_COVERA" +
-      "GE\020\003\022 \n\034SKETCH_STATUS_NOT_CONFIGURED\020\004B]" +
-      "\n\025io.greptime.v1.regionB\006SketchZ<github." +
-      "com/GreptimeTeam/greptime-proto/go/grept" +
-      "ime/v1/regionb\006proto3"
+      "gion.SketchTypedValue\0224\n\ttransform\030\004 \001(\016" +
+      "2!.greptime.v1.region.RankTransform\"*\n\031S" +
+      "ketchFrequentValuesQuery\022\r\n\005limit\030\001 \001(\r\"" +
+      "\331\002\n\013SketchQuery\022F\n\016distinct_count\030\001 \001(\0132" +
+      ",.greptime.v1.region.SketchDistinctCount" +
+      "QueryH\000\022;\n\010quantile\030\002 \001(\0132\'.greptime.v1." +
+      "region.SketchQuantileQueryH\000\022=\n\tfrequenc" +
+      "y\030\003 \001(\0132(.greptime.v1.region.SketchFrequ" +
+      "encyQueryH\000\0223\n\004rank\030\004 \001(\0132#.greptime.v1." +
+      "region.SketchRankQueryH\000\022H\n\017frequent_val" +
+      "ues\030\005 \001(\0132-.greptime.v1.region.SketchFre" +
+      "quentValuesQueryH\000B\007\n\005query\"\217\001\n\014SketchBu" +
+      "cket\0227\n\ntime_range\030\001 \001(\0132#.greptime.v1.r" +
+      "egion.SketchTimeRange\022\025\n\rcovered_files\030\002" +
+      " \001(\004\022\025\n\rmissing_files\030\003 \001(\004\022\030\n\020represent" +
+      "ed_rows\030\004 \001(\004\"\231\001\n\tSketchGap\022\030\n\020source_re" +
+      "gion_id\030\001 \001(\004\022\017\n\007file_id\030\002 \001(\014\022\032\n\rindex_" +
+      "version\030\003 \001(\004H\000\210\001\001\0223\n\006reason\030\004 \001(\0162#.gre" +
+      "ptime.v1.region.SketchGapReasonB\020\n\016_inde" +
+      "x_version\"H\n\023SketchDistinctCount\022\020\n\010esti" +
+      "mate\030\001 \001(\001\022\037\n\027relative_standard_error\030\002 " +
+      "\001(\001\"\221\002\n\016SketchQuantile\022!\n\005value\030\001 \001(\0132\022." +
+      "greptime.v1.Value\0229\n\013typed_value\030\002 \001(\0132$" +
+      ".greptime.v1.region.SketchTypedValue\0229\n\013" +
+      "rank_bounds\030\003 \001(\0132$.greptime.v1.region.S" +
+      "ketchRankBounds\022&\n\nnext_value\030\004 \001(\0132\022.gr" +
+      "eptime.v1.Value\022>\n\020typed_next_value\030\005 \001(" +
+      "\0132$.greptime.v1.region.SketchTypedValue\"" +
+      "/\n\017SketchFrequency\022\r\n\005lower\030\001 \001(\004\022\r\n\005upp" +
+      "er\030\002 \001(\004\"H\n\nSketchRank\022\020\n\010fraction\030\001 \001(\001" +
+      "\022\030\n\013fraction_le\030\002 \001(\001H\000\210\001\001B\016\n\014_fraction_" +
+      "le\"\235\001\n\023SketchFrequentValue\022!\n\005value\030\001 \001(" +
+      "\0132\022.greptime.v1.Value\022\023\n\013lower_count\030\002 \001" +
+      "(\004\022\023\n\013upper_count\030\003 \001(\004\0229\n\013typed_value\030\004" +
+      " \001(\0132$.greptime.v1.region.SketchTypedVal" +
+      "ue\"o\n\024SketchFrequentValues\0226\n\005items\030\001 \003(" +
+      "\0132\'.greptime.v1.region.SketchFrequentVal" +
+      "ue\022\037\n\027dominant_lower_fraction\030\002 \001(\001\"\300\002\n\013" +
+      "SketchValue\022A\n\016distinct_count\030\001 \001(\0132\'.gr" +
+      "eptime.v1.region.SketchDistinctCountH\000\0226" +
+      "\n\010quantile\030\002 \001(\0132\".greptime.v1.region.Sk" +
+      "etchQuantileH\000\0228\n\tfrequency\030\003 \001(\0132#.grep" +
+      "time.v1.region.SketchFrequencyH\000\022.\n\004rank" +
+      "\030\004 \001(\0132\036.greptime.v1.region.SketchRankH\000" +
+      "\022C\n\017frequent_values\030\005 \001(\0132(.greptime.v1." +
+      "region.SketchFrequentValuesH\000B\007\n\005value\"\311" +
+      "\001\n\016SketchCoverage\0220\n\006status\030\001 \001(\0162 .grep" +
+      "time.v1.region.SketchStatus\022\027\n\017candidate" +
+      "_files\030\002 \001(\004\022\025\n\rsampled_files\030\003 \001(\004\022\025\n\rc" +
+      "overed_files\030\004 \001(\004\022\030\n\020represented_rows\030\005" +
+      " \001(\004\022\026\n\tnull_rows\030\006 \001(\004H\000\210\001\001B\014\n\n_null_ro" +
+      "ws\"\321\001\n\021SketchResultGroup\022\023\n\013column_name\030" +
+      "\001 \001(\t\022\021\n\tcolumn_id\030\002 \001(\r\0224\n\010coverage\030\003 \001" +
+      "(\0132\".greptime.v1.region.SketchCoverage\0221" +
+      "\n\007buckets\030\004 \003(\0132 .greptime.v1.region.Ske" +
+      "tchBucket\022+\n\004gaps\030\005 \003(\0132\035.greptime.v1.re" +
+      "gion.SketchGap\"\211\001\n\022ColumnSketchResult\022\023\n" +
+      "\013group_index\030\001 \001(\r\022.\n\005query\030\002 \001(\0132\037.grep" +
+      "time.v1.region.SketchQuery\022.\n\005value\030\003 \001(" +
+      "\0132\037.greptime.v1.region.SketchValue\"\277\001\n\016S" +
+      "ketchResponse\0227\n\007results\030\001 \003(\0132&.greptim" +
+      "e.v1.region.ColumnSketchResult\022=\n\rsampli" +
+      "ng_info\030\002 \001(\0132&.greptime.v1.region.Sketc" +
+      "hSamplingInfo\0225\n\006groups\030\003 \003(\0132%.greptime" +
+      ".v1.region.SketchResultGroup*X\n\016RankPopu" +
+      "lation\022\034\n\030RANK_POPULATION_NON_NULL\020\000\022(\n$" +
+      "RANK_POPULATION_ALL_ROWS_NULLS_FIRST\020\001*M" +
+      "\n\rRankTransform\022\033\n\027RANK_TRANSFORM_IDENTI" +
+      "TY\020\000\022\037\n\033RANK_TRANSFORM_ICEBERG_HASH\020\001*\313\001" +
+      "\n\017SketchGapReason\022#\n\037SKETCH_GAP_REASON_M" +
+      "ISSING_INDEX\020\000\022$\n SKETCH_GAP_REASON_NOT_" +
+      "CONFIGURED\020\001\022#\n\037SKETCH_GAP_REASON_LEGACY" +
+      "_FORMAT\020\003\022$\n SKETCH_GAP_REASON_SCOPE_MIS" +
+      "MATCH\020\004\022\"\n\036SKETCH_GAP_REASON_INCOMPATIBL" +
+      "E\020\005*\245\001\n\014SketchStatus\022\035\n\031SKETCH_STATUS_UN" +
+      "AVAILABLE\020\000\022\024\n\020SKETCH_STATUS_OK\020\001\022\027\n\023SKE" +
+      "TCH_STATUS_EMPTY\020\002\022%\n!SKETCH_STATUS_INCO" +
+      "MPLETE_COVERAGE\020\003\022 \n\034SKETCH_STATUS_NOT_C" +
+      "ONFIGURED\020\004B]\n\025io.greptime.v1.regionB\006Sk" +
+      "etchZ<github.com/GreptimeTeam/greptime-p" +
+      "roto/go/greptime/v1/regionb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -26428,7 +26694,7 @@ public final class Sketch {
     internal_static_greptime_v1_region_SketchRankQuery_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SketchRankQuery_descriptor,
-        new java.lang.String[] { "Value", "Population", "TypedValue", });
+        new java.lang.String[] { "Value", "Population", "TypedValue", "Transform", });
     internal_static_greptime_v1_region_SketchFrequentValuesQuery_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_greptime_v1_region_SketchFrequentValuesQuery_fieldAccessorTable = new
