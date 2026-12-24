@@ -48952,6 +48952,5658 @@ java.lang.String defaultValue);
 
   }
 
+  public interface ScanBoundsEnvelopeOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.region.ScanBoundsEnvelope)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>uint32 version = 1;</code>
+     * @return The version.
+     */
+    int getVersion();
+
+    /**
+     * <pre>
+     * In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+     * </pre>
+     *
+     * <code>bytes payload = 2;</code>
+     * @return The payload.
+     */
+    com.google.protobuf.ByteString getPayload();
+  }
+  /**
+   * <pre>
+   * Flight GetFlightInfo carries this envelope in FlightDescriptor.cmd and
+   * FlightInfo.app_metadata. Check the version before decoding the payload.
+   * </pre>
+   *
+   * Protobuf type {@code greptime.v1.region.ScanBoundsEnvelope}
+   */
+  public static final class ScanBoundsEnvelope extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.region.ScanBoundsEnvelope)
+      ScanBoundsEnvelopeOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ScanBoundsEnvelope.newBuilder() to construct.
+    private ScanBoundsEnvelope(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ScanBoundsEnvelope() {
+      payload_ = com.google.protobuf.ByteString.EMPTY;
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ScanBoundsEnvelope();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ScanBoundsEnvelope(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              version_ = input.readUInt32();
+              break;
+            }
+            case 18: {
+
+              payload_ = input.readBytes();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsEnvelope_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.region.Server.ScanBoundsEnvelope.class, io.greptime.v1.region.Server.ScanBoundsEnvelope.Builder.class);
+    }
+
+    public static final int VERSION_FIELD_NUMBER = 1;
+    private int version_;
+    /**
+     * <code>uint32 version = 1;</code>
+     * @return The version.
+     */
+    @java.lang.Override
+    public int getVersion() {
+      return version_;
+    }
+
+    public static final int PAYLOAD_FIELD_NUMBER = 2;
+    private com.google.protobuf.ByteString payload_;
+    /**
+     * <pre>
+     * In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+     * </pre>
+     *
+     * <code>bytes payload = 2;</code>
+     * @return The payload.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getPayload() {
+      return payload_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (version_ != 0) {
+        output.writeUInt32(1, version_);
+      }
+      if (!payload_.isEmpty()) {
+        output.writeBytes(2, payload_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (version_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, version_);
+      }
+      if (!payload_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(2, payload_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.region.Server.ScanBoundsEnvelope)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.region.Server.ScanBoundsEnvelope other = (io.greptime.v1.region.Server.ScanBoundsEnvelope) obj;
+
+      if (getVersion()
+          != other.getVersion()) return false;
+      if (!getPayload()
+          .equals(other.getPayload())) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + VERSION_FIELD_NUMBER;
+      hash = (53 * hash) + getVersion();
+      hash = (37 * hash) + PAYLOAD_FIELD_NUMBER;
+      hash = (53 * hash) + getPayload().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.region.Server.ScanBoundsEnvelope prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * Flight GetFlightInfo carries this envelope in FlightDescriptor.cmd and
+     * FlightInfo.app_metadata. Check the version before decoding the payload.
+     * </pre>
+     *
+     * Protobuf type {@code greptime.v1.region.ScanBoundsEnvelope}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.region.ScanBoundsEnvelope)
+        io.greptime.v1.region.Server.ScanBoundsEnvelopeOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsEnvelope_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.region.Server.ScanBoundsEnvelope.class, io.greptime.v1.region.Server.ScanBoundsEnvelope.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.region.Server.ScanBoundsEnvelope.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        version_ = 0;
+
+        payload_ = com.google.protobuf.ByteString.EMPTY;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ScanBoundsEnvelope getDefaultInstanceForType() {
+        return io.greptime.v1.region.Server.ScanBoundsEnvelope.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ScanBoundsEnvelope build() {
+        io.greptime.v1.region.Server.ScanBoundsEnvelope result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ScanBoundsEnvelope buildPartial() {
+        io.greptime.v1.region.Server.ScanBoundsEnvelope result = new io.greptime.v1.region.Server.ScanBoundsEnvelope(this);
+        result.version_ = version_;
+        result.payload_ = payload_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.region.Server.ScanBoundsEnvelope) {
+          return mergeFrom((io.greptime.v1.region.Server.ScanBoundsEnvelope)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.region.Server.ScanBoundsEnvelope other) {
+        if (other == io.greptime.v1.region.Server.ScanBoundsEnvelope.getDefaultInstance()) return this;
+        if (other.getVersion() != 0) {
+          setVersion(other.getVersion());
+        }
+        if (other.getPayload() != com.google.protobuf.ByteString.EMPTY) {
+          setPayload(other.getPayload());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.region.Server.ScanBoundsEnvelope parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.region.Server.ScanBoundsEnvelope) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private int version_ ;
+      /**
+       * <code>uint32 version = 1;</code>
+       * @return The version.
+       */
+      @java.lang.Override
+      public int getVersion() {
+        return version_;
+      }
+      /**
+       * <code>uint32 version = 1;</code>
+       * @param value The version to set.
+       * @return This builder for chaining.
+       */
+      public Builder setVersion(int value) {
+        
+        version_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>uint32 version = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearVersion() {
+        
+        version_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString payload_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+       * </pre>
+       *
+       * <code>bytes payload = 2;</code>
+       * @return The payload.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getPayload() {
+        return payload_;
+      }
+      /**
+       * <pre>
+       * In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+       * </pre>
+       *
+       * <code>bytes payload = 2;</code>
+       * @param value The payload to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPayload(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        payload_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+       * </pre>
+       *
+       * <code>bytes payload = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPayload() {
+        
+        payload_ = getDefaultInstance().getPayload();
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.region.ScanBoundsEnvelope)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.region.ScanBoundsEnvelope)
+    private static final io.greptime.v1.region.Server.ScanBoundsEnvelope DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.region.Server.ScanBoundsEnvelope();
+    }
+
+    public static io.greptime.v1.region.Server.ScanBoundsEnvelope getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ScanBoundsEnvelope>
+        PARSER = new com.google.protobuf.AbstractParser<ScanBoundsEnvelope>() {
+      @java.lang.Override
+      public ScanBoundsEnvelope parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ScanBoundsEnvelope(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ScanBoundsEnvelope> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ScanBoundsEnvelope> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.region.Server.ScanBoundsEnvelope getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface BatchScanBoundsRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.region.BatchScanBoundsRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+     * @return Whether the header field is set.
+     */
+    boolean hasHeader();
+    /**
+     * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+     * @return The header.
+     */
+    io.greptime.v1.region.Server.RegionRequestHeader getHeader();
+    /**
+     * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+     */
+    io.greptime.v1.region.Server.RegionRequestHeaderOrBuilder getHeaderOrBuilder();
+
+    /**
+     * <code>optional uint32 table_id = 2;</code>
+     * @return Whether the tableId field is set.
+     */
+    boolean hasTableId();
+    /**
+     * <code>optional uint32 table_id = 2;</code>
+     * @return The tableId.
+     */
+    int getTableId();
+
+    /**
+     * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+     * @return A list containing the regionIds.
+     */
+    java.util.List<java.lang.Long> getRegionIdsList();
+    /**
+     * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+     * @return The count of regionIds.
+     */
+    int getRegionIdsCount();
+    /**
+     * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The regionIds at the given index.
+     */
+    long getRegionIds(int index);
+
+    /**
+     * <pre>
+     * Arrow IPC schema of the referenced columns.
+     * </pre>
+     *
+     * <code>bytes expected_schema_ipc = 4;</code>
+     * @return The expectedSchemaIpc.
+     */
+    com.google.protobuf.ByteString getExpectedSchemaIpc();
+
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    java.util.List<io.greptime.v1.region.Server.ScanBoundsColumnBinding> 
+        getColumnBindingsList();
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    io.greptime.v1.region.Server.ScanBoundsColumnBinding getColumnBindings(int index);
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    int getColumnBindingsCount();
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    java.util.List<? extends io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder> 
+        getColumnBindingsOrBuilderList();
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder getColumnBindingsOrBuilder(
+        int index);
+
+    /**
+     * <pre>
+     * Each conjunct is a serialized DataFusion LogicalExprNode.
+     * </pre>
+     *
+     * <code>repeated bytes filter_exprs_proto = 6;</code>
+     * @return A list containing the filterExprsProto.
+     */
+    java.util.List<com.google.protobuf.ByteString> getFilterExprsProtoList();
+    /**
+     * <pre>
+     * Each conjunct is a serialized DataFusion LogicalExprNode.
+     * </pre>
+     *
+     * <code>repeated bytes filter_exprs_proto = 6;</code>
+     * @return The count of filterExprsProto.
+     */
+    int getFilterExprsProtoCount();
+    /**
+     * <pre>
+     * Each conjunct is a serialized DataFusion LogicalExprNode.
+     * </pre>
+     *
+     * <code>repeated bytes filter_exprs_proto = 6;</code>
+     * @param index The index of the element to return.
+     * @return The filterExprsProto at the given index.
+     */
+    com.google.protobuf.ByteString getFilterExprsProto(int index);
+
+    /**
+     * <pre>
+     * Remaining time when sent. The receiver starts its clock at receipt.
+     * </pre>
+     *
+     * <code>optional uint64 timeout_micros = 7;</code>
+     * @return Whether the timeoutMicros field is set.
+     */
+    boolean hasTimeoutMicros();
+    /**
+     * <pre>
+     * Remaining time when sent. The receiver starts its clock at receipt.
+     * </pre>
+     *
+     * <code>optional uint64 timeout_micros = 7;</code>
+     * @return The timeoutMicros.
+     */
+    long getTimeoutMicros();
+
+    /**
+     * <pre>
+     * Absent means no work limit for this batch.
+     * </pre>
+     *
+     * <code>optional uint64 max_work_units = 8;</code>
+     * @return Whether the maxWorkUnits field is set.
+     */
+    boolean hasMaxWorkUnits();
+    /**
+     * <pre>
+     * Absent means no work limit for this batch.
+     * </pre>
+     *
+     * <code>optional uint64 max_work_units = 8;</code>
+     * @return The maxWorkUnits.
+     */
+    long getMaxWorkUnits();
+  }
+  /**
+   * <pre>
+   * One table and one datanode per batch. In v1, scalars use explicit presence
+   * so the receiver can reject missing values even when zero is valid.
+   * </pre>
+   *
+   * Protobuf type {@code greptime.v1.region.BatchScanBoundsRequest}
+   */
+  public static final class BatchScanBoundsRequest extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.region.BatchScanBoundsRequest)
+      BatchScanBoundsRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use BatchScanBoundsRequest.newBuilder() to construct.
+    private BatchScanBoundsRequest(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private BatchScanBoundsRequest() {
+      regionIds_ = emptyLongList();
+      expectedSchemaIpc_ = com.google.protobuf.ByteString.EMPTY;
+      columnBindings_ = java.util.Collections.emptyList();
+      filterExprsProto_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new BatchScanBoundsRequest();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private BatchScanBoundsRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              io.greptime.v1.region.Server.RegionRequestHeader.Builder subBuilder = null;
+              if (header_ != null) {
+                subBuilder = header_.toBuilder();
+              }
+              header_ = input.readMessage(io.greptime.v1.region.Server.RegionRequestHeader.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(header_);
+                header_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000001;
+              tableId_ = input.readUInt32();
+              break;
+            }
+            case 24: {
+              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
+                regionIds_ = newLongList();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              regionIds_.addLong(input.readUInt64());
+              break;
+            }
+            case 26: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
+                regionIds_ = newLongList();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                regionIds_.addLong(input.readUInt64());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 34: {
+
+              expectedSchemaIpc_ = input.readBytes();
+              break;
+            }
+            case 42: {
+              if (!((mutable_bitField0_ & 0x00000004) != 0)) {
+                columnBindings_ = new java.util.ArrayList<io.greptime.v1.region.Server.ScanBoundsColumnBinding>();
+                mutable_bitField0_ |= 0x00000004;
+              }
+              columnBindings_.add(
+                  input.readMessage(io.greptime.v1.region.Server.ScanBoundsColumnBinding.parser(), extensionRegistry));
+              break;
+            }
+            case 50: {
+              if (!((mutable_bitField0_ & 0x00000008) != 0)) {
+                filterExprsProto_ = new java.util.ArrayList<com.google.protobuf.ByteString>();
+                mutable_bitField0_ |= 0x00000008;
+              }
+              filterExprsProto_.add(input.readBytes());
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000002;
+              timeoutMicros_ = input.readUInt64();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000004;
+              maxWorkUnits_ = input.readUInt64();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) != 0)) {
+          regionIds_.makeImmutable(); // C
+        }
+        if (((mutable_bitField0_ & 0x00000004) != 0)) {
+          columnBindings_ = java.util.Collections.unmodifiableList(columnBindings_);
+        }
+        if (((mutable_bitField0_ & 0x00000008) != 0)) {
+          filterExprsProto_ = java.util.Collections.unmodifiableList(filterExprsProto_); // C
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.region.Server.BatchScanBoundsRequest.class, io.greptime.v1.region.Server.BatchScanBoundsRequest.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int HEADER_FIELD_NUMBER = 1;
+    private io.greptime.v1.region.Server.RegionRequestHeader header_;
+    /**
+     * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+     * @return Whether the header field is set.
+     */
+    @java.lang.Override
+    public boolean hasHeader() {
+      return header_ != null;
+    }
+    /**
+     * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+     * @return The header.
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionRequestHeader getHeader() {
+      return header_ == null ? io.greptime.v1.region.Server.RegionRequestHeader.getDefaultInstance() : header_;
+    }
+    /**
+     * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionRequestHeaderOrBuilder getHeaderOrBuilder() {
+      return getHeader();
+    }
+
+    public static final int TABLE_ID_FIELD_NUMBER = 2;
+    private int tableId_;
+    /**
+     * <code>optional uint32 table_id = 2;</code>
+     * @return Whether the tableId field is set.
+     */
+    @java.lang.Override
+    public boolean hasTableId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional uint32 table_id = 2;</code>
+     * @return The tableId.
+     */
+    @java.lang.Override
+    public int getTableId() {
+      return tableId_;
+    }
+
+    public static final int REGION_IDS_FIELD_NUMBER = 3;
+    private com.google.protobuf.Internal.LongList regionIds_;
+    /**
+     * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+     * @return A list containing the regionIds.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Long>
+        getRegionIdsList() {
+      return regionIds_;
+    }
+    /**
+     * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+     * @return The count of regionIds.
+     */
+    public int getRegionIdsCount() {
+      return regionIds_.size();
+    }
+    /**
+     * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+     * @param index The index of the element to return.
+     * @return The regionIds at the given index.
+     */
+    public long getRegionIds(int index) {
+      return regionIds_.getLong(index);
+    }
+    private int regionIdsMemoizedSerializedSize = -1;
+
+    public static final int EXPECTED_SCHEMA_IPC_FIELD_NUMBER = 4;
+    private com.google.protobuf.ByteString expectedSchemaIpc_;
+    /**
+     * <pre>
+     * Arrow IPC schema of the referenced columns.
+     * </pre>
+     *
+     * <code>bytes expected_schema_ipc = 4;</code>
+     * @return The expectedSchemaIpc.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getExpectedSchemaIpc() {
+      return expectedSchemaIpc_;
+    }
+
+    public static final int COLUMN_BINDINGS_FIELD_NUMBER = 5;
+    private java.util.List<io.greptime.v1.region.Server.ScanBoundsColumnBinding> columnBindings_;
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    @java.lang.Override
+    public java.util.List<io.greptime.v1.region.Server.ScanBoundsColumnBinding> getColumnBindingsList() {
+      return columnBindings_;
+    }
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder> 
+        getColumnBindingsOrBuilderList() {
+      return columnBindings_;
+    }
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    @java.lang.Override
+    public int getColumnBindingsCount() {
+      return columnBindings_.size();
+    }
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.ScanBoundsColumnBinding getColumnBindings(int index) {
+      return columnBindings_.get(index);
+    }
+    /**
+     * <pre>
+     * One binding per schema field, in the same order.
+     * </pre>
+     *
+     * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder getColumnBindingsOrBuilder(
+        int index) {
+      return columnBindings_.get(index);
+    }
+
+    public static final int FILTER_EXPRS_PROTO_FIELD_NUMBER = 6;
+    private java.util.List<com.google.protobuf.ByteString> filterExprsProto_;
+    /**
+     * <pre>
+     * Each conjunct is a serialized DataFusion LogicalExprNode.
+     * </pre>
+     *
+     * <code>repeated bytes filter_exprs_proto = 6;</code>
+     * @return A list containing the filterExprsProto.
+     */
+    @java.lang.Override
+    public java.util.List<com.google.protobuf.ByteString>
+        getFilterExprsProtoList() {
+      return filterExprsProto_;
+    }
+    /**
+     * <pre>
+     * Each conjunct is a serialized DataFusion LogicalExprNode.
+     * </pre>
+     *
+     * <code>repeated bytes filter_exprs_proto = 6;</code>
+     * @return The count of filterExprsProto.
+     */
+    public int getFilterExprsProtoCount() {
+      return filterExprsProto_.size();
+    }
+    /**
+     * <pre>
+     * Each conjunct is a serialized DataFusion LogicalExprNode.
+     * </pre>
+     *
+     * <code>repeated bytes filter_exprs_proto = 6;</code>
+     * @param index The index of the element to return.
+     * @return The filterExprsProto at the given index.
+     */
+    public com.google.protobuf.ByteString getFilterExprsProto(int index) {
+      return filterExprsProto_.get(index);
+    }
+
+    public static final int TIMEOUT_MICROS_FIELD_NUMBER = 7;
+    private long timeoutMicros_;
+    /**
+     * <pre>
+     * Remaining time when sent. The receiver starts its clock at receipt.
+     * </pre>
+     *
+     * <code>optional uint64 timeout_micros = 7;</code>
+     * @return Whether the timeoutMicros field is set.
+     */
+    @java.lang.Override
+    public boolean hasTimeoutMicros() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <pre>
+     * Remaining time when sent. The receiver starts its clock at receipt.
+     * </pre>
+     *
+     * <code>optional uint64 timeout_micros = 7;</code>
+     * @return The timeoutMicros.
+     */
+    @java.lang.Override
+    public long getTimeoutMicros() {
+      return timeoutMicros_;
+    }
+
+    public static final int MAX_WORK_UNITS_FIELD_NUMBER = 8;
+    private long maxWorkUnits_;
+    /**
+     * <pre>
+     * Absent means no work limit for this batch.
+     * </pre>
+     *
+     * <code>optional uint64 max_work_units = 8;</code>
+     * @return Whether the maxWorkUnits field is set.
+     */
+    @java.lang.Override
+    public boolean hasMaxWorkUnits() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+    /**
+     * <pre>
+     * Absent means no work limit for this batch.
+     * </pre>
+     *
+     * <code>optional uint64 max_work_units = 8;</code>
+     * @return The maxWorkUnits.
+     */
+    @java.lang.Override
+    public long getMaxWorkUnits() {
+      return maxWorkUnits_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (header_ != null) {
+        output.writeMessage(1, getHeader());
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeUInt32(2, tableId_);
+      }
+      if (getRegionIdsList().size() > 0) {
+        output.writeUInt32NoTag(26);
+        output.writeUInt32NoTag(regionIdsMemoizedSerializedSize);
+      }
+      for (int i = 0; i < regionIds_.size(); i++) {
+        output.writeUInt64NoTag(regionIds_.getLong(i));
+      }
+      if (!expectedSchemaIpc_.isEmpty()) {
+        output.writeBytes(4, expectedSchemaIpc_);
+      }
+      for (int i = 0; i < columnBindings_.size(); i++) {
+        output.writeMessage(5, columnBindings_.get(i));
+      }
+      for (int i = 0; i < filterExprsProto_.size(); i++) {
+        output.writeBytes(6, filterExprsProto_.get(i));
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeUInt64(7, timeoutMicros_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        output.writeUInt64(8, maxWorkUnits_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (header_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, getHeader());
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(2, tableId_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < regionIds_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeUInt64SizeNoTag(regionIds_.getLong(i));
+        }
+        size += dataSize;
+        if (!getRegionIdsList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream
+              .computeInt32SizeNoTag(dataSize);
+        }
+        regionIdsMemoizedSerializedSize = dataSize;
+      }
+      if (!expectedSchemaIpc_.isEmpty()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBytesSize(4, expectedSchemaIpc_);
+      }
+      for (int i = 0; i < columnBindings_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(5, columnBindings_.get(i));
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < filterExprsProto_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeBytesSizeNoTag(filterExprsProto_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getFilterExprsProtoList().size();
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(7, timeoutMicros_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(8, maxWorkUnits_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.region.Server.BatchScanBoundsRequest)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.region.Server.BatchScanBoundsRequest other = (io.greptime.v1.region.Server.BatchScanBoundsRequest) obj;
+
+      if (hasHeader() != other.hasHeader()) return false;
+      if (hasHeader()) {
+        if (!getHeader()
+            .equals(other.getHeader())) return false;
+      }
+      if (hasTableId() != other.hasTableId()) return false;
+      if (hasTableId()) {
+        if (getTableId()
+            != other.getTableId()) return false;
+      }
+      if (!getRegionIdsList()
+          .equals(other.getRegionIdsList())) return false;
+      if (!getExpectedSchemaIpc()
+          .equals(other.getExpectedSchemaIpc())) return false;
+      if (!getColumnBindingsList()
+          .equals(other.getColumnBindingsList())) return false;
+      if (!getFilterExprsProtoList()
+          .equals(other.getFilterExprsProtoList())) return false;
+      if (hasTimeoutMicros() != other.hasTimeoutMicros()) return false;
+      if (hasTimeoutMicros()) {
+        if (getTimeoutMicros()
+            != other.getTimeoutMicros()) return false;
+      }
+      if (hasMaxWorkUnits() != other.hasMaxWorkUnits()) return false;
+      if (hasMaxWorkUnits()) {
+        if (getMaxWorkUnits()
+            != other.getMaxWorkUnits()) return false;
+      }
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasHeader()) {
+        hash = (37 * hash) + HEADER_FIELD_NUMBER;
+        hash = (53 * hash) + getHeader().hashCode();
+      }
+      if (hasTableId()) {
+        hash = (37 * hash) + TABLE_ID_FIELD_NUMBER;
+        hash = (53 * hash) + getTableId();
+      }
+      if (getRegionIdsCount() > 0) {
+        hash = (37 * hash) + REGION_IDS_FIELD_NUMBER;
+        hash = (53 * hash) + getRegionIdsList().hashCode();
+      }
+      hash = (37 * hash) + EXPECTED_SCHEMA_IPC_FIELD_NUMBER;
+      hash = (53 * hash) + getExpectedSchemaIpc().hashCode();
+      if (getColumnBindingsCount() > 0) {
+        hash = (37 * hash) + COLUMN_BINDINGS_FIELD_NUMBER;
+        hash = (53 * hash) + getColumnBindingsList().hashCode();
+      }
+      if (getFilterExprsProtoCount() > 0) {
+        hash = (37 * hash) + FILTER_EXPRS_PROTO_FIELD_NUMBER;
+        hash = (53 * hash) + getFilterExprsProtoList().hashCode();
+      }
+      if (hasTimeoutMicros()) {
+        hash = (37 * hash) + TIMEOUT_MICROS_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getTimeoutMicros());
+      }
+      if (hasMaxWorkUnits()) {
+        hash = (37 * hash) + MAX_WORK_UNITS_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getMaxWorkUnits());
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.region.Server.BatchScanBoundsRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * One table and one datanode per batch. In v1, scalars use explicit presence
+     * so the receiver can reject missing values even when zero is valid.
+     * </pre>
+     *
+     * Protobuf type {@code greptime.v1.region.BatchScanBoundsRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.region.BatchScanBoundsRequest)
+        io.greptime.v1.region.Server.BatchScanBoundsRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.region.Server.BatchScanBoundsRequest.class, io.greptime.v1.region.Server.BatchScanBoundsRequest.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.region.Server.BatchScanBoundsRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+          getColumnBindingsFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        if (headerBuilder_ == null) {
+          header_ = null;
+        } else {
+          header_ = null;
+          headerBuilder_ = null;
+        }
+        tableId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        regionIds_ = emptyLongList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        expectedSchemaIpc_ = com.google.protobuf.ByteString.EMPTY;
+
+        if (columnBindingsBuilder_ == null) {
+          columnBindings_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+        } else {
+          columnBindingsBuilder_.clear();
+        }
+        filterExprsProto_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        timeoutMicros_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        maxWorkUnits_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.BatchScanBoundsRequest getDefaultInstanceForType() {
+        return io.greptime.v1.region.Server.BatchScanBoundsRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.BatchScanBoundsRequest build() {
+        io.greptime.v1.region.Server.BatchScanBoundsRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.BatchScanBoundsRequest buildPartial() {
+        io.greptime.v1.region.Server.BatchScanBoundsRequest result = new io.greptime.v1.region.Server.BatchScanBoundsRequest(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (headerBuilder_ == null) {
+          result.header_ = header_;
+        } else {
+          result.header_ = headerBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.tableId_ = tableId_;
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((bitField0_ & 0x00000002) != 0)) {
+          regionIds_.makeImmutable();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.regionIds_ = regionIds_;
+        result.expectedSchemaIpc_ = expectedSchemaIpc_;
+        if (columnBindingsBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0)) {
+            columnBindings_ = java.util.Collections.unmodifiableList(columnBindings_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.columnBindings_ = columnBindings_;
+        } else {
+          result.columnBindings_ = columnBindingsBuilder_.build();
+        }
+        if (((bitField0_ & 0x00000008) != 0)) {
+          filterExprsProto_ = java.util.Collections.unmodifiableList(filterExprsProto_);
+          bitField0_ = (bitField0_ & ~0x00000008);
+        }
+        result.filterExprsProto_ = filterExprsProto_;
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.timeoutMicros_ = timeoutMicros_;
+          to_bitField0_ |= 0x00000002;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.maxWorkUnits_ = maxWorkUnits_;
+          to_bitField0_ |= 0x00000004;
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.region.Server.BatchScanBoundsRequest) {
+          return mergeFrom((io.greptime.v1.region.Server.BatchScanBoundsRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.region.Server.BatchScanBoundsRequest other) {
+        if (other == io.greptime.v1.region.Server.BatchScanBoundsRequest.getDefaultInstance()) return this;
+        if (other.hasHeader()) {
+          mergeHeader(other.getHeader());
+        }
+        if (other.hasTableId()) {
+          setTableId(other.getTableId());
+        }
+        if (!other.regionIds_.isEmpty()) {
+          if (regionIds_.isEmpty()) {
+            regionIds_ = other.regionIds_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureRegionIdsIsMutable();
+            regionIds_.addAll(other.regionIds_);
+          }
+          onChanged();
+        }
+        if (other.getExpectedSchemaIpc() != com.google.protobuf.ByteString.EMPTY) {
+          setExpectedSchemaIpc(other.getExpectedSchemaIpc());
+        }
+        if (columnBindingsBuilder_ == null) {
+          if (!other.columnBindings_.isEmpty()) {
+            if (columnBindings_.isEmpty()) {
+              columnBindings_ = other.columnBindings_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureColumnBindingsIsMutable();
+              columnBindings_.addAll(other.columnBindings_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.columnBindings_.isEmpty()) {
+            if (columnBindingsBuilder_.isEmpty()) {
+              columnBindingsBuilder_.dispose();
+              columnBindingsBuilder_ = null;
+              columnBindings_ = other.columnBindings_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              columnBindingsBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getColumnBindingsFieldBuilder() : null;
+            } else {
+              columnBindingsBuilder_.addAllMessages(other.columnBindings_);
+            }
+          }
+        }
+        if (!other.filterExprsProto_.isEmpty()) {
+          if (filterExprsProto_.isEmpty()) {
+            filterExprsProto_ = other.filterExprsProto_;
+            bitField0_ = (bitField0_ & ~0x00000008);
+          } else {
+            ensureFilterExprsProtoIsMutable();
+            filterExprsProto_.addAll(other.filterExprsProto_);
+          }
+          onChanged();
+        }
+        if (other.hasTimeoutMicros()) {
+          setTimeoutMicros(other.getTimeoutMicros());
+        }
+        if (other.hasMaxWorkUnits()) {
+          setMaxWorkUnits(other.getMaxWorkUnits());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.region.Server.BatchScanBoundsRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.region.Server.BatchScanBoundsRequest) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private io.greptime.v1.region.Server.RegionRequestHeader header_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.region.Server.RegionRequestHeader, io.greptime.v1.region.Server.RegionRequestHeader.Builder, io.greptime.v1.region.Server.RegionRequestHeaderOrBuilder> headerBuilder_;
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       * @return Whether the header field is set.
+       */
+      public boolean hasHeader() {
+        return headerBuilder_ != null || header_ != null;
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       * @return The header.
+       */
+      public io.greptime.v1.region.Server.RegionRequestHeader getHeader() {
+        if (headerBuilder_ == null) {
+          return header_ == null ? io.greptime.v1.region.Server.RegionRequestHeader.getDefaultInstance() : header_;
+        } else {
+          return headerBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       */
+      public Builder setHeader(io.greptime.v1.region.Server.RegionRequestHeader value) {
+        if (headerBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          header_ = value;
+          onChanged();
+        } else {
+          headerBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       */
+      public Builder setHeader(
+          io.greptime.v1.region.Server.RegionRequestHeader.Builder builderForValue) {
+        if (headerBuilder_ == null) {
+          header_ = builderForValue.build();
+          onChanged();
+        } else {
+          headerBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       */
+      public Builder mergeHeader(io.greptime.v1.region.Server.RegionRequestHeader value) {
+        if (headerBuilder_ == null) {
+          if (header_ != null) {
+            header_ =
+              io.greptime.v1.region.Server.RegionRequestHeader.newBuilder(header_).mergeFrom(value).buildPartial();
+          } else {
+            header_ = value;
+          }
+          onChanged();
+        } else {
+          headerBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       */
+      public Builder clearHeader() {
+        if (headerBuilder_ == null) {
+          header_ = null;
+          onChanged();
+        } else {
+          header_ = null;
+          headerBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       */
+      public io.greptime.v1.region.Server.RegionRequestHeader.Builder getHeaderBuilder() {
+        
+        onChanged();
+        return getHeaderFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       */
+      public io.greptime.v1.region.Server.RegionRequestHeaderOrBuilder getHeaderOrBuilder() {
+        if (headerBuilder_ != null) {
+          return headerBuilder_.getMessageOrBuilder();
+        } else {
+          return header_ == null ?
+              io.greptime.v1.region.Server.RegionRequestHeader.getDefaultInstance() : header_;
+        }
+      }
+      /**
+       * <code>.greptime.v1.region.RegionRequestHeader header = 1;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.region.Server.RegionRequestHeader, io.greptime.v1.region.Server.RegionRequestHeader.Builder, io.greptime.v1.region.Server.RegionRequestHeaderOrBuilder> 
+          getHeaderFieldBuilder() {
+        if (headerBuilder_ == null) {
+          headerBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.region.Server.RegionRequestHeader, io.greptime.v1.region.Server.RegionRequestHeader.Builder, io.greptime.v1.region.Server.RegionRequestHeaderOrBuilder>(
+                  getHeader(),
+                  getParentForChildren(),
+                  isClean());
+          header_ = null;
+        }
+        return headerBuilder_;
+      }
+
+      private int tableId_ ;
+      /**
+       * <code>optional uint32 table_id = 2;</code>
+       * @return Whether the tableId field is set.
+       */
+      @java.lang.Override
+      public boolean hasTableId() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>optional uint32 table_id = 2;</code>
+       * @return The tableId.
+       */
+      @java.lang.Override
+      public int getTableId() {
+        return tableId_;
+      }
+      /**
+       * <code>optional uint32 table_id = 2;</code>
+       * @param value The tableId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTableId(int value) {
+        bitField0_ |= 0x00000001;
+        tableId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 table_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTableId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        tableId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.Internal.LongList regionIds_ = emptyLongList();
+      private void ensureRegionIdsIsMutable() {
+        if (!((bitField0_ & 0x00000002) != 0)) {
+          regionIds_ = mutableCopy(regionIds_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+       * @return A list containing the regionIds.
+       */
+      public java.util.List<java.lang.Long>
+          getRegionIdsList() {
+        return ((bitField0_ & 0x00000002) != 0) ?
+                 java.util.Collections.unmodifiableList(regionIds_) : regionIds_;
+      }
+      /**
+       * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+       * @return The count of regionIds.
+       */
+      public int getRegionIdsCount() {
+        return regionIds_.size();
+      }
+      /**
+       * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+       * @param index The index of the element to return.
+       * @return The regionIds at the given index.
+       */
+      public long getRegionIds(int index) {
+        return regionIds_.getLong(index);
+      }
+      /**
+       * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+       * @param index The index to set the value at.
+       * @param value The regionIds to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRegionIds(
+          int index, long value) {
+        ensureRegionIdsIsMutable();
+        regionIds_.setLong(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+       * @param value The regionIds to add.
+       * @return This builder for chaining.
+       */
+      public Builder addRegionIds(long value) {
+        ensureRegionIdsIsMutable();
+        regionIds_.addLong(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+       * @param values The regionIds to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllRegionIds(
+          java.lang.Iterable<? extends java.lang.Long> values) {
+        ensureRegionIdsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, regionIds_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint64 region_ids = 3 [packed = true];</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRegionIds() {
+        regionIds_ = emptyLongList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.ByteString expectedSchemaIpc_ = com.google.protobuf.ByteString.EMPTY;
+      /**
+       * <pre>
+       * Arrow IPC schema of the referenced columns.
+       * </pre>
+       *
+       * <code>bytes expected_schema_ipc = 4;</code>
+       * @return The expectedSchemaIpc.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getExpectedSchemaIpc() {
+        return expectedSchemaIpc_;
+      }
+      /**
+       * <pre>
+       * Arrow IPC schema of the referenced columns.
+       * </pre>
+       *
+       * <code>bytes expected_schema_ipc = 4;</code>
+       * @param value The expectedSchemaIpc to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExpectedSchemaIpc(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        expectedSchemaIpc_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Arrow IPC schema of the referenced columns.
+       * </pre>
+       *
+       * <code>bytes expected_schema_ipc = 4;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearExpectedSchemaIpc() {
+        
+        expectedSchemaIpc_ = getDefaultInstance().getExpectedSchemaIpc();
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<io.greptime.v1.region.Server.ScanBoundsColumnBinding> columnBindings_ =
+        java.util.Collections.emptyList();
+      private void ensureColumnBindingsIsMutable() {
+        if (!((bitField0_ & 0x00000004) != 0)) {
+          columnBindings_ = new java.util.ArrayList<io.greptime.v1.region.Server.ScanBoundsColumnBinding>(columnBindings_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.region.Server.ScanBoundsColumnBinding, io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder, io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder> columnBindingsBuilder_;
+
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public java.util.List<io.greptime.v1.region.Server.ScanBoundsColumnBinding> getColumnBindingsList() {
+        if (columnBindingsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(columnBindings_);
+        } else {
+          return columnBindingsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public int getColumnBindingsCount() {
+        if (columnBindingsBuilder_ == null) {
+          return columnBindings_.size();
+        } else {
+          return columnBindingsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public io.greptime.v1.region.Server.ScanBoundsColumnBinding getColumnBindings(int index) {
+        if (columnBindingsBuilder_ == null) {
+          return columnBindings_.get(index);
+        } else {
+          return columnBindingsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder setColumnBindings(
+          int index, io.greptime.v1.region.Server.ScanBoundsColumnBinding value) {
+        if (columnBindingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureColumnBindingsIsMutable();
+          columnBindings_.set(index, value);
+          onChanged();
+        } else {
+          columnBindingsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder setColumnBindings(
+          int index, io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder builderForValue) {
+        if (columnBindingsBuilder_ == null) {
+          ensureColumnBindingsIsMutable();
+          columnBindings_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          columnBindingsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder addColumnBindings(io.greptime.v1.region.Server.ScanBoundsColumnBinding value) {
+        if (columnBindingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureColumnBindingsIsMutable();
+          columnBindings_.add(value);
+          onChanged();
+        } else {
+          columnBindingsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder addColumnBindings(
+          int index, io.greptime.v1.region.Server.ScanBoundsColumnBinding value) {
+        if (columnBindingsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureColumnBindingsIsMutable();
+          columnBindings_.add(index, value);
+          onChanged();
+        } else {
+          columnBindingsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder addColumnBindings(
+          io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder builderForValue) {
+        if (columnBindingsBuilder_ == null) {
+          ensureColumnBindingsIsMutable();
+          columnBindings_.add(builderForValue.build());
+          onChanged();
+        } else {
+          columnBindingsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder addColumnBindings(
+          int index, io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder builderForValue) {
+        if (columnBindingsBuilder_ == null) {
+          ensureColumnBindingsIsMutable();
+          columnBindings_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          columnBindingsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder addAllColumnBindings(
+          java.lang.Iterable<? extends io.greptime.v1.region.Server.ScanBoundsColumnBinding> values) {
+        if (columnBindingsBuilder_ == null) {
+          ensureColumnBindingsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, columnBindings_);
+          onChanged();
+        } else {
+          columnBindingsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder clearColumnBindings() {
+        if (columnBindingsBuilder_ == null) {
+          columnBindings_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          columnBindingsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public Builder removeColumnBindings(int index) {
+        if (columnBindingsBuilder_ == null) {
+          ensureColumnBindingsIsMutable();
+          columnBindings_.remove(index);
+          onChanged();
+        } else {
+          columnBindingsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder getColumnBindingsBuilder(
+          int index) {
+        return getColumnBindingsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder getColumnBindingsOrBuilder(
+          int index) {
+        if (columnBindingsBuilder_ == null) {
+          return columnBindings_.get(index);  } else {
+          return columnBindingsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public java.util.List<? extends io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder> 
+           getColumnBindingsOrBuilderList() {
+        if (columnBindingsBuilder_ != null) {
+          return columnBindingsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(columnBindings_);
+        }
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder addColumnBindingsBuilder() {
+        return getColumnBindingsFieldBuilder().addBuilder(
+            io.greptime.v1.region.Server.ScanBoundsColumnBinding.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder addColumnBindingsBuilder(
+          int index) {
+        return getColumnBindingsFieldBuilder().addBuilder(
+            index, io.greptime.v1.region.Server.ScanBoundsColumnBinding.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * One binding per schema field, in the same order.
+       * </pre>
+       *
+       * <code>repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;</code>
+       */
+      public java.util.List<io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder> 
+           getColumnBindingsBuilderList() {
+        return getColumnBindingsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.region.Server.ScanBoundsColumnBinding, io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder, io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder> 
+          getColumnBindingsFieldBuilder() {
+        if (columnBindingsBuilder_ == null) {
+          columnBindingsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              io.greptime.v1.region.Server.ScanBoundsColumnBinding, io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder, io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder>(
+                  columnBindings_,
+                  ((bitField0_ & 0x00000004) != 0),
+                  getParentForChildren(),
+                  isClean());
+          columnBindings_ = null;
+        }
+        return columnBindingsBuilder_;
+      }
+
+      private java.util.List<com.google.protobuf.ByteString> filterExprsProto_ = java.util.Collections.emptyList();
+      private void ensureFilterExprsProtoIsMutable() {
+        if (!((bitField0_ & 0x00000008) != 0)) {
+          filterExprsProto_ = new java.util.ArrayList<com.google.protobuf.ByteString>(filterExprsProto_);
+          bitField0_ |= 0x00000008;
+         }
+      }
+      /**
+       * <pre>
+       * Each conjunct is a serialized DataFusion LogicalExprNode.
+       * </pre>
+       *
+       * <code>repeated bytes filter_exprs_proto = 6;</code>
+       * @return A list containing the filterExprsProto.
+       */
+      public java.util.List<com.google.protobuf.ByteString>
+          getFilterExprsProtoList() {
+        return ((bitField0_ & 0x00000008) != 0) ?
+                 java.util.Collections.unmodifiableList(filterExprsProto_) : filterExprsProto_;
+      }
+      /**
+       * <pre>
+       * Each conjunct is a serialized DataFusion LogicalExprNode.
+       * </pre>
+       *
+       * <code>repeated bytes filter_exprs_proto = 6;</code>
+       * @return The count of filterExprsProto.
+       */
+      public int getFilterExprsProtoCount() {
+        return filterExprsProto_.size();
+      }
+      /**
+       * <pre>
+       * Each conjunct is a serialized DataFusion LogicalExprNode.
+       * </pre>
+       *
+       * <code>repeated bytes filter_exprs_proto = 6;</code>
+       * @param index The index of the element to return.
+       * @return The filterExprsProto at the given index.
+       */
+      public com.google.protobuf.ByteString getFilterExprsProto(int index) {
+        return filterExprsProto_.get(index);
+      }
+      /**
+       * <pre>
+       * Each conjunct is a serialized DataFusion LogicalExprNode.
+       * </pre>
+       *
+       * <code>repeated bytes filter_exprs_proto = 6;</code>
+       * @param index The index to set the value at.
+       * @param value The filterExprsProto to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFilterExprsProto(
+          int index, com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureFilterExprsProtoIsMutable();
+        filterExprsProto_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Each conjunct is a serialized DataFusion LogicalExprNode.
+       * </pre>
+       *
+       * <code>repeated bytes filter_exprs_proto = 6;</code>
+       * @param value The filterExprsProto to add.
+       * @return This builder for chaining.
+       */
+      public Builder addFilterExprsProto(com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  ensureFilterExprsProtoIsMutable();
+        filterExprsProto_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Each conjunct is a serialized DataFusion LogicalExprNode.
+       * </pre>
+       *
+       * <code>repeated bytes filter_exprs_proto = 6;</code>
+       * @param values The filterExprsProto to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllFilterExprsProto(
+          java.lang.Iterable<? extends com.google.protobuf.ByteString> values) {
+        ensureFilterExprsProtoIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, filterExprsProto_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Each conjunct is a serialized DataFusion LogicalExprNode.
+       * </pre>
+       *
+       * <code>repeated bytes filter_exprs_proto = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearFilterExprsProto() {
+        filterExprsProto_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+
+      private long timeoutMicros_ ;
+      /**
+       * <pre>
+       * Remaining time when sent. The receiver starts its clock at receipt.
+       * </pre>
+       *
+       * <code>optional uint64 timeout_micros = 7;</code>
+       * @return Whether the timeoutMicros field is set.
+       */
+      @java.lang.Override
+      public boolean hasTimeoutMicros() {
+        return ((bitField0_ & 0x00000010) != 0);
+      }
+      /**
+       * <pre>
+       * Remaining time when sent. The receiver starts its clock at receipt.
+       * </pre>
+       *
+       * <code>optional uint64 timeout_micros = 7;</code>
+       * @return The timeoutMicros.
+       */
+      @java.lang.Override
+      public long getTimeoutMicros() {
+        return timeoutMicros_;
+      }
+      /**
+       * <pre>
+       * Remaining time when sent. The receiver starts its clock at receipt.
+       * </pre>
+       *
+       * <code>optional uint64 timeout_micros = 7;</code>
+       * @param value The timeoutMicros to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTimeoutMicros(long value) {
+        bitField0_ |= 0x00000010;
+        timeoutMicros_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Remaining time when sent. The receiver starts its clock at receipt.
+       * </pre>
+       *
+       * <code>optional uint64 timeout_micros = 7;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearTimeoutMicros() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        timeoutMicros_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long maxWorkUnits_ ;
+      /**
+       * <pre>
+       * Absent means no work limit for this batch.
+       * </pre>
+       *
+       * <code>optional uint64 max_work_units = 8;</code>
+       * @return Whether the maxWorkUnits field is set.
+       */
+      @java.lang.Override
+      public boolean hasMaxWorkUnits() {
+        return ((bitField0_ & 0x00000020) != 0);
+      }
+      /**
+       * <pre>
+       * Absent means no work limit for this batch.
+       * </pre>
+       *
+       * <code>optional uint64 max_work_units = 8;</code>
+       * @return The maxWorkUnits.
+       */
+      @java.lang.Override
+      public long getMaxWorkUnits() {
+        return maxWorkUnits_;
+      }
+      /**
+       * <pre>
+       * Absent means no work limit for this batch.
+       * </pre>
+       *
+       * <code>optional uint64 max_work_units = 8;</code>
+       * @param value The maxWorkUnits to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxWorkUnits(long value) {
+        bitField0_ |= 0x00000020;
+        maxWorkUnits_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Absent means no work limit for this batch.
+       * </pre>
+       *
+       * <code>optional uint64 max_work_units = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxWorkUnits() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        maxWorkUnits_ = 0L;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.region.BatchScanBoundsRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.region.BatchScanBoundsRequest)
+    private static final io.greptime.v1.region.Server.BatchScanBoundsRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.region.Server.BatchScanBoundsRequest();
+    }
+
+    public static io.greptime.v1.region.Server.BatchScanBoundsRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<BatchScanBoundsRequest>
+        PARSER = new com.google.protobuf.AbstractParser<BatchScanBoundsRequest>() {
+      @java.lang.Override
+      public BatchScanBoundsRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new BatchScanBoundsRequest(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<BatchScanBoundsRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<BatchScanBoundsRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.region.Server.BatchScanBoundsRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface ScanBoundsColumnBindingOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.region.ScanBoundsColumnBinding)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional uint32 column_id = 1;</code>
+     * @return Whether the columnId field is set.
+     */
+    boolean hasColumnId();
+    /**
+     * <code>optional uint32 column_id = 1;</code>
+     * @return The columnId.
+     */
+    int getColumnId();
+
+    /**
+     * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+     * @return Whether the semanticType field is set.
+     */
+    boolean hasSemanticType();
+    /**
+     * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+     * @return The enum numeric value on the wire for semanticType.
+     */
+    int getSemanticTypeValue();
+    /**
+     * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+     * @return The semanticType.
+     */
+    io.greptime.v1.Common.SemanticType getSemanticType();
+  }
+  /**
+   * <pre>
+   * Both fields are required in v1, including a zero-valued TAG.
+   * </pre>
+   *
+   * Protobuf type {@code greptime.v1.region.ScanBoundsColumnBinding}
+   */
+  public static final class ScanBoundsColumnBinding extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.region.ScanBoundsColumnBinding)
+      ScanBoundsColumnBindingOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ScanBoundsColumnBinding.newBuilder() to construct.
+    private ScanBoundsColumnBinding(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ScanBoundsColumnBinding() {
+      semanticType_ = 0;
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ScanBoundsColumnBinding();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ScanBoundsColumnBinding(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+              bitField0_ |= 0x00000001;
+              columnId_ = input.readUInt32();
+              break;
+            }
+            case 16: {
+              int rawValue = input.readEnum();
+              bitField0_ |= 0x00000002;
+              semanticType_ = rawValue;
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsColumnBinding_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.region.Server.ScanBoundsColumnBinding.class, io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int COLUMN_ID_FIELD_NUMBER = 1;
+    private int columnId_;
+    /**
+     * <code>optional uint32 column_id = 1;</code>
+     * @return Whether the columnId field is set.
+     */
+    @java.lang.Override
+    public boolean hasColumnId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional uint32 column_id = 1;</code>
+     * @return The columnId.
+     */
+    @java.lang.Override
+    public int getColumnId() {
+      return columnId_;
+    }
+
+    public static final int SEMANTIC_TYPE_FIELD_NUMBER = 2;
+    private int semanticType_;
+    /**
+     * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+     * @return Whether the semanticType field is set.
+     */
+    @java.lang.Override public boolean hasSemanticType() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+     * @return The enum numeric value on the wire for semanticType.
+     */
+    @java.lang.Override public int getSemanticTypeValue() {
+      return semanticType_;
+    }
+    /**
+     * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+     * @return The semanticType.
+     */
+    @java.lang.Override public io.greptime.v1.Common.SemanticType getSemanticType() {
+      @SuppressWarnings("deprecation")
+      io.greptime.v1.Common.SemanticType result = io.greptime.v1.Common.SemanticType.valueOf(semanticType_);
+      return result == null ? io.greptime.v1.Common.SemanticType.UNRECOGNIZED : result;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeUInt32(1, columnId_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeEnum(2, semanticType_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, columnId_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, semanticType_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.region.Server.ScanBoundsColumnBinding)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.region.Server.ScanBoundsColumnBinding other = (io.greptime.v1.region.Server.ScanBoundsColumnBinding) obj;
+
+      if (hasColumnId() != other.hasColumnId()) return false;
+      if (hasColumnId()) {
+        if (getColumnId()
+            != other.getColumnId()) return false;
+      }
+      if (hasSemanticType() != other.hasSemanticType()) return false;
+      if (hasSemanticType()) {
+        if (semanticType_ != other.semanticType_) return false;
+      }
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasColumnId()) {
+        hash = (37 * hash) + COLUMN_ID_FIELD_NUMBER;
+        hash = (53 * hash) + getColumnId();
+      }
+      if (hasSemanticType()) {
+        hash = (37 * hash) + SEMANTIC_TYPE_FIELD_NUMBER;
+        hash = (53 * hash) + semanticType_;
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.region.Server.ScanBoundsColumnBinding prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * Both fields are required in v1, including a zero-valued TAG.
+     * </pre>
+     *
+     * Protobuf type {@code greptime.v1.region.ScanBoundsColumnBinding}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.region.ScanBoundsColumnBinding)
+        io.greptime.v1.region.Server.ScanBoundsColumnBindingOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsColumnBinding_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.region.Server.ScanBoundsColumnBinding.class, io.greptime.v1.region.Server.ScanBoundsColumnBinding.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.region.Server.ScanBoundsColumnBinding.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        columnId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        semanticType_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ScanBoundsColumnBinding getDefaultInstanceForType() {
+        return io.greptime.v1.region.Server.ScanBoundsColumnBinding.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ScanBoundsColumnBinding build() {
+        io.greptime.v1.region.Server.ScanBoundsColumnBinding result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ScanBoundsColumnBinding buildPartial() {
+        io.greptime.v1.region.Server.ScanBoundsColumnBinding result = new io.greptime.v1.region.Server.ScanBoundsColumnBinding(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.columnId_ = columnId_;
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.semanticType_ = semanticType_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.region.Server.ScanBoundsColumnBinding) {
+          return mergeFrom((io.greptime.v1.region.Server.ScanBoundsColumnBinding)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.region.Server.ScanBoundsColumnBinding other) {
+        if (other == io.greptime.v1.region.Server.ScanBoundsColumnBinding.getDefaultInstance()) return this;
+        if (other.hasColumnId()) {
+          setColumnId(other.getColumnId());
+        }
+        if (other.hasSemanticType()) {
+          setSemanticType(other.getSemanticType());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.region.Server.ScanBoundsColumnBinding parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.region.Server.ScanBoundsColumnBinding) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int columnId_ ;
+      /**
+       * <code>optional uint32 column_id = 1;</code>
+       * @return Whether the columnId field is set.
+       */
+      @java.lang.Override
+      public boolean hasColumnId() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>optional uint32 column_id = 1;</code>
+       * @return The columnId.
+       */
+      @java.lang.Override
+      public int getColumnId() {
+        return columnId_;
+      }
+      /**
+       * <code>optional uint32 column_id = 1;</code>
+       * @param value The columnId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setColumnId(int value) {
+        bitField0_ |= 0x00000001;
+        columnId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 column_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearColumnId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        columnId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int semanticType_ = 0;
+      /**
+       * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+       * @return Whether the semanticType field is set.
+       */
+      @java.lang.Override public boolean hasSemanticType() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+      /**
+       * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+       * @return The enum numeric value on the wire for semanticType.
+       */
+      @java.lang.Override public int getSemanticTypeValue() {
+        return semanticType_;
+      }
+      /**
+       * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+       * @param value The enum numeric value on the wire for semanticType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSemanticTypeValue(int value) {
+        bitField0_ |= 0x00000002;
+        semanticType_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+       * @return The semanticType.
+       */
+      @java.lang.Override
+      public io.greptime.v1.Common.SemanticType getSemanticType() {
+        @SuppressWarnings("deprecation")
+        io.greptime.v1.Common.SemanticType result = io.greptime.v1.Common.SemanticType.valueOf(semanticType_);
+        return result == null ? io.greptime.v1.Common.SemanticType.UNRECOGNIZED : result;
+      }
+      /**
+       * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+       * @param value The semanticType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setSemanticType(io.greptime.v1.Common.SemanticType value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        semanticType_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional .greptime.v1.SemanticType semantic_type = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearSemanticType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        semanticType_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.region.ScanBoundsColumnBinding)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.region.ScanBoundsColumnBinding)
+    private static final io.greptime.v1.region.Server.ScanBoundsColumnBinding DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.region.Server.ScanBoundsColumnBinding();
+    }
+
+    public static io.greptime.v1.region.Server.ScanBoundsColumnBinding getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ScanBoundsColumnBinding>
+        PARSER = new com.google.protobuf.AbstractParser<ScanBoundsColumnBinding>() {
+      @java.lang.Override
+      public ScanBoundsColumnBinding parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ScanBoundsColumnBinding(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ScanBoundsColumnBinding> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ScanBoundsColumnBinding> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.region.Server.ScanBoundsColumnBinding getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface BatchScanBoundsResponseOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.region.BatchScanBoundsResponse)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    java.util.List<io.greptime.v1.region.Server.RegionScanBoundsEntry> 
+        getRegionsList();
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    io.greptime.v1.region.Server.RegionScanBoundsEntry getRegions(int index);
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    int getRegionsCount();
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    java.util.List<? extends io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder> 
+        getRegionsOrBuilderList();
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder getRegionsOrBuilder(
+        int index);
+
+    /**
+     * <pre>
+     * Required in v1, including when the batch consumed zero units.
+     * </pre>
+     *
+     * <code>optional uint64 consumed_work_units = 2;</code>
+     * @return Whether the consumedWorkUnits field is set.
+     */
+    boolean hasConsumedWorkUnits();
+    /**
+     * <pre>
+     * Required in v1, including when the batch consumed zero units.
+     * </pre>
+     *
+     * <code>optional uint64 consumed_work_units = 2;</code>
+     * @return The consumedWorkUnits.
+     */
+    long getConsumedWorkUnits();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.region.BatchScanBoundsResponse}
+   */
+  public static final class BatchScanBoundsResponse extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.region.BatchScanBoundsResponse)
+      BatchScanBoundsResponseOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use BatchScanBoundsResponse.newBuilder() to construct.
+    private BatchScanBoundsResponse(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private BatchScanBoundsResponse() {
+      regions_ = java.util.Collections.emptyList();
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new BatchScanBoundsResponse();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private BatchScanBoundsResponse(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              if (!((mutable_bitField0_ & 0x00000001) != 0)) {
+                regions_ = new java.util.ArrayList<io.greptime.v1.region.Server.RegionScanBoundsEntry>();
+                mutable_bitField0_ |= 0x00000001;
+              }
+              regions_.add(
+                  input.readMessage(io.greptime.v1.region.Server.RegionScanBoundsEntry.parser(), extensionRegistry));
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000001;
+              consumedWorkUnits_ = input.readUInt64();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000001) != 0)) {
+          regions_ = java.util.Collections.unmodifiableList(regions_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsResponse_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.region.Server.BatchScanBoundsResponse.class, io.greptime.v1.region.Server.BatchScanBoundsResponse.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int REGIONS_FIELD_NUMBER = 1;
+    private java.util.List<io.greptime.v1.region.Server.RegionScanBoundsEntry> regions_;
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<io.greptime.v1.region.Server.RegionScanBoundsEntry> getRegionsList() {
+      return regions_;
+    }
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder> 
+        getRegionsOrBuilderList() {
+      return regions_;
+    }
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    @java.lang.Override
+    public int getRegionsCount() {
+      return regions_.size();
+    }
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionScanBoundsEntry getRegions(int index) {
+      return regions_.get(index);
+    }
+    /**
+     * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder getRegionsOrBuilder(
+        int index) {
+      return regions_.get(index);
+    }
+
+    public static final int CONSUMED_WORK_UNITS_FIELD_NUMBER = 2;
+    private long consumedWorkUnits_;
+    /**
+     * <pre>
+     * Required in v1, including when the batch consumed zero units.
+     * </pre>
+     *
+     * <code>optional uint64 consumed_work_units = 2;</code>
+     * @return Whether the consumedWorkUnits field is set.
+     */
+    @java.lang.Override
+    public boolean hasConsumedWorkUnits() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * Required in v1, including when the batch consumed zero units.
+     * </pre>
+     *
+     * <code>optional uint64 consumed_work_units = 2;</code>
+     * @return The consumedWorkUnits.
+     */
+    @java.lang.Override
+    public long getConsumedWorkUnits() {
+      return consumedWorkUnits_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      for (int i = 0; i < regions_.size(); i++) {
+        output.writeMessage(1, regions_.get(i));
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeUInt64(2, consumedWorkUnits_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < regions_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(1, regions_.get(i));
+      }
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, consumedWorkUnits_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.region.Server.BatchScanBoundsResponse)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.region.Server.BatchScanBoundsResponse other = (io.greptime.v1.region.Server.BatchScanBoundsResponse) obj;
+
+      if (!getRegionsList()
+          .equals(other.getRegionsList())) return false;
+      if (hasConsumedWorkUnits() != other.hasConsumedWorkUnits()) return false;
+      if (hasConsumedWorkUnits()) {
+        if (getConsumedWorkUnits()
+            != other.getConsumedWorkUnits()) return false;
+      }
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getRegionsCount() > 0) {
+        hash = (37 * hash) + REGIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getRegionsList().hashCode();
+      }
+      if (hasConsumedWorkUnits()) {
+        hash = (37 * hash) + CONSUMED_WORK_UNITS_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getConsumedWorkUnits());
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.region.Server.BatchScanBoundsResponse prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.region.BatchScanBoundsResponse}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.region.BatchScanBoundsResponse)
+        io.greptime.v1.region.Server.BatchScanBoundsResponseOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsResponse_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.region.Server.BatchScanBoundsResponse.class, io.greptime.v1.region.Server.BatchScanBoundsResponse.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.region.Server.BatchScanBoundsResponse.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+          getRegionsFieldBuilder();
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        if (regionsBuilder_ == null) {
+          regions_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+        } else {
+          regionsBuilder_.clear();
+        }
+        consumedWorkUnits_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.BatchScanBoundsResponse getDefaultInstanceForType() {
+        return io.greptime.v1.region.Server.BatchScanBoundsResponse.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.BatchScanBoundsResponse build() {
+        io.greptime.v1.region.Server.BatchScanBoundsResponse result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.BatchScanBoundsResponse buildPartial() {
+        io.greptime.v1.region.Server.BatchScanBoundsResponse result = new io.greptime.v1.region.Server.BatchScanBoundsResponse(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (regionsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            regions_ = java.util.Collections.unmodifiableList(regions_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.regions_ = regions_;
+        } else {
+          result.regions_ = regionsBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.consumedWorkUnits_ = consumedWorkUnits_;
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.region.Server.BatchScanBoundsResponse) {
+          return mergeFrom((io.greptime.v1.region.Server.BatchScanBoundsResponse)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.region.Server.BatchScanBoundsResponse other) {
+        if (other == io.greptime.v1.region.Server.BatchScanBoundsResponse.getDefaultInstance()) return this;
+        if (regionsBuilder_ == null) {
+          if (!other.regions_.isEmpty()) {
+            if (regions_.isEmpty()) {
+              regions_ = other.regions_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureRegionsIsMutable();
+              regions_.addAll(other.regions_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.regions_.isEmpty()) {
+            if (regionsBuilder_.isEmpty()) {
+              regionsBuilder_.dispose();
+              regionsBuilder_ = null;
+              regions_ = other.regions_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              regionsBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getRegionsFieldBuilder() : null;
+            } else {
+              regionsBuilder_.addAllMessages(other.regions_);
+            }
+          }
+        }
+        if (other.hasConsumedWorkUnits()) {
+          setConsumedWorkUnits(other.getConsumedWorkUnits());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.region.Server.BatchScanBoundsResponse parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.region.Server.BatchScanBoundsResponse) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.util.List<io.greptime.v1.region.Server.RegionScanBoundsEntry> regions_ =
+        java.util.Collections.emptyList();
+      private void ensureRegionsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          regions_ = new java.util.ArrayList<io.greptime.v1.region.Server.RegionScanBoundsEntry>(regions_);
+          bitField0_ |= 0x00000001;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.region.Server.RegionScanBoundsEntry, io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder, io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder> regionsBuilder_;
+
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public java.util.List<io.greptime.v1.region.Server.RegionScanBoundsEntry> getRegionsList() {
+        if (regionsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(regions_);
+        } else {
+          return regionsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public int getRegionsCount() {
+        if (regionsBuilder_ == null) {
+          return regions_.size();
+        } else {
+          return regionsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public io.greptime.v1.region.Server.RegionScanBoundsEntry getRegions(int index) {
+        if (regionsBuilder_ == null) {
+          return regions_.get(index);
+        } else {
+          return regionsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder setRegions(
+          int index, io.greptime.v1.region.Server.RegionScanBoundsEntry value) {
+        if (regionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRegionsIsMutable();
+          regions_.set(index, value);
+          onChanged();
+        } else {
+          regionsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder setRegions(
+          int index, io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder builderForValue) {
+        if (regionsBuilder_ == null) {
+          ensureRegionsIsMutable();
+          regions_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          regionsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder addRegions(io.greptime.v1.region.Server.RegionScanBoundsEntry value) {
+        if (regionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRegionsIsMutable();
+          regions_.add(value);
+          onChanged();
+        } else {
+          regionsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder addRegions(
+          int index, io.greptime.v1.region.Server.RegionScanBoundsEntry value) {
+        if (regionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureRegionsIsMutable();
+          regions_.add(index, value);
+          onChanged();
+        } else {
+          regionsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder addRegions(
+          io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder builderForValue) {
+        if (regionsBuilder_ == null) {
+          ensureRegionsIsMutable();
+          regions_.add(builderForValue.build());
+          onChanged();
+        } else {
+          regionsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder addRegions(
+          int index, io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder builderForValue) {
+        if (regionsBuilder_ == null) {
+          ensureRegionsIsMutable();
+          regions_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          regionsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder addAllRegions(
+          java.lang.Iterable<? extends io.greptime.v1.region.Server.RegionScanBoundsEntry> values) {
+        if (regionsBuilder_ == null) {
+          ensureRegionsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, regions_);
+          onChanged();
+        } else {
+          regionsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder clearRegions() {
+        if (regionsBuilder_ == null) {
+          regions_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          regionsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public Builder removeRegions(int index) {
+        if (regionsBuilder_ == null) {
+          ensureRegionsIsMutable();
+          regions_.remove(index);
+          onChanged();
+        } else {
+          regionsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder getRegionsBuilder(
+          int index) {
+        return getRegionsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder getRegionsOrBuilder(
+          int index) {
+        if (regionsBuilder_ == null) {
+          return regions_.get(index);  } else {
+          return regionsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public java.util.List<? extends io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder> 
+           getRegionsOrBuilderList() {
+        if (regionsBuilder_ != null) {
+          return regionsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(regions_);
+        }
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder addRegionsBuilder() {
+        return getRegionsFieldBuilder().addBuilder(
+            io.greptime.v1.region.Server.RegionScanBoundsEntry.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder addRegionsBuilder(
+          int index) {
+        return getRegionsFieldBuilder().addBuilder(
+            index, io.greptime.v1.region.Server.RegionScanBoundsEntry.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;</code>
+       */
+      public java.util.List<io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder> 
+           getRegionsBuilderList() {
+        return getRegionsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          io.greptime.v1.region.Server.RegionScanBoundsEntry, io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder, io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder> 
+          getRegionsFieldBuilder() {
+        if (regionsBuilder_ == null) {
+          regionsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              io.greptime.v1.region.Server.RegionScanBoundsEntry, io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder, io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder>(
+                  regions_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          regions_ = null;
+        }
+        return regionsBuilder_;
+      }
+
+      private long consumedWorkUnits_ ;
+      /**
+       * <pre>
+       * Required in v1, including when the batch consumed zero units.
+       * </pre>
+       *
+       * <code>optional uint64 consumed_work_units = 2;</code>
+       * @return Whether the consumedWorkUnits field is set.
+       */
+      @java.lang.Override
+      public boolean hasConsumedWorkUnits() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+      /**
+       * <pre>
+       * Required in v1, including when the batch consumed zero units.
+       * </pre>
+       *
+       * <code>optional uint64 consumed_work_units = 2;</code>
+       * @return The consumedWorkUnits.
+       */
+      @java.lang.Override
+      public long getConsumedWorkUnits() {
+        return consumedWorkUnits_;
+      }
+      /**
+       * <pre>
+       * Required in v1, including when the batch consumed zero units.
+       * </pre>
+       *
+       * <code>optional uint64 consumed_work_units = 2;</code>
+       * @param value The consumedWorkUnits to set.
+       * @return This builder for chaining.
+       */
+      public Builder setConsumedWorkUnits(long value) {
+        bitField0_ |= 0x00000002;
+        consumedWorkUnits_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required in v1, including when the batch consumed zero units.
+       * </pre>
+       *
+       * <code>optional uint64 consumed_work_units = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearConsumedWorkUnits() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        consumedWorkUnits_ = 0L;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.region.BatchScanBoundsResponse)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.region.BatchScanBoundsResponse)
+    private static final io.greptime.v1.region.Server.BatchScanBoundsResponse DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.region.Server.BatchScanBoundsResponse();
+    }
+
+    public static io.greptime.v1.region.Server.BatchScanBoundsResponse getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<BatchScanBoundsResponse>
+        PARSER = new com.google.protobuf.AbstractParser<BatchScanBoundsResponse>() {
+      @java.lang.Override
+      public BatchScanBoundsResponse parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new BatchScanBoundsResponse(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<BatchScanBoundsResponse> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<BatchScanBoundsResponse> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.region.Server.BatchScanBoundsResponse getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface RegionScanBoundsEntryOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.region.RegionScanBoundsEntry)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Required in v1.
+     * </pre>
+     *
+     * <code>optional uint64 region_id = 1;</code>
+     * @return Whether the regionId field is set.
+     */
+    boolean hasRegionId();
+    /**
+     * <pre>
+     * Required in v1.
+     * </pre>
+     *
+     * <code>optional uint64 region_id = 1;</code>
+     * @return The regionId.
+     */
+    long getRegionId();
+
+    /**
+     * <pre>
+     * Absent when scan bounds are unavailable.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+     * @return Whether the bounds field is set.
+     */
+    boolean hasBounds();
+    /**
+     * <pre>
+     * Absent when scan bounds are unavailable.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+     * @return The bounds.
+     */
+    io.greptime.v1.region.Server.RegionScanBounds getBounds();
+    /**
+     * <pre>
+     * Absent when scan bounds are unavailable.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+     */
+    io.greptime.v1.region.Server.RegionScanBoundsOrBuilder getBoundsOrBuilder();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.region.RegionScanBoundsEntry}
+   */
+  public static final class RegionScanBoundsEntry extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.region.RegionScanBoundsEntry)
+      RegionScanBoundsEntryOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use RegionScanBoundsEntry.newBuilder() to construct.
+    private RegionScanBoundsEntry(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private RegionScanBoundsEntry() {
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new RegionScanBoundsEntry();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private RegionScanBoundsEntry(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+              bitField0_ |= 0x00000001;
+              regionId_ = input.readUInt64();
+              break;
+            }
+            case 18: {
+              io.greptime.v1.region.Server.RegionScanBounds.Builder subBuilder = null;
+              if (bounds_ != null) {
+                subBuilder = bounds_.toBuilder();
+              }
+              bounds_ = input.readMessage(io.greptime.v1.region.Server.RegionScanBounds.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(bounds_);
+                bounds_ = subBuilder.buildPartial();
+              }
+
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBoundsEntry_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.region.Server.RegionScanBoundsEntry.class, io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int REGION_ID_FIELD_NUMBER = 1;
+    private long regionId_;
+    /**
+     * <pre>
+     * Required in v1.
+     * </pre>
+     *
+     * <code>optional uint64 region_id = 1;</code>
+     * @return Whether the regionId field is set.
+     */
+    @java.lang.Override
+    public boolean hasRegionId() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <pre>
+     * Required in v1.
+     * </pre>
+     *
+     * <code>optional uint64 region_id = 1;</code>
+     * @return The regionId.
+     */
+    @java.lang.Override
+    public long getRegionId() {
+      return regionId_;
+    }
+
+    public static final int BOUNDS_FIELD_NUMBER = 2;
+    private io.greptime.v1.region.Server.RegionScanBounds bounds_;
+    /**
+     * <pre>
+     * Absent when scan bounds are unavailable.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+     * @return Whether the bounds field is set.
+     */
+    @java.lang.Override
+    public boolean hasBounds() {
+      return bounds_ != null;
+    }
+    /**
+     * <pre>
+     * Absent when scan bounds are unavailable.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+     * @return The bounds.
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionScanBounds getBounds() {
+      return bounds_ == null ? io.greptime.v1.region.Server.RegionScanBounds.getDefaultInstance() : bounds_;
+    }
+    /**
+     * <pre>
+     * Absent when scan bounds are unavailable.
+     * </pre>
+     *
+     * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionScanBoundsOrBuilder getBoundsOrBuilder() {
+      return getBounds();
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeUInt64(1, regionId_);
+      }
+      if (bounds_ != null) {
+        output.writeMessage(2, getBounds());
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(1, regionId_);
+      }
+      if (bounds_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(2, getBounds());
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.region.Server.RegionScanBoundsEntry)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.region.Server.RegionScanBoundsEntry other = (io.greptime.v1.region.Server.RegionScanBoundsEntry) obj;
+
+      if (hasRegionId() != other.hasRegionId()) return false;
+      if (hasRegionId()) {
+        if (getRegionId()
+            != other.getRegionId()) return false;
+      }
+      if (hasBounds() != other.hasBounds()) return false;
+      if (hasBounds()) {
+        if (!getBounds()
+            .equals(other.getBounds())) return false;
+      }
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasRegionId()) {
+        hash = (37 * hash) + REGION_ID_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getRegionId());
+      }
+      if (hasBounds()) {
+        hash = (37 * hash) + BOUNDS_FIELD_NUMBER;
+        hash = (53 * hash) + getBounds().hashCode();
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.region.Server.RegionScanBoundsEntry prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.region.RegionScanBoundsEntry}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.region.RegionScanBoundsEntry)
+        io.greptime.v1.region.Server.RegionScanBoundsEntryOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBoundsEntry_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.region.Server.RegionScanBoundsEntry.class, io.greptime.v1.region.Server.RegionScanBoundsEntry.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.region.Server.RegionScanBoundsEntry.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        regionId_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (boundsBuilder_ == null) {
+          bounds_ = null;
+        } else {
+          bounds_ = null;
+          boundsBuilder_ = null;
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.RegionScanBoundsEntry getDefaultInstanceForType() {
+        return io.greptime.v1.region.Server.RegionScanBoundsEntry.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.RegionScanBoundsEntry build() {
+        io.greptime.v1.region.Server.RegionScanBoundsEntry result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.RegionScanBoundsEntry buildPartial() {
+        io.greptime.v1.region.Server.RegionScanBoundsEntry result = new io.greptime.v1.region.Server.RegionScanBoundsEntry(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.regionId_ = regionId_;
+          to_bitField0_ |= 0x00000001;
+        }
+        if (boundsBuilder_ == null) {
+          result.bounds_ = bounds_;
+        } else {
+          result.bounds_ = boundsBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.region.Server.RegionScanBoundsEntry) {
+          return mergeFrom((io.greptime.v1.region.Server.RegionScanBoundsEntry)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.region.Server.RegionScanBoundsEntry other) {
+        if (other == io.greptime.v1.region.Server.RegionScanBoundsEntry.getDefaultInstance()) return this;
+        if (other.hasRegionId()) {
+          setRegionId(other.getRegionId());
+        }
+        if (other.hasBounds()) {
+          mergeBounds(other.getBounds());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.region.Server.RegionScanBoundsEntry parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.region.Server.RegionScanBoundsEntry) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long regionId_ ;
+      /**
+       * <pre>
+       * Required in v1.
+       * </pre>
+       *
+       * <code>optional uint64 region_id = 1;</code>
+       * @return Whether the regionId field is set.
+       */
+      @java.lang.Override
+      public boolean hasRegionId() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <pre>
+       * Required in v1.
+       * </pre>
+       *
+       * <code>optional uint64 region_id = 1;</code>
+       * @return The regionId.
+       */
+      @java.lang.Override
+      public long getRegionId() {
+        return regionId_;
+      }
+      /**
+       * <pre>
+       * Required in v1.
+       * </pre>
+       *
+       * <code>optional uint64 region_id = 1;</code>
+       * @param value The regionId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRegionId(long value) {
+        bitField0_ |= 0x00000001;
+        regionId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Required in v1.
+       * </pre>
+       *
+       * <code>optional uint64 region_id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearRegionId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        regionId_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private io.greptime.v1.region.Server.RegionScanBounds bounds_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.region.Server.RegionScanBounds, io.greptime.v1.region.Server.RegionScanBounds.Builder, io.greptime.v1.region.Server.RegionScanBoundsOrBuilder> boundsBuilder_;
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       * @return Whether the bounds field is set.
+       */
+      public boolean hasBounds() {
+        return boundsBuilder_ != null || bounds_ != null;
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       * @return The bounds.
+       */
+      public io.greptime.v1.region.Server.RegionScanBounds getBounds() {
+        if (boundsBuilder_ == null) {
+          return bounds_ == null ? io.greptime.v1.region.Server.RegionScanBounds.getDefaultInstance() : bounds_;
+        } else {
+          return boundsBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       */
+      public Builder setBounds(io.greptime.v1.region.Server.RegionScanBounds value) {
+        if (boundsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          bounds_ = value;
+          onChanged();
+        } else {
+          boundsBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       */
+      public Builder setBounds(
+          io.greptime.v1.region.Server.RegionScanBounds.Builder builderForValue) {
+        if (boundsBuilder_ == null) {
+          bounds_ = builderForValue.build();
+          onChanged();
+        } else {
+          boundsBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       */
+      public Builder mergeBounds(io.greptime.v1.region.Server.RegionScanBounds value) {
+        if (boundsBuilder_ == null) {
+          if (bounds_ != null) {
+            bounds_ =
+              io.greptime.v1.region.Server.RegionScanBounds.newBuilder(bounds_).mergeFrom(value).buildPartial();
+          } else {
+            bounds_ = value;
+          }
+          onChanged();
+        } else {
+          boundsBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       */
+      public Builder clearBounds() {
+        if (boundsBuilder_ == null) {
+          bounds_ = null;
+          onChanged();
+        } else {
+          bounds_ = null;
+          boundsBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       */
+      public io.greptime.v1.region.Server.RegionScanBounds.Builder getBoundsBuilder() {
+        
+        onChanged();
+        return getBoundsFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       */
+      public io.greptime.v1.region.Server.RegionScanBoundsOrBuilder getBoundsOrBuilder() {
+        if (boundsBuilder_ != null) {
+          return boundsBuilder_.getMessageOrBuilder();
+        } else {
+          return bounds_ == null ?
+              io.greptime.v1.region.Server.RegionScanBounds.getDefaultInstance() : bounds_;
+        }
+      }
+      /**
+       * <pre>
+       * Absent when scan bounds are unavailable.
+       * </pre>
+       *
+       * <code>.greptime.v1.region.RegionScanBounds bounds = 2;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.region.Server.RegionScanBounds, io.greptime.v1.region.Server.RegionScanBounds.Builder, io.greptime.v1.region.Server.RegionScanBoundsOrBuilder> 
+          getBoundsFieldBuilder() {
+        if (boundsBuilder_ == null) {
+          boundsBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.region.Server.RegionScanBounds, io.greptime.v1.region.Server.RegionScanBounds.Builder, io.greptime.v1.region.Server.RegionScanBoundsOrBuilder>(
+                  getBounds(),
+                  getParentForChildren(),
+                  isClean());
+          bounds_ = null;
+        }
+        return boundsBuilder_;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.region.RegionScanBoundsEntry)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.region.RegionScanBoundsEntry)
+    private static final io.greptime.v1.region.Server.RegionScanBoundsEntry DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.region.Server.RegionScanBoundsEntry();
+    }
+
+    public static io.greptime.v1.region.Server.RegionScanBoundsEntry getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<RegionScanBoundsEntry>
+        PARSER = new com.google.protobuf.AbstractParser<RegionScanBoundsEntry>() {
+      @java.lang.Override
+      public RegionScanBoundsEntry parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RegionScanBoundsEntry(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<RegionScanBoundsEntry> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RegionScanBoundsEntry> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionScanBoundsEntry getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface RegionScanBoundsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.region.RegionScanBounds)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional uint64 max_rows = 1;</code>
+     * @return Whether the maxRows field is set.
+     */
+    boolean hasMaxRows();
+    /**
+     * <code>optional uint64 max_rows = 1;</code>
+     * @return The maxRows.
+     */
+    long getMaxRows();
+
+    /**
+     * <code>optional uint64 scan_cost_bytes = 2;</code>
+     * @return Whether the scanCostBytes field is set.
+     */
+    boolean hasScanCostBytes();
+    /**
+     * <code>optional uint64 scan_cost_bytes = 2;</code>
+     * @return The scanCostBytes.
+     */
+    long getScanCostBytes();
+  }
+  /**
+   * <pre>
+   * Both fields are required in v1. Explicit zeros describe an empty scan.
+   * max_rows is an upper bound on physical rows.
+   * scan_cost_bytes is an estimate used only for costing.
+   * </pre>
+   *
+   * Protobuf type {@code greptime.v1.region.RegionScanBounds}
+   */
+  public static final class RegionScanBounds extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.region.RegionScanBounds)
+      RegionScanBoundsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use RegionScanBounds.newBuilder() to construct.
+    private RegionScanBounds(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private RegionScanBounds() {
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new RegionScanBounds();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private RegionScanBounds(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      int mutable_bitField0_ = 0;
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+              bitField0_ |= 0x00000001;
+              maxRows_ = input.readUInt64();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              scanCostBytes_ = input.readUInt64();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBounds_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBounds_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.region.Server.RegionScanBounds.class, io.greptime.v1.region.Server.RegionScanBounds.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int MAX_ROWS_FIELD_NUMBER = 1;
+    private long maxRows_;
+    /**
+     * <code>optional uint64 max_rows = 1;</code>
+     * @return Whether the maxRows field is set.
+     */
+    @java.lang.Override
+    public boolean hasMaxRows() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+    /**
+     * <code>optional uint64 max_rows = 1;</code>
+     * @return The maxRows.
+     */
+    @java.lang.Override
+    public long getMaxRows() {
+      return maxRows_;
+    }
+
+    public static final int SCAN_COST_BYTES_FIELD_NUMBER = 2;
+    private long scanCostBytes_;
+    /**
+     * <code>optional uint64 scan_cost_bytes = 2;</code>
+     * @return Whether the scanCostBytes field is set.
+     */
+    @java.lang.Override
+    public boolean hasScanCostBytes() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+    /**
+     * <code>optional uint64 scan_cost_bytes = 2;</code>
+     * @return The scanCostBytes.
+     */
+    @java.lang.Override
+    public long getScanCostBytes() {
+      return scanCostBytes_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeUInt64(1, maxRows_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeUInt64(2, scanCostBytes_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(1, maxRows_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, scanCostBytes_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.region.Server.RegionScanBounds)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.region.Server.RegionScanBounds other = (io.greptime.v1.region.Server.RegionScanBounds) obj;
+
+      if (hasMaxRows() != other.hasMaxRows()) return false;
+      if (hasMaxRows()) {
+        if (getMaxRows()
+            != other.getMaxRows()) return false;
+      }
+      if (hasScanCostBytes() != other.hasScanCostBytes()) return false;
+      if (hasScanCostBytes()) {
+        if (getScanCostBytes()
+            != other.getScanCostBytes()) return false;
+      }
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasMaxRows()) {
+        hash = (37 * hash) + MAX_ROWS_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getMaxRows());
+      }
+      if (hasScanCostBytes()) {
+        hash = (37 * hash) + SCAN_COST_BYTES_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+            getScanCostBytes());
+      }
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.RegionScanBounds parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.region.Server.RegionScanBounds prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * Both fields are required in v1. Explicit zeros describe an empty scan.
+     * max_rows is an upper bound on physical rows.
+     * scan_cost_bytes is an estimate used only for costing.
+     * </pre>
+     *
+     * Protobuf type {@code greptime.v1.region.RegionScanBounds}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.region.RegionScanBounds)
+        io.greptime.v1.region.Server.RegionScanBoundsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBounds_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBounds_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.region.Server.RegionScanBounds.class, io.greptime.v1.region.Server.RegionScanBounds.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.region.Server.RegionScanBounds.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        maxRows_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        scanCostBytes_ = 0L;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_RegionScanBounds_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.RegionScanBounds getDefaultInstanceForType() {
+        return io.greptime.v1.region.Server.RegionScanBounds.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.RegionScanBounds build() {
+        io.greptime.v1.region.Server.RegionScanBounds result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.RegionScanBounds buildPartial() {
+        io.greptime.v1.region.Server.RegionScanBounds result = new io.greptime.v1.region.Server.RegionScanBounds(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.maxRows_ = maxRows_;
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.scanCostBytes_ = scanCostBytes_;
+          to_bitField0_ |= 0x00000002;
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.region.Server.RegionScanBounds) {
+          return mergeFrom((io.greptime.v1.region.Server.RegionScanBounds)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.region.Server.RegionScanBounds other) {
+        if (other == io.greptime.v1.region.Server.RegionScanBounds.getDefaultInstance()) return this;
+        if (other.hasMaxRows()) {
+          setMaxRows(other.getMaxRows());
+        }
+        if (other.hasScanCostBytes()) {
+          setScanCostBytes(other.getScanCostBytes());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.region.Server.RegionScanBounds parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.region.Server.RegionScanBounds) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private long maxRows_ ;
+      /**
+       * <code>optional uint64 max_rows = 1;</code>
+       * @return Whether the maxRows field is set.
+       */
+      @java.lang.Override
+      public boolean hasMaxRows() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+      /**
+       * <code>optional uint64 max_rows = 1;</code>
+       * @return The maxRows.
+       */
+      @java.lang.Override
+      public long getMaxRows() {
+        return maxRows_;
+      }
+      /**
+       * <code>optional uint64 max_rows = 1;</code>
+       * @param value The maxRows to set.
+       * @return This builder for chaining.
+       */
+      public Builder setMaxRows(long value) {
+        bitField0_ |= 0x00000001;
+        maxRows_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint64 max_rows = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearMaxRows() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        maxRows_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long scanCostBytes_ ;
+      /**
+       * <code>optional uint64 scan_cost_bytes = 2;</code>
+       * @return Whether the scanCostBytes field is set.
+       */
+      @java.lang.Override
+      public boolean hasScanCostBytes() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+      /**
+       * <code>optional uint64 scan_cost_bytes = 2;</code>
+       * @return The scanCostBytes.
+       */
+      @java.lang.Override
+      public long getScanCostBytes() {
+        return scanCostBytes_;
+      }
+      /**
+       * <code>optional uint64 scan_cost_bytes = 2;</code>
+       * @param value The scanCostBytes to set.
+       * @return This builder for chaining.
+       */
+      public Builder setScanCostBytes(long value) {
+        bitField0_ |= 0x00000002;
+        scanCostBytes_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint64 scan_cost_bytes = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearScanCostBytes() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        scanCostBytes_ = 0L;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.region.RegionScanBounds)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.region.RegionScanBounds)
+    private static final io.greptime.v1.region.Server.RegionScanBounds DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.region.Server.RegionScanBounds();
+    }
+
+    public static io.greptime.v1.region.Server.RegionScanBounds getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<RegionScanBounds>
+        PARSER = new com.google.protobuf.AbstractParser<RegionScanBounds>() {
+      @java.lang.Override
+      public RegionScanBounds parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RegionScanBounds(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<RegionScanBounds> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RegionScanBounds> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.region.Server.RegionScanBounds getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_greptime_v1_region_RegionRequestHeader_descriptor;
   private static final 
@@ -49222,6 +54874,36 @@ java.lang.String defaultValue);
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_greptime_v1_region_RemoteDynFilterUnregister_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_region_ScanBoundsEnvelope_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_region_BatchScanBoundsRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_region_ScanBoundsColumnBinding_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_region_BatchScanBoundsResponse_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_region_RegionScanBoundsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_region_RegionScanBounds_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_region_RegionScanBounds_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -49414,12 +55096,35 @@ java.lang.String defaultValue);
       "emoteDynFilterUpdate\022\021\n\tfilter_id\030\001 \001(\t\022" +
       "\017\n\007payload\030\002 \001(\014\022\022\n\ngeneration\030\003 \001(\004\022\023\n\013" +
       "is_complete\030\004 \001(\010\".\n\031RemoteDynFilterUnre" +
-      "gister\022\021\n\tfilter_id\030\001 \001(\t2Y\n\006Region\022O\n\006H" +
-      "andle\022!.greptime.v1.region.RegionRequest" +
-      "\032\".greptime.v1.region.RegionResponseB]\n\025" +
-      "io.greptime.v1.regionB\006ServerZ<github.co" +
-      "m/GreptimeTeam/greptime-proto/go/greptim" +
-      "e/v1/regionb\006proto3"
+      "gister\022\021\n\tfilter_id\030\001 \001(\t\"6\n\022ScanBoundsE" +
+      "nvelope\022\017\n\007version\030\001 \001(\r\022\017\n\007payload\030\002 \001(" +
+      "\014\"\354\002\n\026BatchScanBoundsRequest\0227\n\006header\030\001" +
+      " \001(\0132\'.greptime.v1.region.RegionRequestH" +
+      "eader\022\025\n\010table_id\030\002 \001(\rH\000\210\001\001\022\026\n\nregion_i" +
+      "ds\030\003 \003(\004B\002\020\001\022\033\n\023expected_schema_ipc\030\004 \001(" +
+      "\014\022D\n\017column_bindings\030\005 \003(\0132+.greptime.v1" +
+      ".region.ScanBoundsColumnBinding\022\032\n\022filte" +
+      "r_exprs_proto\030\006 \003(\014\022\033\n\016timeout_micros\030\007 " +
+      "\001(\004H\001\210\001\001\022\033\n\016max_work_units\030\010 \001(\004H\002\210\001\001B\013\n" +
+      "\t_table_idB\021\n\017_timeout_microsB\021\n\017_max_wo" +
+      "rk_units\"\210\001\n\027ScanBoundsColumnBinding\022\026\n\t" +
+      "column_id\030\001 \001(\rH\000\210\001\001\0225\n\rsemantic_type\030\002 " +
+      "\001(\0162\031.greptime.v1.SemanticTypeH\001\210\001\001B\014\n\n_" +
+      "column_idB\020\n\016_semantic_type\"\217\001\n\027BatchSca" +
+      "nBoundsResponse\022:\n\007regions\030\001 \003(\0132).grept" +
+      "ime.v1.region.RegionScanBoundsEntry\022 \n\023c" +
+      "onsumed_work_units\030\002 \001(\004H\000\210\001\001B\026\n\024_consum" +
+      "ed_work_units\"s\n\025RegionScanBoundsEntry\022\026" +
+      "\n\tregion_id\030\001 \001(\004H\000\210\001\001\0224\n\006bounds\030\002 \001(\0132$" +
+      ".greptime.v1.region.RegionScanBoundsB\014\n\n" +
+      "_region_id\"h\n\020RegionScanBounds\022\025\n\010max_ro" +
+      "ws\030\001 \001(\004H\000\210\001\001\022\034\n\017scan_cost_bytes\030\002 \001(\004H\001" +
+      "\210\001\001B\013\n\t_max_rowsB\022\n\020_scan_cost_bytes2Y\n\006" +
+      "Region\022O\n\006Handle\022!.greptime.v1.region.Re" +
+      "gionRequest\032\".greptime.v1.region.RegionR" +
+      "esponseB]\n\025io.greptime.v1.regionB\006Server" +
+      "Z<github.com/GreptimeTeam/greptime-proto" +
+      "/go/greptime/v1/regionb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -49754,6 +55459,42 @@ java.lang.String defaultValue);
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RemoteDynFilterUnregister_descriptor,
         new java.lang.String[] { "FilterId", });
+    internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor =
+      getDescriptor().getMessageTypes().get(47);
+    internal_static_greptime_v1_region_ScanBoundsEnvelope_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor,
+        new java.lang.String[] { "Version", "Payload", });
+    internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor =
+      getDescriptor().getMessageTypes().get(48);
+    internal_static_greptime_v1_region_BatchScanBoundsRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor,
+        new java.lang.String[] { "Header", "TableId", "RegionIds", "ExpectedSchemaIpc", "ColumnBindings", "FilterExprsProto", "TimeoutMicros", "MaxWorkUnits", "TableId", "TimeoutMicros", "MaxWorkUnits", });
+    internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor =
+      getDescriptor().getMessageTypes().get(49);
+    internal_static_greptime_v1_region_ScanBoundsColumnBinding_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor,
+        new java.lang.String[] { "ColumnId", "SemanticType", "ColumnId", "SemanticType", });
+    internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor =
+      getDescriptor().getMessageTypes().get(50);
+    internal_static_greptime_v1_region_BatchScanBoundsResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor,
+        new java.lang.String[] { "Regions", "ConsumedWorkUnits", "ConsumedWorkUnits", });
+    internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor =
+      getDescriptor().getMessageTypes().get(51);
+    internal_static_greptime_v1_region_RegionScanBoundsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor,
+        new java.lang.String[] { "RegionId", "Bounds", "RegionId", });
+    internal_static_greptime_v1_region_RegionScanBounds_descriptor =
+      getDescriptor().getMessageTypes().get(52);
+    internal_static_greptime_v1_region_RegionScanBounds_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_region_RegionScanBounds_descriptor,
+        new java.lang.String[] { "MaxRows", "ScanCostBytes", "MaxRows", "ScanCostBytes", });
     io.greptime.v1.Common.getDescriptor();
     io.greptime.v1.Ddl.getDescriptor();
     greptime.v1.meta.Route.getDescriptor();

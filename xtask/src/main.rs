@@ -141,6 +141,8 @@ fn generate_rust() -> Result<(), Box<dyn Error>> {
             "#[derive(strum_macros::AsRefStr)]",
         )
         .bytes(".greptime.v1.ArrowIpc")
+        .bytes(".greptime.v1.region.ScanBoundsEnvelope")
+        .bytes(".greptime.v1.region.BatchScanBoundsRequest")
         .compile_protos(&proto_files, &include_dirs)?;
 
     for generated_file in GENERATED_FILES {
