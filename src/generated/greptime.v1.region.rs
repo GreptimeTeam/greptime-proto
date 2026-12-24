@@ -1106,6 +1106,83 @@ pub struct RemoteDynFilterUnregister {
     #[prost(string, tag = "1")]
     pub filter_id: ::prost::alloc::string::String,
 }
+/// Flight GetFlightInfo carries this envelope in FlightDescriptor.cmd and
+/// FlightInfo.app_metadata. Check the version before decoding the payload.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ScanBoundsEnvelope {
+    #[prost(uint32, tag = "1")]
+    pub version: u32,
+    /// In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+    #[prost(bytes = "bytes", tag = "2")]
+    pub payload: ::prost::bytes::Bytes,
+}
+/// One table and one datanode per batch. In v1, scalars use explicit presence
+/// so the receiver can reject missing values even when zero is valid.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct BatchScanBoundsRequest {
+    #[prost(message, optional, tag = "1")]
+    pub header: ::core::option::Option<RegionRequestHeader>,
+    #[prost(uint32, optional, tag = "2")]
+    pub table_id: ::core::option::Option<u32>,
+    #[prost(uint64, repeated, tag = "3")]
+    pub region_ids: ::prost::alloc::vec::Vec<u64>,
+    /// Arrow IPC schema of the referenced columns.
+    #[prost(bytes = "bytes", tag = "4")]
+    pub expected_schema_ipc: ::prost::bytes::Bytes,
+    /// One binding per schema field, in the same order.
+    #[prost(message, repeated, tag = "5")]
+    pub column_bindings: ::prost::alloc::vec::Vec<ScanBoundsColumnBinding>,
+    /// Each conjunct is a serialized DataFusion LogicalExprNode.
+    #[prost(bytes = "bytes", repeated, tag = "6")]
+    pub filter_exprs_proto: ::prost::alloc::vec::Vec<::prost::bytes::Bytes>,
+    /// Remaining time when sent. The receiver starts its clock at receipt.
+    #[prost(uint64, optional, tag = "7")]
+    pub timeout_micros: ::core::option::Option<u64>,
+    /// Absent means no work limit for this batch.
+    #[prost(uint64, optional, tag = "8")]
+    pub max_work_units: ::core::option::Option<u64>,
+}
+/// Both fields are required in v1, including a zero-valued TAG.
+#[allow(clippy::all)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ScanBoundsColumnBinding {
+    #[prost(uint32, optional, tag = "1")]
+    pub column_id: ::core::option::Option<u32>,
+    #[prost(enumeration = "super::SemanticType", optional, tag = "2")]
+    pub semantic_type: ::core::option::Option<i32>,
+}
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct BatchScanBoundsResponse {
+    #[prost(message, repeated, tag = "1")]
+    pub regions: ::prost::alloc::vec::Vec<RegionScanBoundsEntry>,
+    /// Required in v1, including when the batch consumed zero units.
+    #[prost(uint64, optional, tag = "2")]
+    pub consumed_work_units: ::core::option::Option<u64>,
+}
+#[allow(clippy::all)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RegionScanBoundsEntry {
+    /// Required in v1.
+    #[prost(uint64, optional, tag = "1")]
+    pub region_id: ::core::option::Option<u64>,
+    /// Absent when scan bounds are unavailable.
+    #[prost(message, optional, tag = "2")]
+    pub bounds: ::core::option::Option<RegionScanBounds>,
+}
+/// Both fields are required in v1. Explicit zeros describe an empty scan.
+/// max_rows is an upper bound on physical rows.
+/// scan_cost_bytes is an estimate used only for costing.
+#[allow(clippy::all)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RegionScanBounds {
+    #[prost(uint64, optional, tag = "1")]
+    pub max_rows: ::core::option::Option<u64>,
+    #[prost(uint64, optional, tag = "2")]
+    pub scan_cost_bytes: ::core::option::Option<u64>,
+}
 /// Generated client implementations.
 pub mod region_client {
     #![allow(
