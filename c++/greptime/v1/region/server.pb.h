@@ -77,6 +77,12 @@ extern AlterRequestsDefaultTypeInternal _AlterRequests_default_instance_;
 class ApplyStagingManifestRequest;
 struct ApplyStagingManifestRequestDefaultTypeInternal;
 extern ApplyStagingManifestRequestDefaultTypeInternal _ApplyStagingManifestRequest_default_instance_;
+class BatchScanBoundsRequest;
+struct BatchScanBoundsRequestDefaultTypeInternal;
+extern BatchScanBoundsRequestDefaultTypeInternal _BatchScanBoundsRequest_default_instance_;
+class BatchScanBoundsResponse;
+struct BatchScanBoundsResponseDefaultTypeInternal;
+extern BatchScanBoundsResponseDefaultTypeInternal _BatchScanBoundsResponse_default_instance_;
 class BuildIndexRequest;
 struct BuildIndexRequestDefaultTypeInternal;
 extern BuildIndexRequestDefaultTypeInternal _BuildIndexRequest_default_instance_;
@@ -194,6 +200,12 @@ extern RegionResponseDefaultTypeInternal _RegionResponse_default_instance_;
 class RegionResponse_ExtensionsEntry_DoNotUse;
 struct RegionResponse_ExtensionsEntry_DoNotUseDefaultTypeInternal;
 extern RegionResponse_ExtensionsEntry_DoNotUseDefaultTypeInternal _RegionResponse_ExtensionsEntry_DoNotUse_default_instance_;
+class RegionScanBounds;
+struct RegionScanBoundsDefaultTypeInternal;
+extern RegionScanBoundsDefaultTypeInternal _RegionScanBounds_default_instance_;
+class RegionScanBoundsEntry;
+struct RegionScanBoundsEntryDefaultTypeInternal;
+extern RegionScanBoundsEntryDefaultTypeInternal _RegionScanBoundsEntry_default_instance_;
 class Regular;
 struct RegularDefaultTypeInternal;
 extern RegularDefaultTypeInternal _Regular_default_instance_;
@@ -206,6 +218,12 @@ extern RemoteDynFilterUnregisterDefaultTypeInternal _RemoteDynFilterUnregister_d
 class RemoteDynFilterUpdate;
 struct RemoteDynFilterUpdateDefaultTypeInternal;
 extern RemoteDynFilterUpdateDefaultTypeInternal _RemoteDynFilterUpdate_default_instance_;
+class ScanBoundsColumnBinding;
+struct ScanBoundsColumnBindingDefaultTypeInternal;
+extern ScanBoundsColumnBindingDefaultTypeInternal _ScanBoundsColumnBinding_default_instance_;
+class ScanBoundsEnvelope;
+struct ScanBoundsEnvelopeDefaultTypeInternal;
+extern ScanBoundsEnvelopeDefaultTypeInternal _ScanBoundsEnvelope_default_instance_;
 class StrictWindow;
 struct StrictWindowDefaultTypeInternal;
 extern StrictWindowDefaultTypeInternal _StrictWindow_default_instance_;
@@ -232,6 +250,8 @@ template<> ::greptime::v1::region::All* Arena::CreateMaybeMessage<::greptime::v1
 template<> ::greptime::v1::region::AlterRequest* Arena::CreateMaybeMessage<::greptime::v1::region::AlterRequest>(Arena*);
 template<> ::greptime::v1::region::AlterRequests* Arena::CreateMaybeMessage<::greptime::v1::region::AlterRequests>(Arena*);
 template<> ::greptime::v1::region::ApplyStagingManifestRequest* Arena::CreateMaybeMessage<::greptime::v1::region::ApplyStagingManifestRequest>(Arena*);
+template<> ::greptime::v1::region::BatchScanBoundsRequest* Arena::CreateMaybeMessage<::greptime::v1::region::BatchScanBoundsRequest>(Arena*);
+template<> ::greptime::v1::region::BatchScanBoundsResponse* Arena::CreateMaybeMessage<::greptime::v1::region::BatchScanBoundsResponse>(Arena*);
 template<> ::greptime::v1::region::BuildIndexRequest* Arena::CreateMaybeMessage<::greptime::v1::region::BuildIndexRequest>(Arena*);
 template<> ::greptime::v1::region::BuildIndexRequest_SeriesIndexOptions* Arena::CreateMaybeMessage<::greptime::v1::region::BuildIndexRequest_SeriesIndexOptions>(Arena*);
 template<> ::greptime::v1::region::BuildIndexRequest_SstIndexOptions* Arena::CreateMaybeMessage<::greptime::v1::region::BuildIndexRequest_SstIndexOptions>(Arena*);
@@ -271,10 +291,14 @@ template<> ::greptime::v1::region::RegionRequestHeader_TracingContextEntry_DoNot
 template<> ::greptime::v1::region::RegionRequirements* Arena::CreateMaybeMessage<::greptime::v1::region::RegionRequirements>(Arena*);
 template<> ::greptime::v1::region::RegionResponse* Arena::CreateMaybeMessage<::greptime::v1::region::RegionResponse>(Arena*);
 template<> ::greptime::v1::region::RegionResponse_ExtensionsEntry_DoNotUse* Arena::CreateMaybeMessage<::greptime::v1::region::RegionResponse_ExtensionsEntry_DoNotUse>(Arena*);
+template<> ::greptime::v1::region::RegionScanBounds* Arena::CreateMaybeMessage<::greptime::v1::region::RegionScanBounds>(Arena*);
+template<> ::greptime::v1::region::RegionScanBoundsEntry* Arena::CreateMaybeMessage<::greptime::v1::region::RegionScanBoundsEntry>(Arena*);
 template<> ::greptime::v1::region::Regular* Arena::CreateMaybeMessage<::greptime::v1::region::Regular>(Arena*);
 template<> ::greptime::v1::region::RemoteDynFilterRequest* Arena::CreateMaybeMessage<::greptime::v1::region::RemoteDynFilterRequest>(Arena*);
 template<> ::greptime::v1::region::RemoteDynFilterUnregister* Arena::CreateMaybeMessage<::greptime::v1::region::RemoteDynFilterUnregister>(Arena*);
 template<> ::greptime::v1::region::RemoteDynFilterUpdate* Arena::CreateMaybeMessage<::greptime::v1::region::RemoteDynFilterUpdate>(Arena*);
+template<> ::greptime::v1::region::ScanBoundsColumnBinding* Arena::CreateMaybeMessage<::greptime::v1::region::ScanBoundsColumnBinding>(Arena*);
+template<> ::greptime::v1::region::ScanBoundsEnvelope* Arena::CreateMaybeMessage<::greptime::v1::region::ScanBoundsEnvelope>(Arena*);
 template<> ::greptime::v1::region::StrictWindow* Arena::CreateMaybeMessage<::greptime::v1::region::StrictWindow>(Arena*);
 template<> ::greptime::v1::region::SyncColumns* Arena::CreateMaybeMessage<::greptime::v1::region::SyncColumns>(Arena*);
 template<> ::greptime::v1::region::SyncRequest* Arena::CreateMaybeMessage<::greptime::v1::region::SyncRequest>(Arena*);
@@ -9906,6 +9930,1142 @@ class RemoteDynFilterUnregister final :
   union { Impl_ _impl_; };
   friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
 };
+// -------------------------------------------------------------------
+
+class ScanBoundsEnvelope final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.ScanBoundsEnvelope) */ {
+ public:
+  inline ScanBoundsEnvelope() : ScanBoundsEnvelope(nullptr) {}
+  ~ScanBoundsEnvelope() override;
+  explicit PROTOBUF_CONSTEXPR ScanBoundsEnvelope(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ScanBoundsEnvelope(const ScanBoundsEnvelope& from);
+  ScanBoundsEnvelope(ScanBoundsEnvelope&& from) noexcept
+    : ScanBoundsEnvelope() {
+    *this = ::std::move(from);
+  }
+
+  inline ScanBoundsEnvelope& operator=(const ScanBoundsEnvelope& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ScanBoundsEnvelope& operator=(ScanBoundsEnvelope&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ScanBoundsEnvelope& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ScanBoundsEnvelope* internal_default_instance() {
+    return reinterpret_cast<const ScanBoundsEnvelope*>(
+               &_ScanBoundsEnvelope_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    55;
+
+  friend void swap(ScanBoundsEnvelope& a, ScanBoundsEnvelope& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ScanBoundsEnvelope* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ScanBoundsEnvelope* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ScanBoundsEnvelope* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ScanBoundsEnvelope>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ScanBoundsEnvelope& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ScanBoundsEnvelope& from) {
+    ScanBoundsEnvelope::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ScanBoundsEnvelope* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.ScanBoundsEnvelope";
+  }
+  protected:
+  explicit ScanBoundsEnvelope(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kPayloadFieldNumber = 2,
+    kVersionFieldNumber = 1,
+  };
+  // bytes payload = 2;
+  void clear_payload();
+  const std::string& payload() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_payload(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_payload();
+  PROTOBUF_NODISCARD std::string* release_payload();
+  void set_allocated_payload(std::string* payload);
+  private:
+  const std::string& _internal_payload() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_payload(const std::string& value);
+  std::string* _internal_mutable_payload();
+  public:
+
+  // uint32 version = 1;
+  void clear_version();
+  uint32_t version() const;
+  void set_version(uint32_t value);
+  private:
+  uint32_t _internal_version() const;
+  void _internal_set_version(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.ScanBoundsEnvelope)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr payload_;
+    uint32_t version_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
+};
+// -------------------------------------------------------------------
+
+class BatchScanBoundsRequest final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.BatchScanBoundsRequest) */ {
+ public:
+  inline BatchScanBoundsRequest() : BatchScanBoundsRequest(nullptr) {}
+  ~BatchScanBoundsRequest() override;
+  explicit PROTOBUF_CONSTEXPR BatchScanBoundsRequest(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  BatchScanBoundsRequest(const BatchScanBoundsRequest& from);
+  BatchScanBoundsRequest(BatchScanBoundsRequest&& from) noexcept
+    : BatchScanBoundsRequest() {
+    *this = ::std::move(from);
+  }
+
+  inline BatchScanBoundsRequest& operator=(const BatchScanBoundsRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline BatchScanBoundsRequest& operator=(BatchScanBoundsRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const BatchScanBoundsRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const BatchScanBoundsRequest* internal_default_instance() {
+    return reinterpret_cast<const BatchScanBoundsRequest*>(
+               &_BatchScanBoundsRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    56;
+
+  friend void swap(BatchScanBoundsRequest& a, BatchScanBoundsRequest& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(BatchScanBoundsRequest* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(BatchScanBoundsRequest* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  BatchScanBoundsRequest* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<BatchScanBoundsRequest>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const BatchScanBoundsRequest& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const BatchScanBoundsRequest& from) {
+    BatchScanBoundsRequest::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(BatchScanBoundsRequest* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.BatchScanBoundsRequest";
+  }
+  protected:
+  explicit BatchScanBoundsRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRegionIdsFieldNumber = 3,
+    kColumnBindingsFieldNumber = 5,
+    kFilterExprsProtoFieldNumber = 6,
+    kExpectedSchemaIpcFieldNumber = 4,
+    kHeaderFieldNumber = 1,
+    kTimeoutMicrosFieldNumber = 7,
+    kMaxWorkUnitsFieldNumber = 8,
+    kTableIdFieldNumber = 2,
+  };
+  // repeated uint64 region_ids = 3 [packed = true];
+  int region_ids_size() const;
+  private:
+  int _internal_region_ids_size() const;
+  public:
+  void clear_region_ids();
+  private:
+  uint64_t _internal_region_ids(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+      _internal_region_ids() const;
+  void _internal_add_region_ids(uint64_t value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+      _internal_mutable_region_ids();
+  public:
+  uint64_t region_ids(int index) const;
+  void set_region_ids(int index, uint64_t value);
+  void add_region_ids(uint64_t value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+      region_ids() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+      mutable_region_ids();
+
+  // repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;
+  int column_bindings_size() const;
+  private:
+  int _internal_column_bindings_size() const;
+  public:
+  void clear_column_bindings();
+  ::greptime::v1::region::ScanBoundsColumnBinding* mutable_column_bindings(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ScanBoundsColumnBinding >*
+      mutable_column_bindings();
+  private:
+  const ::greptime::v1::region::ScanBoundsColumnBinding& _internal_column_bindings(int index) const;
+  ::greptime::v1::region::ScanBoundsColumnBinding* _internal_add_column_bindings();
+  public:
+  const ::greptime::v1::region::ScanBoundsColumnBinding& column_bindings(int index) const;
+  ::greptime::v1::region::ScanBoundsColumnBinding* add_column_bindings();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ScanBoundsColumnBinding >&
+      column_bindings() const;
+
+  // repeated bytes filter_exprs_proto = 6;
+  int filter_exprs_proto_size() const;
+  private:
+  int _internal_filter_exprs_proto_size() const;
+  public:
+  void clear_filter_exprs_proto();
+  const std::string& filter_exprs_proto(int index) const;
+  std::string* mutable_filter_exprs_proto(int index);
+  void set_filter_exprs_proto(int index, const std::string& value);
+  void set_filter_exprs_proto(int index, std::string&& value);
+  void set_filter_exprs_proto(int index, const char* value);
+  void set_filter_exprs_proto(int index, const void* value, size_t size);
+  std::string* add_filter_exprs_proto();
+  void add_filter_exprs_proto(const std::string& value);
+  void add_filter_exprs_proto(std::string&& value);
+  void add_filter_exprs_proto(const char* value);
+  void add_filter_exprs_proto(const void* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& filter_exprs_proto() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_filter_exprs_proto();
+  private:
+  const std::string& _internal_filter_exprs_proto(int index) const;
+  std::string* _internal_add_filter_exprs_proto();
+  public:
+
+  // bytes expected_schema_ipc = 4;
+  void clear_expected_schema_ipc();
+  const std::string& expected_schema_ipc() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_expected_schema_ipc(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_expected_schema_ipc();
+  PROTOBUF_NODISCARD std::string* release_expected_schema_ipc();
+  void set_allocated_expected_schema_ipc(std::string* expected_schema_ipc);
+  private:
+  const std::string& _internal_expected_schema_ipc() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_expected_schema_ipc(const std::string& value);
+  std::string* _internal_mutable_expected_schema_ipc();
+  public:
+
+  // .greptime.v1.region.RegionRequestHeader header = 1;
+  bool has_header() const;
+  private:
+  bool _internal_has_header() const;
+  public:
+  void clear_header();
+  const ::greptime::v1::region::RegionRequestHeader& header() const;
+  PROTOBUF_NODISCARD ::greptime::v1::region::RegionRequestHeader* release_header();
+  ::greptime::v1::region::RegionRequestHeader* mutable_header();
+  void set_allocated_header(::greptime::v1::region::RegionRequestHeader* header);
+  private:
+  const ::greptime::v1::region::RegionRequestHeader& _internal_header() const;
+  ::greptime::v1::region::RegionRequestHeader* _internal_mutable_header();
+  public:
+  void unsafe_arena_set_allocated_header(
+      ::greptime::v1::region::RegionRequestHeader* header);
+  ::greptime::v1::region::RegionRequestHeader* unsafe_arena_release_header();
+
+  // optional uint64 timeout_micros = 7;
+  bool has_timeout_micros() const;
+  private:
+  bool _internal_has_timeout_micros() const;
+  public:
+  void clear_timeout_micros();
+  uint64_t timeout_micros() const;
+  void set_timeout_micros(uint64_t value);
+  private:
+  uint64_t _internal_timeout_micros() const;
+  void _internal_set_timeout_micros(uint64_t value);
+  public:
+
+  // optional uint64 max_work_units = 8;
+  bool has_max_work_units() const;
+  private:
+  bool _internal_has_max_work_units() const;
+  public:
+  void clear_max_work_units();
+  uint64_t max_work_units() const;
+  void set_max_work_units(uint64_t value);
+  private:
+  uint64_t _internal_max_work_units() const;
+  void _internal_set_max_work_units(uint64_t value);
+  public:
+
+  // optional uint32 table_id = 2;
+  bool has_table_id() const;
+  private:
+  bool _internal_has_table_id() const;
+  public:
+  void clear_table_id();
+  uint32_t table_id() const;
+  void set_table_id(uint32_t value);
+  private:
+  uint32_t _internal_table_id() const;
+  void _internal_set_table_id(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.BatchScanBoundsRequest)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t > region_ids_;
+    mutable std::atomic<int> _region_ids_cached_byte_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ScanBoundsColumnBinding > column_bindings_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> filter_exprs_proto_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr expected_schema_ipc_;
+    ::greptime::v1::region::RegionRequestHeader* header_;
+    uint64_t timeout_micros_;
+    uint64_t max_work_units_;
+    uint32_t table_id_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ScanBoundsColumnBinding final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.ScanBoundsColumnBinding) */ {
+ public:
+  inline ScanBoundsColumnBinding() : ScanBoundsColumnBinding(nullptr) {}
+  ~ScanBoundsColumnBinding() override;
+  explicit PROTOBUF_CONSTEXPR ScanBoundsColumnBinding(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ScanBoundsColumnBinding(const ScanBoundsColumnBinding& from);
+  ScanBoundsColumnBinding(ScanBoundsColumnBinding&& from) noexcept
+    : ScanBoundsColumnBinding() {
+    *this = ::std::move(from);
+  }
+
+  inline ScanBoundsColumnBinding& operator=(const ScanBoundsColumnBinding& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ScanBoundsColumnBinding& operator=(ScanBoundsColumnBinding&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ScanBoundsColumnBinding& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ScanBoundsColumnBinding* internal_default_instance() {
+    return reinterpret_cast<const ScanBoundsColumnBinding*>(
+               &_ScanBoundsColumnBinding_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    57;
+
+  friend void swap(ScanBoundsColumnBinding& a, ScanBoundsColumnBinding& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ScanBoundsColumnBinding* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ScanBoundsColumnBinding* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ScanBoundsColumnBinding* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ScanBoundsColumnBinding>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ScanBoundsColumnBinding& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ScanBoundsColumnBinding& from) {
+    ScanBoundsColumnBinding::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ScanBoundsColumnBinding* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.ScanBoundsColumnBinding";
+  }
+  protected:
+  explicit ScanBoundsColumnBinding(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kColumnIdFieldNumber = 1,
+    kSemanticTypeFieldNumber = 2,
+  };
+  // optional uint32 column_id = 1;
+  bool has_column_id() const;
+  private:
+  bool _internal_has_column_id() const;
+  public:
+  void clear_column_id();
+  uint32_t column_id() const;
+  void set_column_id(uint32_t value);
+  private:
+  uint32_t _internal_column_id() const;
+  void _internal_set_column_id(uint32_t value);
+  public:
+
+  // optional .greptime.v1.SemanticType semantic_type = 2;
+  bool has_semantic_type() const;
+  private:
+  bool _internal_has_semantic_type() const;
+  public:
+  void clear_semantic_type();
+  ::greptime::v1::SemanticType semantic_type() const;
+  void set_semantic_type(::greptime::v1::SemanticType value);
+  private:
+  ::greptime::v1::SemanticType _internal_semantic_type() const;
+  void _internal_set_semantic_type(::greptime::v1::SemanticType value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.ScanBoundsColumnBinding)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    uint32_t column_id_;
+    int semantic_type_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
+};
+// -------------------------------------------------------------------
+
+class BatchScanBoundsResponse final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.BatchScanBoundsResponse) */ {
+ public:
+  inline BatchScanBoundsResponse() : BatchScanBoundsResponse(nullptr) {}
+  ~BatchScanBoundsResponse() override;
+  explicit PROTOBUF_CONSTEXPR BatchScanBoundsResponse(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  BatchScanBoundsResponse(const BatchScanBoundsResponse& from);
+  BatchScanBoundsResponse(BatchScanBoundsResponse&& from) noexcept
+    : BatchScanBoundsResponse() {
+    *this = ::std::move(from);
+  }
+
+  inline BatchScanBoundsResponse& operator=(const BatchScanBoundsResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline BatchScanBoundsResponse& operator=(BatchScanBoundsResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const BatchScanBoundsResponse& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const BatchScanBoundsResponse* internal_default_instance() {
+    return reinterpret_cast<const BatchScanBoundsResponse*>(
+               &_BatchScanBoundsResponse_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    58;
+
+  friend void swap(BatchScanBoundsResponse& a, BatchScanBoundsResponse& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(BatchScanBoundsResponse* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(BatchScanBoundsResponse* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  BatchScanBoundsResponse* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<BatchScanBoundsResponse>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const BatchScanBoundsResponse& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const BatchScanBoundsResponse& from) {
+    BatchScanBoundsResponse::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(BatchScanBoundsResponse* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.BatchScanBoundsResponse";
+  }
+  protected:
+  explicit BatchScanBoundsResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRegionsFieldNumber = 1,
+    kConsumedWorkUnitsFieldNumber = 2,
+  };
+  // repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;
+  int regions_size() const;
+  private:
+  int _internal_regions_size() const;
+  public:
+  void clear_regions();
+  ::greptime::v1::region::RegionScanBoundsEntry* mutable_regions(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::RegionScanBoundsEntry >*
+      mutable_regions();
+  private:
+  const ::greptime::v1::region::RegionScanBoundsEntry& _internal_regions(int index) const;
+  ::greptime::v1::region::RegionScanBoundsEntry* _internal_add_regions();
+  public:
+  const ::greptime::v1::region::RegionScanBoundsEntry& regions(int index) const;
+  ::greptime::v1::region::RegionScanBoundsEntry* add_regions();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::RegionScanBoundsEntry >&
+      regions() const;
+
+  // optional uint64 consumed_work_units = 2;
+  bool has_consumed_work_units() const;
+  private:
+  bool _internal_has_consumed_work_units() const;
+  public:
+  void clear_consumed_work_units();
+  uint64_t consumed_work_units() const;
+  void set_consumed_work_units(uint64_t value);
+  private:
+  uint64_t _internal_consumed_work_units() const;
+  void _internal_set_consumed_work_units(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.BatchScanBoundsResponse)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::RegionScanBoundsEntry > regions_;
+    uint64_t consumed_work_units_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
+};
+// -------------------------------------------------------------------
+
+class RegionScanBoundsEntry final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.RegionScanBoundsEntry) */ {
+ public:
+  inline RegionScanBoundsEntry() : RegionScanBoundsEntry(nullptr) {}
+  ~RegionScanBoundsEntry() override;
+  explicit PROTOBUF_CONSTEXPR RegionScanBoundsEntry(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  RegionScanBoundsEntry(const RegionScanBoundsEntry& from);
+  RegionScanBoundsEntry(RegionScanBoundsEntry&& from) noexcept
+    : RegionScanBoundsEntry() {
+    *this = ::std::move(from);
+  }
+
+  inline RegionScanBoundsEntry& operator=(const RegionScanBoundsEntry& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline RegionScanBoundsEntry& operator=(RegionScanBoundsEntry&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const RegionScanBoundsEntry& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const RegionScanBoundsEntry* internal_default_instance() {
+    return reinterpret_cast<const RegionScanBoundsEntry*>(
+               &_RegionScanBoundsEntry_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    59;
+
+  friend void swap(RegionScanBoundsEntry& a, RegionScanBoundsEntry& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(RegionScanBoundsEntry* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(RegionScanBoundsEntry* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  RegionScanBoundsEntry* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<RegionScanBoundsEntry>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const RegionScanBoundsEntry& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const RegionScanBoundsEntry& from) {
+    RegionScanBoundsEntry::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(RegionScanBoundsEntry* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.RegionScanBoundsEntry";
+  }
+  protected:
+  explicit RegionScanBoundsEntry(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kBoundsFieldNumber = 2,
+    kRegionIdFieldNumber = 1,
+  };
+  // .greptime.v1.region.RegionScanBounds bounds = 2;
+  bool has_bounds() const;
+  private:
+  bool _internal_has_bounds() const;
+  public:
+  void clear_bounds();
+  const ::greptime::v1::region::RegionScanBounds& bounds() const;
+  PROTOBUF_NODISCARD ::greptime::v1::region::RegionScanBounds* release_bounds();
+  ::greptime::v1::region::RegionScanBounds* mutable_bounds();
+  void set_allocated_bounds(::greptime::v1::region::RegionScanBounds* bounds);
+  private:
+  const ::greptime::v1::region::RegionScanBounds& _internal_bounds() const;
+  ::greptime::v1::region::RegionScanBounds* _internal_mutable_bounds();
+  public:
+  void unsafe_arena_set_allocated_bounds(
+      ::greptime::v1::region::RegionScanBounds* bounds);
+  ::greptime::v1::region::RegionScanBounds* unsafe_arena_release_bounds();
+
+  // optional uint64 region_id = 1;
+  bool has_region_id() const;
+  private:
+  bool _internal_has_region_id() const;
+  public:
+  void clear_region_id();
+  uint64_t region_id() const;
+  void set_region_id(uint64_t value);
+  private:
+  uint64_t _internal_region_id() const;
+  void _internal_set_region_id(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.RegionScanBoundsEntry)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::greptime::v1::region::RegionScanBounds* bounds_;
+    uint64_t region_id_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
+};
+// -------------------------------------------------------------------
+
+class RegionScanBounds final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.RegionScanBounds) */ {
+ public:
+  inline RegionScanBounds() : RegionScanBounds(nullptr) {}
+  ~RegionScanBounds() override;
+  explicit PROTOBUF_CONSTEXPR RegionScanBounds(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  RegionScanBounds(const RegionScanBounds& from);
+  RegionScanBounds(RegionScanBounds&& from) noexcept
+    : RegionScanBounds() {
+    *this = ::std::move(from);
+  }
+
+  inline RegionScanBounds& operator=(const RegionScanBounds& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline RegionScanBounds& operator=(RegionScanBounds&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const RegionScanBounds& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const RegionScanBounds* internal_default_instance() {
+    return reinterpret_cast<const RegionScanBounds*>(
+               &_RegionScanBounds_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    60;
+
+  friend void swap(RegionScanBounds& a, RegionScanBounds& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(RegionScanBounds* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(RegionScanBounds* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  RegionScanBounds* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<RegionScanBounds>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const RegionScanBounds& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const RegionScanBounds& from) {
+    RegionScanBounds::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(RegionScanBounds* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.RegionScanBounds";
+  }
+  protected:
+  explicit RegionScanBounds(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMaxRowsFieldNumber = 1,
+    kScanCostBytesFieldNumber = 2,
+  };
+  // optional uint64 max_rows = 1;
+  bool has_max_rows() const;
+  private:
+  bool _internal_has_max_rows() const;
+  public:
+  void clear_max_rows();
+  uint64_t max_rows() const;
+  void set_max_rows(uint64_t value);
+  private:
+  uint64_t _internal_max_rows() const;
+  void _internal_set_max_rows(uint64_t value);
+  public:
+
+  // optional uint64 scan_cost_bytes = 2;
+  bool has_scan_cost_bytes() const;
+  private:
+  bool _internal_has_scan_cost_bytes() const;
+  public:
+  void clear_scan_cost_bytes();
+  uint64_t scan_cost_bytes() const;
+  void set_scan_cost_bytes(uint64_t value);
+  private:
+  uint64_t _internal_scan_cost_bytes() const;
+  void _internal_set_scan_cost_bytes(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.RegionScanBounds)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    uint64_t max_rows_;
+    uint64_t scan_cost_bytes_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
+};
 // ===================================================================
 
 
@@ -17751,9 +18911,799 @@ inline void RemoteDynFilterUnregister::set_allocated_filter_id(std::string* filt
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.RemoteDynFilterUnregister.filter_id)
 }
 
+// -------------------------------------------------------------------
+
+// ScanBoundsEnvelope
+
+// uint32 version = 1;
+inline void ScanBoundsEnvelope::clear_version() {
+  _impl_.version_ = 0u;
+}
+inline uint32_t ScanBoundsEnvelope::_internal_version() const {
+  return _impl_.version_;
+}
+inline uint32_t ScanBoundsEnvelope::version() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ScanBoundsEnvelope.version)
+  return _internal_version();
+}
+inline void ScanBoundsEnvelope::_internal_set_version(uint32_t value) {
+  
+  _impl_.version_ = value;
+}
+inline void ScanBoundsEnvelope::set_version(uint32_t value) {
+  _internal_set_version(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.ScanBoundsEnvelope.version)
+}
+
+// bytes payload = 2;
+inline void ScanBoundsEnvelope::clear_payload() {
+  _impl_.payload_.ClearToEmpty();
+}
+inline const std::string& ScanBoundsEnvelope::payload() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ScanBoundsEnvelope.payload)
+  return _internal_payload();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ScanBoundsEnvelope::set_payload(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.payload_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:greptime.v1.region.ScanBoundsEnvelope.payload)
+}
+inline std::string* ScanBoundsEnvelope::mutable_payload() {
+  std::string* _s = _internal_mutable_payload();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.ScanBoundsEnvelope.payload)
+  return _s;
+}
+inline const std::string& ScanBoundsEnvelope::_internal_payload() const {
+  return _impl_.payload_.Get();
+}
+inline void ScanBoundsEnvelope::_internal_set_payload(const std::string& value) {
+  
+  _impl_.payload_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ScanBoundsEnvelope::_internal_mutable_payload() {
+  
+  return _impl_.payload_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ScanBoundsEnvelope::release_payload() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.ScanBoundsEnvelope.payload)
+  return _impl_.payload_.Release();
+}
+inline void ScanBoundsEnvelope::set_allocated_payload(std::string* payload) {
+  if (payload != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.payload_.SetAllocated(payload, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.payload_.IsDefault()) {
+    _impl_.payload_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.ScanBoundsEnvelope.payload)
+}
+
+// -------------------------------------------------------------------
+
+// BatchScanBoundsRequest
+
+// .greptime.v1.region.RegionRequestHeader header = 1;
+inline bool BatchScanBoundsRequest::_internal_has_header() const {
+  return this != internal_default_instance() && _impl_.header_ != nullptr;
+}
+inline bool BatchScanBoundsRequest::has_header() const {
+  return _internal_has_header();
+}
+inline void BatchScanBoundsRequest::clear_header() {
+  if (GetArenaForAllocation() == nullptr && _impl_.header_ != nullptr) {
+    delete _impl_.header_;
+  }
+  _impl_.header_ = nullptr;
+}
+inline const ::greptime::v1::region::RegionRequestHeader& BatchScanBoundsRequest::_internal_header() const {
+  const ::greptime::v1::region::RegionRequestHeader* p = _impl_.header_;
+  return p != nullptr ? *p : reinterpret_cast<const ::greptime::v1::region::RegionRequestHeader&>(
+      ::greptime::v1::region::_RegionRequestHeader_default_instance_);
+}
+inline const ::greptime::v1::region::RegionRequestHeader& BatchScanBoundsRequest::header() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.header)
+  return _internal_header();
+}
+inline void BatchScanBoundsRequest::unsafe_arena_set_allocated_header(
+    ::greptime::v1::region::RegionRequestHeader* header) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.header_);
+  }
+  _impl_.header_ = header;
+  if (header) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.BatchScanBoundsRequest.header)
+}
+inline ::greptime::v1::region::RegionRequestHeader* BatchScanBoundsRequest::release_header() {
+  
+  ::greptime::v1::region::RegionRequestHeader* temp = _impl_.header_;
+  _impl_.header_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::greptime::v1::region::RegionRequestHeader* BatchScanBoundsRequest::unsafe_arena_release_header() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.BatchScanBoundsRequest.header)
+  
+  ::greptime::v1::region::RegionRequestHeader* temp = _impl_.header_;
+  _impl_.header_ = nullptr;
+  return temp;
+}
+inline ::greptime::v1::region::RegionRequestHeader* BatchScanBoundsRequest::_internal_mutable_header() {
+  
+  if (_impl_.header_ == nullptr) {
+    auto* p = CreateMaybeMessage<::greptime::v1::region::RegionRequestHeader>(GetArenaForAllocation());
+    _impl_.header_ = p;
+  }
+  return _impl_.header_;
+}
+inline ::greptime::v1::region::RegionRequestHeader* BatchScanBoundsRequest::mutable_header() {
+  ::greptime::v1::region::RegionRequestHeader* _msg = _internal_mutable_header();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.BatchScanBoundsRequest.header)
+  return _msg;
+}
+inline void BatchScanBoundsRequest::set_allocated_header(::greptime::v1::region::RegionRequestHeader* header) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.header_;
+  }
+  if (header) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(header);
+    if (message_arena != submessage_arena) {
+      header = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, header, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.header_ = header;
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.BatchScanBoundsRequest.header)
+}
+
+// optional uint32 table_id = 2;
+inline bool BatchScanBoundsRequest::_internal_has_table_id() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool BatchScanBoundsRequest::has_table_id() const {
+  return _internal_has_table_id();
+}
+inline void BatchScanBoundsRequest::clear_table_id() {
+  _impl_.table_id_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000004u;
+}
+inline uint32_t BatchScanBoundsRequest::_internal_table_id() const {
+  return _impl_.table_id_;
+}
+inline uint32_t BatchScanBoundsRequest::table_id() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.table_id)
+  return _internal_table_id();
+}
+inline void BatchScanBoundsRequest::_internal_set_table_id(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_.table_id_ = value;
+}
+inline void BatchScanBoundsRequest::set_table_id(uint32_t value) {
+  _internal_set_table_id(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsRequest.table_id)
+}
+
+// repeated uint64 region_ids = 3 [packed = true];
+inline int BatchScanBoundsRequest::_internal_region_ids_size() const {
+  return _impl_.region_ids_.size();
+}
+inline int BatchScanBoundsRequest::region_ids_size() const {
+  return _internal_region_ids_size();
+}
+inline void BatchScanBoundsRequest::clear_region_ids() {
+  _impl_.region_ids_.Clear();
+}
+inline uint64_t BatchScanBoundsRequest::_internal_region_ids(int index) const {
+  return _impl_.region_ids_.Get(index);
+}
+inline uint64_t BatchScanBoundsRequest::region_ids(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.region_ids)
+  return _internal_region_ids(index);
+}
+inline void BatchScanBoundsRequest::set_region_ids(int index, uint64_t value) {
+  _impl_.region_ids_.Set(index, value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsRequest.region_ids)
+}
+inline void BatchScanBoundsRequest::_internal_add_region_ids(uint64_t value) {
+  _impl_.region_ids_.Add(value);
+}
+inline void BatchScanBoundsRequest::add_region_ids(uint64_t value) {
+  _internal_add_region_ids(value);
+  // @@protoc_insertion_point(field_add:greptime.v1.region.BatchScanBoundsRequest.region_ids)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+BatchScanBoundsRequest::_internal_region_ids() const {
+  return _impl_.region_ids_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+BatchScanBoundsRequest::region_ids() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.BatchScanBoundsRequest.region_ids)
+  return _internal_region_ids();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+BatchScanBoundsRequest::_internal_mutable_region_ids() {
+  return &_impl_.region_ids_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+BatchScanBoundsRequest::mutable_region_ids() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.BatchScanBoundsRequest.region_ids)
+  return _internal_mutable_region_ids();
+}
+
+// bytes expected_schema_ipc = 4;
+inline void BatchScanBoundsRequest::clear_expected_schema_ipc() {
+  _impl_.expected_schema_ipc_.ClearToEmpty();
+}
+inline const std::string& BatchScanBoundsRequest::expected_schema_ipc() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.expected_schema_ipc)
+  return _internal_expected_schema_ipc();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void BatchScanBoundsRequest::set_expected_schema_ipc(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.expected_schema_ipc_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsRequest.expected_schema_ipc)
+}
+inline std::string* BatchScanBoundsRequest::mutable_expected_schema_ipc() {
+  std::string* _s = _internal_mutable_expected_schema_ipc();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.BatchScanBoundsRequest.expected_schema_ipc)
+  return _s;
+}
+inline const std::string& BatchScanBoundsRequest::_internal_expected_schema_ipc() const {
+  return _impl_.expected_schema_ipc_.Get();
+}
+inline void BatchScanBoundsRequest::_internal_set_expected_schema_ipc(const std::string& value) {
+  
+  _impl_.expected_schema_ipc_.Set(value, GetArenaForAllocation());
+}
+inline std::string* BatchScanBoundsRequest::_internal_mutable_expected_schema_ipc() {
+  
+  return _impl_.expected_schema_ipc_.Mutable(GetArenaForAllocation());
+}
+inline std::string* BatchScanBoundsRequest::release_expected_schema_ipc() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.BatchScanBoundsRequest.expected_schema_ipc)
+  return _impl_.expected_schema_ipc_.Release();
+}
+inline void BatchScanBoundsRequest::set_allocated_expected_schema_ipc(std::string* expected_schema_ipc) {
+  if (expected_schema_ipc != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.expected_schema_ipc_.SetAllocated(expected_schema_ipc, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.expected_schema_ipc_.IsDefault()) {
+    _impl_.expected_schema_ipc_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.BatchScanBoundsRequest.expected_schema_ipc)
+}
+
+// repeated .greptime.v1.region.ScanBoundsColumnBinding column_bindings = 5;
+inline int BatchScanBoundsRequest::_internal_column_bindings_size() const {
+  return _impl_.column_bindings_.size();
+}
+inline int BatchScanBoundsRequest::column_bindings_size() const {
+  return _internal_column_bindings_size();
+}
+inline void BatchScanBoundsRequest::clear_column_bindings() {
+  _impl_.column_bindings_.Clear();
+}
+inline ::greptime::v1::region::ScanBoundsColumnBinding* BatchScanBoundsRequest::mutable_column_bindings(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.BatchScanBoundsRequest.column_bindings)
+  return _impl_.column_bindings_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ScanBoundsColumnBinding >*
+BatchScanBoundsRequest::mutable_column_bindings() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.BatchScanBoundsRequest.column_bindings)
+  return &_impl_.column_bindings_;
+}
+inline const ::greptime::v1::region::ScanBoundsColumnBinding& BatchScanBoundsRequest::_internal_column_bindings(int index) const {
+  return _impl_.column_bindings_.Get(index);
+}
+inline const ::greptime::v1::region::ScanBoundsColumnBinding& BatchScanBoundsRequest::column_bindings(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.column_bindings)
+  return _internal_column_bindings(index);
+}
+inline ::greptime::v1::region::ScanBoundsColumnBinding* BatchScanBoundsRequest::_internal_add_column_bindings() {
+  return _impl_.column_bindings_.Add();
+}
+inline ::greptime::v1::region::ScanBoundsColumnBinding* BatchScanBoundsRequest::add_column_bindings() {
+  ::greptime::v1::region::ScanBoundsColumnBinding* _add = _internal_add_column_bindings();
+  // @@protoc_insertion_point(field_add:greptime.v1.region.BatchScanBoundsRequest.column_bindings)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::ScanBoundsColumnBinding >&
+BatchScanBoundsRequest::column_bindings() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.BatchScanBoundsRequest.column_bindings)
+  return _impl_.column_bindings_;
+}
+
+// repeated bytes filter_exprs_proto = 6;
+inline int BatchScanBoundsRequest::_internal_filter_exprs_proto_size() const {
+  return _impl_.filter_exprs_proto_.size();
+}
+inline int BatchScanBoundsRequest::filter_exprs_proto_size() const {
+  return _internal_filter_exprs_proto_size();
+}
+inline void BatchScanBoundsRequest::clear_filter_exprs_proto() {
+  _impl_.filter_exprs_proto_.Clear();
+}
+inline std::string* BatchScanBoundsRequest::add_filter_exprs_proto() {
+  std::string* _s = _internal_add_filter_exprs_proto();
+  // @@protoc_insertion_point(field_add_mutable:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+  return _s;
+}
+inline const std::string& BatchScanBoundsRequest::_internal_filter_exprs_proto(int index) const {
+  return _impl_.filter_exprs_proto_.Get(index);
+}
+inline const std::string& BatchScanBoundsRequest::filter_exprs_proto(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+  return _internal_filter_exprs_proto(index);
+}
+inline std::string* BatchScanBoundsRequest::mutable_filter_exprs_proto(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+  return _impl_.filter_exprs_proto_.Mutable(index);
+}
+inline void BatchScanBoundsRequest::set_filter_exprs_proto(int index, const std::string& value) {
+  _impl_.filter_exprs_proto_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline void BatchScanBoundsRequest::set_filter_exprs_proto(int index, std::string&& value) {
+  _impl_.filter_exprs_proto_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline void BatchScanBoundsRequest::set_filter_exprs_proto(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.filter_exprs_proto_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline void BatchScanBoundsRequest::set_filter_exprs_proto(int index, const void* value, size_t size) {
+  _impl_.filter_exprs_proto_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline std::string* BatchScanBoundsRequest::_internal_add_filter_exprs_proto() {
+  return _impl_.filter_exprs_proto_.Add();
+}
+inline void BatchScanBoundsRequest::add_filter_exprs_proto(const std::string& value) {
+  _impl_.filter_exprs_proto_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline void BatchScanBoundsRequest::add_filter_exprs_proto(std::string&& value) {
+  _impl_.filter_exprs_proto_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline void BatchScanBoundsRequest::add_filter_exprs_proto(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.filter_exprs_proto_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline void BatchScanBoundsRequest::add_filter_exprs_proto(const void* value, size_t size) {
+  _impl_.filter_exprs_proto_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+BatchScanBoundsRequest::filter_exprs_proto() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+  return _impl_.filter_exprs_proto_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+BatchScanBoundsRequest::mutable_filter_exprs_proto() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.BatchScanBoundsRequest.filter_exprs_proto)
+  return &_impl_.filter_exprs_proto_;
+}
+
+// optional uint64 timeout_micros = 7;
+inline bool BatchScanBoundsRequest::_internal_has_timeout_micros() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool BatchScanBoundsRequest::has_timeout_micros() const {
+  return _internal_has_timeout_micros();
+}
+inline void BatchScanBoundsRequest::clear_timeout_micros() {
+  _impl_.timeout_micros_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint64_t BatchScanBoundsRequest::_internal_timeout_micros() const {
+  return _impl_.timeout_micros_;
+}
+inline uint64_t BatchScanBoundsRequest::timeout_micros() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.timeout_micros)
+  return _internal_timeout_micros();
+}
+inline void BatchScanBoundsRequest::_internal_set_timeout_micros(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.timeout_micros_ = value;
+}
+inline void BatchScanBoundsRequest::set_timeout_micros(uint64_t value) {
+  _internal_set_timeout_micros(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsRequest.timeout_micros)
+}
+
+// optional uint64 max_work_units = 8;
+inline bool BatchScanBoundsRequest::_internal_has_max_work_units() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool BatchScanBoundsRequest::has_max_work_units() const {
+  return _internal_has_max_work_units();
+}
+inline void BatchScanBoundsRequest::clear_max_work_units() {
+  _impl_.max_work_units_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline uint64_t BatchScanBoundsRequest::_internal_max_work_units() const {
+  return _impl_.max_work_units_;
+}
+inline uint64_t BatchScanBoundsRequest::max_work_units() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsRequest.max_work_units)
+  return _internal_max_work_units();
+}
+inline void BatchScanBoundsRequest::_internal_set_max_work_units(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.max_work_units_ = value;
+}
+inline void BatchScanBoundsRequest::set_max_work_units(uint64_t value) {
+  _internal_set_max_work_units(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsRequest.max_work_units)
+}
+
+// -------------------------------------------------------------------
+
+// ScanBoundsColumnBinding
+
+// optional uint32 column_id = 1;
+inline bool ScanBoundsColumnBinding::_internal_has_column_id() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool ScanBoundsColumnBinding::has_column_id() const {
+  return _internal_has_column_id();
+}
+inline void ScanBoundsColumnBinding::clear_column_id() {
+  _impl_.column_id_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t ScanBoundsColumnBinding::_internal_column_id() const {
+  return _impl_.column_id_;
+}
+inline uint32_t ScanBoundsColumnBinding::column_id() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ScanBoundsColumnBinding.column_id)
+  return _internal_column_id();
+}
+inline void ScanBoundsColumnBinding::_internal_set_column_id(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.column_id_ = value;
+}
+inline void ScanBoundsColumnBinding::set_column_id(uint32_t value) {
+  _internal_set_column_id(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.ScanBoundsColumnBinding.column_id)
+}
+
+// optional .greptime.v1.SemanticType semantic_type = 2;
+inline bool ScanBoundsColumnBinding::_internal_has_semantic_type() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool ScanBoundsColumnBinding::has_semantic_type() const {
+  return _internal_has_semantic_type();
+}
+inline void ScanBoundsColumnBinding::clear_semantic_type() {
+  _impl_.semantic_type_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline ::greptime::v1::SemanticType ScanBoundsColumnBinding::_internal_semantic_type() const {
+  return static_cast< ::greptime::v1::SemanticType >(_impl_.semantic_type_);
+}
+inline ::greptime::v1::SemanticType ScanBoundsColumnBinding::semantic_type() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.ScanBoundsColumnBinding.semantic_type)
+  return _internal_semantic_type();
+}
+inline void ScanBoundsColumnBinding::_internal_set_semantic_type(::greptime::v1::SemanticType value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.semantic_type_ = value;
+}
+inline void ScanBoundsColumnBinding::set_semantic_type(::greptime::v1::SemanticType value) {
+  _internal_set_semantic_type(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.ScanBoundsColumnBinding.semantic_type)
+}
+
+// -------------------------------------------------------------------
+
+// BatchScanBoundsResponse
+
+// repeated .greptime.v1.region.RegionScanBoundsEntry regions = 1;
+inline int BatchScanBoundsResponse::_internal_regions_size() const {
+  return _impl_.regions_.size();
+}
+inline int BatchScanBoundsResponse::regions_size() const {
+  return _internal_regions_size();
+}
+inline void BatchScanBoundsResponse::clear_regions() {
+  _impl_.regions_.Clear();
+}
+inline ::greptime::v1::region::RegionScanBoundsEntry* BatchScanBoundsResponse::mutable_regions(int index) {
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.BatchScanBoundsResponse.regions)
+  return _impl_.regions_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::RegionScanBoundsEntry >*
+BatchScanBoundsResponse::mutable_regions() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.BatchScanBoundsResponse.regions)
+  return &_impl_.regions_;
+}
+inline const ::greptime::v1::region::RegionScanBoundsEntry& BatchScanBoundsResponse::_internal_regions(int index) const {
+  return _impl_.regions_.Get(index);
+}
+inline const ::greptime::v1::region::RegionScanBoundsEntry& BatchScanBoundsResponse::regions(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsResponse.regions)
+  return _internal_regions(index);
+}
+inline ::greptime::v1::region::RegionScanBoundsEntry* BatchScanBoundsResponse::_internal_add_regions() {
+  return _impl_.regions_.Add();
+}
+inline ::greptime::v1::region::RegionScanBoundsEntry* BatchScanBoundsResponse::add_regions() {
+  ::greptime::v1::region::RegionScanBoundsEntry* _add = _internal_add_regions();
+  // @@protoc_insertion_point(field_add:greptime.v1.region.BatchScanBoundsResponse.regions)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::RegionScanBoundsEntry >&
+BatchScanBoundsResponse::regions() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.BatchScanBoundsResponse.regions)
+  return _impl_.regions_;
+}
+
+// optional uint64 consumed_work_units = 2;
+inline bool BatchScanBoundsResponse::_internal_has_consumed_work_units() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool BatchScanBoundsResponse::has_consumed_work_units() const {
+  return _internal_has_consumed_work_units();
+}
+inline void BatchScanBoundsResponse::clear_consumed_work_units() {
+  _impl_.consumed_work_units_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint64_t BatchScanBoundsResponse::_internal_consumed_work_units() const {
+  return _impl_.consumed_work_units_;
+}
+inline uint64_t BatchScanBoundsResponse::consumed_work_units() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.BatchScanBoundsResponse.consumed_work_units)
+  return _internal_consumed_work_units();
+}
+inline void BatchScanBoundsResponse::_internal_set_consumed_work_units(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.consumed_work_units_ = value;
+}
+inline void BatchScanBoundsResponse::set_consumed_work_units(uint64_t value) {
+  _internal_set_consumed_work_units(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.BatchScanBoundsResponse.consumed_work_units)
+}
+
+// -------------------------------------------------------------------
+
+// RegionScanBoundsEntry
+
+// optional uint64 region_id = 1;
+inline bool RegionScanBoundsEntry::_internal_has_region_id() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool RegionScanBoundsEntry::has_region_id() const {
+  return _internal_has_region_id();
+}
+inline void RegionScanBoundsEntry::clear_region_id() {
+  _impl_.region_id_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint64_t RegionScanBoundsEntry::_internal_region_id() const {
+  return _impl_.region_id_;
+}
+inline uint64_t RegionScanBoundsEntry::region_id() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.RegionScanBoundsEntry.region_id)
+  return _internal_region_id();
+}
+inline void RegionScanBoundsEntry::_internal_set_region_id(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.region_id_ = value;
+}
+inline void RegionScanBoundsEntry::set_region_id(uint64_t value) {
+  _internal_set_region_id(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.RegionScanBoundsEntry.region_id)
+}
+
+// .greptime.v1.region.RegionScanBounds bounds = 2;
+inline bool RegionScanBoundsEntry::_internal_has_bounds() const {
+  return this != internal_default_instance() && _impl_.bounds_ != nullptr;
+}
+inline bool RegionScanBoundsEntry::has_bounds() const {
+  return _internal_has_bounds();
+}
+inline void RegionScanBoundsEntry::clear_bounds() {
+  if (GetArenaForAllocation() == nullptr && _impl_.bounds_ != nullptr) {
+    delete _impl_.bounds_;
+  }
+  _impl_.bounds_ = nullptr;
+}
+inline const ::greptime::v1::region::RegionScanBounds& RegionScanBoundsEntry::_internal_bounds() const {
+  const ::greptime::v1::region::RegionScanBounds* p = _impl_.bounds_;
+  return p != nullptr ? *p : reinterpret_cast<const ::greptime::v1::region::RegionScanBounds&>(
+      ::greptime::v1::region::_RegionScanBounds_default_instance_);
+}
+inline const ::greptime::v1::region::RegionScanBounds& RegionScanBoundsEntry::bounds() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.RegionScanBoundsEntry.bounds)
+  return _internal_bounds();
+}
+inline void RegionScanBoundsEntry::unsafe_arena_set_allocated_bounds(
+    ::greptime::v1::region::RegionScanBounds* bounds) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.bounds_);
+  }
+  _impl_.bounds_ = bounds;
+  if (bounds) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.RegionScanBoundsEntry.bounds)
+}
+inline ::greptime::v1::region::RegionScanBounds* RegionScanBoundsEntry::release_bounds() {
+  
+  ::greptime::v1::region::RegionScanBounds* temp = _impl_.bounds_;
+  _impl_.bounds_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::greptime::v1::region::RegionScanBounds* RegionScanBoundsEntry::unsafe_arena_release_bounds() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.RegionScanBoundsEntry.bounds)
+  
+  ::greptime::v1::region::RegionScanBounds* temp = _impl_.bounds_;
+  _impl_.bounds_ = nullptr;
+  return temp;
+}
+inline ::greptime::v1::region::RegionScanBounds* RegionScanBoundsEntry::_internal_mutable_bounds() {
+  
+  if (_impl_.bounds_ == nullptr) {
+    auto* p = CreateMaybeMessage<::greptime::v1::region::RegionScanBounds>(GetArenaForAllocation());
+    _impl_.bounds_ = p;
+  }
+  return _impl_.bounds_;
+}
+inline ::greptime::v1::region::RegionScanBounds* RegionScanBoundsEntry::mutable_bounds() {
+  ::greptime::v1::region::RegionScanBounds* _msg = _internal_mutable_bounds();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.RegionScanBoundsEntry.bounds)
+  return _msg;
+}
+inline void RegionScanBoundsEntry::set_allocated_bounds(::greptime::v1::region::RegionScanBounds* bounds) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.bounds_;
+  }
+  if (bounds) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(bounds);
+    if (message_arena != submessage_arena) {
+      bounds = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, bounds, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.bounds_ = bounds;
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.RegionScanBoundsEntry.bounds)
+}
+
+// -------------------------------------------------------------------
+
+// RegionScanBounds
+
+// optional uint64 max_rows = 1;
+inline bool RegionScanBounds::_internal_has_max_rows() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool RegionScanBounds::has_max_rows() const {
+  return _internal_has_max_rows();
+}
+inline void RegionScanBounds::clear_max_rows() {
+  _impl_.max_rows_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint64_t RegionScanBounds::_internal_max_rows() const {
+  return _impl_.max_rows_;
+}
+inline uint64_t RegionScanBounds::max_rows() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.RegionScanBounds.max_rows)
+  return _internal_max_rows();
+}
+inline void RegionScanBounds::_internal_set_max_rows(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.max_rows_ = value;
+}
+inline void RegionScanBounds::set_max_rows(uint64_t value) {
+  _internal_set_max_rows(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.RegionScanBounds.max_rows)
+}
+
+// optional uint64 scan_cost_bytes = 2;
+inline bool RegionScanBounds::_internal_has_scan_cost_bytes() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool RegionScanBounds::has_scan_cost_bytes() const {
+  return _internal_has_scan_cost_bytes();
+}
+inline void RegionScanBounds::clear_scan_cost_bytes() {
+  _impl_.scan_cost_bytes_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline uint64_t RegionScanBounds::_internal_scan_cost_bytes() const {
+  return _impl_.scan_cost_bytes_;
+}
+inline uint64_t RegionScanBounds::scan_cost_bytes() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.RegionScanBounds.scan_cost_bytes)
+  return _internal_scan_cost_bytes();
+}
+inline void RegionScanBounds::_internal_set_scan_cost_bytes(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.scan_cost_bytes_ = value;
+}
+inline void RegionScanBounds::set_scan_cost_bytes(uint64_t value) {
+  _internal_set_scan_cost_bytes(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.RegionScanBounds.scan_cost_bytes)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

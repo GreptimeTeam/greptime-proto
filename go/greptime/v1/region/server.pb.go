@@ -3563,6 +3563,401 @@ func (x *RemoteDynFilterUnregister) GetFilterId() string {
 	return ""
 }
 
+// Flight GetFlightInfo carries this envelope in FlightDescriptor.cmd and
+// FlightInfo.app_metadata. Check the version before decoding the payload.
+type ScanBoundsEnvelope struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Version uint32 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	// In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+	Payload []byte `protobuf:"bytes,2,opt,name=payload,proto3" json:"payload,omitempty"`
+}
+
+func (x *ScanBoundsEnvelope) Reset() {
+	*x = ScanBoundsEnvelope{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_greptime_v1_region_server_proto_msgTypes[48]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ScanBoundsEnvelope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanBoundsEnvelope) ProtoMessage() {}
+
+func (x *ScanBoundsEnvelope) ProtoReflect() protoreflect.Message {
+	mi := &file_greptime_v1_region_server_proto_msgTypes[48]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanBoundsEnvelope.ProtoReflect.Descriptor instead.
+func (*ScanBoundsEnvelope) Descriptor() ([]byte, []int) {
+	return file_greptime_v1_region_server_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ScanBoundsEnvelope) GetVersion() uint32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *ScanBoundsEnvelope) GetPayload() []byte {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+// One table and one datanode per batch. In v1, scalars use explicit presence
+// so the receiver can reject missing values even when zero is valid.
+type BatchScanBoundsRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Header    *RegionRequestHeader `protobuf:"bytes,1,opt,name=header,proto3" json:"header,omitempty"`
+	TableId   *uint32              `protobuf:"varint,2,opt,name=table_id,json=tableId,proto3,oneof" json:"table_id,omitempty"`
+	RegionIds []uint64             `protobuf:"varint,3,rep,packed,name=region_ids,json=regionIds,proto3" json:"region_ids,omitempty"`
+	// Arrow IPC schema of the referenced columns.
+	ExpectedSchemaIpc []byte `protobuf:"bytes,4,opt,name=expected_schema_ipc,json=expectedSchemaIpc,proto3" json:"expected_schema_ipc,omitempty"`
+	// One binding per schema field, in the same order.
+	ColumnBindings []*ScanBoundsColumnBinding `protobuf:"bytes,5,rep,name=column_bindings,json=columnBindings,proto3" json:"column_bindings,omitempty"`
+	// Each conjunct is a serialized DataFusion LogicalExprNode.
+	FilterExprsProto [][]byte `protobuf:"bytes,6,rep,name=filter_exprs_proto,json=filterExprsProto,proto3" json:"filter_exprs_proto,omitempty"`
+	// Remaining time when sent. The receiver starts its clock at receipt.
+	TimeoutMicros *uint64 `protobuf:"varint,7,opt,name=timeout_micros,json=timeoutMicros,proto3,oneof" json:"timeout_micros,omitempty"`
+	// Absent means no work limit for this batch.
+	MaxWorkUnits *uint64 `protobuf:"varint,8,opt,name=max_work_units,json=maxWorkUnits,proto3,oneof" json:"max_work_units,omitempty"`
+}
+
+func (x *BatchScanBoundsRequest) Reset() {
+	*x = BatchScanBoundsRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_greptime_v1_region_server_proto_msgTypes[49]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *BatchScanBoundsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchScanBoundsRequest) ProtoMessage() {}
+
+func (x *BatchScanBoundsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_greptime_v1_region_server_proto_msgTypes[49]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchScanBoundsRequest.ProtoReflect.Descriptor instead.
+func (*BatchScanBoundsRequest) Descriptor() ([]byte, []int) {
+	return file_greptime_v1_region_server_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *BatchScanBoundsRequest) GetHeader() *RegionRequestHeader {
+	if x != nil {
+		return x.Header
+	}
+	return nil
+}
+
+func (x *BatchScanBoundsRequest) GetTableId() uint32 {
+	if x != nil && x.TableId != nil {
+		return *x.TableId
+	}
+	return 0
+}
+
+func (x *BatchScanBoundsRequest) GetRegionIds() []uint64 {
+	if x != nil {
+		return x.RegionIds
+	}
+	return nil
+}
+
+func (x *BatchScanBoundsRequest) GetExpectedSchemaIpc() []byte {
+	if x != nil {
+		return x.ExpectedSchemaIpc
+	}
+	return nil
+}
+
+func (x *BatchScanBoundsRequest) GetColumnBindings() []*ScanBoundsColumnBinding {
+	if x != nil {
+		return x.ColumnBindings
+	}
+	return nil
+}
+
+func (x *BatchScanBoundsRequest) GetFilterExprsProto() [][]byte {
+	if x != nil {
+		return x.FilterExprsProto
+	}
+	return nil
+}
+
+func (x *BatchScanBoundsRequest) GetTimeoutMicros() uint64 {
+	if x != nil && x.TimeoutMicros != nil {
+		return *x.TimeoutMicros
+	}
+	return 0
+}
+
+func (x *BatchScanBoundsRequest) GetMaxWorkUnits() uint64 {
+	if x != nil && x.MaxWorkUnits != nil {
+		return *x.MaxWorkUnits
+	}
+	return 0
+}
+
+// Both fields are required in v1, including a zero-valued TAG.
+type ScanBoundsColumnBinding struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	ColumnId     *uint32          `protobuf:"varint,1,opt,name=column_id,json=columnId,proto3,oneof" json:"column_id,omitempty"`
+	SemanticType *v1.SemanticType `protobuf:"varint,2,opt,name=semantic_type,json=semanticType,proto3,enum=greptime.v1.SemanticType,oneof" json:"semantic_type,omitempty"`
+}
+
+func (x *ScanBoundsColumnBinding) Reset() {
+	*x = ScanBoundsColumnBinding{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_greptime_v1_region_server_proto_msgTypes[50]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *ScanBoundsColumnBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScanBoundsColumnBinding) ProtoMessage() {}
+
+func (x *ScanBoundsColumnBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_greptime_v1_region_server_proto_msgTypes[50]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScanBoundsColumnBinding.ProtoReflect.Descriptor instead.
+func (*ScanBoundsColumnBinding) Descriptor() ([]byte, []int) {
+	return file_greptime_v1_region_server_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *ScanBoundsColumnBinding) GetColumnId() uint32 {
+	if x != nil && x.ColumnId != nil {
+		return *x.ColumnId
+	}
+	return 0
+}
+
+func (x *ScanBoundsColumnBinding) GetSemanticType() v1.SemanticType {
+	if x != nil && x.SemanticType != nil {
+		return *x.SemanticType
+	}
+	return v1.SemanticType(0)
+}
+
+type BatchScanBoundsResponse struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Regions []*RegionScanBoundsEntry `protobuf:"bytes,1,rep,name=regions,proto3" json:"regions,omitempty"`
+	// Required in v1, including when the batch consumed zero units.
+	ConsumedWorkUnits *uint64 `protobuf:"varint,2,opt,name=consumed_work_units,json=consumedWorkUnits,proto3,oneof" json:"consumed_work_units,omitempty"`
+}
+
+func (x *BatchScanBoundsResponse) Reset() {
+	*x = BatchScanBoundsResponse{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_greptime_v1_region_server_proto_msgTypes[51]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *BatchScanBoundsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchScanBoundsResponse) ProtoMessage() {}
+
+func (x *BatchScanBoundsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_greptime_v1_region_server_proto_msgTypes[51]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchScanBoundsResponse.ProtoReflect.Descriptor instead.
+func (*BatchScanBoundsResponse) Descriptor() ([]byte, []int) {
+	return file_greptime_v1_region_server_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *BatchScanBoundsResponse) GetRegions() []*RegionScanBoundsEntry {
+	if x != nil {
+		return x.Regions
+	}
+	return nil
+}
+
+func (x *BatchScanBoundsResponse) GetConsumedWorkUnits() uint64 {
+	if x != nil && x.ConsumedWorkUnits != nil {
+		return *x.ConsumedWorkUnits
+	}
+	return 0
+}
+
+type RegionScanBoundsEntry struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Required in v1.
+	RegionId *uint64 `protobuf:"varint,1,opt,name=region_id,json=regionId,proto3,oneof" json:"region_id,omitempty"`
+	// Absent when scan bounds are unavailable.
+	Bounds *RegionScanBounds `protobuf:"bytes,2,opt,name=bounds,proto3" json:"bounds,omitempty"`
+}
+
+func (x *RegionScanBoundsEntry) Reset() {
+	*x = RegionScanBoundsEntry{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_greptime_v1_region_server_proto_msgTypes[52]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RegionScanBoundsEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegionScanBoundsEntry) ProtoMessage() {}
+
+func (x *RegionScanBoundsEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_greptime_v1_region_server_proto_msgTypes[52]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegionScanBoundsEntry.ProtoReflect.Descriptor instead.
+func (*RegionScanBoundsEntry) Descriptor() ([]byte, []int) {
+	return file_greptime_v1_region_server_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *RegionScanBoundsEntry) GetRegionId() uint64 {
+	if x != nil && x.RegionId != nil {
+		return *x.RegionId
+	}
+	return 0
+}
+
+func (x *RegionScanBoundsEntry) GetBounds() *RegionScanBounds {
+	if x != nil {
+		return x.Bounds
+	}
+	return nil
+}
+
+// Both fields are required in v1. Explicit zeros describe an empty scan.
+// max_rows is an upper bound on physical rows.
+// scan_cost_bytes is an estimate used only for costing.
+type RegionScanBounds struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	MaxRows       *uint64 `protobuf:"varint,1,opt,name=max_rows,json=maxRows,proto3,oneof" json:"max_rows,omitempty"`
+	ScanCostBytes *uint64 `protobuf:"varint,2,opt,name=scan_cost_bytes,json=scanCostBytes,proto3,oneof" json:"scan_cost_bytes,omitempty"`
+}
+
+func (x *RegionScanBounds) Reset() {
+	*x = RegionScanBounds{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_greptime_v1_region_server_proto_msgTypes[53]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RegionScanBounds) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegionScanBounds) ProtoMessage() {}
+
+func (x *RegionScanBounds) ProtoReflect() protoreflect.Message {
+	mi := &file_greptime_v1_region_server_proto_msgTypes[53]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegionScanBounds.ProtoReflect.Descriptor instead.
+func (*RegionScanBounds) Descriptor() ([]byte, []int) {
+	return file_greptime_v1_region_server_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *RegionScanBounds) GetMaxRows() uint64 {
+	if x != nil && x.MaxRows != nil {
+		return *x.MaxRows
+	}
+	return 0
+}
+
+func (x *RegionScanBounds) GetScanCostBytes() uint64 {
+	if x != nil && x.ScanCostBytes != nil {
+		return *x.ScanCostBytes
+	}
+	return 0
+}
+
 type BuildIndexRequest_SstIndexOptions struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -3572,7 +3967,7 @@ type BuildIndexRequest_SstIndexOptions struct {
 func (x *BuildIndexRequest_SstIndexOptions) Reset() {
 	*x = BuildIndexRequest_SstIndexOptions{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_greptime_v1_region_server_proto_msgTypes[53]
+		mi := &file_greptime_v1_region_server_proto_msgTypes[59]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3585,7 +3980,7 @@ func (x *BuildIndexRequest_SstIndexOptions) String() string {
 func (*BuildIndexRequest_SstIndexOptions) ProtoMessage() {}
 
 func (x *BuildIndexRequest_SstIndexOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_greptime_v1_region_server_proto_msgTypes[53]
+	mi := &file_greptime_v1_region_server_proto_msgTypes[59]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3611,7 +4006,7 @@ type BuildIndexRequest_SeriesIndexOptions struct {
 func (x *BuildIndexRequest_SeriesIndexOptions) Reset() {
 	*x = BuildIndexRequest_SeriesIndexOptions{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_greptime_v1_region_server_proto_msgTypes[54]
+		mi := &file_greptime_v1_region_server_proto_msgTypes[60]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -3624,7 +4019,7 @@ func (x *BuildIndexRequest_SeriesIndexOptions) String() string {
 func (*BuildIndexRequest_SeriesIndexOptions) ProtoMessage() {}
 
 func (x *BuildIndexRequest_SeriesIndexOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_greptime_v1_region_server_proto_msgTypes[54]
+	mi := &file_greptime_v1_region_server_proto_msgTypes[60]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4216,19 +4611,91 @@ var file_greptime_v1_region_server_proto_rawDesc = []byte{
 	0x0a, 0x19, 0x52, 0x65, 0x6d, 0x6f, 0x74, 0x65, 0x44, 0x79, 0x6e, 0x46, 0x69, 0x6c, 0x74, 0x65,
 	0x72, 0x55, 0x6e, 0x72, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x12, 0x1b, 0x0a, 0x09, 0x66,
 	0x69, 0x6c, 0x74, 0x65, 0x72, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08,
-	0x66, 0x69, 0x6c, 0x74, 0x65, 0x72, 0x49, 0x64, 0x32, 0x59, 0x0a, 0x06, 0x52, 0x65, 0x67, 0x69,
-	0x6f, 0x6e, 0x12, 0x4f, 0x0a, 0x06, 0x48, 0x61, 0x6e, 0x64, 0x6c, 0x65, 0x12, 0x21, 0x2e, 0x67,
+	0x66, 0x69, 0x6c, 0x74, 0x65, 0x72, 0x49, 0x64, 0x22, 0x48, 0x0a, 0x12, 0x53, 0x63, 0x61, 0x6e,
+	0x42, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x45, 0x6e, 0x76, 0x65, 0x6c, 0x6f, 0x70, 0x65, 0x12, 0x18,
+	0x0a, 0x07, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0d, 0x52,
+	0x07, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x12, 0x18, 0x0a, 0x07, 0x70, 0x61, 0x79, 0x6c,
+	0x6f, 0x61, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x07, 0x70, 0x61, 0x79, 0x6c, 0x6f,
+	0x61, 0x64, 0x22, 0xda, 0x03, 0x0a, 0x16, 0x42, 0x61, 0x74, 0x63, 0x68, 0x53, 0x63, 0x61, 0x6e,
+	0x42, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x3f, 0x0a,
+	0x06, 0x68, 0x65, 0x61, 0x64, 0x65, 0x72, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x27, 0x2e,
+	0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65, 0x67, 0x69,
+	0x6f, 0x6e, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x48, 0x65, 0x61, 0x64, 0x65, 0x72, 0x52, 0x06, 0x68, 0x65, 0x61, 0x64, 0x65, 0x72, 0x12, 0x1e,
+	0x0a, 0x08, 0x74, 0x61, 0x62, 0x6c, 0x65, 0x5f, 0x69, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0d,
+	0x48, 0x00, 0x52, 0x07, 0x74, 0x61, 0x62, 0x6c, 0x65, 0x49, 0x64, 0x88, 0x01, 0x01, 0x12, 0x21,
+	0x0a, 0x0a, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x73, 0x18, 0x03, 0x20, 0x03,
+	0x28, 0x04, 0x42, 0x02, 0x10, 0x01, 0x52, 0x09, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x49, 0x64,
+	0x73, 0x12, 0x2e, 0x0a, 0x13, 0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64, 0x5f, 0x73, 0x63,
+	0x68, 0x65, 0x6d, 0x61, 0x5f, 0x69, 0x70, 0x63, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x11,
+	0x65, 0x78, 0x70, 0x65, 0x63, 0x74, 0x65, 0x64, 0x53, 0x63, 0x68, 0x65, 0x6d, 0x61, 0x49, 0x70,
+	0x63, 0x12, 0x54, 0x0a, 0x0f, 0x63, 0x6f, 0x6c, 0x75, 0x6d, 0x6e, 0x5f, 0x62, 0x69, 0x6e, 0x64,
+	0x69, 0x6e, 0x67, 0x73, 0x18, 0x05, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x2b, 0x2e, 0x67, 0x72, 0x65,
+	0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x2e,
+	0x53, 0x63, 0x61, 0x6e, 0x42, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x43, 0x6f, 0x6c, 0x75, 0x6d, 0x6e,
+	0x42, 0x69, 0x6e, 0x64, 0x69, 0x6e, 0x67, 0x52, 0x0e, 0x63, 0x6f, 0x6c, 0x75, 0x6d, 0x6e, 0x42,
+	0x69, 0x6e, 0x64, 0x69, 0x6e, 0x67, 0x73, 0x12, 0x2c, 0x0a, 0x12, 0x66, 0x69, 0x6c, 0x74, 0x65,
+	0x72, 0x5f, 0x65, 0x78, 0x70, 0x72, 0x73, 0x5f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x18, 0x06, 0x20,
+	0x03, 0x28, 0x0c, 0x52, 0x10, 0x66, 0x69, 0x6c, 0x74, 0x65, 0x72, 0x45, 0x78, 0x70, 0x72, 0x73,
+	0x50, 0x72, 0x6f, 0x74, 0x6f, 0x12, 0x2a, 0x0a, 0x0e, 0x74, 0x69, 0x6d, 0x65, 0x6f, 0x75, 0x74,
+	0x5f, 0x6d, 0x69, 0x63, 0x72, 0x6f, 0x73, 0x18, 0x07, 0x20, 0x01, 0x28, 0x04, 0x48, 0x01, 0x52,
+	0x0d, 0x74, 0x69, 0x6d, 0x65, 0x6f, 0x75, 0x74, 0x4d, 0x69, 0x63, 0x72, 0x6f, 0x73, 0x88, 0x01,
+	0x01, 0x12, 0x29, 0x0a, 0x0e, 0x6d, 0x61, 0x78, 0x5f, 0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x75, 0x6e,
+	0x69, 0x74, 0x73, 0x18, 0x08, 0x20, 0x01, 0x28, 0x04, 0x48, 0x02, 0x52, 0x0c, 0x6d, 0x61, 0x78,
+	0x57, 0x6f, 0x72, 0x6b, 0x55, 0x6e, 0x69, 0x74, 0x73, 0x88, 0x01, 0x01, 0x42, 0x0b, 0x0a, 0x09,
+	0x5f, 0x74, 0x61, 0x62, 0x6c, 0x65, 0x5f, 0x69, 0x64, 0x42, 0x11, 0x0a, 0x0f, 0x5f, 0x74, 0x69,
+	0x6d, 0x65, 0x6f, 0x75, 0x74, 0x5f, 0x6d, 0x69, 0x63, 0x72, 0x6f, 0x73, 0x42, 0x11, 0x0a, 0x0f,
+	0x5f, 0x6d, 0x61, 0x78, 0x5f, 0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x75, 0x6e, 0x69, 0x74, 0x73, 0x22,
+	0xa0, 0x01, 0x0a, 0x17, 0x53, 0x63, 0x61, 0x6e, 0x42, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x43, 0x6f,
+	0x6c, 0x75, 0x6d, 0x6e, 0x42, 0x69, 0x6e, 0x64, 0x69, 0x6e, 0x67, 0x12, 0x20, 0x0a, 0x09, 0x63,
+	0x6f, 0x6c, 0x75, 0x6d, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0d, 0x48, 0x00,
+	0x52, 0x08, 0x63, 0x6f, 0x6c, 0x75, 0x6d, 0x6e, 0x49, 0x64, 0x88, 0x01, 0x01, 0x12, 0x43, 0x0a,
+	0x0d, 0x73, 0x65, 0x6d, 0x61, 0x6e, 0x74, 0x69, 0x63, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x0e, 0x32, 0x19, 0x2e, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e,
+	0x76, 0x31, 0x2e, 0x53, 0x65, 0x6d, 0x61, 0x6e, 0x74, 0x69, 0x63, 0x54, 0x79, 0x70, 0x65, 0x48,
+	0x01, 0x52, 0x0c, 0x73, 0x65, 0x6d, 0x61, 0x6e, 0x74, 0x69, 0x63, 0x54, 0x79, 0x70, 0x65, 0x88,
+	0x01, 0x01, 0x42, 0x0c, 0x0a, 0x0a, 0x5f, 0x63, 0x6f, 0x6c, 0x75, 0x6d, 0x6e, 0x5f, 0x69, 0x64,
+	0x42, 0x10, 0x0a, 0x0e, 0x5f, 0x73, 0x65, 0x6d, 0x61, 0x6e, 0x74, 0x69, 0x63, 0x5f, 0x74, 0x79,
+	0x70, 0x65, 0x22, 0xab, 0x01, 0x0a, 0x17, 0x42, 0x61, 0x74, 0x63, 0x68, 0x53, 0x63, 0x61, 0x6e,
+	0x42, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x43,
+	0x0a, 0x07, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32,
+	0x29, 0x2e, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65,
+	0x67, 0x69, 0x6f, 0x6e, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x53, 0x63, 0x61, 0x6e, 0x42,
+	0x6f, 0x75, 0x6e, 0x64, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x52, 0x07, 0x72, 0x65, 0x67, 0x69,
+	0x6f, 0x6e, 0x73, 0x12, 0x33, 0x0a, 0x13, 0x63, 0x6f, 0x6e, 0x73, 0x75, 0x6d, 0x65, 0x64, 0x5f,
+	0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x75, 0x6e, 0x69, 0x74, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x04,
+	0x48, 0x00, 0x52, 0x11, 0x63, 0x6f, 0x6e, 0x73, 0x75, 0x6d, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b,
+	0x55, 0x6e, 0x69, 0x74, 0x73, 0x88, 0x01, 0x01, 0x42, 0x16, 0x0a, 0x14, 0x5f, 0x63, 0x6f, 0x6e,
+	0x73, 0x75, 0x6d, 0x65, 0x64, 0x5f, 0x77, 0x6f, 0x72, 0x6b, 0x5f, 0x75, 0x6e, 0x69, 0x74, 0x73,
+	0x22, 0x85, 0x01, 0x0a, 0x15, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x53, 0x63, 0x61, 0x6e, 0x42,
+	0x6f, 0x75, 0x6e, 0x64, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x20, 0x0a, 0x09, 0x72, 0x65,
+	0x67, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x04, 0x48, 0x00, 0x52,
+	0x08, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x49, 0x64, 0x88, 0x01, 0x01, 0x12, 0x3c, 0x0a, 0x06,
+	0x62, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x24, 0x2e, 0x67,
 	0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65, 0x67, 0x69, 0x6f,
-	0x6e, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x22, 0x2e, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65,
-	0x67, 0x69, 0x6f, 0x6e, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x42, 0x5d, 0x0a, 0x15, 0x69, 0x6f, 0x2e, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69,
-	0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x42, 0x06, 0x53, 0x65,
-	0x72, 0x76, 0x65, 0x72, 0x5a, 0x3c, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d,
-	0x2f, 0x47, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x54, 0x65, 0x61, 0x6d, 0x2f, 0x67, 0x72,
-	0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2d, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x67, 0x6f, 0x2f,
-	0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2f, 0x76, 0x31, 0x2f, 0x72, 0x65, 0x67, 0x69,
-	0x6f, 0x6e, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x6e, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x53, 0x63, 0x61, 0x6e, 0x42, 0x6f, 0x75, 0x6e,
+	0x64, 0x73, 0x52, 0x06, 0x62, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x42, 0x0c, 0x0a, 0x0a, 0x5f, 0x72,
+	0x65, 0x67, 0x69, 0x6f, 0x6e, 0x5f, 0x69, 0x64, 0x22, 0x80, 0x01, 0x0a, 0x10, 0x52, 0x65, 0x67,
+	0x69, 0x6f, 0x6e, 0x53, 0x63, 0x61, 0x6e, 0x42, 0x6f, 0x75, 0x6e, 0x64, 0x73, 0x12, 0x1e, 0x0a,
+	0x08, 0x6d, 0x61, 0x78, 0x5f, 0x72, 0x6f, 0x77, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x04, 0x48,
+	0x00, 0x52, 0x07, 0x6d, 0x61, 0x78, 0x52, 0x6f, 0x77, 0x73, 0x88, 0x01, 0x01, 0x12, 0x2b, 0x0a,
+	0x0f, 0x73, 0x63, 0x61, 0x6e, 0x5f, 0x63, 0x6f, 0x73, 0x74, 0x5f, 0x62, 0x79, 0x74, 0x65, 0x73,
+	0x18, 0x02, 0x20, 0x01, 0x28, 0x04, 0x48, 0x01, 0x52, 0x0d, 0x73, 0x63, 0x61, 0x6e, 0x43, 0x6f,
+	0x73, 0x74, 0x42, 0x79, 0x74, 0x65, 0x73, 0x88, 0x01, 0x01, 0x42, 0x0b, 0x0a, 0x09, 0x5f, 0x6d,
+	0x61, 0x78, 0x5f, 0x72, 0x6f, 0x77, 0x73, 0x42, 0x12, 0x0a, 0x10, 0x5f, 0x73, 0x63, 0x61, 0x6e,
+	0x5f, 0x63, 0x6f, 0x73, 0x74, 0x5f, 0x62, 0x79, 0x74, 0x65, 0x73, 0x32, 0x59, 0x0a, 0x06, 0x52,
+	0x65, 0x67, 0x69, 0x6f, 0x6e, 0x12, 0x4f, 0x0a, 0x06, 0x48, 0x61, 0x6e, 0x64, 0x6c, 0x65, 0x12,
+	0x21, 0x2e, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65,
+	0x67, 0x69, 0x6f, 0x6e, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x22, 0x2e, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31,
+	0x2e, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0x5d, 0x0a, 0x15, 0x69, 0x6f, 0x2e, 0x67, 0x72, 0x65,
+	0x70, 0x74, 0x69, 0x6d, 0x65, 0x2e, 0x76, 0x31, 0x2e, 0x72, 0x65, 0x67, 0x69, 0x6f, 0x6e, 0x42,
+	0x06, 0x53, 0x65, 0x72, 0x76, 0x65, 0x72, 0x5a, 0x3c, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e,
+	0x63, 0x6f, 0x6d, 0x2f, 0x47, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x54, 0x65, 0x61, 0x6d,
+	0x2f, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2d, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f,
+	0x67, 0x6f, 0x2f, 0x67, 0x72, 0x65, 0x70, 0x74, 0x69, 0x6d, 0x65, 0x2f, 0x76, 0x31, 0x2f, 0x72,
+	0x65, 0x67, 0x69, 0x6f, 0x6e, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -4243,7 +4710,7 @@ func file_greptime_v1_region_server_proto_rawDescGZIP() []byte {
 	return file_greptime_v1_region_server_proto_rawDescData
 }
 
-var file_greptime_v1_region_server_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
+var file_greptime_v1_region_server_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
 var file_greptime_v1_region_server_proto_goTypes = []interface{}{
 	(*RegionRequestHeader)(nil),                  // 0: greptime.v1.region.RegionRequestHeader
 	(*CancelCompactionRequest)(nil),              // 1: greptime.v1.region.CancelCompactionRequest
@@ -4293,40 +4760,47 @@ var file_greptime_v1_region_server_proto_goTypes = []interface{}{
 	(*RemoteDynFilterRequest)(nil),               // 45: greptime.v1.region.RemoteDynFilterRequest
 	(*RemoteDynFilterUpdate)(nil),                // 46: greptime.v1.region.RemoteDynFilterUpdate
 	(*RemoteDynFilterUnregister)(nil),            // 47: greptime.v1.region.RemoteDynFilterUnregister
-	nil,                                          // 48: greptime.v1.region.RegionRequestHeader.TracingContextEntry
-	nil,                                          // 49: greptime.v1.region.RegionResponse.ExtensionsEntry
-	nil,                                          // 50: greptime.v1.region.CreateRequest.OptionsEntry
-	nil,                                          // 51: greptime.v1.region.OpenRequest.OptionsEntry
-	nil,                                          // 52: greptime.v1.region.CleanUpRequest.OptionsEntry
-	(*BuildIndexRequest_SstIndexOptions)(nil),    // 53: greptime.v1.region.BuildIndexRequest.SstIndexOptions
-	(*BuildIndexRequest_SeriesIndexOptions)(nil), // 54: greptime.v1.region.BuildIndexRequest.SeriesIndexOptions
-	(*v1.QueryContext)(nil),                      // 55: greptime.v1.QueryContext
-	(*SketchRequest)(nil),                        // 56: greptime.v1.region.SketchRequest
-	(*v1.ResponseHeader)(nil),                    // 57: greptime.v1.ResponseHeader
-	(*SketchResponse)(nil),                       // 58: greptime.v1.region.SketchResponse
-	(*v1.Status)(nil),                            // 59: greptime.v1.Status
-	(*v1.Rows)(nil),                              // 60: greptime.v1.Rows
-	(*v1.PartitionExprVersion)(nil),              // 61: greptime.v1.PartitionExprVersion
-	(*meta.Partition)(nil),                       // 62: greptime.v1.meta.Partition
-	(*v1.ModifyColumnTypes)(nil),                 // 63: greptime.v1.ModifyColumnTypes
-	(*v1.SetTableOptions)(nil),                   // 64: greptime.v1.SetTableOptions
-	(*v1.UnsetTableOptions)(nil),                 // 65: greptime.v1.UnsetTableOptions
-	(*v1.SetIndex)(nil),                          // 66: greptime.v1.SetIndex
-	(*v1.UnsetIndex)(nil),                        // 67: greptime.v1.UnsetIndex
-	(*v1.DropDefaults)(nil),                      // 68: greptime.v1.DropDefaults
-	(*v1.SetIndexes)(nil),                        // 69: greptime.v1.SetIndexes
-	(*v1.UnsetIndexes)(nil),                      // 70: greptime.v1.UnsetIndexes
-	(*v1.SetDefaults)(nil),                       // 71: greptime.v1.SetDefaults
-	(*v1.SetJsonSettings)(nil),                   // 72: greptime.v1.SetJsonSettings
-	(*v1.AddColumnLocation)(nil),                 // 73: greptime.v1.AddColumnLocation
-	(v1.TimeUnit)(0),                             // 74: greptime.v1.TimeUnit
-	(*v1.TimeRanges)(nil),                        // 75: greptime.v1.TimeRanges
-	(*v1.ColumnDef)(nil),                         // 76: greptime.v1.ColumnDef
-	(*v1.ArrowIpc)(nil),                          // 77: greptime.v1.ArrowIpc
+	(*ScanBoundsEnvelope)(nil),                   // 48: greptime.v1.region.ScanBoundsEnvelope
+	(*BatchScanBoundsRequest)(nil),               // 49: greptime.v1.region.BatchScanBoundsRequest
+	(*ScanBoundsColumnBinding)(nil),              // 50: greptime.v1.region.ScanBoundsColumnBinding
+	(*BatchScanBoundsResponse)(nil),              // 51: greptime.v1.region.BatchScanBoundsResponse
+	(*RegionScanBoundsEntry)(nil),                // 52: greptime.v1.region.RegionScanBoundsEntry
+	(*RegionScanBounds)(nil),                     // 53: greptime.v1.region.RegionScanBounds
+	nil,                                          // 54: greptime.v1.region.RegionRequestHeader.TracingContextEntry
+	nil,                                          // 55: greptime.v1.region.RegionResponse.ExtensionsEntry
+	nil,                                          // 56: greptime.v1.region.CreateRequest.OptionsEntry
+	nil,                                          // 57: greptime.v1.region.OpenRequest.OptionsEntry
+	nil,                                          // 58: greptime.v1.region.CleanUpRequest.OptionsEntry
+	(*BuildIndexRequest_SstIndexOptions)(nil),    // 59: greptime.v1.region.BuildIndexRequest.SstIndexOptions
+	(*BuildIndexRequest_SeriesIndexOptions)(nil), // 60: greptime.v1.region.BuildIndexRequest.SeriesIndexOptions
+	(*v1.QueryContext)(nil),                      // 61: greptime.v1.QueryContext
+	(*SketchRequest)(nil),                        // 62: greptime.v1.region.SketchRequest
+	(*v1.ResponseHeader)(nil),                    // 63: greptime.v1.ResponseHeader
+	(*SketchResponse)(nil),                       // 64: greptime.v1.region.SketchResponse
+	(*v1.Status)(nil),                            // 65: greptime.v1.Status
+	(*v1.Rows)(nil),                              // 66: greptime.v1.Rows
+	(*v1.PartitionExprVersion)(nil),              // 67: greptime.v1.PartitionExprVersion
+	(*meta.Partition)(nil),                       // 68: greptime.v1.meta.Partition
+	(*v1.ModifyColumnTypes)(nil),                 // 69: greptime.v1.ModifyColumnTypes
+	(*v1.SetTableOptions)(nil),                   // 70: greptime.v1.SetTableOptions
+	(*v1.UnsetTableOptions)(nil),                 // 71: greptime.v1.UnsetTableOptions
+	(*v1.SetIndex)(nil),                          // 72: greptime.v1.SetIndex
+	(*v1.UnsetIndex)(nil),                        // 73: greptime.v1.UnsetIndex
+	(*v1.DropDefaults)(nil),                      // 74: greptime.v1.DropDefaults
+	(*v1.SetIndexes)(nil),                        // 75: greptime.v1.SetIndexes
+	(*v1.UnsetIndexes)(nil),                      // 76: greptime.v1.UnsetIndexes
+	(*v1.SetDefaults)(nil),                       // 77: greptime.v1.SetDefaults
+	(*v1.SetJsonSettings)(nil),                   // 78: greptime.v1.SetJsonSettings
+	(*v1.AddColumnLocation)(nil),                 // 79: greptime.v1.AddColumnLocation
+	(v1.TimeUnit)(0),                             // 80: greptime.v1.TimeUnit
+	(*v1.TimeRanges)(nil),                        // 81: greptime.v1.TimeRanges
+	(*v1.ColumnDef)(nil),                         // 82: greptime.v1.ColumnDef
+	(*v1.ArrowIpc)(nil),                          // 83: greptime.v1.ArrowIpc
+	(v1.SemanticType)(0),                         // 84: greptime.v1.SemanticType
 }
 var file_greptime_v1_region_server_proto_depIdxs = []int32{
-	48, // 0: greptime.v1.region.RegionRequestHeader.tracing_context:type_name -> greptime.v1.region.RegionRequestHeader.TracingContextEntry
-	55, // 1: greptime.v1.region.RegionRequestHeader.query_context:type_name -> greptime.v1.QueryContext
+	54, // 0: greptime.v1.region.RegionRequestHeader.tracing_context:type_name -> greptime.v1.region.RegionRequestHeader.TracingContextEntry
+	61, // 1: greptime.v1.region.RegionRequestHeader.query_context:type_name -> greptime.v1.QueryContext
 	0,  // 2: greptime.v1.region.RegionRequest.header:type_name -> greptime.v1.region.RegionRequestHeader
 	7,  // 3: greptime.v1.region.RegionRequest.inserts:type_name -> greptime.v1.region.InsertRequests
 	8,  // 4: greptime.v1.region.RegionRequest.deletes:type_name -> greptime.v1.region.DeleteRequests
@@ -4350,71 +4824,76 @@ var file_greptime_v1_region_server_proto_depIdxs = []int32{
 	18, // 22: greptime.v1.region.RegionRequest.clean_up:type_name -> greptime.v1.region.CleanUpRequest
 	1,  // 23: greptime.v1.region.RegionRequest.cancel_compaction:type_name -> greptime.v1.region.CancelCompactionRequest
 	2,  // 24: greptime.v1.region.RegionRequest.discard_pending_tails:type_name -> greptime.v1.region.DiscardPendingTailsRequest
-	56, // 25: greptime.v1.region.RegionRequest.sketch_query:type_name -> greptime.v1.region.SketchRequest
+	62, // 25: greptime.v1.region.RegionRequest.sketch_query:type_name -> greptime.v1.region.SketchRequest
 	3,  // 26: greptime.v1.region.RegionRequest.clear_caches:type_name -> greptime.v1.region.ClearCachesRequest
-	57, // 27: greptime.v1.region.RegionResponse.header:type_name -> greptime.v1.ResponseHeader
-	49, // 28: greptime.v1.region.RegionResponse.extensions:type_name -> greptime.v1.region.RegionResponse.ExtensionsEntry
+	63, // 27: greptime.v1.region.RegionResponse.header:type_name -> greptime.v1.ResponseHeader
+	55, // 28: greptime.v1.region.RegionResponse.extensions:type_name -> greptime.v1.region.RegionResponse.ExtensionsEntry
 	6,  // 29: greptime.v1.region.RegionResponse.failures:type_name -> greptime.v1.region.RegionRequestFailure
-	58, // 30: greptime.v1.region.RegionResponse.sketch:type_name -> greptime.v1.region.SketchResponse
-	59, // 31: greptime.v1.region.RegionRequestFailure.status:type_name -> greptime.v1.Status
+	64, // 30: greptime.v1.region.RegionResponse.sketch:type_name -> greptime.v1.region.SketchResponse
+	65, // 31: greptime.v1.region.RegionRequestFailure.status:type_name -> greptime.v1.Status
 	9,  // 32: greptime.v1.region.InsertRequests.requests:type_name -> greptime.v1.region.InsertRequest
 	10, // 33: greptime.v1.region.DeleteRequests.requests:type_name -> greptime.v1.region.DeleteRequest
-	60, // 34: greptime.v1.region.InsertRequest.rows:type_name -> greptime.v1.Rows
-	61, // 35: greptime.v1.region.InsertRequest.partition_expr_version:type_name -> greptime.v1.PartitionExprVersion
-	60, // 36: greptime.v1.region.DeleteRequest.rows:type_name -> greptime.v1.Rows
-	61, // 37: greptime.v1.region.DeleteRequest.partition_expr_version:type_name -> greptime.v1.PartitionExprVersion
+	66, // 34: greptime.v1.region.InsertRequest.rows:type_name -> greptime.v1.Rows
+	67, // 35: greptime.v1.region.InsertRequest.partition_expr_version:type_name -> greptime.v1.PartitionExprVersion
+	66, // 36: greptime.v1.region.DeleteRequest.rows:type_name -> greptime.v1.Rows
+	67, // 37: greptime.v1.region.DeleteRequest.partition_expr_version:type_name -> greptime.v1.PartitionExprVersion
 	0,  // 38: greptime.v1.region.QueryRequest.header:type_name -> greptime.v1.region.RegionRequestHeader
 	13, // 39: greptime.v1.region.CreateRequests.requests:type_name -> greptime.v1.region.CreateRequest
 	35, // 40: greptime.v1.region.CreateRequest.column_defs:type_name -> greptime.v1.region.RegionColumnDef
-	50, // 41: greptime.v1.region.CreateRequest.options:type_name -> greptime.v1.region.CreateRequest.OptionsEntry
-	62, // 42: greptime.v1.region.CreateRequest.partition:type_name -> greptime.v1.meta.Partition
+	56, // 41: greptime.v1.region.CreateRequest.options:type_name -> greptime.v1.region.CreateRequest.OptionsEntry
+	68, // 42: greptime.v1.region.CreateRequest.partition:type_name -> greptime.v1.meta.Partition
 	14, // 43: greptime.v1.region.CreateRequest.requirements:type_name -> greptime.v1.region.RegionRequirements
 	16, // 44: greptime.v1.region.DropRequests.requests:type_name -> greptime.v1.region.DropRequest
-	51, // 45: greptime.v1.region.OpenRequest.options:type_name -> greptime.v1.region.OpenRequest.OptionsEntry
-	52, // 46: greptime.v1.region.CleanUpRequest.options:type_name -> greptime.v1.region.CleanUpRequest.OptionsEntry
+	57, // 45: greptime.v1.region.OpenRequest.options:type_name -> greptime.v1.region.OpenRequest.OptionsEntry
+	58, // 46: greptime.v1.region.CleanUpRequest.options:type_name -> greptime.v1.region.CleanUpRequest.OptionsEntry
 	21, // 47: greptime.v1.region.AlterRequests.requests:type_name -> greptime.v1.region.AlterRequest
 	23, // 48: greptime.v1.region.AlterRequest.add_columns:type_name -> greptime.v1.region.AddColumns
 	24, // 49: greptime.v1.region.AlterRequest.drop_columns:type_name -> greptime.v1.region.DropColumns
-	63, // 50: greptime.v1.region.AlterRequest.modify_column_types:type_name -> greptime.v1.ModifyColumnTypes
-	64, // 51: greptime.v1.region.AlterRequest.set_table_options:type_name -> greptime.v1.SetTableOptions
-	65, // 52: greptime.v1.region.AlterRequest.unset_table_options:type_name -> greptime.v1.UnsetTableOptions
-	66, // 53: greptime.v1.region.AlterRequest.set_index:type_name -> greptime.v1.SetIndex
-	67, // 54: greptime.v1.region.AlterRequest.unset_index:type_name -> greptime.v1.UnsetIndex
-	68, // 55: greptime.v1.region.AlterRequest.drop_defaults:type_name -> greptime.v1.DropDefaults
-	69, // 56: greptime.v1.region.AlterRequest.set_indexes:type_name -> greptime.v1.SetIndexes
-	70, // 57: greptime.v1.region.AlterRequest.unset_indexes:type_name -> greptime.v1.UnsetIndexes
-	71, // 58: greptime.v1.region.AlterRequest.set_defaults:type_name -> greptime.v1.SetDefaults
+	69, // 50: greptime.v1.region.AlterRequest.modify_column_types:type_name -> greptime.v1.ModifyColumnTypes
+	70, // 51: greptime.v1.region.AlterRequest.set_table_options:type_name -> greptime.v1.SetTableOptions
+	71, // 52: greptime.v1.region.AlterRequest.unset_table_options:type_name -> greptime.v1.UnsetTableOptions
+	72, // 53: greptime.v1.region.AlterRequest.set_index:type_name -> greptime.v1.SetIndex
+	73, // 54: greptime.v1.region.AlterRequest.unset_index:type_name -> greptime.v1.UnsetIndex
+	74, // 55: greptime.v1.region.AlterRequest.drop_defaults:type_name -> greptime.v1.DropDefaults
+	75, // 56: greptime.v1.region.AlterRequest.set_indexes:type_name -> greptime.v1.SetIndexes
+	76, // 57: greptime.v1.region.AlterRequest.unset_indexes:type_name -> greptime.v1.UnsetIndexes
+	77, // 58: greptime.v1.region.AlterRequest.set_defaults:type_name -> greptime.v1.SetDefaults
 	22, // 59: greptime.v1.region.AlterRequest.sync_columns:type_name -> greptime.v1.region.SyncColumns
-	72, // 60: greptime.v1.region.AlterRequest.set_json_settings:type_name -> greptime.v1.SetJsonSettings
+	78, // 60: greptime.v1.region.AlterRequest.set_json_settings:type_name -> greptime.v1.SetJsonSettings
 	35, // 61: greptime.v1.region.SyncColumns.column_defs:type_name -> greptime.v1.region.RegionColumnDef
 	25, // 62: greptime.v1.region.AddColumns.add_columns:type_name -> greptime.v1.region.AddColumn
 	26, // 63: greptime.v1.region.DropColumns.drop_columns:type_name -> greptime.v1.region.DropColumn
 	35, // 64: greptime.v1.region.AddColumn.column_def:type_name -> greptime.v1.region.RegionColumnDef
-	73, // 65: greptime.v1.region.AddColumn.location:type_name -> greptime.v1.AddColumnLocation
-	74, // 66: greptime.v1.region.CompactionTimeRange.time_unit:type_name -> greptime.v1.TimeUnit
+	79, // 65: greptime.v1.region.AddColumn.location:type_name -> greptime.v1.AddColumnLocation
+	80, // 66: greptime.v1.region.CompactionTimeRange.time_unit:type_name -> greptime.v1.TimeUnit
 	28, // 67: greptime.v1.region.CompactRequest.regular:type_name -> greptime.v1.region.Regular
 	29, // 68: greptime.v1.region.CompactRequest.strict_window:type_name -> greptime.v1.region.StrictWindow
 	30, // 69: greptime.v1.region.CompactRequest.time_range:type_name -> greptime.v1.region.CompactionTimeRange
 	33, // 70: greptime.v1.region.TruncateRequest.all:type_name -> greptime.v1.region.All
-	75, // 71: greptime.v1.region.TruncateRequest.time_ranges:type_name -> greptime.v1.TimeRanges
+	81, // 71: greptime.v1.region.TruncateRequest.time_ranges:type_name -> greptime.v1.TimeRanges
 	34, // 72: greptime.v1.region.TruncateRequest.unflushed:type_name -> greptime.v1.region.Unflushed
-	76, // 73: greptime.v1.region.RegionColumnDef.column_def:type_name -> greptime.v1.ColumnDef
-	77, // 74: greptime.v1.region.BulkInsertRequest.arrow_ipc:type_name -> greptime.v1.ArrowIpc
-	61, // 75: greptime.v1.region.BulkInsertRequest.partition_expr_version:type_name -> greptime.v1.PartitionExprVersion
+	82, // 73: greptime.v1.region.RegionColumnDef.column_def:type_name -> greptime.v1.ColumnDef
+	83, // 74: greptime.v1.region.BulkInsertRequest.arrow_ipc:type_name -> greptime.v1.ArrowIpc
+	67, // 75: greptime.v1.region.BulkInsertRequest.partition_expr_version:type_name -> greptime.v1.PartitionExprVersion
 	37, // 76: greptime.v1.region.BulkInsertRequest.aligned_schema_version:type_name -> greptime.v1.region.AlignedSchemaVersion
 	38, // 77: greptime.v1.region.SyncRequest.mito_manifest_info:type_name -> greptime.v1.region.MitoManifestInfo
 	39, // 78: greptime.v1.region.SyncRequest.metric_manifest_info:type_name -> greptime.v1.region.MetricManifestInfo
-	53, // 79: greptime.v1.region.BuildIndexRequest.sst_index:type_name -> greptime.v1.region.BuildIndexRequest.SstIndexOptions
-	54, // 80: greptime.v1.region.BuildIndexRequest.series_index:type_name -> greptime.v1.region.BuildIndexRequest.SeriesIndexOptions
+	59, // 79: greptime.v1.region.BuildIndexRequest.sst_index:type_name -> greptime.v1.region.BuildIndexRequest.SstIndexOptions
+	60, // 80: greptime.v1.region.BuildIndexRequest.series_index:type_name -> greptime.v1.region.BuildIndexRequest.SeriesIndexOptions
 	46, // 81: greptime.v1.region.RemoteDynFilterRequest.update:type_name -> greptime.v1.region.RemoteDynFilterUpdate
 	47, // 82: greptime.v1.region.RemoteDynFilterRequest.unregister:type_name -> greptime.v1.region.RemoteDynFilterUnregister
-	4,  // 83: greptime.v1.region.Region.Handle:input_type -> greptime.v1.region.RegionRequest
-	5,  // 84: greptime.v1.region.Region.Handle:output_type -> greptime.v1.region.RegionResponse
-	84, // [84:85] is the sub-list for method output_type
-	83, // [83:84] is the sub-list for method input_type
-	83, // [83:83] is the sub-list for extension type_name
-	83, // [83:83] is the sub-list for extension extendee
-	0,  // [0:83] is the sub-list for field type_name
+	0,  // 83: greptime.v1.region.BatchScanBoundsRequest.header:type_name -> greptime.v1.region.RegionRequestHeader
+	50, // 84: greptime.v1.region.BatchScanBoundsRequest.column_bindings:type_name -> greptime.v1.region.ScanBoundsColumnBinding
+	84, // 85: greptime.v1.region.ScanBoundsColumnBinding.semantic_type:type_name -> greptime.v1.SemanticType
+	52, // 86: greptime.v1.region.BatchScanBoundsResponse.regions:type_name -> greptime.v1.region.RegionScanBoundsEntry
+	53, // 87: greptime.v1.region.RegionScanBoundsEntry.bounds:type_name -> greptime.v1.region.RegionScanBounds
+	4,  // 88: greptime.v1.region.Region.Handle:input_type -> greptime.v1.region.RegionRequest
+	5,  // 89: greptime.v1.region.Region.Handle:output_type -> greptime.v1.region.RegionResponse
+	89, // [89:90] is the sub-list for method output_type
+	88, // [88:89] is the sub-list for method input_type
+	88, // [88:88] is the sub-list for extension type_name
+	88, // [88:88] is the sub-list for extension extendee
+	0,  // [0:88] is the sub-list for field type_name
 }
 
 func init() { file_greptime_v1_region_server_proto_init() }
@@ -5000,7 +5479,79 @@ func file_greptime_v1_region_server_proto_init() {
 				return nil
 			}
 		}
+		file_greptime_v1_region_server_proto_msgTypes[48].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ScanBoundsEnvelope); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_greptime_v1_region_server_proto_msgTypes[49].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*BatchScanBoundsRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_greptime_v1_region_server_proto_msgTypes[50].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*ScanBoundsColumnBinding); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_greptime_v1_region_server_proto_msgTypes[51].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*BatchScanBoundsResponse); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_greptime_v1_region_server_proto_msgTypes[52].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*RegionScanBoundsEntry); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 		file_greptime_v1_region_server_proto_msgTypes[53].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*RegionScanBounds); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_greptime_v1_region_server_proto_msgTypes[59].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*BuildIndexRequest_SstIndexOptions); i {
 			case 0:
 				return &v.state
@@ -5012,7 +5563,7 @@ func file_greptime_v1_region_server_proto_init() {
 				return nil
 			}
 		}
-		file_greptime_v1_region_server_proto_msgTypes[54].Exporter = func(v interface{}, i int) interface{} {
+		file_greptime_v1_region_server_proto_msgTypes[60].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*BuildIndexRequest_SeriesIndexOptions); i {
 			case 0:
 				return &v.state
@@ -5090,13 +5641,18 @@ func file_greptime_v1_region_server_proto_init() {
 		(*RemoteDynFilterRequest_Update)(nil),
 		(*RemoteDynFilterRequest_Unregister)(nil),
 	}
+	file_greptime_v1_region_server_proto_msgTypes[49].OneofWrappers = []interface{}{}
+	file_greptime_v1_region_server_proto_msgTypes[50].OneofWrappers = []interface{}{}
+	file_greptime_v1_region_server_proto_msgTypes[51].OneofWrappers = []interface{}{}
+	file_greptime_v1_region_server_proto_msgTypes[52].OneofWrappers = []interface{}{}
+	file_greptime_v1_region_server_proto_msgTypes[53].OneofWrappers = []interface{}{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_greptime_v1_region_server_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   55,
+			NumMessages:   61,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

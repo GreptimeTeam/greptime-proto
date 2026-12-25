@@ -197,6 +197,31 @@ inline bool RankPopulation_Parse(
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<RankPopulation>(
     RankPopulation_descriptor(), name, value);
 }
+enum RankTransform : int {
+  RANK_TRANSFORM_IDENTITY = 0,
+  RANK_TRANSFORM_ICEBERG_HASH = 1,
+  RankTransform_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  RankTransform_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool RankTransform_IsValid(int value);
+constexpr RankTransform RankTransform_MIN = RANK_TRANSFORM_IDENTITY;
+constexpr RankTransform RankTransform_MAX = RANK_TRANSFORM_ICEBERG_HASH;
+constexpr int RankTransform_ARRAYSIZE = RankTransform_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* RankTransform_descriptor();
+template<typename T>
+inline const std::string& RankTransform_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, RankTransform>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function RankTransform_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    RankTransform_descriptor(), enum_t_value);
+}
+inline bool RankTransform_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, RankTransform* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<RankTransform>(
+    RankTransform_descriptor(), name, value);
+}
 enum SketchGapReason : int {
   SKETCH_GAP_REASON_MISSING_INDEX = 0,
   SKETCH_GAP_REASON_NOT_CONFIGURED = 1,
@@ -2440,6 +2465,7 @@ class SketchRankQuery final :
     kValueFieldNumber = 1,
     kTypedValueFieldNumber = 3,
     kPopulationFieldNumber = 2,
+    kTransformFieldNumber = 4,
   };
   // .greptime.v1.Value value = 1;
   bool has_value() const;
@@ -2486,6 +2512,15 @@ class SketchRankQuery final :
   void _internal_set_population(::greptime::v1::region::RankPopulation value);
   public:
 
+  // .greptime.v1.region.RankTransform transform = 4;
+  void clear_transform();
+  ::greptime::v1::region::RankTransform transform() const;
+  void set_transform(::greptime::v1::region::RankTransform value);
+  private:
+  ::greptime::v1::region::RankTransform _internal_transform() const;
+  void _internal_set_transform(::greptime::v1::region::RankTransform value);
+  public:
+
   // @@protoc_insertion_point(class_scope:greptime.v1.region.SketchRankQuery)
  private:
   class _Internal;
@@ -2497,6 +2532,7 @@ class SketchRankQuery final :
     ::greptime::v1::Value* value_;
     ::greptime::v1::region::SketchTypedValue* typed_value_;
     int population_;
+    int transform_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -6934,6 +6970,26 @@ inline void SketchRankQuery::set_allocated_typed_value(::greptime::v1::region::S
   // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.SketchRankQuery.typed_value)
 }
 
+// .greptime.v1.region.RankTransform transform = 4;
+inline void SketchRankQuery::clear_transform() {
+  _impl_.transform_ = 0;
+}
+inline ::greptime::v1::region::RankTransform SketchRankQuery::_internal_transform() const {
+  return static_cast< ::greptime::v1::region::RankTransform >(_impl_.transform_);
+}
+inline ::greptime::v1::region::RankTransform SketchRankQuery::transform() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SketchRankQuery.transform)
+  return _internal_transform();
+}
+inline void SketchRankQuery::_internal_set_transform(::greptime::v1::region::RankTransform value) {
+  
+  _impl_.transform_ = value;
+}
+inline void SketchRankQuery::set_transform(::greptime::v1::region::RankTransform value) {
+  _internal_set_transform(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.SketchRankQuery.transform)
+}
+
 // -------------------------------------------------------------------
 
 // SketchFrequentValuesQuery
@@ -9691,6 +9747,11 @@ template <> struct is_proto_enum< ::greptime::v1::region::RankPopulation> : ::st
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::greptime::v1::region::RankPopulation>() {
   return ::greptime::v1::region::RankPopulation_descriptor();
+}
+template <> struct is_proto_enum< ::greptime::v1::region::RankTransform> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::greptime::v1::region::RankTransform>() {
+  return ::greptime::v1::region::RankTransform_descriptor();
 }
 template <> struct is_proto_enum< ::greptime::v1::region::SketchGapReason> : ::std::true_type {};
 template <>

@@ -420,3 +420,56 @@ message RemoteDynFilterUpdate {
 message RemoteDynFilterUnregister {
   string filter_id = 1;
 }
+
+// Flight GetFlightInfo carries this envelope in FlightDescriptor.cmd and
+// FlightInfo.app_metadata. Check the version before decoding the payload.
+message ScanBoundsEnvelope {
+  uint32 version = 1;
+  // In v1, BatchScanBoundsRequest for cmd or BatchScanBoundsResponse for app_metadata.
+  bytes payload = 2;
+}
+
+// One table and one datanode per batch. In v1, scalars use explicit presence
+// so the receiver can reject missing values even when zero is valid.
+message BatchScanBoundsRequest {
+  RegionRequestHeader header = 1;
+  optional uint32 table_id = 2;
+  repeated uint64 region_ids = 3 [packed = true];
+  // Arrow IPC schema of the referenced columns.
+  bytes expected_schema_ipc = 4;
+  // One binding per schema field, in the same order.
+  repeated ScanBoundsColumnBinding column_bindings = 5;
+  // Each conjunct is a serialized DataFusion LogicalExprNode.
+  repeated bytes filter_exprs_proto = 6;
+  // Remaining time when sent. The receiver starts its clock at receipt.
+  optional uint64 timeout_micros = 7;
+  // Absent means no work limit for this batch.
+  optional uint64 max_work_units = 8;
+}
+
+// Both fields are required in v1, including a zero-valued TAG.
+message ScanBoundsColumnBinding {
+  optional uint32 column_id = 1;
+  optional SemanticType semantic_type = 2;
+}
+
+message BatchScanBoundsResponse {
+  repeated RegionScanBoundsEntry regions = 1;
+  // Required in v1, including when the batch consumed zero units.
+  optional uint64 consumed_work_units = 2;
+}
+
+message RegionScanBoundsEntry {
+  // Required in v1.
+  optional uint64 region_id = 1;
+  // Absent when scan bounds are unavailable.
+  RegionScanBounds bounds = 2;
+}
+
+// Both fields are required in v1. Explicit zeros describe an empty scan.
+// max_rows is an upper bound on physical rows.
+// scan_cost_bytes is an estimate used only for costing.
+message RegionScanBounds {
+  optional uint64 max_rows = 1;
+  optional uint64 scan_cost_bytes = 2;
+}
