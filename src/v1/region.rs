@@ -250,4 +250,48 @@ mod test {
 
         assert!(request.flush_on_close);
     }
+
+    #[test]
+    fn test_clear_caches_wire_compatibility() {
+        use crate::v1::region::ClearCachesRequest;
+
+        // Body arm 26 with empty targets (default clear).
+        let empty_encoded = [0xd2, 0x01, 0x00];
+        let empty_request = crate::v1::region::RegionRequest {
+            header: None,
+            body: Some(RegionRequest::ClearCaches(ClearCachesRequest {
+                targets: vec![],
+            })),
+        };
+        assert_eq!(empty_encoded.to_vec(), empty_request.encode_to_vec());
+        assert_eq!(
+            empty_request,
+            crate::v1::region::RegionRequest::decode(&empty_encoded[..]).unwrap()
+        );
+        let legacy_decoded = LegacyRegionRequest::decode(&empty_encoded[..]).unwrap();
+        assert!(legacy_decoded.body.is_none());
+
+        // Body arm 26 with explicit cache targets.
+        let targeted_encoded = [
+            0xd2, 0x01, 0x10, 0x0a, 0x08, b's', b's', b't', b'_', b'm', b'e', b't', b'a', 0x0a,
+            0x04, b'p', b'a', b'g', b'e',
+        ];
+        let targeted_request = crate::v1::region::RegionRequest {
+            header: None,
+            body: Some(RegionRequest::ClearCaches(ClearCachesRequest {
+                targets: vec!["sst_meta".to_string(), "page".to_string()],
+            })),
+        };
+        assert_eq!(targeted_encoded.to_vec(), targeted_request.encode_to_vec());
+        assert_eq!(
+            targeted_request,
+            crate::v1::region::RegionRequest::decode(&targeted_encoded[..]).unwrap()
+        );
+        let legacy_targeted = LegacyRegionRequest::decode(&targeted_encoded[..]).unwrap();
+        assert!(legacy_targeted.body.is_none());
+        assert_eq!(
+            "ClearCaches",
+            targeted_request.body.as_ref().unwrap().as_ref()
+        );
+    }
 }
