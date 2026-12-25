@@ -56,6 +56,13 @@ message DiscardPendingTailsRequest {
   uint64 datanode_id = 2;
 }
 
+// Clears in-memory caches on a datanode.
+// An empty `targets` list clears data and result caches while preserving
+// metadata caches. A non-empty list clears only the named cache targets.
+message ClearCachesRequest {
+  repeated string targets = 1;
+}
+
 message RegionRequest {
   RegionRequestHeader header = 1;
   // query request is handled in flight services.
@@ -83,6 +90,7 @@ message RegionRequest {
     CancelCompactionRequest cancel_compaction = 23;
     DiscardPendingTailsRequest discard_pending_tails = 24;
     SketchRequest sketch_query = 25;
+    ClearCachesRequest clear_caches = 26;
   }
 }
 

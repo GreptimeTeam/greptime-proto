@@ -6,6 +6,9 @@ publish = false
 
 [dependencies]
 prost-build = "=0.14.1"
+# tonic-prost-build 0.14.9 resolves newer 0.14.x tonic-build patches (e.g. 0.14.11),
+# which alter generated Clippy attributes across unrelated service modules.
+tonic-build = { version = "=0.14.9", default-features = false }
 # Pinned to the version the checked-in bindings were generated with. Newer 0.14.x releases
 # rewrite unrelated generated types (0.14.8 added a blanket Clippy allowance to every message),
 # which would make CI's `make all` + `git diff` check fail on files a PR never touched.
