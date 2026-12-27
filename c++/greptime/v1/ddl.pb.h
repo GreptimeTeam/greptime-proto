@@ -7647,9 +7647,10 @@ class JsonFulltextIndexOptions final :
 
   enum : int {
     kAnalyzerFieldNumber = 1,
-    kCaseSensitiveFieldNumber = 2,
     kBackendFieldNumber = 3,
     kGranularityFieldNumber = 4,
+    kCaseSensitiveFieldNumber = 2,
+    kPositionsFieldNumber = 6,
     kFalsePositiveRateFieldNumber = 5,
   };
   // .greptime.v1.Analyzer analyzer = 1;
@@ -7659,15 +7660,6 @@ class JsonFulltextIndexOptions final :
   private:
   ::greptime::v1::Analyzer _internal_analyzer() const;
   void _internal_set_analyzer(::greptime::v1::Analyzer value);
-  public:
-
-  // bool case_sensitive = 2;
-  void clear_case_sensitive();
-  bool case_sensitive() const;
-  void set_case_sensitive(bool value);
-  private:
-  bool _internal_case_sensitive() const;
-  void _internal_set_case_sensitive(bool value);
   public:
 
   // .greptime.v1.FulltextBackend backend = 3;
@@ -7688,6 +7680,24 @@ class JsonFulltextIndexOptions final :
   void _internal_set_granularity(uint32_t value);
   public:
 
+  // bool case_sensitive = 2;
+  void clear_case_sensitive();
+  bool case_sensitive() const;
+  void set_case_sensitive(bool value);
+  private:
+  bool _internal_case_sensitive() const;
+  void _internal_set_case_sensitive(bool value);
+  public:
+
+  // bool positions = 6;
+  void clear_positions();
+  bool positions() const;
+  void set_positions(bool value);
+  private:
+  bool _internal_positions() const;
+  void _internal_set_positions(bool value);
+  public:
+
   // double false_positive_rate = 5;
   void clear_false_positive_rate();
   double false_positive_rate() const;
@@ -7706,9 +7716,10 @@ class JsonFulltextIndexOptions final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     int analyzer_;
-    bool case_sensitive_;
     int backend_;
     uint32_t granularity_;
+    bool case_sensitive_;
+    bool positions_;
     double false_positive_rate_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
@@ -9402,6 +9413,7 @@ class SetFulltext final :
     kAnalyzerFieldNumber = 3,
     kEnableFieldNumber = 2,
     kCaseSensitiveFieldNumber = 4,
+    kPositionsFieldNumber = 8,
     kGranularityFieldNumber = 6,
     kFalsePositiveRateFieldNumber = 7,
     kBackendFieldNumber = 5,
@@ -9447,6 +9459,15 @@ class SetFulltext final :
   void _internal_set_case_sensitive(bool value);
   public:
 
+  // bool positions = 8;
+  void clear_positions();
+  bool positions() const;
+  void set_positions(bool value);
+  private:
+  bool _internal_positions() const;
+  void _internal_set_positions(bool value);
+  public:
+
   // uint64 granularity = 6;
   void clear_granularity();
   uint64_t granularity() const;
@@ -9486,6 +9507,7 @@ class SetFulltext final :
     int analyzer_;
     bool enable_;
     bool case_sensitive_;
+    bool positions_;
     uint64_t granularity_;
     double false_positive_rate_;
     int backend_;
@@ -21166,6 +21188,26 @@ inline void JsonFulltextIndexOptions::set_false_positive_rate(double value) {
   // @@protoc_insertion_point(field_set:greptime.v1.JsonFulltextIndexOptions.false_positive_rate)
 }
 
+// bool positions = 6;
+inline void JsonFulltextIndexOptions::clear_positions() {
+  _impl_.positions_ = false;
+}
+inline bool JsonFulltextIndexOptions::_internal_positions() const {
+  return _impl_.positions_;
+}
+inline bool JsonFulltextIndexOptions::positions() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.JsonFulltextIndexOptions.positions)
+  return _internal_positions();
+}
+inline void JsonFulltextIndexOptions::_internal_set_positions(bool value) {
+  
+  _impl_.positions_ = value;
+}
+inline void JsonFulltextIndexOptions::set_positions(bool value) {
+  _internal_set_positions(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.JsonFulltextIndexOptions.positions)
+}
+
 // -------------------------------------------------------------------
 
 // JsonSkippingIndexOptions
@@ -22189,6 +22231,26 @@ inline void SetFulltext::_internal_set_false_positive_rate(double value) {
 inline void SetFulltext::set_false_positive_rate(double value) {
   _internal_set_false_positive_rate(value);
   // @@protoc_insertion_point(field_set:greptime.v1.SetFulltext.false_positive_rate)
+}
+
+// bool positions = 8;
+inline void SetFulltext::clear_positions() {
+  _impl_.positions_ = false;
+}
+inline bool SetFulltext::_internal_positions() const {
+  return _impl_.positions_;
+}
+inline bool SetFulltext::positions() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.SetFulltext.positions)
+  return _internal_positions();
+}
+inline void SetFulltext::_internal_set_positions(bool value) {
+  
+  _impl_.positions_ = value;
+}
+inline void SetFulltext::set_positions(bool value) {
+  _internal_set_positions(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.SetFulltext.positions)
 }
 
 // -------------------------------------------------------------------
