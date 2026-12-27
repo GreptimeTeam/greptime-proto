@@ -84,6 +84,13 @@ enum RankPopulation {
   // NULLs rank below any non-null cut. Quantile candidates remain non-null.
   RANK_POPULATION_ALL_ROWS_NULLS_FIRST = 1;
 }
+
+// Applied to non-null column values before comparing them with the rank operand.
+enum RankTransform {
+  RANK_TRANSFORM_IDENTITY = 0;
+  // Compare signed iceberg_hash values with an INT32 operand.
+  RANK_TRANSFORM_ICEBERG_HASH = 1;
+}
 message SketchRankBounds {
   double below = 1;
   double at_or_below = 2;
@@ -101,10 +108,12 @@ message SketchFrequencyQuery {
   SketchTypedValue typed_value = 2;
 }
 message SketchRankQuery {
-  // Non-null rank operand.
+  // Non-null operand in the output domain of the transform.
   Value value = 1;
   RankPopulation population = 2;
   SketchTypedValue typed_value = 3;
+  // Clients must check the echoed operation before using a transformed rank.
+  RankTransform transform = 4;
 }
 message SketchFrequentValuesQuery {
   // Maximum number of retained candidates, not an exact top-k.
