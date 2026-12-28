@@ -41381,6 +41381,16 @@ java.lang.String defaultValue);
      * @return The falsePositiveRate.
      */
     double getFalsePositiveRate();
+
+    /**
+     * <pre>
+     * Whether the index records term positions (inverted backend only).
+     * </pre>
+     *
+     * <code>bool positions = 6;</code>
+     * @return The positions.
+     */
+    boolean getPositions();
   }
   /**
    * Protobuf type {@code greptime.v1.JsonFulltextIndexOptions}
@@ -41454,6 +41464,11 @@ java.lang.String defaultValue);
             case 41: {
 
               falsePositiveRate_ = input.readDouble();
+              break;
+            }
+            case 48: {
+
+              positions_ = input.readBool();
               break;
             }
             default: {
@@ -41561,6 +41576,21 @@ java.lang.String defaultValue);
       return falsePositiveRate_;
     }
 
+    public static final int POSITIONS_FIELD_NUMBER = 6;
+    private boolean positions_;
+    /**
+     * <pre>
+     * Whether the index records term positions (inverted backend only).
+     * </pre>
+     *
+     * <code>bool positions = 6;</code>
+     * @return The positions.
+     */
+    @java.lang.Override
+    public boolean getPositions() {
+      return positions_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -41589,6 +41619,9 @@ java.lang.String defaultValue);
       }
       if (java.lang.Double.doubleToRawLongBits(falsePositiveRate_) != 0) {
         output.writeDouble(5, falsePositiveRate_);
+      }
+      if (positions_ != false) {
+        output.writeBool(6, positions_);
       }
       unknownFields.writeTo(output);
     }
@@ -41619,6 +41652,10 @@ java.lang.String defaultValue);
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(5, falsePositiveRate_);
       }
+      if (positions_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(6, positions_);
+      }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
@@ -41643,6 +41680,8 @@ java.lang.String defaultValue);
       if (java.lang.Double.doubleToLongBits(getFalsePositiveRate())
           != java.lang.Double.doubleToLongBits(
               other.getFalsePositiveRate())) return false;
+      if (getPositions()
+          != other.getPositions()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -41666,6 +41705,9 @@ java.lang.String defaultValue);
       hash = (37 * hash) + FALSE_POSITIVE_RATE_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getFalsePositiveRate()));
+      hash = (37 * hash) + POSITIONS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getPositions());
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -41809,6 +41851,8 @@ java.lang.String defaultValue);
 
         falsePositiveRate_ = 0D;
 
+        positions_ = false;
+
         return this;
       }
 
@@ -41840,6 +41884,7 @@ java.lang.String defaultValue);
         result.backend_ = backend_;
         result.granularity_ = granularity_;
         result.falsePositiveRate_ = falsePositiveRate_;
+        result.positions_ = positions_;
         onBuilt();
         return result;
       }
@@ -41902,6 +41947,9 @@ java.lang.String defaultValue);
         }
         if (other.getFalsePositiveRate() != 0D) {
           setFalsePositiveRate(other.getFalsePositiveRate());
+        }
+        if (other.getPositions() != false) {
+          setPositions(other.getPositions());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -42129,6 +42177,49 @@ java.lang.String defaultValue);
       public Builder clearFalsePositiveRate() {
         
         falsePositiveRate_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private boolean positions_ ;
+      /**
+       * <pre>
+       * Whether the index records term positions (inverted backend only).
+       * </pre>
+       *
+       * <code>bool positions = 6;</code>
+       * @return The positions.
+       */
+      @java.lang.Override
+      public boolean getPositions() {
+        return positions_;
+      }
+      /**
+       * <pre>
+       * Whether the index records term positions (inverted backend only).
+       * </pre>
+       *
+       * <code>bool positions = 6;</code>
+       * @param value The positions to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPositions(boolean value) {
+        
+        positions_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Whether the index records term positions (inverted backend only).
+       * </pre>
+       *
+       * <code>bool positions = 6;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPositions() {
+        
+        positions_ = false;
         onChanged();
         return this;
       }
@@ -49018,6 +49109,16 @@ java.lang.String defaultValue);
      * @return The falsePositiveRate.
      */
     double getFalsePositiveRate();
+
+    /**
+     * <pre>
+     * Whether the index records term positions (inverted backend only).
+     * </pre>
+     *
+     * <code>bool positions = 8;</code>
+     * @return The positions.
+     */
+    boolean getPositions();
   }
   /**
    * Protobuf type {@code greptime.v1.SetFulltext}
@@ -49103,6 +49204,11 @@ java.lang.String defaultValue);
             case 57: {
 
               falsePositiveRate_ = input.readDouble();
+              break;
+            }
+            case 64: {
+
+              positions_ = input.readBool();
               break;
             }
             default: {
@@ -49267,6 +49373,21 @@ java.lang.String defaultValue);
       return falsePositiveRate_;
     }
 
+    public static final int POSITIONS_FIELD_NUMBER = 8;
+    private boolean positions_;
+    /**
+     * <pre>
+     * Whether the index records term positions (inverted backend only).
+     * </pre>
+     *
+     * <code>bool positions = 8;</code>
+     * @return The positions.
+     */
+    @java.lang.Override
+    public boolean getPositions() {
+      return positions_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -49301,6 +49422,9 @@ java.lang.String defaultValue);
       }
       if (java.lang.Double.doubleToRawLongBits(falsePositiveRate_) != 0) {
         output.writeDouble(7, falsePositiveRate_);
+      }
+      if (positions_ != false) {
+        output.writeBool(8, positions_);
       }
       unknownFields.writeTo(output);
     }
@@ -49338,6 +49462,10 @@ java.lang.String defaultValue);
         size += com.google.protobuf.CodedOutputStream
           .computeDoubleSize(7, falsePositiveRate_);
       }
+      if (positions_ != false) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeBoolSize(8, positions_);
+      }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
       return size;
@@ -49366,6 +49494,8 @@ java.lang.String defaultValue);
       if (java.lang.Double.doubleToLongBits(getFalsePositiveRate())
           != java.lang.Double.doubleToLongBits(
               other.getFalsePositiveRate())) return false;
+      if (getPositions()
+          != other.getPositions()) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -49395,6 +49525,9 @@ java.lang.String defaultValue);
       hash = (37 * hash) + FALSE_POSITIVE_RATE_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           java.lang.Double.doubleToLongBits(getFalsePositiveRate()));
+      hash = (37 * hash) + POSITIONS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
+          getPositions());
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -49542,6 +49675,8 @@ java.lang.String defaultValue);
 
         falsePositiveRate_ = 0D;
 
+        positions_ = false;
+
         return this;
       }
 
@@ -49575,6 +49710,7 @@ java.lang.String defaultValue);
         result.backend_ = backend_;
         result.granularity_ = granularity_;
         result.falsePositiveRate_ = falsePositiveRate_;
+        result.positions_ = positions_;
         onBuilt();
         return result;
       }
@@ -49644,6 +49780,9 @@ java.lang.String defaultValue);
         }
         if (other.getFalsePositiveRate() != 0D) {
           setFalsePositiveRate(other.getFalsePositiveRate());
+        }
+        if (other.getPositions() != false) {
+          setPositions(other.getPositions());
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -50002,6 +50141,49 @@ java.lang.String defaultValue);
       public Builder clearFalsePositiveRate() {
         
         falsePositiveRate_ = 0D;
+        onChanged();
+        return this;
+      }
+
+      private boolean positions_ ;
+      /**
+       * <pre>
+       * Whether the index records term positions (inverted backend only).
+       * </pre>
+       *
+       * <code>bool positions = 8;</code>
+       * @return The positions.
+       */
+      @java.lang.Override
+      public boolean getPositions() {
+        return positions_;
+      }
+      /**
+       * <pre>
+       * Whether the index records term positions (inverted backend only).
+       * </pre>
+       *
+       * <code>bool positions = 8;</code>
+       * @param value The positions to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPositions(boolean value) {
+        
+        positions_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Whether the index records term positions (inverted backend only).
+       * </pre>
+       *
+       * <code>bool positions = 8;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPositions() {
+        
+        positions_ = false;
         onChanged();
         return this;
       }
@@ -67497,93 +67679,94 @@ java.lang.String defaultValue);
       "index\030\004 \001(\010\022=\n\016skipping_index\030\005 \001(\0132%.gr" +
       "eptime.v1.JsonSkippingIndexOptions\022=\n\016fu" +
       "lltext_index\030\006 \001(\0132%.greptime.v1.JsonFul" +
-      "ltextIndexOptions\"\274\001\n\030JsonFulltextIndexO" +
+      "ltextIndexOptions\"\317\001\n\030JsonFulltextIndexO" +
       "ptions\022\'\n\010analyzer\030\001 \001(\0162\025.greptime.v1.A" +
       "nalyzer\022\026\n\016case_sensitive\030\002 \001(\010\022-\n\007backe" +
       "nd\030\003 \001(\0162\034.greptime.v1.FulltextBackend\022\023" +
       "\n\013granularity\030\004 \001(\r\022\033\n\023false_positive_ra" +
-      "te\030\005 \001(\001\"\200\001\n\030JsonSkippingIndexOptions\022\023\n" +
-      "\013granularity\030\001 \001(\r\0222\n\nindex_type\030\002 \001(\0162\036" +
-      ".greptime.v1.SkippingIndexType\022\033\n\023false_" +
-      "positive_rate\030\003 \001(\001\"$\n\006Option\022\013\n\003key\030\001 \001" +
-      "(\t\022\r\n\005value\030\002 \001(\t\"=\n\017SetTableOptions\022*\n\r" +
-      "table_options\030\001 \003(\0132\023.greptime.v1.Option" +
-      "\"!\n\021UnsetTableOptions\022\014\n\004keys\030\001 \003(\t\"\032\n\nD" +
-      "ropColumn\022\014\n\004name\030\001 \001(\t\"\025\n\007TableId\022\n\n\002id" +
-      "\030\001 \001(\r\"\024\n\006FlowId\022\n\n\002id\030\001 \001(\r\"\254\002\n\tColumnD" +
-      "ef\022\014\n\004name\030\001 \001(\t\022.\n\tdata_type\030\002 \001(\0162\033.gr" +
-      "eptime.v1.ColumnDataType\022\023\n\013is_nullable\030" +
-      "\003 \001(\010\022\032\n\022default_constraint\030\004 \001(\014\0220\n\rsem" +
-      "antic_type\030\005 \001(\0162\031.greptime.v1.SemanticT" +
-      "ype\022\017\n\007comment\030\006 \001(\t\022@\n\022datatype_extensi" +
-      "on\030\007 \001(\0132$.greptime.v1.ColumnDataTypeExt" +
-      "ension\022+\n\007options\030\010 \001(\0132\032.greptime.v1.Co" +
-      "lumnOptions\"\230\001\n\021AddColumnLocation\022B\n\rloc" +
-      "ation_type\030\001 \001(\0162+.greptime.v1.AddColumn" +
-      "Location.LocationType\022\031\n\021after_column_na" +
-      "me\030\002 \001(\t\"$\n\014LocationType\022\t\n\005FIRST\020\000\022\t\n\005A" +
-      "FTER\020\001\"\324\001\n\013SetFulltext\022\023\n\013column_name\030\001 " +
-      "\001(\t\022\016\n\006enable\030\002 \001(\010\022\'\n\010analyzer\030\003 \001(\0162\025." +
-      "greptime.v1.Analyzer\022\026\n\016case_sensitive\030\004" +
-      " \001(\010\022-\n\007backend\030\005 \001(\0162\034.greptime.v1.Full" +
-      "textBackend\022\023\n\013granularity\030\006 \001(\004\022\033\n\023fals" +
-      "e_positive_rate\030\007 \001(\001\"$\n\rUnsetFulltext\022\023" +
-      "\n\013column_name\030\001 \001(\t\"\"\n\013SetInverted\022\023\n\013co" +
-      "lumn_name\030\001 \001(\t\"$\n\rUnsetInverted\022\023\n\013colu" +
-      "mn_name\030\001 \001(\t\"\241\001\n\013SetSkipping\022\023\n\013column_" +
-      "name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\023\n\013granularit" +
-      "y\030\003 \001(\004\022;\n\023skipping_index_type\030\004 \001(\0162\036.g" +
-      "reptime.v1.SkippingIndexType\022\033\n\023false_po" +
-      "sitive_rate\030\005 \001(\001\"$\n\rUnsetSkipping\022\023\n\013co" +
-      "lumn_name\030\001 \001(\t\"0\n\006SetHll\022\023\n\013column_name" +
-      "\030\001 \001(\t\022\021\n\tprecision\030\002 \001(\r\"\037\n\010UnsetHll\022\023\n" +
-      "\013column_name\030\001 \001(\t\"/\n\006SetKll\022\023\n\013column_n" +
-      "ame\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\037\n\010UnsetKll\022" +
-      "\023\n\013column_name\030\001 \001(\t\".\n\005SetMg\022\023\n\013column_" +
-      "name\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\036\n\007UnsetMg\022" +
-      "\023\n\013column_name\030\001 \001(\t\"\314\001\n\021AlterDatabaseEx" +
-      "pr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name\030" +
-      "\002 \001(\t\022?\n\024set_database_options\030\003 \001(\0132\037.gr" +
-      "eptime.v1.SetDatabaseOptionsH\000\022C\n\026unset_" +
-      "database_options\030\004 \001(\0132!.greptime.v1.Uns" +
-      "etDatabaseOptionsH\000B\006\n\004kind\"G\n\022SetDataba" +
-      "seOptions\0221\n\024set_database_options\030\001 \003(\0132" +
-      "\023.greptime.v1.Option\"$\n\024UnsetDatabaseOpt" +
-      "ions\022\014\n\004keys\030\001 \003(\t\"\331\004\n\021CreateTriggerExpr" +
-      "\022\024\n\014catalog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002" +
-      " \001(\t\022\034\n\024create_if_not_exists\030\003 \001(\010\022\013\n\003sq" +
-      "l\030\004 \001(\t\022,\n\010channels\030\005 \003(\0132\032.greptime.v1." +
-      "NotifyChannel\022:\n\006labels\030\006 \003(\0132*.greptime" +
-      ".v1.CreateTriggerExpr.LabelsEntry\022D\n\013ann" +
-      "otations\030\007 \003(\0132/.greptime.v1.CreateTrigg" +
-      "erExpr.AnnotationsEntry\022+\n\010interval\030\010 \001(" +
-      "\0132\031.google.protobuf.Duration\022\031\n\021raw_inte" +
-      "rval_expr\030\t \001(\t\022&\n\003for\030\n \001(\0132\031.google.pr" +
-      "otobuf.Duration\022\024\n\014for_raw_expr\030\013 \001(\t\0222\n" +
-      "\017keep_firing_for\030\014 \001(\0132\031.google.protobuf" +
-      ".Duration\022 \n\030keep_firing_for_raw_expr\030\r " +
-      "\001(\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value" +
-      "\030\002 \001(\t:\0028\001\0322\n\020AnnotationsEntry\022\013\n\003key\030\001 " +
-      "\001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"]\n\rNotifyChannel\022" +
-      "\014\n\004name\030\001 \001(\t\022.\n\007webhook\030\002 \001(\0132\033.greptim" +
-      "e.v1.WebhookOptionsH\000B\016\n\014channel_type\"\177\n" +
-      "\016WebhookOptions\022\013\n\003url\030\001 \001(\t\0223\n\004opts\030\002 \003" +
-      "(\0132%.greptime.v1.WebhookOptions.OptsEntr" +
-      "y\032+\n\tOptsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001" +
-      "(\t:\0028\001\"U\n\017DropTriggerExpr\022\024\n\014catalog_nam" +
-      "e\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001(\t\022\026\n\016drop_if" +
-      "_exists\030\003 \001(\010\"\252\001\n\rCommentOnExpr\022\024\n\014catal" +
-      "og_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\0223\n\013ob" +
-      "ject_type\030\003 \001(\0162\036.greptime.v1.CommentObj" +
-      "ectType\022\023\n\013object_name\030\004 \001(\t\022\023\n\013column_n" +
-      "ame\030\005 \001(\t\022\017\n\007comment\030\006 \001(\t*$\n\010Analyzer\022\013" +
-      "\n\007ENGLISH\020\000\022\013\n\007CHINESE\020\001*)\n\017FulltextBack" +
-      "end\022\013\n\007TANTIVY\020\000\022\t\n\005BLOOM\020\001*%\n\021SkippingI" +
-      "ndexType\022\020\n\014BLOOM_FILTER\020\000*4\n\021CommentObj" +
-      "ectType\022\t\n\005TABLE\020\000\022\n\n\006COLUMN\020\001\022\010\n\004FLOW\020\002" +
-      "BL\n\016io.greptime.v1B\003DdlZ5github.com/Grep" +
-      "timeTeam/greptime-proto/go/greptime/v1b\006" +
-      "proto3"
+      "te\030\005 \001(\001\022\021\n\tpositions\030\006 \001(\010\"\200\001\n\030JsonSkip" +
+      "pingIndexOptions\022\023\n\013granularity\030\001 \001(\r\0222\n" +
+      "\nindex_type\030\002 \001(\0162\036.greptime.v1.Skipping" +
+      "IndexType\022\033\n\023false_positive_rate\030\003 \001(\001\"$" +
+      "\n\006Option\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"=\n\017" +
+      "SetTableOptions\022*\n\rtable_options\030\001 \003(\0132\023" +
+      ".greptime.v1.Option\"!\n\021UnsetTableOptions" +
+      "\022\014\n\004keys\030\001 \003(\t\"\032\n\nDropColumn\022\014\n\004name\030\001 \001" +
+      "(\t\"\025\n\007TableId\022\n\n\002id\030\001 \001(\r\"\024\n\006FlowId\022\n\n\002i" +
+      "d\030\001 \001(\r\"\254\002\n\tColumnDef\022\014\n\004name\030\001 \001(\t\022.\n\td" +
+      "ata_type\030\002 \001(\0162\033.greptime.v1.ColumnDataT" +
+      "ype\022\023\n\013is_nullable\030\003 \001(\010\022\032\n\022default_cons" +
+      "traint\030\004 \001(\014\0220\n\rsemantic_type\030\005 \001(\0162\031.gr" +
+      "eptime.v1.SemanticType\022\017\n\007comment\030\006 \001(\t\022" +
+      "@\n\022datatype_extension\030\007 \001(\0132$.greptime.v" +
+      "1.ColumnDataTypeExtension\022+\n\007options\030\010 \001" +
+      "(\0132\032.greptime.v1.ColumnOptions\"\230\001\n\021AddCo" +
+      "lumnLocation\022B\n\rlocation_type\030\001 \001(\0162+.gr" +
+      "eptime.v1.AddColumnLocation.LocationType" +
+      "\022\031\n\021after_column_name\030\002 \001(\t\"$\n\014LocationT" +
+      "ype\022\t\n\005FIRST\020\000\022\t\n\005AFTER\020\001\"\347\001\n\013SetFulltex" +
+      "t\022\023\n\013column_name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\'" +
+      "\n\010analyzer\030\003 \001(\0162\025.greptime.v1.Analyzer\022" +
+      "\026\n\016case_sensitive\030\004 \001(\010\022-\n\007backend\030\005 \001(\016" +
+      "2\034.greptime.v1.FulltextBackend\022\023\n\013granul" +
+      "arity\030\006 \001(\004\022\033\n\023false_positive_rate\030\007 \001(\001" +
+      "\022\021\n\tpositions\030\010 \001(\010\"$\n\rUnsetFulltext\022\023\n\013" +
+      "column_name\030\001 \001(\t\"\"\n\013SetInverted\022\023\n\013colu" +
+      "mn_name\030\001 \001(\t\"$\n\rUnsetInverted\022\023\n\013column" +
+      "_name\030\001 \001(\t\"\241\001\n\013SetSkipping\022\023\n\013column_na" +
+      "me\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\023\n\013granularity\030" +
+      "\003 \001(\004\022;\n\023skipping_index_type\030\004 \001(\0162\036.gre" +
+      "ptime.v1.SkippingIndexType\022\033\n\023false_posi" +
+      "tive_rate\030\005 \001(\001\"$\n\rUnsetSkipping\022\023\n\013colu" +
+      "mn_name\030\001 \001(\t\"0\n\006SetHll\022\023\n\013column_name\030\001" +
+      " \001(\t\022\021\n\tprecision\030\002 \001(\r\"\037\n\010UnsetHll\022\023\n\013c" +
+      "olumn_name\030\001 \001(\t\"/\n\006SetKll\022\023\n\013column_nam" +
+      "e\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\037\n\010UnsetKll\022\023\n" +
+      "\013column_name\030\001 \001(\t\".\n\005SetMg\022\023\n\013column_na" +
+      "me\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\036\n\007UnsetMg\022\023\n" +
+      "\013column_name\030\001 \001(\t\"\314\001\n\021AlterDatabaseExpr" +
+      "\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name\030\002 " +
+      "\001(\t\022?\n\024set_database_options\030\003 \001(\0132\037.grep" +
+      "time.v1.SetDatabaseOptionsH\000\022C\n\026unset_da" +
+      "tabase_options\030\004 \001(\0132!.greptime.v1.Unset" +
+      "DatabaseOptionsH\000B\006\n\004kind\"G\n\022SetDatabase" +
+      "Options\0221\n\024set_database_options\030\001 \003(\0132\023." +
+      "greptime.v1.Option\"$\n\024UnsetDatabaseOptio" +
+      "ns\022\014\n\004keys\030\001 \003(\t\"\331\004\n\021CreateTriggerExpr\022\024" +
+      "\n\014catalog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001" +
+      "(\t\022\034\n\024create_if_not_exists\030\003 \001(\010\022\013\n\003sql\030" +
+      "\004 \001(\t\022,\n\010channels\030\005 \003(\0132\032.greptime.v1.No" +
+      "tifyChannel\022:\n\006labels\030\006 \003(\0132*.greptime.v" +
+      "1.CreateTriggerExpr.LabelsEntry\022D\n\013annot" +
+      "ations\030\007 \003(\0132/.greptime.v1.CreateTrigger" +
+      "Expr.AnnotationsEntry\022+\n\010interval\030\010 \001(\0132" +
+      "\031.google.protobuf.Duration\022\031\n\021raw_interv" +
+      "al_expr\030\t \001(\t\022&\n\003for\030\n \001(\0132\031.google.prot" +
+      "obuf.Duration\022\024\n\014for_raw_expr\030\013 \001(\t\0222\n\017k" +
+      "eep_firing_for\030\014 \001(\0132\031.google.protobuf.D" +
+      "uration\022 \n\030keep_firing_for_raw_expr\030\r \001(" +
+      "\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002" +
+      " \001(\t:\0028\001\0322\n\020AnnotationsEntry\022\013\n\003key\030\001 \001(" +
+      "\t\022\r\n\005value\030\002 \001(\t:\0028\001\"]\n\rNotifyChannel\022\014\n" +
+      "\004name\030\001 \001(\t\022.\n\007webhook\030\002 \001(\0132\033.greptime." +
+      "v1.WebhookOptionsH\000B\016\n\014channel_type\"\177\n\016W" +
+      "ebhookOptions\022\013\n\003url\030\001 \001(\t\0223\n\004opts\030\002 \003(\013" +
+      "2%.greptime.v1.WebhookOptions.OptsEntry\032" +
+      "+\n\tOptsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t" +
+      ":\0028\001\"U\n\017DropTriggerExpr\022\024\n\014catalog_name\030" +
+      "\001 \001(\t\022\024\n\014trigger_name\030\002 \001(\t\022\026\n\016drop_if_e" +
+      "xists\030\003 \001(\010\"\252\001\n\rCommentOnExpr\022\024\n\014catalog" +
+      "_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\0223\n\013obje" +
+      "ct_type\030\003 \001(\0162\036.greptime.v1.CommentObjec" +
+      "tType\022\023\n\013object_name\030\004 \001(\t\022\023\n\013column_nam" +
+      "e\030\005 \001(\t\022\017\n\007comment\030\006 \001(\t*$\n\010Analyzer\022\013\n\007" +
+      "ENGLISH\020\000\022\013\n\007CHINESE\020\001*)\n\017FulltextBacken" +
+      "d\022\013\n\007TANTIVY\020\000\022\t\n\005BLOOM\020\001*%\n\021SkippingInd" +
+      "exType\022\020\n\014BLOOM_FILTER\020\000*4\n\021CommentObjec" +
+      "tType\022\t\n\005TABLE\020\000\022\n\n\006COLUMN\020\001\022\010\n\004FLOW\020\002BL" +
+      "\n\016io.greptime.v1B\003DdlZ5github.com/Grepti" +
+      "meTeam/greptime-proto/go/greptime/v1b\006pr" +
+      "oto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -67806,7 +67989,7 @@ java.lang.String defaultValue);
     internal_static_greptime_v1_JsonFulltextIndexOptions_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_JsonFulltextIndexOptions_descriptor,
-        new java.lang.String[] { "Analyzer", "CaseSensitive", "Backend", "Granularity", "FalsePositiveRate", });
+        new java.lang.String[] { "Analyzer", "CaseSensitive", "Backend", "Granularity", "FalsePositiveRate", "Positions", });
     internal_static_greptime_v1_JsonSkippingIndexOptions_descriptor =
       getDescriptor().getMessageTypes().get(33);
     internal_static_greptime_v1_JsonSkippingIndexOptions_fieldAccessorTable = new
@@ -67866,7 +68049,7 @@ java.lang.String defaultValue);
     internal_static_greptime_v1_SetFulltext_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_SetFulltext_descriptor,
-        new java.lang.String[] { "ColumnName", "Enable", "Analyzer", "CaseSensitive", "Backend", "Granularity", "FalsePositiveRate", });
+        new java.lang.String[] { "ColumnName", "Enable", "Analyzer", "CaseSensitive", "Backend", "Granularity", "FalsePositiveRate", "Positions", });
     internal_static_greptime_v1_UnsetFulltext_descriptor =
       getDescriptor().getMessageTypes().get(43);
     internal_static_greptime_v1_UnsetFulltext_fieldAccessorTable = new

@@ -547,9 +547,10 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 PROTOBUF_CONSTEXPR JsonFulltextIndexOptions::JsonFulltextIndexOptions(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.analyzer_)*/0
-  , /*decltype(_impl_.case_sensitive_)*/false
   , /*decltype(_impl_.backend_)*/0
   , /*decltype(_impl_.granularity_)*/0u
+  , /*decltype(_impl_.case_sensitive_)*/false
+  , /*decltype(_impl_.positions_)*/false
   , /*decltype(_impl_.false_positive_rate_)*/0
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct JsonFulltextIndexOptionsDefaultTypeInternal {
@@ -695,6 +696,7 @@ PROTOBUF_CONSTEXPR SetFulltext::SetFulltext(
   , /*decltype(_impl_.analyzer_)*/0
   , /*decltype(_impl_.enable_)*/false
   , /*decltype(_impl_.case_sensitive_)*/false
+  , /*decltype(_impl_.positions_)*/false
   , /*decltype(_impl_.granularity_)*/uint64_t{0u}
   , /*decltype(_impl_.false_positive_rate_)*/0
   , /*decltype(_impl_.backend_)*/0
@@ -1400,6 +1402,7 @@ const uint32_t TableStruct_greptime_2fv1_2fddl_2eproto::offsets[] PROTOBUF_SECTI
   PROTOBUF_FIELD_OFFSET(::greptime::v1::JsonFulltextIndexOptions, _impl_.backend_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::JsonFulltextIndexOptions, _impl_.granularity_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::JsonFulltextIndexOptions, _impl_.false_positive_rate_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::JsonFulltextIndexOptions, _impl_.positions_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::JsonSkippingIndexOptions, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1487,6 +1490,7 @@ const uint32_t TableStruct_greptime_2fv1_2fddl_2eproto::offsets[] PROTOBUF_SECTI
   PROTOBUF_FIELD_OFFSET(::greptime::v1::SetFulltext, _impl_.backend_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::SetFulltext, _impl_.granularity_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::SetFulltext, _impl_.false_positive_rate_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::SetFulltext, _impl_.positions_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::UnsetFulltext, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1721,38 +1725,38 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 340, 348, -1, sizeof(::greptime::v1::JsonSettings)},
   { 350, -1, -1, sizeof(::greptime::v1::JsonTypeHint)},
   { 362, -1, -1, sizeof(::greptime::v1::JsonFulltextIndexOptions)},
-  { 373, -1, -1, sizeof(::greptime::v1::JsonSkippingIndexOptions)},
-  { 382, -1, -1, sizeof(::greptime::v1::Option)},
-  { 390, -1, -1, sizeof(::greptime::v1::SetTableOptions)},
-  { 397, -1, -1, sizeof(::greptime::v1::UnsetTableOptions)},
-  { 404, -1, -1, sizeof(::greptime::v1::DropColumn)},
-  { 411, -1, -1, sizeof(::greptime::v1::TableId)},
-  { 418, -1, -1, sizeof(::greptime::v1::FlowId)},
-  { 425, -1, -1, sizeof(::greptime::v1::ColumnDef)},
-  { 439, -1, -1, sizeof(::greptime::v1::AddColumnLocation)},
-  { 447, -1, -1, sizeof(::greptime::v1::SetFulltext)},
-  { 460, -1, -1, sizeof(::greptime::v1::UnsetFulltext)},
-  { 467, -1, -1, sizeof(::greptime::v1::SetInverted)},
-  { 474, -1, -1, sizeof(::greptime::v1::UnsetInverted)},
-  { 481, -1, -1, sizeof(::greptime::v1::SetSkipping)},
-  { 492, -1, -1, sizeof(::greptime::v1::UnsetSkipping)},
-  { 499, -1, -1, sizeof(::greptime::v1::SetHll)},
-  { 507, -1, -1, sizeof(::greptime::v1::UnsetHll)},
-  { 514, -1, -1, sizeof(::greptime::v1::SetKll)},
-  { 522, -1, -1, sizeof(::greptime::v1::UnsetKll)},
-  { 529, -1, -1, sizeof(::greptime::v1::SetMg)},
-  { 537, -1, -1, sizeof(::greptime::v1::UnsetMg)},
-  { 544, -1, -1, sizeof(::greptime::v1::AlterDatabaseExpr)},
-  { 555, -1, -1, sizeof(::greptime::v1::SetDatabaseOptions)},
-  { 562, -1, -1, sizeof(::greptime::v1::UnsetDatabaseOptions)},
-  { 569, 577, -1, sizeof(::greptime::v1::CreateTriggerExpr_LabelsEntry_DoNotUse)},
-  { 579, 587, -1, sizeof(::greptime::v1::CreateTriggerExpr_AnnotationsEntry_DoNotUse)},
-  { 589, -1, -1, sizeof(::greptime::v1::CreateTriggerExpr)},
-  { 608, -1, -1, sizeof(::greptime::v1::NotifyChannel)},
-  { 617, 625, -1, sizeof(::greptime::v1::WebhookOptions_OptsEntry_DoNotUse)},
-  { 627, -1, -1, sizeof(::greptime::v1::WebhookOptions)},
-  { 635, -1, -1, sizeof(::greptime::v1::DropTriggerExpr)},
-  { 644, -1, -1, sizeof(::greptime::v1::CommentOnExpr)},
+  { 374, -1, -1, sizeof(::greptime::v1::JsonSkippingIndexOptions)},
+  { 383, -1, -1, sizeof(::greptime::v1::Option)},
+  { 391, -1, -1, sizeof(::greptime::v1::SetTableOptions)},
+  { 398, -1, -1, sizeof(::greptime::v1::UnsetTableOptions)},
+  { 405, -1, -1, sizeof(::greptime::v1::DropColumn)},
+  { 412, -1, -1, sizeof(::greptime::v1::TableId)},
+  { 419, -1, -1, sizeof(::greptime::v1::FlowId)},
+  { 426, -1, -1, sizeof(::greptime::v1::ColumnDef)},
+  { 440, -1, -1, sizeof(::greptime::v1::AddColumnLocation)},
+  { 448, -1, -1, sizeof(::greptime::v1::SetFulltext)},
+  { 462, -1, -1, sizeof(::greptime::v1::UnsetFulltext)},
+  { 469, -1, -1, sizeof(::greptime::v1::SetInverted)},
+  { 476, -1, -1, sizeof(::greptime::v1::UnsetInverted)},
+  { 483, -1, -1, sizeof(::greptime::v1::SetSkipping)},
+  { 494, -1, -1, sizeof(::greptime::v1::UnsetSkipping)},
+  { 501, -1, -1, sizeof(::greptime::v1::SetHll)},
+  { 509, -1, -1, sizeof(::greptime::v1::UnsetHll)},
+  { 516, -1, -1, sizeof(::greptime::v1::SetKll)},
+  { 524, -1, -1, sizeof(::greptime::v1::UnsetKll)},
+  { 531, -1, -1, sizeof(::greptime::v1::SetMg)},
+  { 539, -1, -1, sizeof(::greptime::v1::UnsetMg)},
+  { 546, -1, -1, sizeof(::greptime::v1::AlterDatabaseExpr)},
+  { 557, -1, -1, sizeof(::greptime::v1::SetDatabaseOptions)},
+  { 564, -1, -1, sizeof(::greptime::v1::UnsetDatabaseOptions)},
+  { 571, 579, -1, sizeof(::greptime::v1::CreateTriggerExpr_LabelsEntry_DoNotUse)},
+  { 581, 589, -1, sizeof(::greptime::v1::CreateTriggerExpr_AnnotationsEntry_DoNotUse)},
+  { 591, -1, -1, sizeof(::greptime::v1::CreateTriggerExpr)},
+  { 610, -1, -1, sizeof(::greptime::v1::NotifyChannel)},
+  { 619, 627, -1, sizeof(::greptime::v1::WebhookOptions_OptsEntry_DoNotUse)},
+  { 629, -1, -1, sizeof(::greptime::v1::WebhookOptions)},
+  { 637, -1, -1, sizeof(::greptime::v1::DropTriggerExpr)},
+  { 646, -1, -1, sizeof(::greptime::v1::CommentOnExpr)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1973,93 +1977,94 @@ const char descriptor_table_protodef_greptime_2fv1_2fddl_2eproto[] PROTOBUF_SECT
   "index\030\004 \001(\010\022=\n\016skipping_index\030\005 \001(\0132%.gr"
   "eptime.v1.JsonSkippingIndexOptions\022=\n\016fu"
   "lltext_index\030\006 \001(\0132%.greptime.v1.JsonFul"
-  "ltextIndexOptions\"\274\001\n\030JsonFulltextIndexO"
+  "ltextIndexOptions\"\317\001\n\030JsonFulltextIndexO"
   "ptions\022\'\n\010analyzer\030\001 \001(\0162\025.greptime.v1.A"
   "nalyzer\022\026\n\016case_sensitive\030\002 \001(\010\022-\n\007backe"
   "nd\030\003 \001(\0162\034.greptime.v1.FulltextBackend\022\023"
   "\n\013granularity\030\004 \001(\r\022\033\n\023false_positive_ra"
-  "te\030\005 \001(\001\"\200\001\n\030JsonSkippingIndexOptions\022\023\n"
-  "\013granularity\030\001 \001(\r\0222\n\nindex_type\030\002 \001(\0162\036"
-  ".greptime.v1.SkippingIndexType\022\033\n\023false_"
-  "positive_rate\030\003 \001(\001\"$\n\006Option\022\013\n\003key\030\001 \001"
-  "(\t\022\r\n\005value\030\002 \001(\t\"=\n\017SetTableOptions\022*\n\r"
-  "table_options\030\001 \003(\0132\023.greptime.v1.Option"
-  "\"!\n\021UnsetTableOptions\022\014\n\004keys\030\001 \003(\t\"\032\n\nD"
-  "ropColumn\022\014\n\004name\030\001 \001(\t\"\025\n\007TableId\022\n\n\002id"
-  "\030\001 \001(\r\"\024\n\006FlowId\022\n\n\002id\030\001 \001(\r\"\254\002\n\tColumnD"
-  "ef\022\014\n\004name\030\001 \001(\t\022.\n\tdata_type\030\002 \001(\0162\033.gr"
-  "eptime.v1.ColumnDataType\022\023\n\013is_nullable\030"
-  "\003 \001(\010\022\032\n\022default_constraint\030\004 \001(\014\0220\n\rsem"
-  "antic_type\030\005 \001(\0162\031.greptime.v1.SemanticT"
-  "ype\022\017\n\007comment\030\006 \001(\t\022@\n\022datatype_extensi"
-  "on\030\007 \001(\0132$.greptime.v1.ColumnDataTypeExt"
-  "ension\022+\n\007options\030\010 \001(\0132\032.greptime.v1.Co"
-  "lumnOptions\"\230\001\n\021AddColumnLocation\022B\n\rloc"
-  "ation_type\030\001 \001(\0162+.greptime.v1.AddColumn"
-  "Location.LocationType\022\031\n\021after_column_na"
-  "me\030\002 \001(\t\"$\n\014LocationType\022\t\n\005FIRST\020\000\022\t\n\005A"
-  "FTER\020\001\"\324\001\n\013SetFulltext\022\023\n\013column_name\030\001 "
-  "\001(\t\022\016\n\006enable\030\002 \001(\010\022\'\n\010analyzer\030\003 \001(\0162\025."
-  "greptime.v1.Analyzer\022\026\n\016case_sensitive\030\004"
-  " \001(\010\022-\n\007backend\030\005 \001(\0162\034.greptime.v1.Full"
-  "textBackend\022\023\n\013granularity\030\006 \001(\004\022\033\n\023fals"
-  "e_positive_rate\030\007 \001(\001\"$\n\rUnsetFulltext\022\023"
-  "\n\013column_name\030\001 \001(\t\"\"\n\013SetInverted\022\023\n\013co"
-  "lumn_name\030\001 \001(\t\"$\n\rUnsetInverted\022\023\n\013colu"
-  "mn_name\030\001 \001(\t\"\241\001\n\013SetSkipping\022\023\n\013column_"
-  "name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\023\n\013granularit"
-  "y\030\003 \001(\004\022;\n\023skipping_index_type\030\004 \001(\0162\036.g"
-  "reptime.v1.SkippingIndexType\022\033\n\023false_po"
-  "sitive_rate\030\005 \001(\001\"$\n\rUnsetSkipping\022\023\n\013co"
-  "lumn_name\030\001 \001(\t\"0\n\006SetHll\022\023\n\013column_name"
-  "\030\001 \001(\t\022\021\n\tprecision\030\002 \001(\r\"\037\n\010UnsetHll\022\023\n"
-  "\013column_name\030\001 \001(\t\"/\n\006SetKll\022\023\n\013column_n"
-  "ame\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\037\n\010UnsetKll\022"
-  "\023\n\013column_name\030\001 \001(\t\".\n\005SetMg\022\023\n\013column_"
-  "name\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\036\n\007UnsetMg\022"
-  "\023\n\013column_name\030\001 \001(\t\"\314\001\n\021AlterDatabaseEx"
-  "pr\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name\030"
-  "\002 \001(\t\022\?\n\024set_database_options\030\003 \001(\0132\037.gr"
-  "eptime.v1.SetDatabaseOptionsH\000\022C\n\026unset_"
-  "database_options\030\004 \001(\0132!.greptime.v1.Uns"
-  "etDatabaseOptionsH\000B\006\n\004kind\"G\n\022SetDataba"
-  "seOptions\0221\n\024set_database_options\030\001 \003(\0132"
-  "\023.greptime.v1.Option\"$\n\024UnsetDatabaseOpt"
-  "ions\022\014\n\004keys\030\001 \003(\t\"\331\004\n\021CreateTriggerExpr"
-  "\022\024\n\014catalog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002"
-  " \001(\t\022\034\n\024create_if_not_exists\030\003 \001(\010\022\013\n\003sq"
-  "l\030\004 \001(\t\022,\n\010channels\030\005 \003(\0132\032.greptime.v1."
-  "NotifyChannel\022:\n\006labels\030\006 \003(\0132*.greptime"
-  ".v1.CreateTriggerExpr.LabelsEntry\022D\n\013ann"
-  "otations\030\007 \003(\0132/.greptime.v1.CreateTrigg"
-  "erExpr.AnnotationsEntry\022+\n\010interval\030\010 \001("
-  "\0132\031.google.protobuf.Duration\022\031\n\021raw_inte"
-  "rval_expr\030\t \001(\t\022&\n\003for\030\n \001(\0132\031.google.pr"
-  "otobuf.Duration\022\024\n\014for_raw_expr\030\013 \001(\t\0222\n"
-  "\017keep_firing_for\030\014 \001(\0132\031.google.protobuf"
-  ".Duration\022 \n\030keep_firing_for_raw_expr\030\r "
-  "\001(\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value"
-  "\030\002 \001(\t:\0028\001\0322\n\020AnnotationsEntry\022\013\n\003key\030\001 "
-  "\001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"]\n\rNotifyChannel\022"
-  "\014\n\004name\030\001 \001(\t\022.\n\007webhook\030\002 \001(\0132\033.greptim"
-  "e.v1.WebhookOptionsH\000B\016\n\014channel_type\"\177\n"
-  "\016WebhookOptions\022\013\n\003url\030\001 \001(\t\0223\n\004opts\030\002 \003"
-  "(\0132%.greptime.v1.WebhookOptions.OptsEntr"
-  "y\032+\n\tOptsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001"
-  "(\t:\0028\001\"U\n\017DropTriggerExpr\022\024\n\014catalog_nam"
-  "e\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001(\t\022\026\n\016drop_if"
-  "_exists\030\003 \001(\010\"\252\001\n\rCommentOnExpr\022\024\n\014catal"
-  "og_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\0223\n\013ob"
-  "ject_type\030\003 \001(\0162\036.greptime.v1.CommentObj"
-  "ectType\022\023\n\013object_name\030\004 \001(\t\022\023\n\013column_n"
-  "ame\030\005 \001(\t\022\017\n\007comment\030\006 \001(\t*$\n\010Analyzer\022\013"
-  "\n\007ENGLISH\020\000\022\013\n\007CHINESE\020\001*)\n\017FulltextBack"
-  "end\022\013\n\007TANTIVY\020\000\022\t\n\005BLOOM\020\001*%\n\021SkippingI"
-  "ndexType\022\020\n\014BLOOM_FILTER\020\000*4\n\021CommentObj"
-  "ectType\022\t\n\005TABLE\020\000\022\n\n\006COLUMN\020\001\022\010\n\004FLOW\020\002"
-  "BL\n\016io.greptime.v1B\003DdlZ5github.com/Grep"
-  "timeTeam/greptime-proto/go/greptime/v1b\006"
-  "proto3"
+  "te\030\005 \001(\001\022\021\n\tpositions\030\006 \001(\010\"\200\001\n\030JsonSkip"
+  "pingIndexOptions\022\023\n\013granularity\030\001 \001(\r\0222\n"
+  "\nindex_type\030\002 \001(\0162\036.greptime.v1.Skipping"
+  "IndexType\022\033\n\023false_positive_rate\030\003 \001(\001\"$"
+  "\n\006Option\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"=\n\017"
+  "SetTableOptions\022*\n\rtable_options\030\001 \003(\0132\023"
+  ".greptime.v1.Option\"!\n\021UnsetTableOptions"
+  "\022\014\n\004keys\030\001 \003(\t\"\032\n\nDropColumn\022\014\n\004name\030\001 \001"
+  "(\t\"\025\n\007TableId\022\n\n\002id\030\001 \001(\r\"\024\n\006FlowId\022\n\n\002i"
+  "d\030\001 \001(\r\"\254\002\n\tColumnDef\022\014\n\004name\030\001 \001(\t\022.\n\td"
+  "ata_type\030\002 \001(\0162\033.greptime.v1.ColumnDataT"
+  "ype\022\023\n\013is_nullable\030\003 \001(\010\022\032\n\022default_cons"
+  "traint\030\004 \001(\014\0220\n\rsemantic_type\030\005 \001(\0162\031.gr"
+  "eptime.v1.SemanticType\022\017\n\007comment\030\006 \001(\t\022"
+  "@\n\022datatype_extension\030\007 \001(\0132$.greptime.v"
+  "1.ColumnDataTypeExtension\022+\n\007options\030\010 \001"
+  "(\0132\032.greptime.v1.ColumnOptions\"\230\001\n\021AddCo"
+  "lumnLocation\022B\n\rlocation_type\030\001 \001(\0162+.gr"
+  "eptime.v1.AddColumnLocation.LocationType"
+  "\022\031\n\021after_column_name\030\002 \001(\t\"$\n\014LocationT"
+  "ype\022\t\n\005FIRST\020\000\022\t\n\005AFTER\020\001\"\347\001\n\013SetFulltex"
+  "t\022\023\n\013column_name\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\'"
+  "\n\010analyzer\030\003 \001(\0162\025.greptime.v1.Analyzer\022"
+  "\026\n\016case_sensitive\030\004 \001(\010\022-\n\007backend\030\005 \001(\016"
+  "2\034.greptime.v1.FulltextBackend\022\023\n\013granul"
+  "arity\030\006 \001(\004\022\033\n\023false_positive_rate\030\007 \001(\001"
+  "\022\021\n\tpositions\030\010 \001(\010\"$\n\rUnsetFulltext\022\023\n\013"
+  "column_name\030\001 \001(\t\"\"\n\013SetInverted\022\023\n\013colu"
+  "mn_name\030\001 \001(\t\"$\n\rUnsetInverted\022\023\n\013column"
+  "_name\030\001 \001(\t\"\241\001\n\013SetSkipping\022\023\n\013column_na"
+  "me\030\001 \001(\t\022\016\n\006enable\030\002 \001(\010\022\023\n\013granularity\030"
+  "\003 \001(\004\022;\n\023skipping_index_type\030\004 \001(\0162\036.gre"
+  "ptime.v1.SkippingIndexType\022\033\n\023false_posi"
+  "tive_rate\030\005 \001(\001\"$\n\rUnsetSkipping\022\023\n\013colu"
+  "mn_name\030\001 \001(\t\"0\n\006SetHll\022\023\n\013column_name\030\001"
+  " \001(\t\022\021\n\tprecision\030\002 \001(\r\"\037\n\010UnsetHll\022\023\n\013c"
+  "olumn_name\030\001 \001(\t\"/\n\006SetKll\022\023\n\013column_nam"
+  "e\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\037\n\010UnsetKll\022\023\n"
+  "\013column_name\030\001 \001(\t\".\n\005SetMg\022\023\n\013column_na"
+  "me\030\001 \001(\t\022\020\n\010capacity\030\002 \001(\r\"\036\n\007UnsetMg\022\023\n"
+  "\013column_name\030\001 \001(\t\"\314\001\n\021AlterDatabaseExpr"
+  "\022\024\n\014catalog_name\030\001 \001(\t\022\023\n\013schema_name\030\002 "
+  "\001(\t\022\?\n\024set_database_options\030\003 \001(\0132\037.grep"
+  "time.v1.SetDatabaseOptionsH\000\022C\n\026unset_da"
+  "tabase_options\030\004 \001(\0132!.greptime.v1.Unset"
+  "DatabaseOptionsH\000B\006\n\004kind\"G\n\022SetDatabase"
+  "Options\0221\n\024set_database_options\030\001 \003(\0132\023."
+  "greptime.v1.Option\"$\n\024UnsetDatabaseOptio"
+  "ns\022\014\n\004keys\030\001 \003(\t\"\331\004\n\021CreateTriggerExpr\022\024"
+  "\n\014catalog_name\030\001 \001(\t\022\024\n\014trigger_name\030\002 \001"
+  "(\t\022\034\n\024create_if_not_exists\030\003 \001(\010\022\013\n\003sql\030"
+  "\004 \001(\t\022,\n\010channels\030\005 \003(\0132\032.greptime.v1.No"
+  "tifyChannel\022:\n\006labels\030\006 \003(\0132*.greptime.v"
+  "1.CreateTriggerExpr.LabelsEntry\022D\n\013annot"
+  "ations\030\007 \003(\0132/.greptime.v1.CreateTrigger"
+  "Expr.AnnotationsEntry\022+\n\010interval\030\010 \001(\0132"
+  "\031.google.protobuf.Duration\022\031\n\021raw_interv"
+  "al_expr\030\t \001(\t\022&\n\003for\030\n \001(\0132\031.google.prot"
+  "obuf.Duration\022\024\n\014for_raw_expr\030\013 \001(\t\0222\n\017k"
+  "eep_firing_for\030\014 \001(\0132\031.google.protobuf.D"
+  "uration\022 \n\030keep_firing_for_raw_expr\030\r \001("
+  "\t\032-\n\013LabelsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002"
+  " \001(\t:\0028\001\0322\n\020AnnotationsEntry\022\013\n\003key\030\001 \001("
+  "\t\022\r\n\005value\030\002 \001(\t:\0028\001\"]\n\rNotifyChannel\022\014\n"
+  "\004name\030\001 \001(\t\022.\n\007webhook\030\002 \001(\0132\033.greptime."
+  "v1.WebhookOptionsH\000B\016\n\014channel_type\"\177\n\016W"
+  "ebhookOptions\022\013\n\003url\030\001 \001(\t\0223\n\004opts\030\002 \003(\013"
+  "2%.greptime.v1.WebhookOptions.OptsEntry\032"
+  "+\n\tOptsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t"
+  ":\0028\001\"U\n\017DropTriggerExpr\022\024\n\014catalog_name\030"
+  "\001 \001(\t\022\024\n\014trigger_name\030\002 \001(\t\022\026\n\016drop_if_e"
+  "xists\030\003 \001(\010\"\252\001\n\rCommentOnExpr\022\024\n\014catalog"
+  "_name\030\001 \001(\t\022\023\n\013schema_name\030\002 \001(\t\0223\n\013obje"
+  "ct_type\030\003 \001(\0162\036.greptime.v1.CommentObjec"
+  "tType\022\023\n\013object_name\030\004 \001(\t\022\023\n\013column_nam"
+  "e\030\005 \001(\t\022\017\n\007comment\030\006 \001(\t*$\n\010Analyzer\022\013\n\007"
+  "ENGLISH\020\000\022\013\n\007CHINESE\020\001*)\n\017FulltextBacken"
+  "d\022\013\n\007TANTIVY\020\000\022\t\n\005BLOOM\020\001*%\n\021SkippingInd"
+  "exType\022\020\n\014BLOOM_FILTER\020\000*4\n\021CommentObjec"
+  "tType\022\t\n\005TABLE\020\000\022\n\n\006COLUMN\020\001\022\010\n\004FLOW\020\002BL"
+  "\n\016io.greptime.v1B\003DdlZ5github.com/Grepti"
+  "meTeam/greptime-proto/go/greptime/v1b\006pr"
+  "oto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fddl_2eproto_deps[2] = {
   &::descriptor_table_google_2fprotobuf_2fduration_2eproto,
@@ -2067,7 +2072,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fddl
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fddl_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fddl_2eproto = {
-    false, false, 9286, descriptor_table_protodef_greptime_2fv1_2fddl_2eproto,
+    false, false, 9324, descriptor_table_protodef_greptime_2fv1_2fddl_2eproto,
     "greptime/v1/ddl.proto",
     &descriptor_table_greptime_2fv1_2fddl_2eproto_once, descriptor_table_greptime_2fv1_2fddl_2eproto_deps, 2, 68,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fddl_2eproto::offsets,
@@ -13620,9 +13625,10 @@ JsonFulltextIndexOptions::JsonFulltextIndexOptions(const JsonFulltextIndexOption
   JsonFulltextIndexOptions* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.analyzer_){}
-    , decltype(_impl_.case_sensitive_){}
     , decltype(_impl_.backend_){}
     , decltype(_impl_.granularity_){}
+    , decltype(_impl_.case_sensitive_){}
+    , decltype(_impl_.positions_){}
     , decltype(_impl_.false_positive_rate_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
@@ -13639,9 +13645,10 @@ inline void JsonFulltextIndexOptions::SharedCtor(
   (void)is_message_owned;
   new (&_impl_) Impl_{
       decltype(_impl_.analyzer_){0}
-    , decltype(_impl_.case_sensitive_){false}
     , decltype(_impl_.backend_){0}
     , decltype(_impl_.granularity_){0u}
+    , decltype(_impl_.case_sensitive_){false}
+    , decltype(_impl_.positions_){false}
     , decltype(_impl_.false_positive_rate_){0}
     , /*decltype(_impl_._cached_size_)*/{}
   };
@@ -13724,6 +13731,14 @@ const char* JsonFulltextIndexOptions::_InternalParse(const char* ptr, ::_pbi::Pa
         } else
           goto handle_unusual;
         continue;
+      // bool positions = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 48)) {
+          _impl_.positions_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -13789,6 +13804,12 @@ uint8_t* JsonFulltextIndexOptions::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteDoubleToArray(5, this->_internal_false_positive_rate(), target);
   }
 
+  // bool positions = 6;
+  if (this->_internal_positions() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(6, this->_internal_positions(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -13811,11 +13832,6 @@ size_t JsonFulltextIndexOptions::ByteSizeLong() const {
       ::_pbi::WireFormatLite::EnumSize(this->_internal_analyzer());
   }
 
-  // bool case_sensitive = 2;
-  if (this->_internal_case_sensitive() != 0) {
-    total_size += 1 + 1;
-  }
-
   // .greptime.v1.FulltextBackend backend = 3;
   if (this->_internal_backend() != 0) {
     total_size += 1 +
@@ -13825,6 +13841,16 @@ size_t JsonFulltextIndexOptions::ByteSizeLong() const {
   // uint32 granularity = 4;
   if (this->_internal_granularity() != 0) {
     total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_granularity());
+  }
+
+  // bool case_sensitive = 2;
+  if (this->_internal_case_sensitive() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool positions = 6;
+  if (this->_internal_positions() != 0) {
+    total_size += 1 + 1;
   }
 
   // double false_positive_rate = 5;
@@ -13857,14 +13883,17 @@ void JsonFulltextIndexOptions::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_ms
   if (from._internal_analyzer() != 0) {
     _this->_internal_set_analyzer(from._internal_analyzer());
   }
-  if (from._internal_case_sensitive() != 0) {
-    _this->_internal_set_case_sensitive(from._internal_case_sensitive());
-  }
   if (from._internal_backend() != 0) {
     _this->_internal_set_backend(from._internal_backend());
   }
   if (from._internal_granularity() != 0) {
     _this->_internal_set_granularity(from._internal_granularity());
+  }
+  if (from._internal_case_sensitive() != 0) {
+    _this->_internal_set_case_sensitive(from._internal_case_sensitive());
+  }
+  if (from._internal_positions() != 0) {
+    _this->_internal_set_positions(from._internal_positions());
   }
   static_assert(sizeof(uint64_t) == sizeof(double), "Code assumes uint64_t and double are the same size.");
   double tmp_false_positive_rate = from._internal_false_positive_rate();
@@ -16076,6 +16105,7 @@ SetFulltext::SetFulltext(const SetFulltext& from)
     , decltype(_impl_.analyzer_){}
     , decltype(_impl_.enable_){}
     , decltype(_impl_.case_sensitive_){}
+    , decltype(_impl_.positions_){}
     , decltype(_impl_.granularity_){}
     , decltype(_impl_.false_positive_rate_){}
     , decltype(_impl_.backend_){}
@@ -16105,6 +16135,7 @@ inline void SetFulltext::SharedCtor(
     , decltype(_impl_.analyzer_){0}
     , decltype(_impl_.enable_){false}
     , decltype(_impl_.case_sensitive_){false}
+    , decltype(_impl_.positions_){false}
     , decltype(_impl_.granularity_){uint64_t{0u}}
     , decltype(_impl_.false_positive_rate_){0}
     , decltype(_impl_.backend_){0}
@@ -16213,6 +16244,14 @@ const char* SetFulltext::_InternalParse(const char* ptr, ::_pbi::ParseContext* c
         } else
           goto handle_unusual;
         continue;
+      // bool positions = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
+          _impl_.positions_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -16294,6 +16333,12 @@ uint8_t* SetFulltext::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteDoubleToArray(7, this->_internal_false_positive_rate(), target);
   }
 
+  // bool positions = 8;
+  if (this->_internal_positions() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(8, this->_internal_positions(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -16330,6 +16375,11 @@ size_t SetFulltext::ByteSizeLong() const {
 
   // bool case_sensitive = 4;
   if (this->_internal_case_sensitive() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool positions = 8;
+  if (this->_internal_positions() != 0) {
     total_size += 1 + 1;
   }
 
@@ -16382,6 +16432,9 @@ void SetFulltext::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PR
   }
   if (from._internal_case_sensitive() != 0) {
     _this->_internal_set_case_sensitive(from._internal_case_sensitive());
+  }
+  if (from._internal_positions() != 0) {
+    _this->_internal_set_positions(from._internal_positions());
   }
   if (from._internal_granularity() != 0) {
     _this->_internal_set_granularity(from._internal_granularity());
