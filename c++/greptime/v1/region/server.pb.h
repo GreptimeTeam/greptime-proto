@@ -5203,6 +5203,7 @@ class SyncColumns final :
 
   enum : int {
     kColumnDefsFieldNumber = 1,
+    kPrimaryKeyFieldNumber = 2,
   };
   // repeated .greptime.v1.region.RegionColumnDef column_defs = 1;
   int column_defs_size() const;
@@ -5222,6 +5223,28 @@ class SyncColumns final :
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::RegionColumnDef >&
       column_defs() const;
 
+  // repeated uint32 primary_key = 2;
+  int primary_key_size() const;
+  private:
+  int _internal_primary_key_size() const;
+  public:
+  void clear_primary_key();
+  private:
+  uint32_t _internal_primary_key(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      _internal_primary_key() const;
+  void _internal_add_primary_key(uint32_t value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      _internal_mutable_primary_key();
+  public:
+  uint32_t primary_key(int index) const;
+  void set_primary_key(int index, uint32_t value);
+  void add_primary_key(uint32_t value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+      primary_key() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+      mutable_primary_key();
+
   // @@protoc_insertion_point(class_scope:greptime.v1.region.SyncColumns)
  private:
   class _Internal;
@@ -5231,6 +5254,8 @@ class SyncColumns final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::RegionColumnDef > column_defs_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t > primary_key_;
+    mutable std::atomic<int> _primary_key_cached_byte_size_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -16061,6 +16086,53 @@ inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::greptime::v1::region::
 SyncColumns::column_defs() const {
   // @@protoc_insertion_point(field_list:greptime.v1.region.SyncColumns.column_defs)
   return _impl_.column_defs_;
+}
+
+// repeated uint32 primary_key = 2;
+inline int SyncColumns::_internal_primary_key_size() const {
+  return _impl_.primary_key_.size();
+}
+inline int SyncColumns::primary_key_size() const {
+  return _internal_primary_key_size();
+}
+inline void SyncColumns::clear_primary_key() {
+  _impl_.primary_key_.Clear();
+}
+inline uint32_t SyncColumns::_internal_primary_key(int index) const {
+  return _impl_.primary_key_.Get(index);
+}
+inline uint32_t SyncColumns::primary_key(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.SyncColumns.primary_key)
+  return _internal_primary_key(index);
+}
+inline void SyncColumns::set_primary_key(int index, uint32_t value) {
+  _impl_.primary_key_.Set(index, value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.SyncColumns.primary_key)
+}
+inline void SyncColumns::_internal_add_primary_key(uint32_t value) {
+  _impl_.primary_key_.Add(value);
+}
+inline void SyncColumns::add_primary_key(uint32_t value) {
+  _internal_add_primary_key(value);
+  // @@protoc_insertion_point(field_add:greptime.v1.region.SyncColumns.primary_key)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+SyncColumns::_internal_primary_key() const {
+  return _impl_.primary_key_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >&
+SyncColumns::primary_key() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.SyncColumns.primary_key)
+  return _internal_primary_key();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+SyncColumns::_internal_mutable_primary_key() {
+  return &_impl_.primary_key_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint32_t >*
+SyncColumns::mutable_primary_key() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.SyncColumns.primary_key)
+  return _internal_mutable_primary_key();
 }
 
 // -------------------------------------------------------------------

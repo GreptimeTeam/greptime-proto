@@ -855,6 +855,9 @@ pub mod alter_request {
 pub struct SyncColumns {
     #[prost(message, repeated, tag = "1")]
     pub column_defs: ::prost::alloc::vec::Vec<RegionColumnDef>,
+    /// Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+    #[prost(uint32, repeated, tag = "2")]
+    pub primary_key: ::prost::alloc::vec::Vec<u32>,
 }
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]

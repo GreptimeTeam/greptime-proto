@@ -28668,6 +28668,35 @@ java.lang.String defaultValue);
      */
     io.greptime.v1.region.Server.RegionColumnDefOrBuilder getColumnDefsOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+     * </pre>
+     *
+     * <code>repeated uint32 primary_key = 2;</code>
+     * @return A list containing the primaryKey.
+     */
+    java.util.List<java.lang.Integer> getPrimaryKeyList();
+    /**
+     * <pre>
+     * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+     * </pre>
+     *
+     * <code>repeated uint32 primary_key = 2;</code>
+     * @return The count of primaryKey.
+     */
+    int getPrimaryKeyCount();
+    /**
+     * <pre>
+     * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+     * </pre>
+     *
+     * <code>repeated uint32 primary_key = 2;</code>
+     * @param index The index of the element to return.
+     * @return The primaryKey at the given index.
+     */
+    int getPrimaryKey(int index);
   }
   /**
    * Protobuf type {@code greptime.v1.region.SyncColumns}
@@ -28683,6 +28712,7 @@ java.lang.String defaultValue);
     }
     private SyncColumns() {
       columnDefs_ = java.util.Collections.emptyList();
+      primaryKey_ = emptyIntList();
     }
 
     @java.lang.Override
@@ -28725,6 +28755,27 @@ java.lang.String defaultValue);
                   input.readMessage(io.greptime.v1.region.Server.RegionColumnDef.parser(), extensionRegistry));
               break;
             }
+            case 16: {
+              if (!((mutable_bitField0_ & 0x00000002) != 0)) {
+                primaryKey_ = newIntList();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              primaryKey_.addInt(input.readUInt32());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) != 0) && input.getBytesUntilLimit() > 0) {
+                primaryKey_ = newIntList();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                primaryKey_.addInt(input.readUInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
             default: {
               if (!parseUnknownField(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -28744,6 +28795,9 @@ java.lang.String defaultValue);
       } finally {
         if (((mutable_bitField0_ & 0x00000001) != 0)) {
           columnDefs_ = java.util.Collections.unmodifiableList(columnDefs_);
+        }
+        if (((mutable_bitField0_ & 0x00000002) != 0)) {
+          primaryKey_.makeImmutable(); // C
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -28802,6 +28856,46 @@ java.lang.String defaultValue);
       return columnDefs_.get(index);
     }
 
+    public static final int PRIMARY_KEY_FIELD_NUMBER = 2;
+    private com.google.protobuf.Internal.IntList primaryKey_;
+    /**
+     * <pre>
+     * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+     * </pre>
+     *
+     * <code>repeated uint32 primary_key = 2;</code>
+     * @return A list containing the primaryKey.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Integer>
+        getPrimaryKeyList() {
+      return primaryKey_;
+    }
+    /**
+     * <pre>
+     * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+     * </pre>
+     *
+     * <code>repeated uint32 primary_key = 2;</code>
+     * @return The count of primaryKey.
+     */
+    public int getPrimaryKeyCount() {
+      return primaryKey_.size();
+    }
+    /**
+     * <pre>
+     * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+     * </pre>
+     *
+     * <code>repeated uint32 primary_key = 2;</code>
+     * @param index The index of the element to return.
+     * @return The primaryKey at the given index.
+     */
+    public int getPrimaryKey(int index) {
+      return primaryKey_.getInt(index);
+    }
+    private int primaryKeyMemoizedSerializedSize = -1;
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -28816,8 +28910,16 @@ java.lang.String defaultValue);
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      getSerializedSize();
       for (int i = 0; i < columnDefs_.size(); i++) {
         output.writeMessage(1, columnDefs_.get(i));
+      }
+      if (getPrimaryKeyList().size() > 0) {
+        output.writeUInt32NoTag(18);
+        output.writeUInt32NoTag(primaryKeyMemoizedSerializedSize);
+      }
+      for (int i = 0; i < primaryKey_.size(); i++) {
+        output.writeUInt32NoTag(primaryKey_.getInt(i));
       }
       unknownFields.writeTo(output);
     }
@@ -28831,6 +28933,20 @@ java.lang.String defaultValue);
       for (int i = 0; i < columnDefs_.size(); i++) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(1, columnDefs_.get(i));
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < primaryKey_.size(); i++) {
+          dataSize += com.google.protobuf.CodedOutputStream
+            .computeUInt32SizeNoTag(primaryKey_.getInt(i));
+        }
+        size += dataSize;
+        if (!getPrimaryKeyList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream
+              .computeInt32SizeNoTag(dataSize);
+        }
+        primaryKeyMemoizedSerializedSize = dataSize;
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -28849,6 +28965,8 @@ java.lang.String defaultValue);
 
       if (!getColumnDefsList()
           .equals(other.getColumnDefsList())) return false;
+      if (!getPrimaryKeyList()
+          .equals(other.getPrimaryKeyList())) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
       return true;
     }
@@ -28863,6 +28981,10 @@ java.lang.String defaultValue);
       if (getColumnDefsCount() > 0) {
         hash = (37 * hash) + COLUMN_DEFS_FIELD_NUMBER;
         hash = (53 * hash) + getColumnDefsList().hashCode();
+      }
+      if (getPrimaryKeyCount() > 0) {
+        hash = (37 * hash) + PRIMARY_KEY_FIELD_NUMBER;
+        hash = (53 * hash) + getPrimaryKeyList().hashCode();
       }
       hash = (29 * hash) + unknownFields.hashCode();
       memoizedHashCode = hash;
@@ -29004,6 +29126,8 @@ java.lang.String defaultValue);
         } else {
           columnDefsBuilder_.clear();
         }
+        primaryKey_ = emptyIntList();
+        bitField0_ = (bitField0_ & ~0x00000002);
         return this;
       }
 
@@ -29040,6 +29164,11 @@ java.lang.String defaultValue);
         } else {
           result.columnDefs_ = columnDefsBuilder_.build();
         }
+        if (((bitField0_ & 0x00000002) != 0)) {
+          primaryKey_.makeImmutable();
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.primaryKey_ = primaryKey_;
         onBuilt();
         return result;
       }
@@ -29113,6 +29242,16 @@ java.lang.String defaultValue);
               columnDefsBuilder_.addAllMessages(other.columnDefs_);
             }
           }
+        }
+        if (!other.primaryKey_.isEmpty()) {
+          if (primaryKey_.isEmpty()) {
+            primaryKey_ = other.primaryKey_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensurePrimaryKeyIsMutable();
+            primaryKey_.addAll(other.primaryKey_);
+          }
+          onChanged();
         }
         this.mergeUnknownFields(other.unknownFields);
         onChanged();
@@ -29382,6 +29521,113 @@ java.lang.String defaultValue);
           columnDefs_ = null;
         }
         return columnDefsBuilder_;
+      }
+
+      private com.google.protobuf.Internal.IntList primaryKey_ = emptyIntList();
+      private void ensurePrimaryKeyIsMutable() {
+        if (!((bitField0_ & 0x00000002) != 0)) {
+          primaryKey_ = mutableCopy(primaryKey_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <pre>
+       * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+       * </pre>
+       *
+       * <code>repeated uint32 primary_key = 2;</code>
+       * @return A list containing the primaryKey.
+       */
+      public java.util.List<java.lang.Integer>
+          getPrimaryKeyList() {
+        return ((bitField0_ & 0x00000002) != 0) ?
+                 java.util.Collections.unmodifiableList(primaryKey_) : primaryKey_;
+      }
+      /**
+       * <pre>
+       * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+       * </pre>
+       *
+       * <code>repeated uint32 primary_key = 2;</code>
+       * @return The count of primaryKey.
+       */
+      public int getPrimaryKeyCount() {
+        return primaryKey_.size();
+      }
+      /**
+       * <pre>
+       * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+       * </pre>
+       *
+       * <code>repeated uint32 primary_key = 2;</code>
+       * @param index The index of the element to return.
+       * @return The primaryKey at the given index.
+       */
+      public int getPrimaryKey(int index) {
+        return primaryKey_.getInt(index);
+      }
+      /**
+       * <pre>
+       * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+       * </pre>
+       *
+       * <code>repeated uint32 primary_key = 2;</code>
+       * @param index The index to set the value at.
+       * @param value The primaryKey to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPrimaryKey(
+          int index, int value) {
+        ensurePrimaryKeyIsMutable();
+        primaryKey_.setInt(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+       * </pre>
+       *
+       * <code>repeated uint32 primary_key = 2;</code>
+       * @param value The primaryKey to add.
+       * @return This builder for chaining.
+       */
+      public Builder addPrimaryKey(int value) {
+        ensurePrimaryKeyIsMutable();
+        primaryKey_.addInt(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+       * </pre>
+       *
+       * <code>repeated uint32 primary_key = 2;</code>
+       * @param values The primaryKey to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllPrimaryKey(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensurePrimaryKeyIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(
+            values, primaryKey_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+       * </pre>
+       *
+       * <code>repeated uint32 primary_key = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPrimaryKey() {
+        primaryKey_ = emptyIntList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -55034,97 +55280,98 @@ java.lang.String defaultValue);
       "tsH\000\0227\n\014sync_columns\030\020 \001(\0132\037.greptime.v1" +
       ".region.SyncColumnsH\000\0229\n\021set_json_settin" +
       "gs\030\021 \001(\0132\034.greptime.v1.SetJsonSettingsH\000" +
-      "\022\026\n\016schema_version\030\004 \001(\004B\006\n\004kind\"G\n\013Sync" +
+      "\022\026\n\016schema_version\030\004 \001(\004B\006\n\004kind\"\\\n\013Sync" +
       "Columns\0228\n\013column_defs\030\001 \003(\0132#.greptime." +
-      "v1.region.RegionColumnDef\"@\n\nAddColumns\022" +
-      "2\n\013add_columns\030\001 \003(\0132\035.greptime.v1.regio" +
-      "n.AddColumn\"C\n\013DropColumns\0224\n\014drop_colum" +
-      "ns\030\001 \003(\0132\036.greptime.v1.region.DropColumn" +
-      "\"v\n\tAddColumn\0227\n\ncolumn_def\030\001 \001(\0132#.grep" +
-      "time.v1.region.RegionColumnDef\0220\n\010locati" +
-      "on\030\003 \001(\0132\036.greptime.v1.AddColumnLocation" +
-      "\"\032\n\nDropColumn\022\014\n\004name\030\001 \001(\t\"!\n\014FlushReq" +
-      "uest\022\021\n\tregion_id\030\001 \001(\004\"\t\n\007Regular\"&\n\014St" +
-      "rictWindow\022\026\n\016window_seconds\030\001 \001(\003\"[\n\023Co" +
-      "mpactionTimeRange\022\r\n\005start\030\001 \001(\003\022\013\n\003end\030" +
-      "\002 \001(\003\022(\n\ttime_unit\030\003 \001(\0162\025.greptime.v1.T" +
-      "imeUnit\"\353\001\n\016CompactRequest\022\021\n\tregion_id\030" +
-      "\001 \001(\004\022.\n\007regular\030\002 \001(\0132\033.greptime.v1.reg" +
-      "ion.RegularH\000\0229\n\rstrict_window\030\003 \001(\0132 .g" +
-      "reptime.v1.region.StrictWindowH\000\022\023\n\013para" +
-      "llelism\030\004 \001(\r\022;\n\ntime_range\030\005 \001(\0132\'.grep" +
-      "time.v1.region.CompactionTimeRangeB\t\n\007op" +
-      "tions\"\270\001\n\017TruncateRequest\022\021\n\tregion_id\030\001" +
-      " \001(\004\022&\n\003all\030\002 \001(\0132\027.greptime.v1.region.A" +
-      "llH\000\022.\n\013time_ranges\030\003 \001(\0132\027.greptime.v1." +
-      "TimeRangesH\000\0222\n\tunflushed\030\004 \001(\0132\035.grepti" +
-      "me.v1.region.UnflushedH\000B\006\n\004kind\"\005\n\003All\"" +
-      "\013\n\tUnflushed\"P\n\017RegionColumnDef\022*\n\ncolum" +
-      "n_def\030\001 \001(\0132\026.greptime.v1.ColumnDef\022\021\n\tc" +
-      "olumn_id\030\002 \001(\r\"\371\001\n\021BulkInsertRequest\022\021\n\t" +
-      "region_id\030\001 \001(\004\022*\n\tarrow_ipc\030\002 \001(\0132\025.gre" +
-      "ptime.v1.ArrowIpcH\000\022A\n\026partition_expr_ve" +
-      "rsion\030\003 \001(\0132!.greptime.v1.PartitionExprV" +
-      "ersion\022H\n\026aligned_schema_version\030\004 \001(\0132(" +
-      ".greptime.v1.region.AlignedSchemaVersion" +
-      "\022\020\n\010skip_wal\030\005 \001(\010B\006\n\004body\".\n\024AlignedSch" +
-      "emaVersion\022\026\n\016schema_version\030\001 \001(\004\"1\n\020Mi" +
-      "toManifestInfo\022\035\n\025data_manifest_version\030" +
-      "\001 \001(\004\"V\n\022MetricManifestInfo\022\035\n\025data_mani" +
-      "fest_version\030\001 \001(\004\022!\n\031metadata_manifest_" +
-      "version\030\002 \001(\004\"\275\001\n\013SyncRequest\022\021\n\tregion_" +
-      "id\030\001 \001(\004\022B\n\022mito_manifest_info\030\002 \001(\0132$.g" +
-      "reptime.v1.region.MitoManifestInfoH\000\022F\n\024" +
-      "metric_manifest_info\030\003 \001(\0132&.greptime.v1" +
-      ".region.MetricManifestInfoH\000B\017\n\rmanifest" +
-      "_info\")\n\023ListMetadataRequest\022\022\n\nregion_i" +
-      "ds\030\001 \003(\004\"\370\001\n\021BuildIndexRequest\022\021\n\tregion" +
-      "_id\030\001 \001(\004\022J\n\tsst_index\030\002 \001(\01325.greptime." +
-      "v1.region.BuildIndexRequest.SstIndexOpti" +
-      "onsH\000\022P\n\014series_index\030\003 \001(\01328.greptime.v" +
-      "1.region.BuildIndexRequest.SeriesIndexOp" +
-      "tionsH\000\032\021\n\017SstIndexOptions\032\024\n\022SeriesInde" +
-      "xOptionsB\t\n\007options\"\031\n\tFileMetas\022\014\n\004data" +
-      "\030\001 \001(\014\"z\n\033ApplyStagingManifestRequest\022\021\n" +
-      "\tregion_id\030\001 \001(\004\022\026\n\016partition_expr\030\002 \001(\t" +
-      "\022\031\n\021central_region_id\030\003 \001(\004\022\025\n\rmanifest_" +
-      "path\030\004 \001(\t\"\266\001\n\026RemoteDynFilterRequest\022\020\n" +
-      "\010query_id\030\001 \001(\t\022;\n\006update\030\002 \001(\0132).grepti" +
-      "me.v1.region.RemoteDynFilterUpdateH\000\022C\n\n" +
-      "unregister\030\003 \001(\0132-.greptime.v1.region.Re" +
-      "moteDynFilterUnregisterH\000B\010\n\006action\"d\n\025R" +
-      "emoteDynFilterUpdate\022\021\n\tfilter_id\030\001 \001(\t\022" +
-      "\017\n\007payload\030\002 \001(\014\022\022\n\ngeneration\030\003 \001(\004\022\023\n\013" +
-      "is_complete\030\004 \001(\010\".\n\031RemoteDynFilterUnre" +
-      "gister\022\021\n\tfilter_id\030\001 \001(\t\"6\n\022ScanBoundsE" +
-      "nvelope\022\017\n\007version\030\001 \001(\r\022\017\n\007payload\030\002 \001(" +
-      "\014\"\354\002\n\026BatchScanBoundsRequest\0227\n\006header\030\001" +
-      " \001(\0132\'.greptime.v1.region.RegionRequestH" +
-      "eader\022\025\n\010table_id\030\002 \001(\rH\000\210\001\001\022\026\n\nregion_i" +
-      "ds\030\003 \003(\004B\002\020\001\022\033\n\023expected_schema_ipc\030\004 \001(" +
-      "\014\022D\n\017column_bindings\030\005 \003(\0132+.greptime.v1" +
-      ".region.ScanBoundsColumnBinding\022\032\n\022filte" +
-      "r_exprs_proto\030\006 \003(\014\022\033\n\016timeout_micros\030\007 " +
-      "\001(\004H\001\210\001\001\022\033\n\016max_work_units\030\010 \001(\004H\002\210\001\001B\013\n" +
-      "\t_table_idB\021\n\017_timeout_microsB\021\n\017_max_wo" +
-      "rk_units\"\210\001\n\027ScanBoundsColumnBinding\022\026\n\t" +
-      "column_id\030\001 \001(\rH\000\210\001\001\0225\n\rsemantic_type\030\002 " +
-      "\001(\0162\031.greptime.v1.SemanticTypeH\001\210\001\001B\014\n\n_" +
-      "column_idB\020\n\016_semantic_type\"\217\001\n\027BatchSca" +
-      "nBoundsResponse\022:\n\007regions\030\001 \003(\0132).grept" +
-      "ime.v1.region.RegionScanBoundsEntry\022 \n\023c" +
-      "onsumed_work_units\030\002 \001(\004H\000\210\001\001B\026\n\024_consum" +
-      "ed_work_units\"s\n\025RegionScanBoundsEntry\022\026" +
-      "\n\tregion_id\030\001 \001(\004H\000\210\001\001\0224\n\006bounds\030\002 \001(\0132$" +
-      ".greptime.v1.region.RegionScanBoundsB\014\n\n" +
-      "_region_id\"h\n\020RegionScanBounds\022\025\n\010max_ro" +
-      "ws\030\001 \001(\004H\000\210\001\001\022\034\n\017scan_cost_bytes\030\002 \001(\004H\001" +
-      "\210\001\001B\013\n\t_max_rowsB\022\n\020_scan_cost_bytes2Y\n\006" +
-      "Region\022O\n\006Handle\022!.greptime.v1.region.Re" +
-      "gionRequest\032\".greptime.v1.region.RegionR" +
-      "esponseB]\n\025io.greptime.v1.regionB\006Server" +
-      "Z<github.com/GreptimeTeam/greptime-proto" +
-      "/go/greptime/v1/regionb\006proto3"
+      "v1.region.RegionColumnDef\022\023\n\013primary_key" +
+      "\030\002 \003(\r\"@\n\nAddColumns\0222\n\013add_columns\030\001 \003(" +
+      "\0132\035.greptime.v1.region.AddColumn\"C\n\013Drop" +
+      "Columns\0224\n\014drop_columns\030\001 \003(\0132\036.greptime" +
+      ".v1.region.DropColumn\"v\n\tAddColumn\0227\n\nco" +
+      "lumn_def\030\001 \001(\0132#.greptime.v1.region.Regi" +
+      "onColumnDef\0220\n\010location\030\003 \001(\0132\036.greptime" +
+      ".v1.AddColumnLocation\"\032\n\nDropColumn\022\014\n\004n" +
+      "ame\030\001 \001(\t\"!\n\014FlushRequest\022\021\n\tregion_id\030\001" +
+      " \001(\004\"\t\n\007Regular\"&\n\014StrictWindow\022\026\n\016windo" +
+      "w_seconds\030\001 \001(\003\"[\n\023CompactionTimeRange\022\r" +
+      "\n\005start\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022(\n\ttime_unit\030" +
+      "\003 \001(\0162\025.greptime.v1.TimeUnit\"\353\001\n\016Compact" +
+      "Request\022\021\n\tregion_id\030\001 \001(\004\022.\n\007regular\030\002 " +
+      "\001(\0132\033.greptime.v1.region.RegularH\000\0229\n\rst" +
+      "rict_window\030\003 \001(\0132 .greptime.v1.region.S" +
+      "trictWindowH\000\022\023\n\013parallelism\030\004 \001(\r\022;\n\nti" +
+      "me_range\030\005 \001(\0132\'.greptime.v1.region.Comp" +
+      "actionTimeRangeB\t\n\007options\"\270\001\n\017TruncateR" +
+      "equest\022\021\n\tregion_id\030\001 \001(\004\022&\n\003all\030\002 \001(\0132\027" +
+      ".greptime.v1.region.AllH\000\022.\n\013time_ranges" +
+      "\030\003 \001(\0132\027.greptime.v1.TimeRangesH\000\0222\n\tunf" +
+      "lushed\030\004 \001(\0132\035.greptime.v1.region.Unflus" +
+      "hedH\000B\006\n\004kind\"\005\n\003All\"\013\n\tUnflushed\"P\n\017Reg" +
+      "ionColumnDef\022*\n\ncolumn_def\030\001 \001(\0132\026.grept" +
+      "ime.v1.ColumnDef\022\021\n\tcolumn_id\030\002 \001(\r\"\371\001\n\021" +
+      "BulkInsertRequest\022\021\n\tregion_id\030\001 \001(\004\022*\n\t" +
+      "arrow_ipc\030\002 \001(\0132\025.greptime.v1.ArrowIpcH\000" +
+      "\022A\n\026partition_expr_version\030\003 \001(\0132!.grept" +
+      "ime.v1.PartitionExprVersion\022H\n\026aligned_s" +
+      "chema_version\030\004 \001(\0132(.greptime.v1.region" +
+      ".AlignedSchemaVersion\022\020\n\010skip_wal\030\005 \001(\010B" +
+      "\006\n\004body\".\n\024AlignedSchemaVersion\022\026\n\016schem" +
+      "a_version\030\001 \001(\004\"1\n\020MitoManifestInfo\022\035\n\025d" +
+      "ata_manifest_version\030\001 \001(\004\"V\n\022MetricMani" +
+      "festInfo\022\035\n\025data_manifest_version\030\001 \001(\004\022" +
+      "!\n\031metadata_manifest_version\030\002 \001(\004\"\275\001\n\013S" +
+      "yncRequest\022\021\n\tregion_id\030\001 \001(\004\022B\n\022mito_ma" +
+      "nifest_info\030\002 \001(\0132$.greptime.v1.region.M" +
+      "itoManifestInfoH\000\022F\n\024metric_manifest_inf" +
+      "o\030\003 \001(\0132&.greptime.v1.region.MetricManif" +
+      "estInfoH\000B\017\n\rmanifest_info\")\n\023ListMetada" +
+      "taRequest\022\022\n\nregion_ids\030\001 \003(\004\"\370\001\n\021BuildI" +
+      "ndexRequest\022\021\n\tregion_id\030\001 \001(\004\022J\n\tsst_in" +
+      "dex\030\002 \001(\01325.greptime.v1.region.BuildInde" +
+      "xRequest.SstIndexOptionsH\000\022P\n\014series_ind" +
+      "ex\030\003 \001(\01328.greptime.v1.region.BuildIndex" +
+      "Request.SeriesIndexOptionsH\000\032\021\n\017SstIndex" +
+      "Options\032\024\n\022SeriesIndexOptionsB\t\n\007options" +
+      "\"\031\n\tFileMetas\022\014\n\004data\030\001 \001(\014\"z\n\033ApplyStag" +
+      "ingManifestRequest\022\021\n\tregion_id\030\001 \001(\004\022\026\n" +
+      "\016partition_expr\030\002 \001(\t\022\031\n\021central_region_" +
+      "id\030\003 \001(\004\022\025\n\rmanifest_path\030\004 \001(\t\"\266\001\n\026Remo" +
+      "teDynFilterRequest\022\020\n\010query_id\030\001 \001(\t\022;\n\006" +
+      "update\030\002 \001(\0132).greptime.v1.region.Remote" +
+      "DynFilterUpdateH\000\022C\n\nunregister\030\003 \001(\0132-." +
+      "greptime.v1.region.RemoteDynFilterUnregi" +
+      "sterH\000B\010\n\006action\"d\n\025RemoteDynFilterUpdat" +
+      "e\022\021\n\tfilter_id\030\001 \001(\t\022\017\n\007payload\030\002 \001(\014\022\022\n" +
+      "\ngeneration\030\003 \001(\004\022\023\n\013is_complete\030\004 \001(\010\"." +
+      "\n\031RemoteDynFilterUnregister\022\021\n\tfilter_id" +
+      "\030\001 \001(\t\"6\n\022ScanBoundsEnvelope\022\017\n\007version\030" +
+      "\001 \001(\r\022\017\n\007payload\030\002 \001(\014\"\354\002\n\026BatchScanBoun" +
+      "dsRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v1." +
+      "region.RegionRequestHeader\022\025\n\010table_id\030\002" +
+      " \001(\rH\000\210\001\001\022\026\n\nregion_ids\030\003 \003(\004B\002\020\001\022\033\n\023exp" +
+      "ected_schema_ipc\030\004 \001(\014\022D\n\017column_binding" +
+      "s\030\005 \003(\0132+.greptime.v1.region.ScanBoundsC" +
+      "olumnBinding\022\032\n\022filter_exprs_proto\030\006 \003(\014" +
+      "\022\033\n\016timeout_micros\030\007 \001(\004H\001\210\001\001\022\033\n\016max_wor" +
+      "k_units\030\010 \001(\004H\002\210\001\001B\013\n\t_table_idB\021\n\017_time" +
+      "out_microsB\021\n\017_max_work_units\"\210\001\n\027ScanBo" +
+      "undsColumnBinding\022\026\n\tcolumn_id\030\001 \001(\rH\000\210\001" +
+      "\001\0225\n\rsemantic_type\030\002 \001(\0162\031.greptime.v1.S" +
+      "emanticTypeH\001\210\001\001B\014\n\n_column_idB\020\n\016_seman" +
+      "tic_type\"\217\001\n\027BatchScanBoundsResponse\022:\n\007" +
+      "regions\030\001 \003(\0132).greptime.v1.region.Regio" +
+      "nScanBoundsEntry\022 \n\023consumed_work_units\030" +
+      "\002 \001(\004H\000\210\001\001B\026\n\024_consumed_work_units\"s\n\025Re" +
+      "gionScanBoundsEntry\022\026\n\tregion_id\030\001 \001(\004H\000" +
+      "\210\001\001\0224\n\006bounds\030\002 \001(\0132$.greptime.v1.region" +
+      ".RegionScanBoundsB\014\n\n_region_id\"h\n\020Regio" +
+      "nScanBounds\022\025\n\010max_rows\030\001 \001(\004H\000\210\001\001\022\034\n\017sc" +
+      "an_cost_bytes\030\002 \001(\004H\001\210\001\001B\013\n\t_max_rowsB\022\n" +
+      "\020_scan_cost_bytes2Y\n\006Region\022O\n\006Handle\022!." +
+      "greptime.v1.region.RegionRequest\032\".grept" +
+      "ime.v1.region.RegionResponseB]\n\025io.grept" +
+      "ime.v1.regionB\006ServerZ<github.com/Grepti" +
+      "meTeam/greptime-proto/go/greptime/v1/reg" +
+      "ionb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -55296,7 +55543,7 @@ java.lang.String defaultValue);
     internal_static_greptime_v1_region_SyncColumns_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SyncColumns_descriptor,
-        new java.lang.String[] { "ColumnDefs", });
+        new java.lang.String[] { "ColumnDefs", "PrimaryKey", });
     internal_static_greptime_v1_region_AddColumns_descriptor =
       getDescriptor().getMessageTypes().get(22);
     internal_static_greptime_v1_region_AddColumns_fieldAccessorTable = new
