@@ -248,6 +248,8 @@ message AlterRequest {
 
 message SyncColumns {
   repeated RegionColumnDef column_defs = 1;
+  // Primary key column IDs in encoding order. If empty, use tag order in column_defs.
+  repeated uint32 primary_key = 2;
 }
 
 message AddColumns {
