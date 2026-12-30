@@ -169,6 +169,16 @@ message HeartbeatConfig {
   bool gc_enabled = 3;
 }
 
+// The ownership term of a region and the first term of its current leader, as
+// the region route stores them.
+message RegionOwnership {
+  // The last term issued for the region. While the leader is downgrading, it
+  // belongs to the migration target and not to the leader.
+  uint64 owner_term = 1;
+  // The term from which the current leader has led without a break.
+  uint64 leader_start_term = 2;
+}
+
 // The granted region is the region that the meta server granted leases.
 message GrantedRegion {
   uint64 region_id = 1;
@@ -177,6 +187,9 @@ message GrantedRegion {
   // region as its target, not from the region route. Each registration uses a
   // new non-zero value; 0 means the field is not set.
   uint64 candidate_lease_id = 3;
+  // Set on a lease for any role if the region route stores it. Missing means
+  // that the terms are unknown, not that they are 0.
+  RegionOwnership ownership = 4;
   map<string, bytes> extensions = 99;
 }
 

@@ -358,6 +358,7 @@ mod tests {
             region_id: legacy_region.region_id,
             role: legacy_region.role,
             candidate_lease_id: 0,
+            ownership: None,
             extensions: legacy_region.extensions.clone(),
         };
         let legacy_encoded = legacy_region.encode_to_vec();
@@ -384,6 +385,47 @@ mod tests {
             legacy_region,
             LegacyGrantedRegion::decode(encoded.as_slice()).unwrap()
         );
+    }
+
+    #[test]
+    fn test_granted_region_ownership_wire_compatibility() {
+        let legacy_region = LegacyGrantedRegion {
+            region_id: 42,
+            role: RegionRole::Leader as i32,
+            extensions: HashMap::from([("test.extension".to_string(), vec![1, 2, 3])]),
+        };
+        let legacy_encoded = legacy_region.encode_to_vec();
+        let unset_region = GrantedRegion::decode(legacy_encoded.as_slice()).unwrap();
+        assert_eq!(unset_region.ownership, None);
+        assert_eq!(legacy_encoded, unset_region.encode_to_vec());
+
+        // Terms of 0 stay distinct from missing terms.
+        for (owner_term, leader_start_term, field) in [
+            (7, 5, &[0x22, 0x04, 0x08, 0x07, 0x10, 0x05][..]),
+            (0, 0, &[0x22, 0x00][..]),
+        ] {
+            let set_region = GrantedRegion {
+                ownership: Some(RegionOwnership {
+                    owner_term,
+                    leader_start_term,
+                }),
+                ..unset_region.clone()
+            };
+            let encoded = set_region.encode_to_vec();
+            // The message of tag 4 comes before the extensions. The role is the default value,
+            // which is not encoded.
+            let mut expected = legacy_encoded.clone();
+            expected.splice(2..2, field.iter().copied());
+            assert_eq!(expected, encoded);
+            assert_eq!(
+                set_region,
+                GrantedRegion::decode(encoded.as_slice()).unwrap()
+            );
+            assert_eq!(
+                legacy_region,
+                LegacyGrantedRegion::decode(encoded.as_slice()).unwrap()
+            );
+        }
     }
 
     #[test]
