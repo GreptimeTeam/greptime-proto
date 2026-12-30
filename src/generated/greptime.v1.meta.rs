@@ -345,8 +345,6 @@ pub struct HeartbeatConfig {
     #[prost(bool, tag = "3")]
     pub gc_enabled: bool,
 }
-/// The ownership term of a region and the first term of its current leader, as
-/// the region route stores them.
 #[allow(clippy::all)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RegionOwnership {

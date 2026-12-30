@@ -217,6 +217,18 @@ mod tests {
         extensions: HashMap<String, Vec<u8>>,
     }
 
+    #[derive(Clone, PartialEq, Message)]
+    struct GrantedRegionWithoutOwnership {
+        #[prost(uint64, tag = "1")]
+        region_id: u64,
+        #[prost(enumeration = "RegionRole", tag = "2")]
+        role: i32,
+        #[prost(uint64, tag = "3")]
+        candidate_lease_id: u64,
+        #[prost(map = "string, bytes", tag = "99")]
+        extensions: HashMap<String, Vec<u8>>,
+    }
+
     #[test]
     fn test_heartbeat_response_extensions_round_trip() {
         let response = HeartbeatResponse {
@@ -389,41 +401,45 @@ mod tests {
 
     #[test]
     fn test_granted_region_ownership_wire_compatibility() {
-        let legacy_region = LegacyGrantedRegion {
+        let old_region = GrantedRegionWithoutOwnership {
             region_id: 42,
-            role: RegionRole::Leader as i32,
+            role: RegionRole::Follower as i32,
+            candidate_lease_id: 7,
             extensions: HashMap::from([("test.extension".to_string(), vec![1, 2, 3])]),
         };
-        let legacy_encoded = legacy_region.encode_to_vec();
-        let unset_region = GrantedRegion::decode(legacy_encoded.as_slice()).unwrap();
+        let old_encoded = old_region.encode_to_vec();
+        let unset_region = GrantedRegion::decode(old_encoded.as_slice()).unwrap();
+        assert_eq!(unset_region.candidate_lease_id, 7);
         assert_eq!(unset_region.ownership, None);
-        assert_eq!(legacy_encoded, unset_region.encode_to_vec());
+        assert_eq!(old_encoded, unset_region.encode_to_vec());
 
         // Terms of 0 stay distinct from missing terms.
-        for (owner_term, leader_start_term, field) in [
+        for (owner_term, leader_start_term, expected) in [
             (7, 5, &[0x22, 0x04, 0x08, 0x07, 0x10, 0x05][..]),
             (0, 0, &[0x22, 0x00][..]),
         ] {
+            let ownership = Some(RegionOwnership {
+                owner_term,
+                leader_start_term,
+            });
+            let ownership_only = GrantedRegion {
+                ownership,
+                ..Default::default()
+            };
+            assert_eq!(expected, ownership_only.encode_to_vec());
+
             let set_region = GrantedRegion {
-                ownership: Some(RegionOwnership {
-                    owner_term,
-                    leader_start_term,
-                }),
+                ownership,
                 ..unset_region.clone()
             };
             let encoded = set_region.encode_to_vec();
-            // The message of tag 4 comes before the extensions. The role is the default value,
-            // which is not encoded.
-            let mut expected = legacy_encoded.clone();
-            expected.splice(2..2, field.iter().copied());
-            assert_eq!(expected, encoded);
             assert_eq!(
                 set_region,
                 GrantedRegion::decode(encoded.as_slice()).unwrap()
             );
             assert_eq!(
-                legacy_region,
-                LegacyGrantedRegion::decode(encoded.as_slice()).unwrap()
+                old_region,
+                GrantedRegionWithoutOwnership::decode(encoded.as_slice()).unwrap()
             );
         }
     }

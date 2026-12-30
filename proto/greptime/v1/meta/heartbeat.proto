@@ -169,8 +169,6 @@ message HeartbeatConfig {
   bool gc_enabled = 3;
 }
 
-// The ownership term of a region and the first term of its current leader, as
-// the region route stores them.
 message RegionOwnership {
   // The last term issued for the region. While the leader is downgrading, it
   // belongs to the migration target and not to the leader.

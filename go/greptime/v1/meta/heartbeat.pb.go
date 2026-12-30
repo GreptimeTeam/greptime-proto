@@ -1000,8 +1000,6 @@ func (x *HeartbeatConfig) GetGcEnabled() bool {
 	return false
 }
 
-// The ownership term of a region and the first term of its current leader, as
-// the region route stores them.
 type RegionOwnership struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

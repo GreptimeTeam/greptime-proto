@@ -14457,11 +14457,6 @@ com.google.protobuf.ByteString defaultValue);
     long getLeaderStartTerm();
   }
   /**
-   * <pre>
-   * The ownership term of a region and the first term of its current leader, as
-   * the region route stores them.
-   * </pre>
-   *
    * Protobuf type {@code greptime.v1.meta.RegionOwnership}
    */
   public static final class RegionOwnership extends
@@ -14750,11 +14745,6 @@ com.google.protobuf.ByteString defaultValue);
       return builder;
     }
     /**
-     * <pre>
-     * The ownership term of a region and the first term of its current leader, as
-     * the region route stores them.
-     * </pre>
-     *
      * Protobuf type {@code greptime.v1.meta.RegionOwnership}
      */
     public static final class Builder extends
