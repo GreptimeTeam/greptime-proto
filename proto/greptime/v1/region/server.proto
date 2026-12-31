@@ -56,6 +56,11 @@ message DiscardPendingTailsRequest {
   uint64 datanode_id = 2;
 }
 
+// Invalidates the selected local caches on one datanode.
+message ClearCacheRequest {
+  string cache_name = 1;
+}
+
 message RegionRequest {
   RegionRequestHeader header = 1;
   // query request is handled in flight services.
@@ -83,6 +88,7 @@ message RegionRequest {
     CancelCompactionRequest cancel_compaction = 23;
     DiscardPendingTailsRequest discard_pending_tails = 24;
     SketchRequest sketch_query = 25;
+    ClearCacheRequest clear_cache = 28;
   }
 }
 

@@ -2536,6 +2536,584 @@ java.lang.String defaultValue);
 
   }
 
+  public interface ClearCacheRequestOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.region.ClearCacheRequest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>string cache_name = 1;</code>
+     * @return The cacheName.
+     */
+    java.lang.String getCacheName();
+    /**
+     * <code>string cache_name = 1;</code>
+     * @return The bytes for cacheName.
+     */
+    com.google.protobuf.ByteString
+        getCacheNameBytes();
+  }
+  /**
+   * <pre>
+   * Invalidates the selected local caches on one datanode.
+   * </pre>
+   *
+   * Protobuf type {@code greptime.v1.region.ClearCacheRequest}
+   */
+  public static final class ClearCacheRequest extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.region.ClearCacheRequest)
+      ClearCacheRequestOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use ClearCacheRequest.newBuilder() to construct.
+    private ClearCacheRequest(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private ClearCacheRequest() {
+      cacheName_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new ClearCacheRequest();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private ClearCacheRequest(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 10: {
+              java.lang.String s = input.readStringRequireUtf8();
+
+              cacheName_ = s;
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ClearCacheRequest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ClearCacheRequest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              io.greptime.v1.region.Server.ClearCacheRequest.class, io.greptime.v1.region.Server.ClearCacheRequest.Builder.class);
+    }
+
+    public static final int CACHE_NAME_FIELD_NUMBER = 1;
+    private volatile java.lang.Object cacheName_;
+    /**
+     * <code>string cache_name = 1;</code>
+     * @return The cacheName.
+     */
+    @java.lang.Override
+    public java.lang.String getCacheName() {
+      java.lang.Object ref = cacheName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        cacheName_ = s;
+        return s;
+      }
+    }
+    /**
+     * <code>string cache_name = 1;</code>
+     * @return The bytes for cacheName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCacheNameBytes() {
+      java.lang.Object ref = cacheName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        cacheName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(cacheName_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, cacheName_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(cacheName_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, cacheName_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof io.greptime.v1.region.Server.ClearCacheRequest)) {
+        return super.equals(obj);
+      }
+      io.greptime.v1.region.Server.ClearCacheRequest other = (io.greptime.v1.region.Server.ClearCacheRequest) obj;
+
+      if (!getCacheName()
+          .equals(other.getCacheName())) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + CACHE_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getCacheName().hashCode();
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static io.greptime.v1.region.Server.ClearCacheRequest parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(io.greptime.v1.region.Server.ClearCacheRequest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * Invalidates the selected local caches on one datanode.
+     * </pre>
+     *
+     * Protobuf type {@code greptime.v1.region.ClearCacheRequest}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.region.ClearCacheRequest)
+        io.greptime.v1.region.Server.ClearCacheRequestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ClearCacheRequest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ClearCacheRequest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                io.greptime.v1.region.Server.ClearCacheRequest.class, io.greptime.v1.region.Server.ClearCacheRequest.Builder.class);
+      }
+
+      // Construct using io.greptime.v1.region.Server.ClearCacheRequest.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        cacheName_ = "";
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return io.greptime.v1.region.Server.internal_static_greptime_v1_region_ClearCacheRequest_descriptor;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ClearCacheRequest getDefaultInstanceForType() {
+        return io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ClearCacheRequest build() {
+        io.greptime.v1.region.Server.ClearCacheRequest result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ClearCacheRequest buildPartial() {
+        io.greptime.v1.region.Server.ClearCacheRequest result = new io.greptime.v1.region.Server.ClearCacheRequest(this);
+        result.cacheName_ = cacheName_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof io.greptime.v1.region.Server.ClearCacheRequest) {
+          return mergeFrom((io.greptime.v1.region.Server.ClearCacheRequest)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(io.greptime.v1.region.Server.ClearCacheRequest other) {
+        if (other == io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance()) return this;
+        if (!other.getCacheName().isEmpty()) {
+          cacheName_ = other.cacheName_;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        io.greptime.v1.region.Server.ClearCacheRequest parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (io.greptime.v1.region.Server.ClearCacheRequest) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private java.lang.Object cacheName_ = "";
+      /**
+       * <code>string cache_name = 1;</code>
+       * @return The cacheName.
+       */
+      public java.lang.String getCacheName() {
+        java.lang.Object ref = cacheName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          cacheName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>string cache_name = 1;</code>
+       * @return The bytes for cacheName.
+       */
+      public com.google.protobuf.ByteString
+          getCacheNameBytes() {
+        java.lang.Object ref = cacheName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          cacheName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>string cache_name = 1;</code>
+       * @param value The cacheName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCacheName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  
+        cacheName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string cache_name = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCacheName() {
+        
+        cacheName_ = getDefaultInstance().getCacheName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>string cache_name = 1;</code>
+       * @param value The bytes for cacheName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCacheNameBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+        
+        cacheName_ = value;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.region.ClearCacheRequest)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.region.ClearCacheRequest)
+    private static final io.greptime.v1.region.Server.ClearCacheRequest DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new io.greptime.v1.region.Server.ClearCacheRequest();
+    }
+
+    public static io.greptime.v1.region.Server.ClearCacheRequest getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<ClearCacheRequest>
+        PARSER = new com.google.protobuf.AbstractParser<ClearCacheRequest>() {
+      @java.lang.Override
+      public ClearCacheRequest parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new ClearCacheRequest(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<ClearCacheRequest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<ClearCacheRequest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public io.greptime.v1.region.Server.ClearCacheRequest getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface RegionRequestOrBuilder extends
       // @@protoc_insertion_point(interface_extends:greptime.v1.region.RegionRequest)
       com.google.protobuf.MessageOrBuilder {
@@ -2899,6 +3477,21 @@ java.lang.String defaultValue);
      * <code>.greptime.v1.region.SketchRequest sketch_query = 25;</code>
      */
     io.greptime.v1.region.Sketch.SketchRequestOrBuilder getSketchQueryOrBuilder();
+
+    /**
+     * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+     * @return Whether the clearCache field is set.
+     */
+    boolean hasClearCache();
+    /**
+     * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+     * @return The clearCache.
+     */
+    io.greptime.v1.region.Server.ClearCacheRequest getClearCache();
+    /**
+     * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+     */
+    io.greptime.v1.region.Server.ClearCacheRequestOrBuilder getClearCacheOrBuilder();
 
     public io.greptime.v1.region.Server.RegionRequest.BodyCase getBodyCase();
   }
@@ -3282,6 +3875,20 @@ java.lang.String defaultValue);
               bodyCase_ = 25;
               break;
             }
+            case 226: {
+              io.greptime.v1.region.Server.ClearCacheRequest.Builder subBuilder = null;
+              if (bodyCase_ == 28) {
+                subBuilder = ((io.greptime.v1.region.Server.ClearCacheRequest) body_).toBuilder();
+              }
+              body_ =
+                  input.readMessage(io.greptime.v1.region.Server.ClearCacheRequest.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom((io.greptime.v1.region.Server.ClearCacheRequest) body_);
+                body_ = subBuilder.buildPartial();
+              }
+              bodyCase_ = 28;
+              break;
+            }
             default: {
               if (!parseUnknownField(
                   input, unknownFields, extensionRegistry, tag)) {
@@ -3344,6 +3951,7 @@ java.lang.String defaultValue);
       CANCEL_COMPACTION(23),
       DISCARD_PENDING_TAILS(24),
       SKETCH_QUERY(25),
+      CLEAR_CACHE(28),
       BODY_NOT_SET(0);
       private final int value;
       private BodyCase(int value) {
@@ -3384,6 +3992,7 @@ java.lang.String defaultValue);
           case 23: return CANCEL_COMPACTION;
           case 24: return DISCARD_PENDING_TAILS;
           case 25: return SKETCH_QUERY;
+          case 28: return CLEAR_CACHE;
           case 0: return BODY_NOT_SET;
           default: return null;
         }
@@ -4138,6 +4747,37 @@ java.lang.String defaultValue);
       return io.greptime.v1.region.Sketch.SketchRequest.getDefaultInstance();
     }
 
+    public static final int CLEAR_CACHE_FIELD_NUMBER = 28;
+    /**
+     * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+     * @return Whether the clearCache field is set.
+     */
+    @java.lang.Override
+    public boolean hasClearCache() {
+      return bodyCase_ == 28;
+    }
+    /**
+     * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+     * @return The clearCache.
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.ClearCacheRequest getClearCache() {
+      if (bodyCase_ == 28) {
+         return (io.greptime.v1.region.Server.ClearCacheRequest) body_;
+      }
+      return io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance();
+    }
+    /**
+     * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+     */
+    @java.lang.Override
+    public io.greptime.v1.region.Server.ClearCacheRequestOrBuilder getClearCacheOrBuilder() {
+      if (bodyCase_ == 28) {
+         return (io.greptime.v1.region.Server.ClearCacheRequest) body_;
+      }
+      return io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -4223,6 +4863,9 @@ java.lang.String defaultValue);
       }
       if (bodyCase_ == 25) {
         output.writeMessage(25, (io.greptime.v1.region.Sketch.SketchRequest) body_);
+      }
+      if (bodyCase_ == 28) {
+        output.writeMessage(28, (io.greptime.v1.region.Server.ClearCacheRequest) body_);
       }
       unknownFields.writeTo(output);
     }
@@ -4328,6 +4971,10 @@ java.lang.String defaultValue);
       if (bodyCase_ == 25) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(25, (io.greptime.v1.region.Sketch.SketchRequest) body_);
+      }
+      if (bodyCase_ == 28) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(28, (io.greptime.v1.region.Server.ClearCacheRequest) body_);
       }
       size += unknownFields.getSerializedSize();
       memoizedSize = size;
@@ -4443,6 +5090,10 @@ java.lang.String defaultValue);
           if (!getSketchQuery()
               .equals(other.getSketchQuery())) return false;
           break;
+        case 28:
+          if (!getClearCache()
+              .equals(other.getClearCache())) return false;
+          break;
         case 0:
         default:
       }
@@ -4553,6 +5204,10 @@ java.lang.String defaultValue);
         case 25:
           hash = (37 * hash) + SKETCH_QUERY_FIELD_NUMBER;
           hash = (53 * hash) + getSketchQuery().hashCode();
+          break;
+        case 28:
+          hash = (37 * hash) + CLEAR_CACHE_FIELD_NUMBER;
+          hash = (53 * hash) + getClearCache().hashCode();
           break;
         case 0:
         default:
@@ -4890,6 +5545,13 @@ java.lang.String defaultValue);
             result.body_ = sketchQueryBuilder_.build();
           }
         }
+        if (bodyCase_ == 28) {
+          if (clearCacheBuilder_ == null) {
+            result.body_ = body_;
+          } else {
+            result.body_ = clearCacheBuilder_.build();
+          }
+        }
         result.bodyCase_ = bodyCase_;
         onBuilt();
         return result;
@@ -5033,6 +5695,10 @@ java.lang.String defaultValue);
           }
           case SKETCH_QUERY: {
             mergeSketchQuery(other.getSketchQuery());
+            break;
+          }
+          case CLEAR_CACHE: {
+            mergeClearCache(other.getClearCache());
             break;
           }
           case BODY_NOT_SET: {
@@ -8466,6 +9132,148 @@ java.lang.String defaultValue);
         bodyCase_ = 25;
         onChanged();;
         return sketchQueryBuilder_;
+      }
+
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.region.Server.ClearCacheRequest, io.greptime.v1.region.Server.ClearCacheRequest.Builder, io.greptime.v1.region.Server.ClearCacheRequestOrBuilder> clearCacheBuilder_;
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       * @return Whether the clearCache field is set.
+       */
+      @java.lang.Override
+      public boolean hasClearCache() {
+        return bodyCase_ == 28;
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       * @return The clearCache.
+       */
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ClearCacheRequest getClearCache() {
+        if (clearCacheBuilder_ == null) {
+          if (bodyCase_ == 28) {
+            return (io.greptime.v1.region.Server.ClearCacheRequest) body_;
+          }
+          return io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance();
+        } else {
+          if (bodyCase_ == 28) {
+            return clearCacheBuilder_.getMessage();
+          }
+          return io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       */
+      public Builder setClearCache(io.greptime.v1.region.Server.ClearCacheRequest value) {
+        if (clearCacheBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          body_ = value;
+          onChanged();
+        } else {
+          clearCacheBuilder_.setMessage(value);
+        }
+        bodyCase_ = 28;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       */
+      public Builder setClearCache(
+          io.greptime.v1.region.Server.ClearCacheRequest.Builder builderForValue) {
+        if (clearCacheBuilder_ == null) {
+          body_ = builderForValue.build();
+          onChanged();
+        } else {
+          clearCacheBuilder_.setMessage(builderForValue.build());
+        }
+        bodyCase_ = 28;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       */
+      public Builder mergeClearCache(io.greptime.v1.region.Server.ClearCacheRequest value) {
+        if (clearCacheBuilder_ == null) {
+          if (bodyCase_ == 28 &&
+              body_ != io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance()) {
+            body_ = io.greptime.v1.region.Server.ClearCacheRequest.newBuilder((io.greptime.v1.region.Server.ClearCacheRequest) body_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            body_ = value;
+          }
+          onChanged();
+        } else {
+          if (bodyCase_ == 28) {
+            clearCacheBuilder_.mergeFrom(value);
+          } else {
+            clearCacheBuilder_.setMessage(value);
+          }
+        }
+        bodyCase_ = 28;
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       */
+      public Builder clearClearCache() {
+        if (clearCacheBuilder_ == null) {
+          if (bodyCase_ == 28) {
+            bodyCase_ = 0;
+            body_ = null;
+            onChanged();
+          }
+        } else {
+          if (bodyCase_ == 28) {
+            bodyCase_ = 0;
+            body_ = null;
+          }
+          clearCacheBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       */
+      public io.greptime.v1.region.Server.ClearCacheRequest.Builder getClearCacheBuilder() {
+        return getClearCacheFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       */
+      @java.lang.Override
+      public io.greptime.v1.region.Server.ClearCacheRequestOrBuilder getClearCacheOrBuilder() {
+        if ((bodyCase_ == 28) && (clearCacheBuilder_ != null)) {
+          return clearCacheBuilder_.getMessageOrBuilder();
+        } else {
+          if (bodyCase_ == 28) {
+            return (io.greptime.v1.region.Server.ClearCacheRequest) body_;
+          }
+          return io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.greptime.v1.region.ClearCacheRequest clear_cache = 28;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          io.greptime.v1.region.Server.ClearCacheRequest, io.greptime.v1.region.Server.ClearCacheRequest.Builder, io.greptime.v1.region.Server.ClearCacheRequestOrBuilder> 
+          getClearCacheFieldBuilder() {
+        if (clearCacheBuilder_ == null) {
+          if (!(bodyCase_ == 28)) {
+            body_ = io.greptime.v1.region.Server.ClearCacheRequest.getDefaultInstance();
+          }
+          clearCacheBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              io.greptime.v1.region.Server.ClearCacheRequest, io.greptime.v1.region.Server.ClearCacheRequest.Builder, io.greptime.v1.region.Server.ClearCacheRequestOrBuilder>(
+                  (io.greptime.v1.region.Server.ClearCacheRequest) body_,
+                  getParentForChildren(),
+                  isClean());
+          body_ = null;
+        }
+        bodyCase_ = 28;
+        onChanged();;
+        return clearCacheBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -54871,6 +55679,11 @@ java.lang.String defaultValue);
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_greptime_v1_region_DiscardPendingTailsRequest_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_region_ClearCacheRequest_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_region_ClearCacheRequest_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_greptime_v1_region_RegionRequest_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -55172,206 +55985,208 @@ java.lang.String defaultValue);
       "\022\r\n\005value\030\002 \001(\t:\0028\001\"=\n\027CancelCompactionR" +
       "equest\022\021\n\tregion_id\030\001 \001(\004\022\017\n\007task_id\030\002 \001" +
       "(\t\"D\n\032DiscardPendingTailsRequest\022\021\n\tregi" +
-      "on_id\030\001 \001(\004\022\023\n\013datanode_id\030\002 \001(\004\"\226\013\n\rReg" +
-      "ionRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v1" +
-      ".region.RegionRequestHeader\0225\n\007inserts\030\003" +
-      " \001(\0132\".greptime.v1.region.InsertRequests" +
-      "H\000\0225\n\007deletes\030\004 \001(\0132\".greptime.v1.region" +
-      ".DeleteRequestsH\000\0223\n\006create\030\005 \001(\0132!.grep" +
-      "time.v1.region.CreateRequestH\000\022/\n\004drop\030\006" +
-      " \001(\0132\037.greptime.v1.region.DropRequestH\000\022" +
-      "/\n\004open\030\007 \001(\0132\037.greptime.v1.region.OpenR" +
-      "equestH\000\0221\n\005close\030\010 \001(\0132 .greptime.v1.re" +
-      "gion.CloseRequestH\000\0221\n\005alter\030\t \001(\0132 .gre" +
-      "ptime.v1.region.AlterRequestH\000\0221\n\005flush\030" +
-      "\n \001(\0132 .greptime.v1.region.FlushRequestH" +
-      "\000\0225\n\007compact\030\013 \001(\0132\".greptime.v1.region." +
-      "CompactRequestH\000\0227\n\010truncate\030\014 \001(\0132#.gre" +
-      "ptime.v1.region.TruncateRequestH\000\0225\n\007cre" +
-      "ates\030\r \001(\0132\".greptime.v1.region.CreateRe" +
-      "questsH\000\0221\n\005drops\030\016 \001(\0132 .greptime.v1.re" +
-      "gion.DropRequestsH\000\0223\n\006alters\030\017 \001(\0132!.gr" +
-      "eptime.v1.region.AlterRequestsH\000\022<\n\013bulk" +
-      "_insert\030\020 \001(\0132%.greptime.v1.region.BulkI" +
-      "nsertRequestH\000\022/\n\004sync\030\021 \001(\0132\037.greptime." +
-      "v1.region.SyncRequestH\000\022@\n\rlist_metadata" +
-      "\030\022 \001(\0132\'.greptime.v1.region.ListMetadata" +
-      "RequestH\000\022<\n\013build_index\030\023 \001(\0132%.greptim" +
-      "e.v1.region.BuildIndexRequestH\000\022Q\n\026apply" +
-      "_staging_manifest\030\024 \001(\0132/.greptime.v1.re" +
-      "gion.ApplyStagingManifestRequestH\000\022G\n\021re" +
-      "mote_dyn_filter\030\025 \001(\0132*.greptime.v1.regi" +
-      "on.RemoteDynFilterRequestH\000\0226\n\010clean_up\030" +
-      "\026 \001(\0132\".greptime.v1.region.CleanUpReques" +
-      "tH\000\022H\n\021cancel_compaction\030\027 \001(\0132+.greptim" +
-      "e.v1.region.CancelCompactionRequestH\000\022O\n" +
-      "\025discard_pending_tails\030\030 \001(\0132..greptime." +
-      "v1.region.DiscardPendingTailsRequestH\000\0229" +
-      "\n\014sketch_query\030\031 \001(\0132!.greptime.v1.regio" +
-      "n.SketchRequestH\000B\006\n\004body\"\321\002\n\016RegionResp" +
-      "onse\022+\n\006header\030\001 \001(\0132\033.greptime.v1.Respo" +
-      "nseHeader\022\025\n\raffected_rows\030\002 \001(\004\022F\n\nexte" +
-      "nsions\030\003 \003(\01322.greptime.v1.region.Region" +
-      "Response.ExtensionsEntry\022\020\n\010metadata\030\004 \001" +
-      "(\014\022:\n\010failures\030\005 \003(\0132(.greptime.v1.regio" +
-      "n.RegionRequestFailure\0222\n\006sketch\030\006 \001(\0132\"" +
-      ".greptime.v1.region.SketchResponse\0321\n\017Ex" +
-      "tensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(" +
-      "\014:\0028\001\"R\n\024RegionRequestFailure\022\025\n\rrequest" +
-      "_index\030\001 \001(\r\022#\n\006status\030\002 \001(\0132\023.greptime." +
-      "v1.Status\"E\n\016InsertRequests\0223\n\010requests\030" +
-      "\001 \003(\0132!.greptime.v1.region.InsertRequest" +
-      "\"E\n\016DeleteRequests\0223\n\010requests\030\001 \003(\0132!.g" +
-      "reptime.v1.region.DeleteRequest\"\230\001\n\rInse" +
-      "rtRequest\022\021\n\tregion_id\030\001 \001(\004\022\037\n\004rows\030\002 \001" +
-      "(\0132\021.greptime.v1.Rows\022A\n\026partition_expr_" +
-      "version\030\003 \001(\0132!.greptime.v1.PartitionExp" +
-      "rVersion\022\020\n\010skip_wal\030\004 \001(\010\"\206\001\n\rDeleteReq" +
-      "uest\022\021\n\tregion_id\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021." +
-      "greptime.v1.Rows\022A\n\026partition_expr_versi" +
-      "on\030\003 \001(\0132!.greptime.v1.PartitionExprVers" +
-      "ion\"h\n\014QueryRequest\0227\n\006header\030\001 \001(\0132\'.gr" +
-      "eptime.v1.region.RegionRequestHeader\022\021\n\t" +
-      "region_id\030\002 \001(\004\022\014\n\004plan\030\003 \001(\014\"E\n\016CreateR" +
-      "equests\0223\n\010requests\030\001 \003(\0132!.greptime.v1." +
-      "region.CreateRequest\"\356\002\n\rCreateRequest\022\021" +
-      "\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\0228\n\013col" +
-      "umn_defs\030\003 \003(\0132#.greptime.v1.region.Regi" +
-      "onColumnDef\022\023\n\013primary_key\030\004 \003(\r\022\014\n\004path" +
-      "\030\005 \001(\t\022?\n\007options\030\006 \003(\0132..greptime.v1.re" +
-      "gion.CreateRequest.OptionsEntry\022.\n\tparti" +
-      "tion\030\007 \001(\0132\033.greptime.v1.meta.Partition\022" +
-      "<\n\014requirements\030\010 \001(\0132&.greptime.v1.regi" +
-      "on.RegionRequirements\032.\n\014OptionsEntry\022\013\n" +
-      "\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\",\n\022RegionR" +
-      "equirements\022\026\n\016object_storage\030\001 \001(\010\"A\n\014D" +
-      "ropRequests\0221\n\010requests\030\001 \003(\0132\037.greptime" +
-      ".v1.region.DropRequest\"k\n\013DropRequest\022\021\n" +
-      "\tregion_id\030\001 \001(\004\022\021\n\tfast_path\030\002 \001(\010\022\r\n\005f" +
-      "orce\030\003 \001(\010\022\024\n\014partial_drop\030\004 \001(\010\022\021\n\tsoft" +
-      "_drop\030\005 \001(\010\"\255\001\n\013OpenRequest\022\021\n\tregion_id" +
-      "\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\022\014\n\004path\030\003 \001(\t\022=\n\007" +
-      "options\030\004 \003(\0132,.greptime.v1.region.OpenR" +
-      "equest.OptionsEntry\032.\n\014OptionsEntry\022\013\n\003k" +
-      "ey\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\263\001\n\016CleanUpR" +
-      "equest\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001(" +
-      "\t\022\014\n\004path\030\003 \001(\t\022@\n\007options\030\004 \003(\0132/.grept" +
-      "ime.v1.region.CleanUpRequest.OptionsEntr" +
-      "y\032.\n\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030" +
-      "\002 \001(\t:\0028\001\"9\n\014CloseRequest\022\021\n\tregion_id\030\001" +
-      " \001(\004\022\026\n\016flush_on_close\030\002 \001(\010\"C\n\rAlterReq" +
-      "uests\0222\n\010requests\030\001 \003(\0132 .greptime.v1.re" +
-      "gion.AlterRequest\"\204\006\n\014AlterRequest\022\021\n\tre" +
-      "gion_id\030\001 \001(\004\0225\n\013add_columns\030\002 \001(\0132\036.gre" +
-      "ptime.v1.region.AddColumnsH\000\0227\n\014drop_col" +
-      "umns\030\003 \001(\0132\037.greptime.v1.region.DropColu" +
-      "mnsH\000\022=\n\023modify_column_types\030\005 \001(\0132\036.gre" +
-      "ptime.v1.ModifyColumnTypesH\000\0229\n\021set_tabl" +
-      "e_options\030\006 \001(\0132\034.greptime.v1.SetTableOp" +
-      "tionsH\000\022=\n\023unset_table_options\030\t \001(\0132\036.g" +
-      "reptime.v1.UnsetTableOptionsH\000\022*\n\tset_in" +
-      "dex\030\n \001(\0132\025.greptime.v1.SetIndexH\000\022.\n\013un" +
-      "set_index\030\013 \001(\0132\027.greptime.v1.UnsetIndex" +
-      "H\000\0222\n\rdrop_defaults\030\014 \001(\0132\031.greptime.v1." +
-      "DropDefaultsH\000\022.\n\013set_indexes\030\r \001(\0132\027.gr" +
-      "eptime.v1.SetIndexesH\000\0222\n\runset_indexes\030" +
-      "\016 \001(\0132\031.greptime.v1.UnsetIndexesH\000\0220\n\014se" +
-      "t_defaults\030\017 \001(\0132\030.greptime.v1.SetDefaul" +
-      "tsH\000\0227\n\014sync_columns\030\020 \001(\0132\037.greptime.v1" +
-      ".region.SyncColumnsH\000\0229\n\021set_json_settin" +
-      "gs\030\021 \001(\0132\034.greptime.v1.SetJsonSettingsH\000" +
-      "\022\026\n\016schema_version\030\004 \001(\004B\006\n\004kind\"\\\n\013Sync" +
-      "Columns\0228\n\013column_defs\030\001 \003(\0132#.greptime." +
-      "v1.region.RegionColumnDef\022\023\n\013primary_key" +
-      "\030\002 \003(\r\"@\n\nAddColumns\0222\n\013add_columns\030\001 \003(" +
-      "\0132\035.greptime.v1.region.AddColumn\"C\n\013Drop" +
-      "Columns\0224\n\014drop_columns\030\001 \003(\0132\036.greptime" +
-      ".v1.region.DropColumn\"v\n\tAddColumn\0227\n\nco" +
-      "lumn_def\030\001 \001(\0132#.greptime.v1.region.Regi" +
-      "onColumnDef\0220\n\010location\030\003 \001(\0132\036.greptime" +
-      ".v1.AddColumnLocation\"\032\n\nDropColumn\022\014\n\004n" +
-      "ame\030\001 \001(\t\"!\n\014FlushRequest\022\021\n\tregion_id\030\001" +
-      " \001(\004\"\t\n\007Regular\"&\n\014StrictWindow\022\026\n\016windo" +
-      "w_seconds\030\001 \001(\003\"[\n\023CompactionTimeRange\022\r" +
-      "\n\005start\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022(\n\ttime_unit\030" +
-      "\003 \001(\0162\025.greptime.v1.TimeUnit\"\353\001\n\016Compact" +
-      "Request\022\021\n\tregion_id\030\001 \001(\004\022.\n\007regular\030\002 " +
-      "\001(\0132\033.greptime.v1.region.RegularH\000\0229\n\rst" +
-      "rict_window\030\003 \001(\0132 .greptime.v1.region.S" +
-      "trictWindowH\000\022\023\n\013parallelism\030\004 \001(\r\022;\n\nti" +
-      "me_range\030\005 \001(\0132\'.greptime.v1.region.Comp" +
-      "actionTimeRangeB\t\n\007options\"\270\001\n\017TruncateR" +
-      "equest\022\021\n\tregion_id\030\001 \001(\004\022&\n\003all\030\002 \001(\0132\027" +
-      ".greptime.v1.region.AllH\000\022.\n\013time_ranges" +
-      "\030\003 \001(\0132\027.greptime.v1.TimeRangesH\000\0222\n\tunf" +
-      "lushed\030\004 \001(\0132\035.greptime.v1.region.Unflus" +
-      "hedH\000B\006\n\004kind\"\005\n\003All\"\013\n\tUnflushed\"P\n\017Reg" +
-      "ionColumnDef\022*\n\ncolumn_def\030\001 \001(\0132\026.grept" +
-      "ime.v1.ColumnDef\022\021\n\tcolumn_id\030\002 \001(\r\"\371\001\n\021" +
-      "BulkInsertRequest\022\021\n\tregion_id\030\001 \001(\004\022*\n\t" +
-      "arrow_ipc\030\002 \001(\0132\025.greptime.v1.ArrowIpcH\000" +
-      "\022A\n\026partition_expr_version\030\003 \001(\0132!.grept" +
-      "ime.v1.PartitionExprVersion\022H\n\026aligned_s" +
-      "chema_version\030\004 \001(\0132(.greptime.v1.region" +
-      ".AlignedSchemaVersion\022\020\n\010skip_wal\030\005 \001(\010B" +
-      "\006\n\004body\".\n\024AlignedSchemaVersion\022\026\n\016schem" +
-      "a_version\030\001 \001(\004\"1\n\020MitoManifestInfo\022\035\n\025d" +
-      "ata_manifest_version\030\001 \001(\004\"V\n\022MetricMani" +
-      "festInfo\022\035\n\025data_manifest_version\030\001 \001(\004\022" +
-      "!\n\031metadata_manifest_version\030\002 \001(\004\"\275\001\n\013S" +
-      "yncRequest\022\021\n\tregion_id\030\001 \001(\004\022B\n\022mito_ma" +
-      "nifest_info\030\002 \001(\0132$.greptime.v1.region.M" +
-      "itoManifestInfoH\000\022F\n\024metric_manifest_inf" +
-      "o\030\003 \001(\0132&.greptime.v1.region.MetricManif" +
-      "estInfoH\000B\017\n\rmanifest_info\")\n\023ListMetada" +
-      "taRequest\022\022\n\nregion_ids\030\001 \003(\004\"\370\001\n\021BuildI" +
-      "ndexRequest\022\021\n\tregion_id\030\001 \001(\004\022J\n\tsst_in" +
-      "dex\030\002 \001(\01325.greptime.v1.region.BuildInde" +
-      "xRequest.SstIndexOptionsH\000\022P\n\014series_ind" +
-      "ex\030\003 \001(\01328.greptime.v1.region.BuildIndex" +
-      "Request.SeriesIndexOptionsH\000\032\021\n\017SstIndex" +
-      "Options\032\024\n\022SeriesIndexOptionsB\t\n\007options" +
-      "\"\031\n\tFileMetas\022\014\n\004data\030\001 \001(\014\"z\n\033ApplyStag" +
-      "ingManifestRequest\022\021\n\tregion_id\030\001 \001(\004\022\026\n" +
-      "\016partition_expr\030\002 \001(\t\022\031\n\021central_region_" +
-      "id\030\003 \001(\004\022\025\n\rmanifest_path\030\004 \001(\t\"\266\001\n\026Remo" +
-      "teDynFilterRequest\022\020\n\010query_id\030\001 \001(\t\022;\n\006" +
-      "update\030\002 \001(\0132).greptime.v1.region.Remote" +
-      "DynFilterUpdateH\000\022C\n\nunregister\030\003 \001(\0132-." +
-      "greptime.v1.region.RemoteDynFilterUnregi" +
-      "sterH\000B\010\n\006action\"d\n\025RemoteDynFilterUpdat" +
-      "e\022\021\n\tfilter_id\030\001 \001(\t\022\017\n\007payload\030\002 \001(\014\022\022\n" +
-      "\ngeneration\030\003 \001(\004\022\023\n\013is_complete\030\004 \001(\010\"." +
-      "\n\031RemoteDynFilterUnregister\022\021\n\tfilter_id" +
-      "\030\001 \001(\t\"6\n\022ScanBoundsEnvelope\022\017\n\007version\030" +
-      "\001 \001(\r\022\017\n\007payload\030\002 \001(\014\"\354\002\n\026BatchScanBoun" +
-      "dsRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v1." +
-      "region.RegionRequestHeader\022\025\n\010table_id\030\002" +
-      " \001(\rH\000\210\001\001\022\026\n\nregion_ids\030\003 \003(\004B\002\020\001\022\033\n\023exp" +
-      "ected_schema_ipc\030\004 \001(\014\022D\n\017column_binding" +
-      "s\030\005 \003(\0132+.greptime.v1.region.ScanBoundsC" +
-      "olumnBinding\022\032\n\022filter_exprs_proto\030\006 \003(\014" +
-      "\022\033\n\016timeout_micros\030\007 \001(\004H\001\210\001\001\022\033\n\016max_wor" +
-      "k_units\030\010 \001(\004H\002\210\001\001B\013\n\t_table_idB\021\n\017_time" +
-      "out_microsB\021\n\017_max_work_units\"\210\001\n\027ScanBo" +
-      "undsColumnBinding\022\026\n\tcolumn_id\030\001 \001(\rH\000\210\001" +
-      "\001\0225\n\rsemantic_type\030\002 \001(\0162\031.greptime.v1.S" +
-      "emanticTypeH\001\210\001\001B\014\n\n_column_idB\020\n\016_seman" +
-      "tic_type\"\217\001\n\027BatchScanBoundsResponse\022:\n\007" +
-      "regions\030\001 \003(\0132).greptime.v1.region.Regio" +
-      "nScanBoundsEntry\022 \n\023consumed_work_units\030" +
-      "\002 \001(\004H\000\210\001\001B\026\n\024_consumed_work_units\"s\n\025Re" +
-      "gionScanBoundsEntry\022\026\n\tregion_id\030\001 \001(\004H\000" +
-      "\210\001\001\0224\n\006bounds\030\002 \001(\0132$.greptime.v1.region" +
-      ".RegionScanBoundsB\014\n\n_region_id\"h\n\020Regio" +
-      "nScanBounds\022\025\n\010max_rows\030\001 \001(\004H\000\210\001\001\022\034\n\017sc" +
-      "an_cost_bytes\030\002 \001(\004H\001\210\001\001B\013\n\t_max_rowsB\022\n" +
-      "\020_scan_cost_bytes2Y\n\006Region\022O\n\006Handle\022!." +
-      "greptime.v1.region.RegionRequest\032\".grept" +
-      "ime.v1.region.RegionResponseB]\n\025io.grept" +
-      "ime.v1.regionB\006ServerZ<github.com/Grepti" +
-      "meTeam/greptime-proto/go/greptime/v1/reg" +
-      "ionb\006proto3"
+      "on_id\030\001 \001(\004\022\023\n\013datanode_id\030\002 \001(\004\"\'\n\021Clea" +
+      "rCacheRequest\022\022\n\ncache_name\030\001 \001(\t\"\324\013\n\rRe" +
+      "gionRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v" +
+      "1.region.RegionRequestHeader\0225\n\007inserts\030" +
+      "\003 \001(\0132\".greptime.v1.region.InsertRequest" +
+      "sH\000\0225\n\007deletes\030\004 \001(\0132\".greptime.v1.regio" +
+      "n.DeleteRequestsH\000\0223\n\006create\030\005 \001(\0132!.gre" +
+      "ptime.v1.region.CreateRequestH\000\022/\n\004drop\030" +
+      "\006 \001(\0132\037.greptime.v1.region.DropRequestH\000" +
+      "\022/\n\004open\030\007 \001(\0132\037.greptime.v1.region.Open" +
+      "RequestH\000\0221\n\005close\030\010 \001(\0132 .greptime.v1.r" +
+      "egion.CloseRequestH\000\0221\n\005alter\030\t \001(\0132 .gr" +
+      "eptime.v1.region.AlterRequestH\000\0221\n\005flush" +
+      "\030\n \001(\0132 .greptime.v1.region.FlushRequest" +
+      "H\000\0225\n\007compact\030\013 \001(\0132\".greptime.v1.region" +
+      ".CompactRequestH\000\0227\n\010truncate\030\014 \001(\0132#.gr" +
+      "eptime.v1.region.TruncateRequestH\000\0225\n\007cr" +
+      "eates\030\r \001(\0132\".greptime.v1.region.CreateR" +
+      "equestsH\000\0221\n\005drops\030\016 \001(\0132 .greptime.v1.r" +
+      "egion.DropRequestsH\000\0223\n\006alters\030\017 \001(\0132!.g" +
+      "reptime.v1.region.AlterRequestsH\000\022<\n\013bul" +
+      "k_insert\030\020 \001(\0132%.greptime.v1.region.Bulk" +
+      "InsertRequestH\000\022/\n\004sync\030\021 \001(\0132\037.greptime" +
+      ".v1.region.SyncRequestH\000\022@\n\rlist_metadat" +
+      "a\030\022 \001(\0132\'.greptime.v1.region.ListMetadat" +
+      "aRequestH\000\022<\n\013build_index\030\023 \001(\0132%.grepti" +
+      "me.v1.region.BuildIndexRequestH\000\022Q\n\026appl" +
+      "y_staging_manifest\030\024 \001(\0132/.greptime.v1.r" +
+      "egion.ApplyStagingManifestRequestH\000\022G\n\021r" +
+      "emote_dyn_filter\030\025 \001(\0132*.greptime.v1.reg" +
+      "ion.RemoteDynFilterRequestH\000\0226\n\010clean_up" +
+      "\030\026 \001(\0132\".greptime.v1.region.CleanUpReque" +
+      "stH\000\022H\n\021cancel_compaction\030\027 \001(\0132+.grepti" +
+      "me.v1.region.CancelCompactionRequestH\000\022O" +
+      "\n\025discard_pending_tails\030\030 \001(\0132..greptime" +
+      ".v1.region.DiscardPendingTailsRequestH\000\022" +
+      "9\n\014sketch_query\030\031 \001(\0132!.greptime.v1.regi" +
+      "on.SketchRequestH\000\022<\n\013clear_cache\030\034 \001(\0132" +
+      "%.greptime.v1.region.ClearCacheRequestH\000" +
+      "B\006\n\004body\"\321\002\n\016RegionResponse\022+\n\006header\030\001 " +
+      "\001(\0132\033.greptime.v1.ResponseHeader\022\025\n\raffe" +
+      "cted_rows\030\002 \001(\004\022F\n\nextensions\030\003 \003(\01322.gr" +
+      "eptime.v1.region.RegionResponse.Extensio" +
+      "nsEntry\022\020\n\010metadata\030\004 \001(\014\022:\n\010failures\030\005 " +
+      "\003(\0132(.greptime.v1.region.RegionRequestFa" +
+      "ilure\0222\n\006sketch\030\006 \001(\0132\".greptime.v1.regi" +
+      "on.SketchResponse\0321\n\017ExtensionsEntry\022\013\n\003" +
+      "key\030\001 \001(\t\022\r\n\005value\030\002 \001(\014:\0028\001\"R\n\024RegionRe" +
+      "questFailure\022\025\n\rrequest_index\030\001 \001(\r\022#\n\006s" +
+      "tatus\030\002 \001(\0132\023.greptime.v1.Status\"E\n\016Inse" +
+      "rtRequests\0223\n\010requests\030\001 \003(\0132!.greptime." +
+      "v1.region.InsertRequest\"E\n\016DeleteRequest" +
+      "s\0223\n\010requests\030\001 \003(\0132!.greptime.v1.region" +
+      ".DeleteRequest\"\230\001\n\rInsertRequest\022\021\n\tregi" +
+      "on_id\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021.greptime.v1." +
+      "Rows\022A\n\026partition_expr_version\030\003 \001(\0132!.g" +
+      "reptime.v1.PartitionExprVersion\022\020\n\010skip_" +
+      "wal\030\004 \001(\010\"\206\001\n\rDeleteRequest\022\021\n\tregion_id" +
+      "\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021.greptime.v1.Rows\022" +
+      "A\n\026partition_expr_version\030\003 \001(\0132!.grepti" +
+      "me.v1.PartitionExprVersion\"h\n\014QueryReque" +
+      "st\0227\n\006header\030\001 \001(\0132\'.greptime.v1.region." +
+      "RegionRequestHeader\022\021\n\tregion_id\030\002 \001(\004\022\014" +
+      "\n\004plan\030\003 \001(\014\"E\n\016CreateRequests\0223\n\010reques" +
+      "ts\030\001 \003(\0132!.greptime.v1.region.CreateRequ" +
+      "est\"\356\002\n\rCreateRequest\022\021\n\tregion_id\030\001 \001(\004" +
+      "\022\016\n\006engine\030\002 \001(\t\0228\n\013column_defs\030\003 \003(\0132#." +
+      "greptime.v1.region.RegionColumnDef\022\023\n\013pr" +
+      "imary_key\030\004 \003(\r\022\014\n\004path\030\005 \001(\t\022?\n\007options" +
+      "\030\006 \003(\0132..greptime.v1.region.CreateReques" +
+      "t.OptionsEntry\022.\n\tpartition\030\007 \001(\0132\033.grep" +
+      "time.v1.meta.Partition\022<\n\014requirements\030\010" +
+      " \001(\0132&.greptime.v1.region.RegionRequirem" +
+      "ents\032.\n\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005val" +
+      "ue\030\002 \001(\t:\0028\001\",\n\022RegionRequirements\022\026\n\016ob" +
+      "ject_storage\030\001 \001(\010\"A\n\014DropRequests\0221\n\010re" +
+      "quests\030\001 \003(\0132\037.greptime.v1.region.DropRe" +
+      "quest\"k\n\013DropRequest\022\021\n\tregion_id\030\001 \001(\004\022" +
+      "\021\n\tfast_path\030\002 \001(\010\022\r\n\005force\030\003 \001(\010\022\024\n\014par" +
+      "tial_drop\030\004 \001(\010\022\021\n\tsoft_drop\030\005 \001(\010\"\255\001\n\013O" +
+      "penRequest\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030" +
+      "\002 \001(\t\022\014\n\004path\030\003 \001(\t\022=\n\007options\030\004 \003(\0132,.g" +
+      "reptime.v1.region.OpenRequest.OptionsEnt" +
+      "ry\032.\n\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value" +
+      "\030\002 \001(\t:\0028\001\"\263\001\n\016CleanUpRequest\022\021\n\tregion_" +
+      "id\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\022\014\n\004path\030\003 \001(\t\022@" +
+      "\n\007options\030\004 \003(\0132/.greptime.v1.region.Cle" +
+      "anUpRequest.OptionsEntry\032.\n\014OptionsEntry" +
+      "\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"9\n\014Clos" +
+      "eRequest\022\021\n\tregion_id\030\001 \001(\004\022\026\n\016flush_on_" +
+      "close\030\002 \001(\010\"C\n\rAlterRequests\0222\n\010requests" +
+      "\030\001 \003(\0132 .greptime.v1.region.AlterRequest" +
+      "\"\204\006\n\014AlterRequest\022\021\n\tregion_id\030\001 \001(\004\0225\n\013" +
+      "add_columns\030\002 \001(\0132\036.greptime.v1.region.A" +
+      "ddColumnsH\000\0227\n\014drop_columns\030\003 \001(\0132\037.grep" +
+      "time.v1.region.DropColumnsH\000\022=\n\023modify_c" +
+      "olumn_types\030\005 \001(\0132\036.greptime.v1.ModifyCo" +
+      "lumnTypesH\000\0229\n\021set_table_options\030\006 \001(\0132\034" +
+      ".greptime.v1.SetTableOptionsH\000\022=\n\023unset_" +
+      "table_options\030\t \001(\0132\036.greptime.v1.UnsetT" +
+      "ableOptionsH\000\022*\n\tset_index\030\n \001(\0132\025.grept" +
+      "ime.v1.SetIndexH\000\022.\n\013unset_index\030\013 \001(\0132\027" +
+      ".greptime.v1.UnsetIndexH\000\0222\n\rdrop_defaul" +
+      "ts\030\014 \001(\0132\031.greptime.v1.DropDefaultsH\000\022.\n" +
+      "\013set_indexes\030\r \001(\0132\027.greptime.v1.SetInde" +
+      "xesH\000\0222\n\runset_indexes\030\016 \001(\0132\031.greptime." +
+      "v1.UnsetIndexesH\000\0220\n\014set_defaults\030\017 \001(\0132" +
+      "\030.greptime.v1.SetDefaultsH\000\0227\n\014sync_colu" +
+      "mns\030\020 \001(\0132\037.greptime.v1.region.SyncColum" +
+      "nsH\000\0229\n\021set_json_settings\030\021 \001(\0132\034.grepti" +
+      "me.v1.SetJsonSettingsH\000\022\026\n\016schema_versio" +
+      "n\030\004 \001(\004B\006\n\004kind\"\\\n\013SyncColumns\0228\n\013column" +
+      "_defs\030\001 \003(\0132#.greptime.v1.region.RegionC" +
+      "olumnDef\022\023\n\013primary_key\030\002 \003(\r\"@\n\nAddColu" +
+      "mns\0222\n\013add_columns\030\001 \003(\0132\035.greptime.v1.r" +
+      "egion.AddColumn\"C\n\013DropColumns\0224\n\014drop_c" +
+      "olumns\030\001 \003(\0132\036.greptime.v1.region.DropCo" +
+      "lumn\"v\n\tAddColumn\0227\n\ncolumn_def\030\001 \001(\0132#." +
+      "greptime.v1.region.RegionColumnDef\0220\n\010lo" +
+      "cation\030\003 \001(\0132\036.greptime.v1.AddColumnLoca" +
+      "tion\"\032\n\nDropColumn\022\014\n\004name\030\001 \001(\t\"!\n\014Flus" +
+      "hRequest\022\021\n\tregion_id\030\001 \001(\004\"\t\n\007Regular\"&" +
+      "\n\014StrictWindow\022\026\n\016window_seconds\030\001 \001(\003\"[" +
+      "\n\023CompactionTimeRange\022\r\n\005start\030\001 \001(\003\022\013\n\003" +
+      "end\030\002 \001(\003\022(\n\ttime_unit\030\003 \001(\0162\025.greptime." +
+      "v1.TimeUnit\"\353\001\n\016CompactRequest\022\021\n\tregion" +
+      "_id\030\001 \001(\004\022.\n\007regular\030\002 \001(\0132\033.greptime.v1" +
+      ".region.RegularH\000\0229\n\rstrict_window\030\003 \001(\013" +
+      "2 .greptime.v1.region.StrictWindowH\000\022\023\n\013" +
+      "parallelism\030\004 \001(\r\022;\n\ntime_range\030\005 \001(\0132\'." +
+      "greptime.v1.region.CompactionTimeRangeB\t" +
+      "\n\007options\"\270\001\n\017TruncateRequest\022\021\n\tregion_" +
+      "id\030\001 \001(\004\022&\n\003all\030\002 \001(\0132\027.greptime.v1.regi" +
+      "on.AllH\000\022.\n\013time_ranges\030\003 \001(\0132\027.greptime" +
+      ".v1.TimeRangesH\000\0222\n\tunflushed\030\004 \001(\0132\035.gr" +
+      "eptime.v1.region.UnflushedH\000B\006\n\004kind\"\005\n\003" +
+      "All\"\013\n\tUnflushed\"P\n\017RegionColumnDef\022*\n\nc" +
+      "olumn_def\030\001 \001(\0132\026.greptime.v1.ColumnDef\022" +
+      "\021\n\tcolumn_id\030\002 \001(\r\"\371\001\n\021BulkInsertRequest" +
+      "\022\021\n\tregion_id\030\001 \001(\004\022*\n\tarrow_ipc\030\002 \001(\0132\025" +
+      ".greptime.v1.ArrowIpcH\000\022A\n\026partition_exp" +
+      "r_version\030\003 \001(\0132!.greptime.v1.PartitionE" +
+      "xprVersion\022H\n\026aligned_schema_version\030\004 \001" +
+      "(\0132(.greptime.v1.region.AlignedSchemaVer" +
+      "sion\022\020\n\010skip_wal\030\005 \001(\010B\006\n\004body\".\n\024Aligne" +
+      "dSchemaVersion\022\026\n\016schema_version\030\001 \001(\004\"1" +
+      "\n\020MitoManifestInfo\022\035\n\025data_manifest_vers" +
+      "ion\030\001 \001(\004\"V\n\022MetricManifestInfo\022\035\n\025data_" +
+      "manifest_version\030\001 \001(\004\022!\n\031metadata_manif" +
+      "est_version\030\002 \001(\004\"\275\001\n\013SyncRequest\022\021\n\treg" +
+      "ion_id\030\001 \001(\004\022B\n\022mito_manifest_info\030\002 \001(\013" +
+      "2$.greptime.v1.region.MitoManifestInfoH\000" +
+      "\022F\n\024metric_manifest_info\030\003 \001(\0132&.greptim" +
+      "e.v1.region.MetricManifestInfoH\000B\017\n\rmani" +
+      "fest_info\")\n\023ListMetadataRequest\022\022\n\nregi" +
+      "on_ids\030\001 \003(\004\"\370\001\n\021BuildIndexRequest\022\021\n\tre" +
+      "gion_id\030\001 \001(\004\022J\n\tsst_index\030\002 \001(\01325.grept" +
+      "ime.v1.region.BuildIndexRequest.SstIndex" +
+      "OptionsH\000\022P\n\014series_index\030\003 \001(\01328.grepti" +
+      "me.v1.region.BuildIndexRequest.SeriesInd" +
+      "exOptionsH\000\032\021\n\017SstIndexOptions\032\024\n\022Series" +
+      "IndexOptionsB\t\n\007options\"\031\n\tFileMetas\022\014\n\004" +
+      "data\030\001 \001(\014\"z\n\033ApplyStagingManifestReques" +
+      "t\022\021\n\tregion_id\030\001 \001(\004\022\026\n\016partition_expr\030\002" +
+      " \001(\t\022\031\n\021central_region_id\030\003 \001(\004\022\025\n\rmanif" +
+      "est_path\030\004 \001(\t\"\266\001\n\026RemoteDynFilterReques" +
+      "t\022\020\n\010query_id\030\001 \001(\t\022;\n\006update\030\002 \001(\0132).gr" +
+      "eptime.v1.region.RemoteDynFilterUpdateH\000" +
+      "\022C\n\nunregister\030\003 \001(\0132-.greptime.v1.regio" +
+      "n.RemoteDynFilterUnregisterH\000B\010\n\006action\"" +
+      "d\n\025RemoteDynFilterUpdate\022\021\n\tfilter_id\030\001 " +
+      "\001(\t\022\017\n\007payload\030\002 \001(\014\022\022\n\ngeneration\030\003 \001(\004" +
+      "\022\023\n\013is_complete\030\004 \001(\010\".\n\031RemoteDynFilter" +
+      "Unregister\022\021\n\tfilter_id\030\001 \001(\t\"6\n\022ScanBou" +
+      "ndsEnvelope\022\017\n\007version\030\001 \001(\r\022\017\n\007payload\030" +
+      "\002 \001(\014\"\354\002\n\026BatchScanBoundsRequest\0227\n\006head" +
+      "er\030\001 \001(\0132\'.greptime.v1.region.RegionRequ" +
+      "estHeader\022\025\n\010table_id\030\002 \001(\rH\000\210\001\001\022\026\n\nregi" +
+      "on_ids\030\003 \003(\004B\002\020\001\022\033\n\023expected_schema_ipc\030" +
+      "\004 \001(\014\022D\n\017column_bindings\030\005 \003(\0132+.greptim" +
+      "e.v1.region.ScanBoundsColumnBinding\022\032\n\022f" +
+      "ilter_exprs_proto\030\006 \003(\014\022\033\n\016timeout_micro" +
+      "s\030\007 \001(\004H\001\210\001\001\022\033\n\016max_work_units\030\010 \001(\004H\002\210\001" +
+      "\001B\013\n\t_table_idB\021\n\017_timeout_microsB\021\n\017_ma" +
+      "x_work_units\"\210\001\n\027ScanBoundsColumnBinding" +
+      "\022\026\n\tcolumn_id\030\001 \001(\rH\000\210\001\001\0225\n\rsemantic_typ" +
+      "e\030\002 \001(\0162\031.greptime.v1.SemanticTypeH\001\210\001\001B" +
+      "\014\n\n_column_idB\020\n\016_semantic_type\"\217\001\n\027Batc" +
+      "hScanBoundsResponse\022:\n\007regions\030\001 \003(\0132).g" +
+      "reptime.v1.region.RegionScanBoundsEntry\022" +
+      " \n\023consumed_work_units\030\002 \001(\004H\000\210\001\001B\026\n\024_co" +
+      "nsumed_work_units\"s\n\025RegionScanBoundsEnt" +
+      "ry\022\026\n\tregion_id\030\001 \001(\004H\000\210\001\001\0224\n\006bounds\030\002 \001" +
+      "(\0132$.greptime.v1.region.RegionScanBounds" +
+      "B\014\n\n_region_id\"h\n\020RegionScanBounds\022\025\n\010ma" +
+      "x_rows\030\001 \001(\004H\000\210\001\001\022\034\n\017scan_cost_bytes\030\002 \001" +
+      "(\004H\001\210\001\001B\013\n\t_max_rowsB\022\n\020_scan_cost_bytes" +
+      "2Y\n\006Region\022O\n\006Handle\022!.greptime.v1.regio" +
+      "n.RegionRequest\032\".greptime.v1.region.Reg" +
+      "ionResponseB]\n\025io.greptime.v1.regionB\006Se" +
+      "rverZ<github.com/GreptimeTeam/greptime-p" +
+      "roto/go/greptime/v1/regionb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -55406,14 +56221,20 @@ java.lang.String defaultValue);
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_DiscardPendingTailsRequest_descriptor,
         new java.lang.String[] { "RegionId", "DatanodeId", });
-    internal_static_greptime_v1_region_RegionRequest_descriptor =
+    internal_static_greptime_v1_region_ClearCacheRequest_descriptor =
       getDescriptor().getMessageTypes().get(3);
+    internal_static_greptime_v1_region_ClearCacheRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_region_ClearCacheRequest_descriptor,
+        new java.lang.String[] { "CacheName", });
+    internal_static_greptime_v1_region_RegionRequest_descriptor =
+      getDescriptor().getMessageTypes().get(4);
     internal_static_greptime_v1_region_RegionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionRequest_descriptor,
-        new java.lang.String[] { "Header", "Inserts", "Deletes", "Create", "Drop", "Open", "Close", "Alter", "Flush", "Compact", "Truncate", "Creates", "Drops", "Alters", "BulkInsert", "Sync", "ListMetadata", "BuildIndex", "ApplyStagingManifest", "RemoteDynFilter", "CleanUp", "CancelCompaction", "DiscardPendingTails", "SketchQuery", "Body", });
+        new java.lang.String[] { "Header", "Inserts", "Deletes", "Create", "Drop", "Open", "Close", "Alter", "Flush", "Compact", "Truncate", "Creates", "Drops", "Alters", "BulkInsert", "Sync", "ListMetadata", "BuildIndex", "ApplyStagingManifest", "RemoteDynFilter", "CleanUp", "CancelCompaction", "DiscardPendingTails", "SketchQuery", "ClearCache", "Body", });
     internal_static_greptime_v1_region_RegionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(4);
+      getDescriptor().getMessageTypes().get(5);
     internal_static_greptime_v1_region_RegionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionResponse_descriptor,
@@ -55425,49 +56246,49 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_region_RegionResponse_ExtensionsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_region_RegionRequestFailure_descriptor =
-      getDescriptor().getMessageTypes().get(5);
+      getDescriptor().getMessageTypes().get(6);
     internal_static_greptime_v1_region_RegionRequestFailure_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionRequestFailure_descriptor,
         new java.lang.String[] { "RequestIndex", "Status", });
     internal_static_greptime_v1_region_InsertRequests_descriptor =
-      getDescriptor().getMessageTypes().get(6);
+      getDescriptor().getMessageTypes().get(7);
     internal_static_greptime_v1_region_InsertRequests_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_InsertRequests_descriptor,
         new java.lang.String[] { "Requests", });
     internal_static_greptime_v1_region_DeleteRequests_descriptor =
-      getDescriptor().getMessageTypes().get(7);
+      getDescriptor().getMessageTypes().get(8);
     internal_static_greptime_v1_region_DeleteRequests_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_DeleteRequests_descriptor,
         new java.lang.String[] { "Requests", });
     internal_static_greptime_v1_region_InsertRequest_descriptor =
-      getDescriptor().getMessageTypes().get(8);
+      getDescriptor().getMessageTypes().get(9);
     internal_static_greptime_v1_region_InsertRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_InsertRequest_descriptor,
         new java.lang.String[] { "RegionId", "Rows", "PartitionExprVersion", "SkipWal", });
     internal_static_greptime_v1_region_DeleteRequest_descriptor =
-      getDescriptor().getMessageTypes().get(9);
+      getDescriptor().getMessageTypes().get(10);
     internal_static_greptime_v1_region_DeleteRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_DeleteRequest_descriptor,
         new java.lang.String[] { "RegionId", "Rows", "PartitionExprVersion", });
     internal_static_greptime_v1_region_QueryRequest_descriptor =
-      getDescriptor().getMessageTypes().get(10);
+      getDescriptor().getMessageTypes().get(11);
     internal_static_greptime_v1_region_QueryRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_QueryRequest_descriptor,
         new java.lang.String[] { "Header", "RegionId", "Plan", });
     internal_static_greptime_v1_region_CreateRequests_descriptor =
-      getDescriptor().getMessageTypes().get(11);
+      getDescriptor().getMessageTypes().get(12);
     internal_static_greptime_v1_region_CreateRequests_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_CreateRequests_descriptor,
         new java.lang.String[] { "Requests", });
     internal_static_greptime_v1_region_CreateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_greptime_v1_region_CreateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_CreateRequest_descriptor,
@@ -55479,25 +56300,25 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_region_CreateRequest_OptionsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_region_RegionRequirements_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_greptime_v1_region_RegionRequirements_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionRequirements_descriptor,
         new java.lang.String[] { "ObjectStorage", });
     internal_static_greptime_v1_region_DropRequests_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_greptime_v1_region_DropRequests_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_DropRequests_descriptor,
         new java.lang.String[] { "Requests", });
     internal_static_greptime_v1_region_DropRequest_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_greptime_v1_region_DropRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_DropRequest_descriptor,
         new java.lang.String[] { "RegionId", "FastPath", "Force", "PartialDrop", "SoftDrop", });
     internal_static_greptime_v1_region_OpenRequest_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_greptime_v1_region_OpenRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_OpenRequest_descriptor,
@@ -55509,7 +56330,7 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_region_OpenRequest_OptionsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_region_CleanUpRequest_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_greptime_v1_region_CleanUpRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_CleanUpRequest_descriptor,
@@ -55521,145 +56342,145 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_region_CleanUpRequest_OptionsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_region_CloseRequest_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_greptime_v1_region_CloseRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_CloseRequest_descriptor,
         new java.lang.String[] { "RegionId", "FlushOnClose", });
     internal_static_greptime_v1_region_AlterRequests_descriptor =
-      getDescriptor().getMessageTypes().get(19);
+      getDescriptor().getMessageTypes().get(20);
     internal_static_greptime_v1_region_AlterRequests_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_AlterRequests_descriptor,
         new java.lang.String[] { "Requests", });
     internal_static_greptime_v1_region_AlterRequest_descriptor =
-      getDescriptor().getMessageTypes().get(20);
+      getDescriptor().getMessageTypes().get(21);
     internal_static_greptime_v1_region_AlterRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_AlterRequest_descriptor,
         new java.lang.String[] { "RegionId", "AddColumns", "DropColumns", "ModifyColumnTypes", "SetTableOptions", "UnsetTableOptions", "SetIndex", "UnsetIndex", "DropDefaults", "SetIndexes", "UnsetIndexes", "SetDefaults", "SyncColumns", "SetJsonSettings", "SchemaVersion", "Kind", });
     internal_static_greptime_v1_region_SyncColumns_descriptor =
-      getDescriptor().getMessageTypes().get(21);
+      getDescriptor().getMessageTypes().get(22);
     internal_static_greptime_v1_region_SyncColumns_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SyncColumns_descriptor,
         new java.lang.String[] { "ColumnDefs", "PrimaryKey", });
     internal_static_greptime_v1_region_AddColumns_descriptor =
-      getDescriptor().getMessageTypes().get(22);
+      getDescriptor().getMessageTypes().get(23);
     internal_static_greptime_v1_region_AddColumns_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_AddColumns_descriptor,
         new java.lang.String[] { "AddColumns", });
     internal_static_greptime_v1_region_DropColumns_descriptor =
-      getDescriptor().getMessageTypes().get(23);
+      getDescriptor().getMessageTypes().get(24);
     internal_static_greptime_v1_region_DropColumns_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_DropColumns_descriptor,
         new java.lang.String[] { "DropColumns", });
     internal_static_greptime_v1_region_AddColumn_descriptor =
-      getDescriptor().getMessageTypes().get(24);
+      getDescriptor().getMessageTypes().get(25);
     internal_static_greptime_v1_region_AddColumn_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_AddColumn_descriptor,
         new java.lang.String[] { "ColumnDef", "Location", });
     internal_static_greptime_v1_region_DropColumn_descriptor =
-      getDescriptor().getMessageTypes().get(25);
+      getDescriptor().getMessageTypes().get(26);
     internal_static_greptime_v1_region_DropColumn_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_DropColumn_descriptor,
         new java.lang.String[] { "Name", });
     internal_static_greptime_v1_region_FlushRequest_descriptor =
-      getDescriptor().getMessageTypes().get(26);
+      getDescriptor().getMessageTypes().get(27);
     internal_static_greptime_v1_region_FlushRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_FlushRequest_descriptor,
         new java.lang.String[] { "RegionId", });
     internal_static_greptime_v1_region_Regular_descriptor =
-      getDescriptor().getMessageTypes().get(27);
+      getDescriptor().getMessageTypes().get(28);
     internal_static_greptime_v1_region_Regular_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_Regular_descriptor,
         new java.lang.String[] { });
     internal_static_greptime_v1_region_StrictWindow_descriptor =
-      getDescriptor().getMessageTypes().get(28);
+      getDescriptor().getMessageTypes().get(29);
     internal_static_greptime_v1_region_StrictWindow_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_StrictWindow_descriptor,
         new java.lang.String[] { "WindowSeconds", });
     internal_static_greptime_v1_region_CompactionTimeRange_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(30);
     internal_static_greptime_v1_region_CompactionTimeRange_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_CompactionTimeRange_descriptor,
         new java.lang.String[] { "Start", "End", "TimeUnit", });
     internal_static_greptime_v1_region_CompactRequest_descriptor =
-      getDescriptor().getMessageTypes().get(30);
+      getDescriptor().getMessageTypes().get(31);
     internal_static_greptime_v1_region_CompactRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_CompactRequest_descriptor,
         new java.lang.String[] { "RegionId", "Regular", "StrictWindow", "Parallelism", "TimeRange", "Options", });
     internal_static_greptime_v1_region_TruncateRequest_descriptor =
-      getDescriptor().getMessageTypes().get(31);
+      getDescriptor().getMessageTypes().get(32);
     internal_static_greptime_v1_region_TruncateRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_TruncateRequest_descriptor,
         new java.lang.String[] { "RegionId", "All", "TimeRanges", "Unflushed", "Kind", });
     internal_static_greptime_v1_region_All_descriptor =
-      getDescriptor().getMessageTypes().get(32);
+      getDescriptor().getMessageTypes().get(33);
     internal_static_greptime_v1_region_All_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_All_descriptor,
         new java.lang.String[] { });
     internal_static_greptime_v1_region_Unflushed_descriptor =
-      getDescriptor().getMessageTypes().get(33);
+      getDescriptor().getMessageTypes().get(34);
     internal_static_greptime_v1_region_Unflushed_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_Unflushed_descriptor,
         new java.lang.String[] { });
     internal_static_greptime_v1_region_RegionColumnDef_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(35);
     internal_static_greptime_v1_region_RegionColumnDef_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionColumnDef_descriptor,
         new java.lang.String[] { "ColumnDef", "ColumnId", });
     internal_static_greptime_v1_region_BulkInsertRequest_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(36);
     internal_static_greptime_v1_region_BulkInsertRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_BulkInsertRequest_descriptor,
         new java.lang.String[] { "RegionId", "ArrowIpc", "PartitionExprVersion", "AlignedSchemaVersion", "SkipWal", "Body", });
     internal_static_greptime_v1_region_AlignedSchemaVersion_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(37);
     internal_static_greptime_v1_region_AlignedSchemaVersion_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_AlignedSchemaVersion_descriptor,
         new java.lang.String[] { "SchemaVersion", });
     internal_static_greptime_v1_region_MitoManifestInfo_descriptor =
-      getDescriptor().getMessageTypes().get(37);
+      getDescriptor().getMessageTypes().get(38);
     internal_static_greptime_v1_region_MitoManifestInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_MitoManifestInfo_descriptor,
         new java.lang.String[] { "DataManifestVersion", });
     internal_static_greptime_v1_region_MetricManifestInfo_descriptor =
-      getDescriptor().getMessageTypes().get(38);
+      getDescriptor().getMessageTypes().get(39);
     internal_static_greptime_v1_region_MetricManifestInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_MetricManifestInfo_descriptor,
         new java.lang.String[] { "DataManifestVersion", "MetadataManifestVersion", });
     internal_static_greptime_v1_region_SyncRequest_descriptor =
-      getDescriptor().getMessageTypes().get(39);
+      getDescriptor().getMessageTypes().get(40);
     internal_static_greptime_v1_region_SyncRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_SyncRequest_descriptor,
         new java.lang.String[] { "RegionId", "MitoManifestInfo", "MetricManifestInfo", "ManifestInfo", });
     internal_static_greptime_v1_region_ListMetadataRequest_descriptor =
-      getDescriptor().getMessageTypes().get(40);
+      getDescriptor().getMessageTypes().get(41);
     internal_static_greptime_v1_region_ListMetadataRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_ListMetadataRequest_descriptor,
         new java.lang.String[] { "RegionIds", });
     internal_static_greptime_v1_region_BuildIndexRequest_descriptor =
-      getDescriptor().getMessageTypes().get(41);
+      getDescriptor().getMessageTypes().get(42);
     internal_static_greptime_v1_region_BuildIndexRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_BuildIndexRequest_descriptor,
@@ -55677,67 +56498,67 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_region_BuildIndexRequest_SeriesIndexOptions_descriptor,
         new java.lang.String[] { });
     internal_static_greptime_v1_region_FileMetas_descriptor =
-      getDescriptor().getMessageTypes().get(42);
+      getDescriptor().getMessageTypes().get(43);
     internal_static_greptime_v1_region_FileMetas_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_FileMetas_descriptor,
         new java.lang.String[] { "Data", });
     internal_static_greptime_v1_region_ApplyStagingManifestRequest_descriptor =
-      getDescriptor().getMessageTypes().get(43);
+      getDescriptor().getMessageTypes().get(44);
     internal_static_greptime_v1_region_ApplyStagingManifestRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_ApplyStagingManifestRequest_descriptor,
         new java.lang.String[] { "RegionId", "PartitionExpr", "CentralRegionId", "ManifestPath", });
     internal_static_greptime_v1_region_RemoteDynFilterRequest_descriptor =
-      getDescriptor().getMessageTypes().get(44);
+      getDescriptor().getMessageTypes().get(45);
     internal_static_greptime_v1_region_RemoteDynFilterRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RemoteDynFilterRequest_descriptor,
         new java.lang.String[] { "QueryId", "Update", "Unregister", "Action", });
     internal_static_greptime_v1_region_RemoteDynFilterUpdate_descriptor =
-      getDescriptor().getMessageTypes().get(45);
+      getDescriptor().getMessageTypes().get(46);
     internal_static_greptime_v1_region_RemoteDynFilterUpdate_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RemoteDynFilterUpdate_descriptor,
         new java.lang.String[] { "FilterId", "Payload", "Generation", "IsComplete", });
     internal_static_greptime_v1_region_RemoteDynFilterUnregister_descriptor =
-      getDescriptor().getMessageTypes().get(46);
+      getDescriptor().getMessageTypes().get(47);
     internal_static_greptime_v1_region_RemoteDynFilterUnregister_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RemoteDynFilterUnregister_descriptor,
         new java.lang.String[] { "FilterId", });
     internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor =
-      getDescriptor().getMessageTypes().get(47);
+      getDescriptor().getMessageTypes().get(48);
     internal_static_greptime_v1_region_ScanBoundsEnvelope_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_ScanBoundsEnvelope_descriptor,
         new java.lang.String[] { "Version", "Payload", });
     internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor =
-      getDescriptor().getMessageTypes().get(48);
+      getDescriptor().getMessageTypes().get(49);
     internal_static_greptime_v1_region_BatchScanBoundsRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_BatchScanBoundsRequest_descriptor,
         new java.lang.String[] { "Header", "TableId", "RegionIds", "ExpectedSchemaIpc", "ColumnBindings", "FilterExprsProto", "TimeoutMicros", "MaxWorkUnits", "TableId", "TimeoutMicros", "MaxWorkUnits", });
     internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor =
-      getDescriptor().getMessageTypes().get(49);
+      getDescriptor().getMessageTypes().get(50);
     internal_static_greptime_v1_region_ScanBoundsColumnBinding_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_ScanBoundsColumnBinding_descriptor,
         new java.lang.String[] { "ColumnId", "SemanticType", "ColumnId", "SemanticType", });
     internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor =
-      getDescriptor().getMessageTypes().get(50);
+      getDescriptor().getMessageTypes().get(51);
     internal_static_greptime_v1_region_BatchScanBoundsResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_BatchScanBoundsResponse_descriptor,
         new java.lang.String[] { "Regions", "ConsumedWorkUnits", "ConsumedWorkUnits", });
     internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(52);
     internal_static_greptime_v1_region_RegionScanBoundsEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionScanBoundsEntry_descriptor,
         new java.lang.String[] { "RegionId", "Bounds", "RegionId", });
     internal_static_greptime_v1_region_RegionScanBounds_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(53);
     internal_static_greptime_v1_region_RegionScanBounds_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_region_RegionScanBounds_descriptor,
