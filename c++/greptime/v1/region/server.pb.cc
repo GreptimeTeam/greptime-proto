@@ -77,6 +77,34 @@ struct DiscardPendingTailsRequestDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 DiscardPendingTailsRequestDefaultTypeInternal _DiscardPendingTailsRequest_default_instance_;
+PROTOBUF_CONSTEXPR WarmupTableRequest::WarmupTableRequest(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.region_ids_)*/{}
+  , /*decltype(_impl_._region_ids_cached_byte_size_)*/{0}
+  , /*decltype(_impl_.time_range_)*/nullptr
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct WarmupTableRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR WarmupTableRequestDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~WarmupTableRequestDefaultTypeInternal() {}
+  union {
+    WarmupTableRequest _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 WarmupTableRequestDefaultTypeInternal _WarmupTableRequest_default_instance_;
+PROTOBUF_CONSTEXPR ClearCacheRequest::ClearCacheRequest(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.cache_name_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct ClearCacheRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ClearCacheRequestDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ClearCacheRequestDefaultTypeInternal() {}
+  union {
+    ClearCacheRequest _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ClearCacheRequestDefaultTypeInternal _ClearCacheRequest_default_instance_;
 PROTOBUF_CONSTEXPR RegionRequest::RegionRequest(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.header_)*/nullptr
@@ -876,7 +904,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace region
 }  // namespace v1
 }  // namespace greptime
-static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[60];
+static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[62];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_greptime_2fv1_2fregion_2fserver_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_greptime_2fv1_2fregion_2fserver_2eproto = nullptr;
 
@@ -917,12 +945,29 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fserver_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::DiscardPendingTailsRequest, _impl_.region_id_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::DiscardPendingTailsRequest, _impl_.datanode_id_),
   ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::WarmupTableRequest, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::WarmupTableRequest, _impl_.region_ids_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::WarmupTableRequest, _impl_.time_range_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ClearCacheRequest, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ClearCacheRequest, _impl_.cache_name_),
+  ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionRequest, _internal_metadata_),
   ~0u,  // no _extensions_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionRequest, _impl_._oneof_case_[0]),
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionRequest, _impl_.header_),
+  ::_pbi::kInvalidFieldOffsetTag,
+  ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
   ::_pbi::kInvalidFieldOffsetTag,
@@ -1454,62 +1499,64 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 10, -1, -1, sizeof(::greptime::v1::region::RegionRequestHeader)},
   { 19, -1, -1, sizeof(::greptime::v1::region::CancelCompactionRequest)},
   { 27, -1, -1, sizeof(::greptime::v1::region::DiscardPendingTailsRequest)},
-  { 35, -1, -1, sizeof(::greptime::v1::region::RegionRequest)},
-  { 66, 74, -1, sizeof(::greptime::v1::region::RegionResponse_ExtensionsEntry_DoNotUse)},
-  { 76, -1, -1, sizeof(::greptime::v1::region::RegionResponse)},
-  { 88, -1, -1, sizeof(::greptime::v1::region::RegionRequestFailure)},
-  { 96, -1, -1, sizeof(::greptime::v1::region::InsertRequests)},
-  { 103, -1, -1, sizeof(::greptime::v1::region::DeleteRequests)},
-  { 110, -1, -1, sizeof(::greptime::v1::region::InsertRequest)},
-  { 120, -1, -1, sizeof(::greptime::v1::region::DeleteRequest)},
-  { 129, -1, -1, sizeof(::greptime::v1::region::QueryRequest)},
-  { 138, -1, -1, sizeof(::greptime::v1::region::CreateRequests)},
-  { 145, 153, -1, sizeof(::greptime::v1::region::CreateRequest_OptionsEntry_DoNotUse)},
-  { 155, -1, -1, sizeof(::greptime::v1::region::CreateRequest)},
-  { 169, -1, -1, sizeof(::greptime::v1::region::RegionRequirements)},
-  { 176, -1, -1, sizeof(::greptime::v1::region::DropRequests)},
-  { 183, -1, -1, sizeof(::greptime::v1::region::DropRequest)},
-  { 194, 202, -1, sizeof(::greptime::v1::region::OpenRequest_OptionsEntry_DoNotUse)},
-  { 204, -1, -1, sizeof(::greptime::v1::region::OpenRequest)},
-  { 214, 222, -1, sizeof(::greptime::v1::region::CleanUpRequest_OptionsEntry_DoNotUse)},
-  { 224, -1, -1, sizeof(::greptime::v1::region::CleanUpRequest)},
-  { 234, -1, -1, sizeof(::greptime::v1::region::CloseRequest)},
-  { 242, -1, -1, sizeof(::greptime::v1::region::AlterRequests)},
-  { 249, -1, -1, sizeof(::greptime::v1::region::AlterRequest)},
-  { 271, -1, -1, sizeof(::greptime::v1::region::SyncColumns)},
-  { 279, -1, -1, sizeof(::greptime::v1::region::AddColumns)},
-  { 286, -1, -1, sizeof(::greptime::v1::region::DropColumns)},
-  { 293, -1, -1, sizeof(::greptime::v1::region::AddColumn)},
-  { 301, -1, -1, sizeof(::greptime::v1::region::DropColumn)},
-  { 308, -1, -1, sizeof(::greptime::v1::region::FlushRequest)},
-  { 315, -1, -1, sizeof(::greptime::v1::region::Regular)},
-  { 321, -1, -1, sizeof(::greptime::v1::region::StrictWindow)},
-  { 328, -1, -1, sizeof(::greptime::v1::region::CompactionTimeRange)},
-  { 337, -1, -1, sizeof(::greptime::v1::region::CompactRequest)},
-  { 349, -1, -1, sizeof(::greptime::v1::region::TruncateRequest)},
-  { 360, -1, -1, sizeof(::greptime::v1::region::All)},
-  { 366, -1, -1, sizeof(::greptime::v1::region::Unflushed)},
-  { 372, -1, -1, sizeof(::greptime::v1::region::RegionColumnDef)},
-  { 380, -1, -1, sizeof(::greptime::v1::region::BulkInsertRequest)},
-  { 392, -1, -1, sizeof(::greptime::v1::region::AlignedSchemaVersion)},
-  { 399, -1, -1, sizeof(::greptime::v1::region::MitoManifestInfo)},
-  { 406, -1, -1, sizeof(::greptime::v1::region::MetricManifestInfo)},
-  { 414, -1, -1, sizeof(::greptime::v1::region::SyncRequest)},
-  { 424, -1, -1, sizeof(::greptime::v1::region::ListMetadataRequest)},
-  { 431, -1, -1, sizeof(::greptime::v1::region::BuildIndexRequest_SstIndexOptions)},
-  { 437, -1, -1, sizeof(::greptime::v1::region::BuildIndexRequest_SeriesIndexOptions)},
-  { 443, -1, -1, sizeof(::greptime::v1::region::BuildIndexRequest)},
-  { 453, -1, -1, sizeof(::greptime::v1::region::FileMetas)},
-  { 460, -1, -1, sizeof(::greptime::v1::region::ApplyStagingManifestRequest)},
-  { 470, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterRequest)},
-  { 480, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterUpdate)},
-  { 490, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterUnregister)},
-  { 497, -1, -1, sizeof(::greptime::v1::region::ScanBoundsEnvelope)},
-  { 505, 519, -1, sizeof(::greptime::v1::region::BatchScanBoundsRequest)},
-  { 527, 535, -1, sizeof(::greptime::v1::region::ScanBoundsColumnBinding)},
-  { 537, 545, -1, sizeof(::greptime::v1::region::BatchScanBoundsResponse)},
-  { 547, 555, -1, sizeof(::greptime::v1::region::RegionScanBoundsEntry)},
-  { 557, 565, -1, sizeof(::greptime::v1::region::RegionScanBounds)},
+  { 35, -1, -1, sizeof(::greptime::v1::region::WarmupTableRequest)},
+  { 43, -1, -1, sizeof(::greptime::v1::region::ClearCacheRequest)},
+  { 50, -1, -1, sizeof(::greptime::v1::region::RegionRequest)},
+  { 83, 91, -1, sizeof(::greptime::v1::region::RegionResponse_ExtensionsEntry_DoNotUse)},
+  { 93, -1, -1, sizeof(::greptime::v1::region::RegionResponse)},
+  { 105, -1, -1, sizeof(::greptime::v1::region::RegionRequestFailure)},
+  { 113, -1, -1, sizeof(::greptime::v1::region::InsertRequests)},
+  { 120, -1, -1, sizeof(::greptime::v1::region::DeleteRequests)},
+  { 127, -1, -1, sizeof(::greptime::v1::region::InsertRequest)},
+  { 137, -1, -1, sizeof(::greptime::v1::region::DeleteRequest)},
+  { 146, -1, -1, sizeof(::greptime::v1::region::QueryRequest)},
+  { 155, -1, -1, sizeof(::greptime::v1::region::CreateRequests)},
+  { 162, 170, -1, sizeof(::greptime::v1::region::CreateRequest_OptionsEntry_DoNotUse)},
+  { 172, -1, -1, sizeof(::greptime::v1::region::CreateRequest)},
+  { 186, -1, -1, sizeof(::greptime::v1::region::RegionRequirements)},
+  { 193, -1, -1, sizeof(::greptime::v1::region::DropRequests)},
+  { 200, -1, -1, sizeof(::greptime::v1::region::DropRequest)},
+  { 211, 219, -1, sizeof(::greptime::v1::region::OpenRequest_OptionsEntry_DoNotUse)},
+  { 221, -1, -1, sizeof(::greptime::v1::region::OpenRequest)},
+  { 231, 239, -1, sizeof(::greptime::v1::region::CleanUpRequest_OptionsEntry_DoNotUse)},
+  { 241, -1, -1, sizeof(::greptime::v1::region::CleanUpRequest)},
+  { 251, -1, -1, sizeof(::greptime::v1::region::CloseRequest)},
+  { 259, -1, -1, sizeof(::greptime::v1::region::AlterRequests)},
+  { 266, -1, -1, sizeof(::greptime::v1::region::AlterRequest)},
+  { 288, -1, -1, sizeof(::greptime::v1::region::SyncColumns)},
+  { 296, -1, -1, sizeof(::greptime::v1::region::AddColumns)},
+  { 303, -1, -1, sizeof(::greptime::v1::region::DropColumns)},
+  { 310, -1, -1, sizeof(::greptime::v1::region::AddColumn)},
+  { 318, -1, -1, sizeof(::greptime::v1::region::DropColumn)},
+  { 325, -1, -1, sizeof(::greptime::v1::region::FlushRequest)},
+  { 332, -1, -1, sizeof(::greptime::v1::region::Regular)},
+  { 338, -1, -1, sizeof(::greptime::v1::region::StrictWindow)},
+  { 345, -1, -1, sizeof(::greptime::v1::region::CompactionTimeRange)},
+  { 354, -1, -1, sizeof(::greptime::v1::region::CompactRequest)},
+  { 366, -1, -1, sizeof(::greptime::v1::region::TruncateRequest)},
+  { 377, -1, -1, sizeof(::greptime::v1::region::All)},
+  { 383, -1, -1, sizeof(::greptime::v1::region::Unflushed)},
+  { 389, -1, -1, sizeof(::greptime::v1::region::RegionColumnDef)},
+  { 397, -1, -1, sizeof(::greptime::v1::region::BulkInsertRequest)},
+  { 409, -1, -1, sizeof(::greptime::v1::region::AlignedSchemaVersion)},
+  { 416, -1, -1, sizeof(::greptime::v1::region::MitoManifestInfo)},
+  { 423, -1, -1, sizeof(::greptime::v1::region::MetricManifestInfo)},
+  { 431, -1, -1, sizeof(::greptime::v1::region::SyncRequest)},
+  { 441, -1, -1, sizeof(::greptime::v1::region::ListMetadataRequest)},
+  { 448, -1, -1, sizeof(::greptime::v1::region::BuildIndexRequest_SstIndexOptions)},
+  { 454, -1, -1, sizeof(::greptime::v1::region::BuildIndexRequest_SeriesIndexOptions)},
+  { 460, -1, -1, sizeof(::greptime::v1::region::BuildIndexRequest)},
+  { 470, -1, -1, sizeof(::greptime::v1::region::FileMetas)},
+  { 477, -1, -1, sizeof(::greptime::v1::region::ApplyStagingManifestRequest)},
+  { 487, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterRequest)},
+  { 497, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterUpdate)},
+  { 507, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterUnregister)},
+  { 514, -1, -1, sizeof(::greptime::v1::region::ScanBoundsEnvelope)},
+  { 522, 536, -1, sizeof(::greptime::v1::region::BatchScanBoundsRequest)},
+  { 544, 552, -1, sizeof(::greptime::v1::region::ScanBoundsColumnBinding)},
+  { 554, 562, -1, sizeof(::greptime::v1::region::BatchScanBoundsResponse)},
+  { 564, 572, -1, sizeof(::greptime::v1::region::RegionScanBoundsEntry)},
+  { 574, 582, -1, sizeof(::greptime::v1::region::RegionScanBounds)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1517,6 +1564,8 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::greptime::v1::region::_RegionRequestHeader_default_instance_._instance,
   &::greptime::v1::region::_CancelCompactionRequest_default_instance_._instance,
   &::greptime::v1::region::_DiscardPendingTailsRequest_default_instance_._instance,
+  &::greptime::v1::region::_WarmupTableRequest_default_instance_._instance,
+  &::greptime::v1::region::_ClearCacheRequest_default_instance_._instance,
   &::greptime::v1::region::_RegionRequest_default_instance_._instance,
   &::greptime::v1::region::_RegionResponse_ExtensionsEntry_DoNotUse_default_instance_._instance,
   &::greptime::v1::region::_RegionResponse_default_instance_._instance,
@@ -1589,206 +1638,212 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fserver_2eproto[] P
   "\022\r\n\005value\030\002 \001(\t:\0028\001\"=\n\027CancelCompactionR"
   "equest\022\021\n\tregion_id\030\001 \001(\004\022\017\n\007task_id\030\002 \001"
   "(\t\"D\n\032DiscardPendingTailsRequest\022\021\n\tregi"
-  "on_id\030\001 \001(\004\022\023\n\013datanode_id\030\002 \001(\004\"\226\013\n\rReg"
-  "ionRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v1"
-  ".region.RegionRequestHeader\0225\n\007inserts\030\003"
-  " \001(\0132\".greptime.v1.region.InsertRequests"
-  "H\000\0225\n\007deletes\030\004 \001(\0132\".greptime.v1.region"
-  ".DeleteRequestsH\000\0223\n\006create\030\005 \001(\0132!.grep"
-  "time.v1.region.CreateRequestH\000\022/\n\004drop\030\006"
-  " \001(\0132\037.greptime.v1.region.DropRequestH\000\022"
-  "/\n\004open\030\007 \001(\0132\037.greptime.v1.region.OpenR"
-  "equestH\000\0221\n\005close\030\010 \001(\0132 .greptime.v1.re"
-  "gion.CloseRequestH\000\0221\n\005alter\030\t \001(\0132 .gre"
-  "ptime.v1.region.AlterRequestH\000\0221\n\005flush\030"
-  "\n \001(\0132 .greptime.v1.region.FlushRequestH"
-  "\000\0225\n\007compact\030\013 \001(\0132\".greptime.v1.region."
-  "CompactRequestH\000\0227\n\010truncate\030\014 \001(\0132#.gre"
-  "ptime.v1.region.TruncateRequestH\000\0225\n\007cre"
-  "ates\030\r \001(\0132\".greptime.v1.region.CreateRe"
-  "questsH\000\0221\n\005drops\030\016 \001(\0132 .greptime.v1.re"
-  "gion.DropRequestsH\000\0223\n\006alters\030\017 \001(\0132!.gr"
-  "eptime.v1.region.AlterRequestsH\000\022<\n\013bulk"
-  "_insert\030\020 \001(\0132%.greptime.v1.region.BulkI"
-  "nsertRequestH\000\022/\n\004sync\030\021 \001(\0132\037.greptime."
-  "v1.region.SyncRequestH\000\022@\n\rlist_metadata"
-  "\030\022 \001(\0132\'.greptime.v1.region.ListMetadata"
-  "RequestH\000\022<\n\013build_index\030\023 \001(\0132%.greptim"
-  "e.v1.region.BuildIndexRequestH\000\022Q\n\026apply"
-  "_staging_manifest\030\024 \001(\0132/.greptime.v1.re"
-  "gion.ApplyStagingManifestRequestH\000\022G\n\021re"
-  "mote_dyn_filter\030\025 \001(\0132*.greptime.v1.regi"
-  "on.RemoteDynFilterRequestH\000\0226\n\010clean_up\030"
-  "\026 \001(\0132\".greptime.v1.region.CleanUpReques"
-  "tH\000\022H\n\021cancel_compaction\030\027 \001(\0132+.greptim"
-  "e.v1.region.CancelCompactionRequestH\000\022O\n"
-  "\025discard_pending_tails\030\030 \001(\0132..greptime."
-  "v1.region.DiscardPendingTailsRequestH\000\0229"
-  "\n\014sketch_query\030\031 \001(\0132!.greptime.v1.regio"
-  "n.SketchRequestH\000B\006\n\004body\"\321\002\n\016RegionResp"
-  "onse\022+\n\006header\030\001 \001(\0132\033.greptime.v1.Respo"
-  "nseHeader\022\025\n\raffected_rows\030\002 \001(\004\022F\n\nexte"
-  "nsions\030\003 \003(\01322.greptime.v1.region.Region"
-  "Response.ExtensionsEntry\022\020\n\010metadata\030\004 \001"
-  "(\014\022:\n\010failures\030\005 \003(\0132(.greptime.v1.regio"
-  "n.RegionRequestFailure\0222\n\006sketch\030\006 \001(\0132\""
-  ".greptime.v1.region.SketchResponse\0321\n\017Ex"
-  "tensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001("
-  "\014:\0028\001\"R\n\024RegionRequestFailure\022\025\n\rrequest"
-  "_index\030\001 \001(\r\022#\n\006status\030\002 \001(\0132\023.greptime."
-  "v1.Status\"E\n\016InsertRequests\0223\n\010requests\030"
-  "\001 \003(\0132!.greptime.v1.region.InsertRequest"
-  "\"E\n\016DeleteRequests\0223\n\010requests\030\001 \003(\0132!.g"
-  "reptime.v1.region.DeleteRequest\"\230\001\n\rInse"
-  "rtRequest\022\021\n\tregion_id\030\001 \001(\004\022\037\n\004rows\030\002 \001"
-  "(\0132\021.greptime.v1.Rows\022A\n\026partition_expr_"
-  "version\030\003 \001(\0132!.greptime.v1.PartitionExp"
-  "rVersion\022\020\n\010skip_wal\030\004 \001(\010\"\206\001\n\rDeleteReq"
-  "uest\022\021\n\tregion_id\030\001 \001(\004\022\037\n\004rows\030\002 \001(\0132\021."
-  "greptime.v1.Rows\022A\n\026partition_expr_versi"
-  "on\030\003 \001(\0132!.greptime.v1.PartitionExprVers"
-  "ion\"h\n\014QueryRequest\0227\n\006header\030\001 \001(\0132\'.gr"
-  "eptime.v1.region.RegionRequestHeader\022\021\n\t"
-  "region_id\030\002 \001(\004\022\014\n\004plan\030\003 \001(\014\"E\n\016CreateR"
-  "equests\0223\n\010requests\030\001 \003(\0132!.greptime.v1."
-  "region.CreateRequest\"\356\002\n\rCreateRequest\022\021"
-  "\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\0228\n\013col"
-  "umn_defs\030\003 \003(\0132#.greptime.v1.region.Regi"
-  "onColumnDef\022\023\n\013primary_key\030\004 \003(\r\022\014\n\004path"
-  "\030\005 \001(\t\022\?\n\007options\030\006 \003(\0132..greptime.v1.re"
-  "gion.CreateRequest.OptionsEntry\022.\n\tparti"
-  "tion\030\007 \001(\0132\033.greptime.v1.meta.Partition\022"
-  "<\n\014requirements\030\010 \001(\0132&.greptime.v1.regi"
-  "on.RegionRequirements\032.\n\014OptionsEntry\022\013\n"
-  "\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\",\n\022RegionR"
-  "equirements\022\026\n\016object_storage\030\001 \001(\010\"A\n\014D"
-  "ropRequests\0221\n\010requests\030\001 \003(\0132\037.greptime"
-  ".v1.region.DropRequest\"k\n\013DropRequest\022\021\n"
-  "\tregion_id\030\001 \001(\004\022\021\n\tfast_path\030\002 \001(\010\022\r\n\005f"
-  "orce\030\003 \001(\010\022\024\n\014partial_drop\030\004 \001(\010\022\021\n\tsoft"
-  "_drop\030\005 \001(\010\"\255\001\n\013OpenRequest\022\021\n\tregion_id"
-  "\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\022\014\n\004path\030\003 \001(\t\022=\n\007"
-  "options\030\004 \003(\0132,.greptime.v1.region.OpenR"
-  "equest.OptionsEntry\032.\n\014OptionsEntry\022\013\n\003k"
-  "ey\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"\263\001\n\016CleanUpR"
-  "equest\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001("
-  "\t\022\014\n\004path\030\003 \001(\t\022@\n\007options\030\004 \003(\0132/.grept"
-  "ime.v1.region.CleanUpRequest.OptionsEntr"
-  "y\032.\n\014OptionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030"
-  "\002 \001(\t:\0028\001\"9\n\014CloseRequest\022\021\n\tregion_id\030\001"
-  " \001(\004\022\026\n\016flush_on_close\030\002 \001(\010\"C\n\rAlterReq"
-  "uests\0222\n\010requests\030\001 \003(\0132 .greptime.v1.re"
-  "gion.AlterRequest\"\204\006\n\014AlterRequest\022\021\n\tre"
-  "gion_id\030\001 \001(\004\0225\n\013add_columns\030\002 \001(\0132\036.gre"
-  "ptime.v1.region.AddColumnsH\000\0227\n\014drop_col"
-  "umns\030\003 \001(\0132\037.greptime.v1.region.DropColu"
-  "mnsH\000\022=\n\023modify_column_types\030\005 \001(\0132\036.gre"
-  "ptime.v1.ModifyColumnTypesH\000\0229\n\021set_tabl"
-  "e_options\030\006 \001(\0132\034.greptime.v1.SetTableOp"
-  "tionsH\000\022=\n\023unset_table_options\030\t \001(\0132\036.g"
-  "reptime.v1.UnsetTableOptionsH\000\022*\n\tset_in"
-  "dex\030\n \001(\0132\025.greptime.v1.SetIndexH\000\022.\n\013un"
-  "set_index\030\013 \001(\0132\027.greptime.v1.UnsetIndex"
-  "H\000\0222\n\rdrop_defaults\030\014 \001(\0132\031.greptime.v1."
-  "DropDefaultsH\000\022.\n\013set_indexes\030\r \001(\0132\027.gr"
-  "eptime.v1.SetIndexesH\000\0222\n\runset_indexes\030"
-  "\016 \001(\0132\031.greptime.v1.UnsetIndexesH\000\0220\n\014se"
-  "t_defaults\030\017 \001(\0132\030.greptime.v1.SetDefaul"
-  "tsH\000\0227\n\014sync_columns\030\020 \001(\0132\037.greptime.v1"
-  ".region.SyncColumnsH\000\0229\n\021set_json_settin"
-  "gs\030\021 \001(\0132\034.greptime.v1.SetJsonSettingsH\000"
-  "\022\026\n\016schema_version\030\004 \001(\004B\006\n\004kind\"\\\n\013Sync"
-  "Columns\0228\n\013column_defs\030\001 \003(\0132#.greptime."
-  "v1.region.RegionColumnDef\022\023\n\013primary_key"
-  "\030\002 \003(\r\"@\n\nAddColumns\0222\n\013add_columns\030\001 \003("
-  "\0132\035.greptime.v1.region.AddColumn\"C\n\013Drop"
-  "Columns\0224\n\014drop_columns\030\001 \003(\0132\036.greptime"
-  ".v1.region.DropColumn\"v\n\tAddColumn\0227\n\nco"
-  "lumn_def\030\001 \001(\0132#.greptime.v1.region.Regi"
-  "onColumnDef\0220\n\010location\030\003 \001(\0132\036.greptime"
-  ".v1.AddColumnLocation\"\032\n\nDropColumn\022\014\n\004n"
-  "ame\030\001 \001(\t\"!\n\014FlushRequest\022\021\n\tregion_id\030\001"
-  " \001(\004\"\t\n\007Regular\"&\n\014StrictWindow\022\026\n\016windo"
-  "w_seconds\030\001 \001(\003\"[\n\023CompactionTimeRange\022\r"
-  "\n\005start\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022(\n\ttime_unit\030"
-  "\003 \001(\0162\025.greptime.v1.TimeUnit\"\353\001\n\016Compact"
-  "Request\022\021\n\tregion_id\030\001 \001(\004\022.\n\007regular\030\002 "
-  "\001(\0132\033.greptime.v1.region.RegularH\000\0229\n\rst"
-  "rict_window\030\003 \001(\0132 .greptime.v1.region.S"
-  "trictWindowH\000\022\023\n\013parallelism\030\004 \001(\r\022;\n\nti"
-  "me_range\030\005 \001(\0132\'.greptime.v1.region.Comp"
-  "actionTimeRangeB\t\n\007options\"\270\001\n\017TruncateR"
-  "equest\022\021\n\tregion_id\030\001 \001(\004\022&\n\003all\030\002 \001(\0132\027"
-  ".greptime.v1.region.AllH\000\022.\n\013time_ranges"
-  "\030\003 \001(\0132\027.greptime.v1.TimeRangesH\000\0222\n\tunf"
-  "lushed\030\004 \001(\0132\035.greptime.v1.region.Unflus"
-  "hedH\000B\006\n\004kind\"\005\n\003All\"\013\n\tUnflushed\"P\n\017Reg"
-  "ionColumnDef\022*\n\ncolumn_def\030\001 \001(\0132\026.grept"
-  "ime.v1.ColumnDef\022\021\n\tcolumn_id\030\002 \001(\r\"\371\001\n\021"
-  "BulkInsertRequest\022\021\n\tregion_id\030\001 \001(\004\022*\n\t"
-  "arrow_ipc\030\002 \001(\0132\025.greptime.v1.ArrowIpcH\000"
-  "\022A\n\026partition_expr_version\030\003 \001(\0132!.grept"
-  "ime.v1.PartitionExprVersion\022H\n\026aligned_s"
-  "chema_version\030\004 \001(\0132(.greptime.v1.region"
-  ".AlignedSchemaVersion\022\020\n\010skip_wal\030\005 \001(\010B"
-  "\006\n\004body\".\n\024AlignedSchemaVersion\022\026\n\016schem"
-  "a_version\030\001 \001(\004\"1\n\020MitoManifestInfo\022\035\n\025d"
-  "ata_manifest_version\030\001 \001(\004\"V\n\022MetricMani"
-  "festInfo\022\035\n\025data_manifest_version\030\001 \001(\004\022"
-  "!\n\031metadata_manifest_version\030\002 \001(\004\"\275\001\n\013S"
-  "yncRequest\022\021\n\tregion_id\030\001 \001(\004\022B\n\022mito_ma"
-  "nifest_info\030\002 \001(\0132$.greptime.v1.region.M"
-  "itoManifestInfoH\000\022F\n\024metric_manifest_inf"
-  "o\030\003 \001(\0132&.greptime.v1.region.MetricManif"
-  "estInfoH\000B\017\n\rmanifest_info\")\n\023ListMetada"
-  "taRequest\022\022\n\nregion_ids\030\001 \003(\004\"\370\001\n\021BuildI"
-  "ndexRequest\022\021\n\tregion_id\030\001 \001(\004\022J\n\tsst_in"
-  "dex\030\002 \001(\01325.greptime.v1.region.BuildInde"
-  "xRequest.SstIndexOptionsH\000\022P\n\014series_ind"
-  "ex\030\003 \001(\01328.greptime.v1.region.BuildIndex"
-  "Request.SeriesIndexOptionsH\000\032\021\n\017SstIndex"
-  "Options\032\024\n\022SeriesIndexOptionsB\t\n\007options"
-  "\"\031\n\tFileMetas\022\014\n\004data\030\001 \001(\014\"z\n\033ApplyStag"
-  "ingManifestRequest\022\021\n\tregion_id\030\001 \001(\004\022\026\n"
-  "\016partition_expr\030\002 \001(\t\022\031\n\021central_region_"
-  "id\030\003 \001(\004\022\025\n\rmanifest_path\030\004 \001(\t\"\266\001\n\026Remo"
-  "teDynFilterRequest\022\020\n\010query_id\030\001 \001(\t\022;\n\006"
-  "update\030\002 \001(\0132).greptime.v1.region.Remote"
-  "DynFilterUpdateH\000\022C\n\nunregister\030\003 \001(\0132-."
-  "greptime.v1.region.RemoteDynFilterUnregi"
-  "sterH\000B\010\n\006action\"d\n\025RemoteDynFilterUpdat"
-  "e\022\021\n\tfilter_id\030\001 \001(\t\022\017\n\007payload\030\002 \001(\014\022\022\n"
-  "\ngeneration\030\003 \001(\004\022\023\n\013is_complete\030\004 \001(\010\"."
-  "\n\031RemoteDynFilterUnregister\022\021\n\tfilter_id"
-  "\030\001 \001(\t\"6\n\022ScanBoundsEnvelope\022\017\n\007version\030"
-  "\001 \001(\r\022\017\n\007payload\030\002 \001(\014\"\354\002\n\026BatchScanBoun"
-  "dsRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v1."
-  "region.RegionRequestHeader\022\025\n\010table_id\030\002"
-  " \001(\rH\000\210\001\001\022\026\n\nregion_ids\030\003 \003(\004B\002\020\001\022\033\n\023exp"
-  "ected_schema_ipc\030\004 \001(\014\022D\n\017column_binding"
-  "s\030\005 \003(\0132+.greptime.v1.region.ScanBoundsC"
-  "olumnBinding\022\032\n\022filter_exprs_proto\030\006 \003(\014"
-  "\022\033\n\016timeout_micros\030\007 \001(\004H\001\210\001\001\022\033\n\016max_wor"
-  "k_units\030\010 \001(\004H\002\210\001\001B\013\n\t_table_idB\021\n\017_time"
-  "out_microsB\021\n\017_max_work_units\"\210\001\n\027ScanBo"
-  "undsColumnBinding\022\026\n\tcolumn_id\030\001 \001(\rH\000\210\001"
-  "\001\0225\n\rsemantic_type\030\002 \001(\0162\031.greptime.v1.S"
-  "emanticTypeH\001\210\001\001B\014\n\n_column_idB\020\n\016_seman"
-  "tic_type\"\217\001\n\027BatchScanBoundsResponse\022:\n\007"
-  "regions\030\001 \003(\0132).greptime.v1.region.Regio"
-  "nScanBoundsEntry\022 \n\023consumed_work_units\030"
-  "\002 \001(\004H\000\210\001\001B\026\n\024_consumed_work_units\"s\n\025Re"
-  "gionScanBoundsEntry\022\026\n\tregion_id\030\001 \001(\004H\000"
-  "\210\001\001\0224\n\006bounds\030\002 \001(\0132$.greptime.v1.region"
-  ".RegionScanBoundsB\014\n\n_region_id\"h\n\020Regio"
-  "nScanBounds\022\025\n\010max_rows\030\001 \001(\004H\000\210\001\001\022\034\n\017sc"
-  "an_cost_bytes\030\002 \001(\004H\001\210\001\001B\013\n\t_max_rowsB\022\n"
-  "\020_scan_cost_bytes2Y\n\006Region\022O\n\006Handle\022!."
-  "greptime.v1.region.RegionRequest\032\".grept"
-  "ime.v1.region.RegionResponseB]\n\025io.grept"
-  "ime.v1.regionB\006ServerZ<github.com/Grepti"
-  "meTeam/greptime-proto/go/greptime/v1/reg"
-  "ionb\006proto3"
+  "on_id\030\001 \001(\004\022\023\n\013datanode_id\030\002 \001(\004\"T\n\022Warm"
+  "upTableRequest\022\022\n\nregion_ids\030\001 \003(\004\022*\n\nti"
+  "me_range\030\002 \001(\0132\026.greptime.v1.TimeRange\"\'"
+  "\n\021ClearCacheRequest\022\022\n\ncache_name\030\001 \001(\t\""
+  "\224\014\n\rRegionRequest\0227\n\006header\030\001 \001(\0132\'.grep"
+  "time.v1.region.RegionRequestHeader\0225\n\007in"
+  "serts\030\003 \001(\0132\".greptime.v1.region.InsertR"
+  "equestsH\000\0225\n\007deletes\030\004 \001(\0132\".greptime.v1"
+  ".region.DeleteRequestsH\000\0223\n\006create\030\005 \001(\013"
+  "2!.greptime.v1.region.CreateRequestH\000\022/\n"
+  "\004drop\030\006 \001(\0132\037.greptime.v1.region.DropReq"
+  "uestH\000\022/\n\004open\030\007 \001(\0132\037.greptime.v1.regio"
+  "n.OpenRequestH\000\0221\n\005close\030\010 \001(\0132 .greptim"
+  "e.v1.region.CloseRequestH\000\0221\n\005alter\030\t \001("
+  "\0132 .greptime.v1.region.AlterRequestH\000\0221\n"
+  "\005flush\030\n \001(\0132 .greptime.v1.region.FlushR"
+  "equestH\000\0225\n\007compact\030\013 \001(\0132\".greptime.v1."
+  "region.CompactRequestH\000\0227\n\010truncate\030\014 \001("
+  "\0132#.greptime.v1.region.TruncateRequestH\000"
+  "\0225\n\007creates\030\r \001(\0132\".greptime.v1.region.C"
+  "reateRequestsH\000\0221\n\005drops\030\016 \001(\0132 .greptim"
+  "e.v1.region.DropRequestsH\000\0223\n\006alters\030\017 \001"
+  "(\0132!.greptime.v1.region.AlterRequestsH\000\022"
+  "<\n\013bulk_insert\030\020 \001(\0132%.greptime.v1.regio"
+  "n.BulkInsertRequestH\000\022/\n\004sync\030\021 \001(\0132\037.gr"
+  "eptime.v1.region.SyncRequestH\000\022@\n\rlist_m"
+  "etadata\030\022 \001(\0132\'.greptime.v1.region.ListM"
+  "etadataRequestH\000\022<\n\013build_index\030\023 \001(\0132%."
+  "greptime.v1.region.BuildIndexRequestH\000\022Q"
+  "\n\026apply_staging_manifest\030\024 \001(\0132/.greptim"
+  "e.v1.region.ApplyStagingManifestRequestH"
+  "\000\022G\n\021remote_dyn_filter\030\025 \001(\0132*.greptime."
+  "v1.region.RemoteDynFilterRequestH\000\0226\n\010cl"
+  "ean_up\030\026 \001(\0132\".greptime.v1.region.CleanU"
+  "pRequestH\000\022H\n\021cancel_compaction\030\027 \001(\0132+."
+  "greptime.v1.region.CancelCompactionReque"
+  "stH\000\022O\n\025discard_pending_tails\030\030 \001(\0132..gr"
+  "eptime.v1.region.DiscardPendingTailsRequ"
+  "estH\000\0229\n\014sketch_query\030\031 \001(\0132!.greptime.v"
+  "1.region.SketchRequestH\000\022>\n\014warmup_table"
+  "\030\032 \001(\0132&.greptime.v1.region.WarmupTableR"
+  "equestH\000\022<\n\013clear_cache\030\033 \001(\0132%.greptime"
+  ".v1.region.ClearCacheRequestH\000B\006\n\004body\"\321"
+  "\002\n\016RegionResponse\022+\n\006header\030\001 \001(\0132\033.grep"
+  "time.v1.ResponseHeader\022\025\n\raffected_rows\030"
+  "\002 \001(\004\022F\n\nextensions\030\003 \003(\01322.greptime.v1."
+  "region.RegionResponse.ExtensionsEntry\022\020\n"
+  "\010metadata\030\004 \001(\014\022:\n\010failures\030\005 \003(\0132(.grep"
+  "time.v1.region.RegionRequestFailure\0222\n\006s"
+  "ketch\030\006 \001(\0132\".greptime.v1.region.SketchR"
+  "esponse\0321\n\017ExtensionsEntry\022\013\n\003key\030\001 \001(\t\022"
+  "\r\n\005value\030\002 \001(\014:\0028\001\"R\n\024RegionRequestFailu"
+  "re\022\025\n\rrequest_index\030\001 \001(\r\022#\n\006status\030\002 \001("
+  "\0132\023.greptime.v1.Status\"E\n\016InsertRequests"
+  "\0223\n\010requests\030\001 \003(\0132!.greptime.v1.region."
+  "InsertRequest\"E\n\016DeleteRequests\0223\n\010reque"
+  "sts\030\001 \003(\0132!.greptime.v1.region.DeleteReq"
+  "uest\"\230\001\n\rInsertRequest\022\021\n\tregion_id\030\001 \001("
+  "\004\022\037\n\004rows\030\002 \001(\0132\021.greptime.v1.Rows\022A\n\026pa"
+  "rtition_expr_version\030\003 \001(\0132!.greptime.v1"
+  ".PartitionExprVersion\022\020\n\010skip_wal\030\004 \001(\010\""
+  "\206\001\n\rDeleteRequest\022\021\n\tregion_id\030\001 \001(\004\022\037\n\004"
+  "rows\030\002 \001(\0132\021.greptime.v1.Rows\022A\n\026partiti"
+  "on_expr_version\030\003 \001(\0132!.greptime.v1.Part"
+  "itionExprVersion\"h\n\014QueryRequest\0227\n\006head"
+  "er\030\001 \001(\0132\'.greptime.v1.region.RegionRequ"
+  "estHeader\022\021\n\tregion_id\030\002 \001(\004\022\014\n\004plan\030\003 \001"
+  "(\014\"E\n\016CreateRequests\0223\n\010requests\030\001 \003(\0132!"
+  ".greptime.v1.region.CreateRequest\"\356\002\n\rCr"
+  "eateRequest\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006engine"
+  "\030\002 \001(\t\0228\n\013column_defs\030\003 \003(\0132#.greptime.v"
+  "1.region.RegionColumnDef\022\023\n\013primary_key\030"
+  "\004 \003(\r\022\014\n\004path\030\005 \001(\t\022\?\n\007options\030\006 \003(\0132..g"
+  "reptime.v1.region.CreateRequest.OptionsE"
+  "ntry\022.\n\tpartition\030\007 \001(\0132\033.greptime.v1.me"
+  "ta.Partition\022<\n\014requirements\030\010 \001(\0132&.gre"
+  "ptime.v1.region.RegionRequirements\032.\n\014Op"
+  "tionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\002"
+  "8\001\",\n\022RegionRequirements\022\026\n\016object_stora"
+  "ge\030\001 \001(\010\"A\n\014DropRequests\0221\n\010requests\030\001 \003"
+  "(\0132\037.greptime.v1.region.DropRequest\"k\n\013D"
+  "ropRequest\022\021\n\tregion_id\030\001 \001(\004\022\021\n\tfast_pa"
+  "th\030\002 \001(\010\022\r\n\005force\030\003 \001(\010\022\024\n\014partial_drop\030"
+  "\004 \001(\010\022\021\n\tsoft_drop\030\005 \001(\010\"\255\001\n\013OpenRequest"
+  "\022\021\n\tregion_id\030\001 \001(\004\022\016\n\006engine\030\002 \001(\t\022\014\n\004p"
+  "ath\030\003 \001(\t\022=\n\007options\030\004 \003(\0132,.greptime.v1"
+  ".region.OpenRequest.OptionsEntry\032.\n\014Opti"
+  "onsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\0028\001"
+  "\"\263\001\n\016CleanUpRequest\022\021\n\tregion_id\030\001 \001(\004\022\016"
+  "\n\006engine\030\002 \001(\t\022\014\n\004path\030\003 \001(\t\022@\n\007options\030"
+  "\004 \003(\0132/.greptime.v1.region.CleanUpReques"
+  "t.OptionsEntry\032.\n\014OptionsEntry\022\013\n\003key\030\001 "
+  "\001(\t\022\r\n\005value\030\002 \001(\t:\0028\001\"9\n\014CloseRequest\022\021"
+  "\n\tregion_id\030\001 \001(\004\022\026\n\016flush_on_close\030\002 \001("
+  "\010\"C\n\rAlterRequests\0222\n\010requests\030\001 \003(\0132 .g"
+  "reptime.v1.region.AlterRequest\"\204\006\n\014Alter"
+  "Request\022\021\n\tregion_id\030\001 \001(\004\0225\n\013add_column"
+  "s\030\002 \001(\0132\036.greptime.v1.region.AddColumnsH"
+  "\000\0227\n\014drop_columns\030\003 \001(\0132\037.greptime.v1.re"
+  "gion.DropColumnsH\000\022=\n\023modify_column_type"
+  "s\030\005 \001(\0132\036.greptime.v1.ModifyColumnTypesH"
+  "\000\0229\n\021set_table_options\030\006 \001(\0132\034.greptime."
+  "v1.SetTableOptionsH\000\022=\n\023unset_table_opti"
+  "ons\030\t \001(\0132\036.greptime.v1.UnsetTableOption"
+  "sH\000\022*\n\tset_index\030\n \001(\0132\025.greptime.v1.Set"
+  "IndexH\000\022.\n\013unset_index\030\013 \001(\0132\027.greptime."
+  "v1.UnsetIndexH\000\0222\n\rdrop_defaults\030\014 \001(\0132\031"
+  ".greptime.v1.DropDefaultsH\000\022.\n\013set_index"
+  "es\030\r \001(\0132\027.greptime.v1.SetIndexesH\000\0222\n\ru"
+  "nset_indexes\030\016 \001(\0132\031.greptime.v1.UnsetIn"
+  "dexesH\000\0220\n\014set_defaults\030\017 \001(\0132\030.greptime"
+  ".v1.SetDefaultsH\000\0227\n\014sync_columns\030\020 \001(\0132"
+  "\037.greptime.v1.region.SyncColumnsH\000\0229\n\021se"
+  "t_json_settings\030\021 \001(\0132\034.greptime.v1.SetJ"
+  "sonSettingsH\000\022\026\n\016schema_version\030\004 \001(\004B\006\n"
+  "\004kind\"\\\n\013SyncColumns\0228\n\013column_defs\030\001 \003("
+  "\0132#.greptime.v1.region.RegionColumnDef\022\023"
+  "\n\013primary_key\030\002 \003(\r\"@\n\nAddColumns\0222\n\013add"
+  "_columns\030\001 \003(\0132\035.greptime.v1.region.AddC"
+  "olumn\"C\n\013DropColumns\0224\n\014drop_columns\030\001 \003"
+  "(\0132\036.greptime.v1.region.DropColumn\"v\n\tAd"
+  "dColumn\0227\n\ncolumn_def\030\001 \001(\0132#.greptime.v"
+  "1.region.RegionColumnDef\0220\n\010location\030\003 \001"
+  "(\0132\036.greptime.v1.AddColumnLocation\"\032\n\nDr"
+  "opColumn\022\014\n\004name\030\001 \001(\t\"!\n\014FlushRequest\022\021"
+  "\n\tregion_id\030\001 \001(\004\"\t\n\007Regular\"&\n\014StrictWi"
+  "ndow\022\026\n\016window_seconds\030\001 \001(\003\"[\n\023Compacti"
+  "onTimeRange\022\r\n\005start\030\001 \001(\003\022\013\n\003end\030\002 \001(\003\022"
+  "(\n\ttime_unit\030\003 \001(\0162\025.greptime.v1.TimeUni"
+  "t\"\353\001\n\016CompactRequest\022\021\n\tregion_id\030\001 \001(\004\022"
+  ".\n\007regular\030\002 \001(\0132\033.greptime.v1.region.Re"
+  "gularH\000\0229\n\rstrict_window\030\003 \001(\0132 .greptim"
+  "e.v1.region.StrictWindowH\000\022\023\n\013parallelis"
+  "m\030\004 \001(\r\022;\n\ntime_range\030\005 \001(\0132\'.greptime.v"
+  "1.region.CompactionTimeRangeB\t\n\007options\""
+  "\270\001\n\017TruncateRequest\022\021\n\tregion_id\030\001 \001(\004\022&"
+  "\n\003all\030\002 \001(\0132\027.greptime.v1.region.AllH\000\022."
+  "\n\013time_ranges\030\003 \001(\0132\027.greptime.v1.TimeRa"
+  "ngesH\000\0222\n\tunflushed\030\004 \001(\0132\035.greptime.v1."
+  "region.UnflushedH\000B\006\n\004kind\"\005\n\003All\"\013\n\tUnf"
+  "lushed\"P\n\017RegionColumnDef\022*\n\ncolumn_def\030"
+  "\001 \001(\0132\026.greptime.v1.ColumnDef\022\021\n\tcolumn_"
+  "id\030\002 \001(\r\"\371\001\n\021BulkInsertRequest\022\021\n\tregion"
+  "_id\030\001 \001(\004\022*\n\tarrow_ipc\030\002 \001(\0132\025.greptime."
+  "v1.ArrowIpcH\000\022A\n\026partition_expr_version\030"
+  "\003 \001(\0132!.greptime.v1.PartitionExprVersion"
+  "\022H\n\026aligned_schema_version\030\004 \001(\0132(.grept"
+  "ime.v1.region.AlignedSchemaVersion\022\020\n\010sk"
+  "ip_wal\030\005 \001(\010B\006\n\004body\".\n\024AlignedSchemaVer"
+  "sion\022\026\n\016schema_version\030\001 \001(\004\"1\n\020MitoMani"
+  "festInfo\022\035\n\025data_manifest_version\030\001 \001(\004\""
+  "V\n\022MetricManifestInfo\022\035\n\025data_manifest_v"
+  "ersion\030\001 \001(\004\022!\n\031metadata_manifest_versio"
+  "n\030\002 \001(\004\"\275\001\n\013SyncRequest\022\021\n\tregion_id\030\001 \001"
+  "(\004\022B\n\022mito_manifest_info\030\002 \001(\0132$.greptim"
+  "e.v1.region.MitoManifestInfoH\000\022F\n\024metric"
+  "_manifest_info\030\003 \001(\0132&.greptime.v1.regio"
+  "n.MetricManifestInfoH\000B\017\n\rmanifest_info\""
+  ")\n\023ListMetadataRequest\022\022\n\nregion_ids\030\001 \003"
+  "(\004\"\370\001\n\021BuildIndexRequest\022\021\n\tregion_id\030\001 "
+  "\001(\004\022J\n\tsst_index\030\002 \001(\01325.greptime.v1.reg"
+  "ion.BuildIndexRequest.SstIndexOptionsH\000\022"
+  "P\n\014series_index\030\003 \001(\01328.greptime.v1.regi"
+  "on.BuildIndexRequest.SeriesIndexOptionsH"
+  "\000\032\021\n\017SstIndexOptions\032\024\n\022SeriesIndexOptio"
+  "nsB\t\n\007options\"\031\n\tFileMetas\022\014\n\004data\030\001 \001(\014"
+  "\"z\n\033ApplyStagingManifestRequest\022\021\n\tregio"
+  "n_id\030\001 \001(\004\022\026\n\016partition_expr\030\002 \001(\t\022\031\n\021ce"
+  "ntral_region_id\030\003 \001(\004\022\025\n\rmanifest_path\030\004"
+  " \001(\t\"\266\001\n\026RemoteDynFilterRequest\022\020\n\010query"
+  "_id\030\001 \001(\t\022;\n\006update\030\002 \001(\0132).greptime.v1."
+  "region.RemoteDynFilterUpdateH\000\022C\n\nunregi"
+  "ster\030\003 \001(\0132-.greptime.v1.region.RemoteDy"
+  "nFilterUnregisterH\000B\010\n\006action\"d\n\025RemoteD"
+  "ynFilterUpdate\022\021\n\tfilter_id\030\001 \001(\t\022\017\n\007pay"
+  "load\030\002 \001(\014\022\022\n\ngeneration\030\003 \001(\004\022\023\n\013is_com"
+  "plete\030\004 \001(\010\".\n\031RemoteDynFilterUnregister"
+  "\022\021\n\tfilter_id\030\001 \001(\t\"6\n\022ScanBoundsEnvelop"
+  "e\022\017\n\007version\030\001 \001(\r\022\017\n\007payload\030\002 \001(\014\"\354\002\n\026"
+  "BatchScanBoundsRequest\0227\n\006header\030\001 \001(\0132\'"
+  ".greptime.v1.region.RegionRequestHeader\022"
+  "\025\n\010table_id\030\002 \001(\rH\000\210\001\001\022\026\n\nregion_ids\030\003 \003"
+  "(\004B\002\020\001\022\033\n\023expected_schema_ipc\030\004 \001(\014\022D\n\017c"
+  "olumn_bindings\030\005 \003(\0132+.greptime.v1.regio"
+  "n.ScanBoundsColumnBinding\022\032\n\022filter_expr"
+  "s_proto\030\006 \003(\014\022\033\n\016timeout_micros\030\007 \001(\004H\001\210"
+  "\001\001\022\033\n\016max_work_units\030\010 \001(\004H\002\210\001\001B\013\n\t_tabl"
+  "e_idB\021\n\017_timeout_microsB\021\n\017_max_work_uni"
+  "ts\"\210\001\n\027ScanBoundsColumnBinding\022\026\n\tcolumn"
+  "_id\030\001 \001(\rH\000\210\001\001\0225\n\rsemantic_type\030\002 \001(\0162\031."
+  "greptime.v1.SemanticTypeH\001\210\001\001B\014\n\n_column"
+  "_idB\020\n\016_semantic_type\"\217\001\n\027BatchScanBound"
+  "sResponse\022:\n\007regions\030\001 \003(\0132).greptime.v1"
+  ".region.RegionScanBoundsEntry\022 \n\023consume"
+  "d_work_units\030\002 \001(\004H\000\210\001\001B\026\n\024_consumed_wor"
+  "k_units\"s\n\025RegionScanBoundsEntry\022\026\n\tregi"
+  "on_id\030\001 \001(\004H\000\210\001\001\0224\n\006bounds\030\002 \001(\0132$.grept"
+  "ime.v1.region.RegionScanBoundsB\014\n\n_regio"
+  "n_id\"h\n\020RegionScanBounds\022\025\n\010max_rows\030\001 \001"
+  "(\004H\000\210\001\001\022\034\n\017scan_cost_bytes\030\002 \001(\004H\001\210\001\001B\013\n"
+  "\t_max_rowsB\022\n\020_scan_cost_bytes2Y\n\006Region"
+  "\022O\n\006Handle\022!.greptime.v1.region.RegionRe"
+  "quest\032\".greptime.v1.region.RegionRespons"
+  "eB]\n\025io.greptime.v1.regionB\006ServerZ<gith"
+  "ub.com/GreptimeTeam/greptime-proto/go/gr"
+  "eptime/v1/regionb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_deps[5] = {
   &::descriptor_table_greptime_2fv1_2fcommon_2eproto,
@@ -1799,9 +1854,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2freg
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto = {
-    false, false, 8491, descriptor_table_protodef_greptime_2fv1_2fregion_2fserver_2eproto,
+    false, false, 8744, descriptor_table_protodef_greptime_2fv1_2fregion_2fserver_2eproto,
     "greptime/v1/region/server.proto",
-    &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_deps, 5, 60,
+    &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_deps, 5, 62,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fregion_2fserver_2eproto::offsets,
     file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto, file_level_enum_descriptors_greptime_2fv1_2fregion_2fserver_2eproto,
     file_level_service_descriptors_greptime_2fv1_2fregion_2fserver_2eproto,
@@ -2592,6 +2647,450 @@ void DiscardPendingTailsRequest::InternalSwap(DiscardPendingTailsRequest* other)
 
 // ===================================================================
 
+class WarmupTableRequest::_Internal {
+ public:
+  static const ::greptime::v1::TimeRange& time_range(const WarmupTableRequest* msg);
+};
+
+const ::greptime::v1::TimeRange&
+WarmupTableRequest::_Internal::time_range(const WarmupTableRequest* msg) {
+  return *msg->_impl_.time_range_;
+}
+void WarmupTableRequest::clear_time_range() {
+  if (GetArenaForAllocation() == nullptr && _impl_.time_range_ != nullptr) {
+    delete _impl_.time_range_;
+  }
+  _impl_.time_range_ = nullptr;
+}
+WarmupTableRequest::WarmupTableRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:greptime.v1.region.WarmupTableRequest)
+}
+WarmupTableRequest::WarmupTableRequest(const WarmupTableRequest& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  WarmupTableRequest* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.region_ids_){from._impl_.region_ids_}
+    , /*decltype(_impl_._region_ids_cached_byte_size_)*/{0}
+    , decltype(_impl_.time_range_){nullptr}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_time_range()) {
+    _this->_impl_.time_range_ = new ::greptime::v1::TimeRange(*from._impl_.time_range_);
+  }
+  // @@protoc_insertion_point(copy_constructor:greptime.v1.region.WarmupTableRequest)
+}
+
+inline void WarmupTableRequest::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.region_ids_){arena}
+    , /*decltype(_impl_._region_ids_cached_byte_size_)*/{0}
+    , decltype(_impl_.time_range_){nullptr}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+WarmupTableRequest::~WarmupTableRequest() {
+  // @@protoc_insertion_point(destructor:greptime.v1.region.WarmupTableRequest)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void WarmupTableRequest::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.region_ids_.~RepeatedField();
+  if (this != internal_default_instance()) delete _impl_.time_range_;
+}
+
+void WarmupTableRequest::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void WarmupTableRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:greptime.v1.region.WarmupTableRequest)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.region_ids_.Clear();
+  if (GetArenaForAllocation() == nullptr && _impl_.time_range_ != nullptr) {
+    delete _impl_.time_range_;
+  }
+  _impl_.time_range_ = nullptr;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* WarmupTableRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // repeated uint64 region_ids = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          ptr = ::PROTOBUF_NAMESPACE_ID::internal::PackedUInt64Parser(_internal_mutable_region_ids(), ptr, ctx);
+          CHK_(ptr);
+        } else if (static_cast<uint8_t>(tag) == 8) {
+          _internal_add_region_ids(::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr));
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .greptime.v1.TimeRange time_range = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr = ctx->ParseMessage(_internal_mutable_time_range(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* WarmupTableRequest::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:greptime.v1.region.WarmupTableRequest)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // repeated uint64 region_ids = 1;
+  {
+    int byte_size = _impl_._region_ids_cached_byte_size_.load(std::memory_order_relaxed);
+    if (byte_size > 0) {
+      target = stream->WriteUInt64Packed(
+          1, _internal_region_ids(), byte_size, target);
+    }
+  }
+
+  // .greptime.v1.TimeRange time_range = 2;
+  if (this->_internal_has_time_range()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(2, _Internal::time_range(this),
+        _Internal::time_range(this).GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:greptime.v1.region.WarmupTableRequest)
+  return target;
+}
+
+size_t WarmupTableRequest::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:greptime.v1.region.WarmupTableRequest)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated uint64 region_ids = 1;
+  {
+    size_t data_size = ::_pbi::WireFormatLite::
+      UInt64Size(this->_impl_.region_ids_);
+    if (data_size > 0) {
+      total_size += 1 +
+        ::_pbi::WireFormatLite::Int32Size(static_cast<int32_t>(data_size));
+    }
+    int cached_size = ::_pbi::ToCachedSize(data_size);
+    _impl_._region_ids_cached_byte_size_.store(cached_size,
+                                    std::memory_order_relaxed);
+    total_size += data_size;
+  }
+
+  // .greptime.v1.TimeRange time_range = 2;
+  if (this->_internal_has_time_range()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.time_range_);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData WarmupTableRequest::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    WarmupTableRequest::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*WarmupTableRequest::GetClassData() const { return &_class_data_; }
+
+
+void WarmupTableRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<WarmupTableRequest*>(&to_msg);
+  auto& from = static_cast<const WarmupTableRequest&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:greptime.v1.region.WarmupTableRequest)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.region_ids_.MergeFrom(from._impl_.region_ids_);
+  if (from._internal_has_time_range()) {
+    _this->_internal_mutable_time_range()->::greptime::v1::TimeRange::MergeFrom(
+        from._internal_time_range());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void WarmupTableRequest::CopyFrom(const WarmupTableRequest& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:greptime.v1.region.WarmupTableRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool WarmupTableRequest::IsInitialized() const {
+  return true;
+}
+
+void WarmupTableRequest::InternalSwap(WarmupTableRequest* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.region_ids_.InternalSwap(&other->_impl_.region_ids_);
+  swap(_impl_.time_range_, other->_impl_.time_range_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata WarmupTableRequest::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[4]);
+}
+
+// ===================================================================
+
+class ClearCacheRequest::_Internal {
+ public:
+};
+
+ClearCacheRequest::ClearCacheRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:greptime.v1.region.ClearCacheRequest)
+}
+ClearCacheRequest::ClearCacheRequest(const ClearCacheRequest& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  ClearCacheRequest* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.cache_name_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.cache_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.cache_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_cache_name().empty()) {
+    _this->_impl_.cache_name_.Set(from._internal_cache_name(), 
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:greptime.v1.region.ClearCacheRequest)
+}
+
+inline void ClearCacheRequest::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.cache_name_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.cache_name_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.cache_name_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+ClearCacheRequest::~ClearCacheRequest() {
+  // @@protoc_insertion_point(destructor:greptime.v1.region.ClearCacheRequest)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void ClearCacheRequest::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.cache_name_.Destroy();
+}
+
+void ClearCacheRequest::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void ClearCacheRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:greptime.v1.region.ClearCacheRequest)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.cache_name_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* ClearCacheRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string cache_name = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_cache_name();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "greptime.v1.region.ClearCacheRequest.cache_name"));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* ClearCacheRequest::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:greptime.v1.region.ClearCacheRequest)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string cache_name = 1;
+  if (!this->_internal_cache_name().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_cache_name().data(), static_cast<int>(this->_internal_cache_name().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "greptime.v1.region.ClearCacheRequest.cache_name");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_cache_name(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:greptime.v1.region.ClearCacheRequest)
+  return target;
+}
+
+size_t ClearCacheRequest::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:greptime.v1.region.ClearCacheRequest)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string cache_name = 1;
+  if (!this->_internal_cache_name().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_cache_name());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData ClearCacheRequest::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    ClearCacheRequest::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ClearCacheRequest::GetClassData() const { return &_class_data_; }
+
+
+void ClearCacheRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<ClearCacheRequest*>(&to_msg);
+  auto& from = static_cast<const ClearCacheRequest&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:greptime.v1.region.ClearCacheRequest)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_cache_name().empty()) {
+    _this->_internal_set_cache_name(from._internal_cache_name());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ClearCacheRequest::CopyFrom(const ClearCacheRequest& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:greptime.v1.region.ClearCacheRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ClearCacheRequest::IsInitialized() const {
+  return true;
+}
+
+void ClearCacheRequest::InternalSwap(ClearCacheRequest* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.cache_name_, lhs_arena,
+      &other->_impl_.cache_name_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata ClearCacheRequest::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[5]);
+}
+
+// ===================================================================
+
 class RegionRequest::_Internal {
  public:
   static const ::greptime::v1::region::RegionRequestHeader& header(const RegionRequest* msg);
@@ -2618,6 +3117,8 @@ class RegionRequest::_Internal {
   static const ::greptime::v1::region::CancelCompactionRequest& cancel_compaction(const RegionRequest* msg);
   static const ::greptime::v1::region::DiscardPendingTailsRequest& discard_pending_tails(const RegionRequest* msg);
   static const ::greptime::v1::region::SketchRequest& sketch_query(const RegionRequest* msg);
+  static const ::greptime::v1::region::WarmupTableRequest& warmup_table(const RegionRequest* msg);
+  static const ::greptime::v1::region::ClearCacheRequest& clear_cache(const RegionRequest* msg);
 };
 
 const ::greptime::v1::region::RegionRequestHeader&
@@ -2715,6 +3216,14 @@ RegionRequest::_Internal::discard_pending_tails(const RegionRequest* msg) {
 const ::greptime::v1::region::SketchRequest&
 RegionRequest::_Internal::sketch_query(const RegionRequest* msg) {
   return *msg->_impl_.body_.sketch_query_;
+}
+const ::greptime::v1::region::WarmupTableRequest&
+RegionRequest::_Internal::warmup_table(const RegionRequest* msg) {
+  return *msg->_impl_.body_.warmup_table_;
+}
+const ::greptime::v1::region::ClearCacheRequest&
+RegionRequest::_Internal::clear_cache(const RegionRequest* msg) {
+  return *msg->_impl_.body_.clear_cache_;
 }
 void RegionRequest::set_allocated_inserts(::greptime::v1::region::InsertRequests* inserts) {
   ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
@@ -3070,6 +3579,36 @@ void RegionRequest::clear_sketch_query() {
     clear_has_body();
   }
 }
+void RegionRequest::set_allocated_warmup_table(::greptime::v1::region::WarmupTableRequest* warmup_table) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_body();
+  if (warmup_table) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(warmup_table);
+    if (message_arena != submessage_arena) {
+      warmup_table = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, warmup_table, submessage_arena);
+    }
+    set_has_warmup_table();
+    _impl_.body_.warmup_table_ = warmup_table;
+  }
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.RegionRequest.warmup_table)
+}
+void RegionRequest::set_allocated_clear_cache(::greptime::v1::region::ClearCacheRequest* clear_cache) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  clear_body();
+  if (clear_cache) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+      ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(clear_cache);
+    if (message_arena != submessage_arena) {
+      clear_cache = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, clear_cache, submessage_arena);
+    }
+    set_has_clear_cache();
+    _impl_.body_.clear_cache_ = clear_cache;
+  }
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.RegionRequest.clear_cache)
+}
 RegionRequest::RegionRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -3204,6 +3743,16 @@ RegionRequest::RegionRequest(const RegionRequest& from)
     case kSketchQuery: {
       _this->_internal_mutable_sketch_query()->::greptime::v1::region::SketchRequest::MergeFrom(
           from._internal_sketch_query());
+      break;
+    }
+    case kWarmupTable: {
+      _this->_internal_mutable_warmup_table()->::greptime::v1::region::WarmupTableRequest::MergeFrom(
+          from._internal_warmup_table());
+      break;
+    }
+    case kClearCache: {
+      _this->_internal_mutable_clear_cache()->::greptime::v1::region::ClearCacheRequest::MergeFrom(
+          from._internal_clear_cache());
       break;
     }
     case BODY_NOT_SET: {
@@ -3385,6 +3934,18 @@ void RegionRequest::clear_body() {
     case kSketchQuery: {
       if (GetArenaForAllocation() == nullptr) {
         delete _impl_.body_.sketch_query_;
+      }
+      break;
+    }
+    case kWarmupTable: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.body_.warmup_table_;
+      }
+      break;
+    }
+    case kClearCache: {
+      if (GetArenaForAllocation() == nullptr) {
+        delete _impl_.body_.clear_cache_;
       }
       break;
     }
@@ -3608,6 +4169,22 @@ const char* RegionRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext*
         } else
           goto handle_unusual;
         continue;
+      // .greptime.v1.region.WarmupTableRequest warmup_table = 26;
+      case 26:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 210)) {
+          ptr = ctx->ParseMessage(_internal_mutable_warmup_table(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .greptime.v1.region.ClearCacheRequest clear_cache = 27;
+      case 27:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 218)) {
+          ptr = ctx->ParseMessage(_internal_mutable_clear_cache(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -3805,6 +4382,20 @@ uint8_t* RegionRequest::_InternalSerialize(
         _Internal::sketch_query(this).GetCachedSize(), target, stream);
   }
 
+  // .greptime.v1.region.WarmupTableRequest warmup_table = 26;
+  if (_internal_has_warmup_table()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(26, _Internal::warmup_table(this),
+        _Internal::warmup_table(this).GetCachedSize(), target, stream);
+  }
+
+  // .greptime.v1.region.ClearCacheRequest clear_cache = 27;
+  if (_internal_has_clear_cache()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(27, _Internal::clear_cache(this),
+        _Internal::clear_cache(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -3990,6 +4581,20 @@ size_t RegionRequest::ByteSizeLong() const {
           *_impl_.body_.sketch_query_);
       break;
     }
+    // .greptime.v1.region.WarmupTableRequest warmup_table = 26;
+    case kWarmupTable: {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.body_.warmup_table_);
+      break;
+    }
+    // .greptime.v1.region.ClearCacheRequest clear_cache = 27;
+    case kClearCache: {
+      total_size += 2 +
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+          *_impl_.body_.clear_cache_);
+      break;
+    }
     case BODY_NOT_SET: {
       break;
     }
@@ -4132,6 +4737,16 @@ void RegionRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::
           from._internal_sketch_query());
       break;
     }
+    case kWarmupTable: {
+      _this->_internal_mutable_warmup_table()->::greptime::v1::region::WarmupTableRequest::MergeFrom(
+          from._internal_warmup_table());
+      break;
+    }
+    case kClearCache: {
+      _this->_internal_mutable_clear_cache()->::greptime::v1::region::ClearCacheRequest::MergeFrom(
+          from._internal_clear_cache());
+      break;
+    }
     case BODY_NOT_SET: {
       break;
     }
@@ -4161,7 +4776,7 @@ void RegionRequest::InternalSwap(RegionRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[4]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[6]);
 }
 
 // ===================================================================
@@ -4175,7 +4790,7 @@ void RegionResponse_ExtensionsEntry_DoNotUse::MergeFrom(const RegionResponse_Ext
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionResponse_ExtensionsEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[5]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[7]);
 }
 
 // ===================================================================
@@ -4597,7 +5212,7 @@ void RegionResponse::InternalSwap(RegionResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[6]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[8]);
 }
 
 // ===================================================================
@@ -4827,7 +5442,7 @@ void RegionRequestFailure::InternalSwap(RegionRequestFailure* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionRequestFailure::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[7]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[9]);
 }
 
 // ===================================================================
@@ -5012,7 +5627,7 @@ void InsertRequests::InternalSwap(InsertRequests* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata InsertRequests::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[8]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[10]);
 }
 
 // ===================================================================
@@ -5197,7 +5812,7 @@ void DeleteRequests::InternalSwap(DeleteRequests* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteRequests::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[9]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[11]);
 }
 
 // ===================================================================
@@ -5502,7 +6117,7 @@ void InsertRequest::InternalSwap(InsertRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata InsertRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[10]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[12]);
 }
 
 // ===================================================================
@@ -5779,7 +6394,7 @@ void DeleteRequest::InternalSwap(DeleteRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[11]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[13]);
 }
 
 // ===================================================================
@@ -6050,7 +6665,7 @@ void QueryRequest::InternalSwap(QueryRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata QueryRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[12]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[14]);
 }
 
 // ===================================================================
@@ -6235,7 +6850,7 @@ void CreateRequests::InternalSwap(CreateRequests* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateRequests::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[13]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[15]);
 }
 
 // ===================================================================
@@ -6249,7 +6864,7 @@ void CreateRequest_OptionsEntry_DoNotUse::MergeFrom(const CreateRequest_OptionsE
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateRequest_OptionsEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[14]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[16]);
 }
 
 // ===================================================================
@@ -6766,7 +7381,7 @@ void CreateRequest::InternalSwap(CreateRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[15]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[17]);
 }
 
 // ===================================================================
@@ -6944,7 +7559,7 @@ void RegionRequirements::InternalSwap(RegionRequirements* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionRequirements::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[16]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[18]);
 }
 
 // ===================================================================
@@ -7129,7 +7744,7 @@ void DropRequests::InternalSwap(DropRequests* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DropRequests::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[17]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[19]);
 }
 
 // ===================================================================
@@ -7412,7 +8027,7 @@ void DropRequest::InternalSwap(DropRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DropRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[18]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[20]);
 }
 
 // ===================================================================
@@ -7426,7 +8041,7 @@ void OpenRequest_OptionsEntry_DoNotUse::MergeFrom(const OpenRequest_OptionsEntry
 ::PROTOBUF_NAMESPACE_ID::Metadata OpenRequest_OptionsEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[19]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[21]);
 }
 
 // ===================================================================
@@ -7774,7 +8389,7 @@ void OpenRequest::InternalSwap(OpenRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata OpenRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[20]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[22]);
 }
 
 // ===================================================================
@@ -7788,7 +8403,7 @@ void CleanUpRequest_OptionsEntry_DoNotUse::MergeFrom(const CleanUpRequest_Option
 ::PROTOBUF_NAMESPACE_ID::Metadata CleanUpRequest_OptionsEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[21]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[23]);
 }
 
 // ===================================================================
@@ -8136,7 +8751,7 @@ void CleanUpRequest::InternalSwap(CleanUpRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CleanUpRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[22]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[24]);
 }
 
 // ===================================================================
@@ -8347,7 +8962,7 @@ void CloseRequest::InternalSwap(CloseRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CloseRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[23]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[25]);
 }
 
 // ===================================================================
@@ -8532,7 +9147,7 @@ void AlterRequests::InternalSwap(AlterRequests* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AlterRequests::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[24]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[26]);
 }
 
 // ===================================================================
@@ -9625,7 +10240,7 @@ void AlterRequest::InternalSwap(AlterRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AlterRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[25]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[27]);
 }
 
 // ===================================================================
@@ -9852,7 +10467,7 @@ void SyncColumns::InternalSwap(SyncColumns* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SyncColumns::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[26]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[28]);
 }
 
 // ===================================================================
@@ -10037,7 +10652,7 @@ void AddColumns::InternalSwap(AddColumns* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AddColumns::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[27]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[29]);
 }
 
 // ===================================================================
@@ -10222,7 +10837,7 @@ void DropColumns::InternalSwap(DropColumns* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DropColumns::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[28]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[30]);
 }
 
 // ===================================================================
@@ -10467,7 +11082,7 @@ void AddColumn::InternalSwap(AddColumn* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AddColumn::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[29]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[31]);
 }
 
 // ===================================================================
@@ -10670,7 +11285,7 @@ void DropColumn::InternalSwap(DropColumn* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata DropColumn::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[30]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[32]);
 }
 
 // ===================================================================
@@ -10848,7 +11463,7 @@ void FlushRequest::InternalSwap(FlushRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata FlushRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[31]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[33]);
 }
 
 // ===================================================================
@@ -10888,7 +11503,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*Regular::GetClassData() const 
 ::PROTOBUF_NAMESPACE_ID::Metadata Regular::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[32]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[34]);
 }
 
 // ===================================================================
@@ -11066,7 +11681,7 @@ void StrictWindow::InternalSwap(StrictWindow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata StrictWindow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[33]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[35]);
 }
 
 // ===================================================================
@@ -11304,7 +11919,7 @@ void CompactionTimeRange::InternalSwap(CompactionTimeRange* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CompactionTimeRange::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[34]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[36]);
 }
 
 // ===================================================================
@@ -11710,7 +12325,7 @@ void CompactRequest::InternalSwap(CompactRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CompactRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[35]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[37]);
 }
 
 // ===================================================================
@@ -12109,7 +12724,7 @@ void TruncateRequest::InternalSwap(TruncateRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TruncateRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[36]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[38]);
 }
 
 // ===================================================================
@@ -12149,7 +12764,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*All::GetClassData() const { re
 ::PROTOBUF_NAMESPACE_ID::Metadata All::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[37]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[39]);
 }
 
 // ===================================================================
@@ -12189,7 +12804,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*Unflushed::GetClassData() cons
 ::PROTOBUF_NAMESPACE_ID::Metadata Unflushed::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[38]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[40]);
 }
 
 // ===================================================================
@@ -12419,7 +13034,7 @@ void RegionColumnDef::InternalSwap(RegionColumnDef* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionColumnDef::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[39]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[41]);
 }
 
 // ===================================================================
@@ -12823,7 +13438,7 @@ void BulkInsertRequest::InternalSwap(BulkInsertRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata BulkInsertRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[40]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[42]);
 }
 
 // ===================================================================
@@ -13001,7 +13616,7 @@ void AlignedSchemaVersion::InternalSwap(AlignedSchemaVersion* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AlignedSchemaVersion::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[41]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[43]);
 }
 
 // ===================================================================
@@ -13179,7 +13794,7 @@ void MitoManifestInfo::InternalSwap(MitoManifestInfo* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata MitoManifestInfo::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[42]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[44]);
 }
 
 // ===================================================================
@@ -13390,7 +14005,7 @@ void MetricManifestInfo::InternalSwap(MetricManifestInfo* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata MetricManifestInfo::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[43]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[45]);
 }
 
 // ===================================================================
@@ -13722,7 +14337,7 @@ void SyncRequest::InternalSwap(SyncRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SyncRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[44]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[46]);
 }
 
 // ===================================================================
@@ -13915,7 +14530,7 @@ void ListMetadataRequest::InternalSwap(ListMetadataRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListMetadataRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[45]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[47]);
 }
 
 // ===================================================================
@@ -13955,7 +14570,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*BuildIndexRequest_SstIndexOpti
 ::PROTOBUF_NAMESPACE_ID::Metadata BuildIndexRequest_SstIndexOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[46]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[48]);
 }
 
 // ===================================================================
@@ -13995,7 +14610,7 @@ const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*BuildIndexRequest_SeriesIndexO
 ::PROTOBUF_NAMESPACE_ID::Metadata BuildIndexRequest_SeriesIndexOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[47]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[49]);
 }
 
 // ===================================================================
@@ -14327,7 +14942,7 @@ void BuildIndexRequest::InternalSwap(BuildIndexRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata BuildIndexRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[48]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[50]);
 }
 
 // ===================================================================
@@ -14525,7 +15140,7 @@ void FileMetas::InternalSwap(FileMetas* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata FileMetas::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[49]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[51]);
 }
 
 // ===================================================================
@@ -14838,7 +15453,7 @@ void ApplyStagingManifestRequest::InternalSwap(ApplyStagingManifestRequest* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata ApplyStagingManifestRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[50]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[52]);
 }
 
 // ===================================================================
@@ -15195,7 +15810,7 @@ void RemoteDynFilterRequest::InternalSwap(RemoteDynFilterRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RemoteDynFilterRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[51]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[53]);
 }
 
 // ===================================================================
@@ -15503,7 +16118,7 @@ void RemoteDynFilterUpdate::InternalSwap(RemoteDynFilterUpdate* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RemoteDynFilterUpdate::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[52]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[54]);
 }
 
 // ===================================================================
@@ -15706,7 +16321,7 @@ void RemoteDynFilterUnregister::InternalSwap(RemoteDynFilterUnregister* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RemoteDynFilterUnregister::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[53]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[55]);
 }
 
 // ===================================================================
@@ -15931,7 +16546,7 @@ void ScanBoundsEnvelope::InternalSwap(ScanBoundsEnvelope* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ScanBoundsEnvelope::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[54]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[56]);
 }
 
 // ===================================================================
@@ -16393,7 +17008,7 @@ void BatchScanBoundsRequest::InternalSwap(BatchScanBoundsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata BatchScanBoundsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[55]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[57]);
 }
 
 // ===================================================================
@@ -16631,7 +17246,7 @@ void ScanBoundsColumnBinding::InternalSwap(ScanBoundsColumnBinding* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ScanBoundsColumnBinding::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[56]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[58]);
 }
 
 // ===================================================================
@@ -16855,7 +17470,7 @@ void BatchScanBoundsResponse::InternalSwap(BatchScanBoundsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata BatchScanBoundsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[57]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[59]);
 }
 
 // ===================================================================
@@ -17091,7 +17706,7 @@ void RegionScanBoundsEntry::InternalSwap(RegionScanBoundsEntry* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionScanBoundsEntry::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[58]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[60]);
 }
 
 // ===================================================================
@@ -17327,7 +17942,7 @@ void RegionScanBounds::InternalSwap(RegionScanBounds* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionScanBounds::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[59]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[61]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -17350,6 +17965,14 @@ Arena::CreateMaybeMessage< ::greptime::v1::region::CancelCompactionRequest >(Are
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::DiscardPendingTailsRequest*
 Arena::CreateMaybeMessage< ::greptime::v1::region::DiscardPendingTailsRequest >(Arena* arena) {
   return Arena::CreateMessageInternal< ::greptime::v1::region::DiscardPendingTailsRequest >(arena);
+}
+template<> PROTOBUF_NOINLINE ::greptime::v1::region::WarmupTableRequest*
+Arena::CreateMaybeMessage< ::greptime::v1::region::WarmupTableRequest >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::greptime::v1::region::WarmupTableRequest >(arena);
+}
+template<> PROTOBUF_NOINLINE ::greptime::v1::region::ClearCacheRequest*
+Arena::CreateMaybeMessage< ::greptime::v1::region::ClearCacheRequest >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::greptime::v1::region::ClearCacheRequest >(arena);
 }
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::RegionRequest*
 Arena::CreateMaybeMessage< ::greptime::v1::region::RegionRequest >(Arena* arena) {
