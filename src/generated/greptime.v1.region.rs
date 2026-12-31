@@ -532,13 +532,6 @@ pub struct WarmupTableRequest {
     #[prost(message, optional, tag = "2")]
     pub time_range: ::core::option::Option<super::TimeRange>,
 }
-/// Invalidates the selected local caches on one datanode.
-#[allow(clippy::all)]
-#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
-pub struct ClearCacheRequest {
-    #[prost(string, tag = "1")]
-    pub cache_name: ::prost::alloc::string::String,
-}
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RegionRequest {
@@ -547,7 +540,7 @@ pub struct RegionRequest {
     /// query request is handled in flight services.
     #[prost(
         oneof = "region_request::Body",
-        tags = "3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27"
+        tags = "3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27"
     )]
     pub body: ::core::option::Option<region_request::Body>,
 }
@@ -604,10 +597,8 @@ pub mod region_request {
         DiscardPendingTails(super::DiscardPendingTailsRequest),
         #[prost(message, tag = "25")]
         SketchQuery(super::SketchRequest),
-        #[prost(message, tag = "26")]
-        WarmupTable(super::WarmupTableRequest),
         #[prost(message, tag = "27")]
-        ClearCache(super::ClearCacheRequest),
+        WarmupTable(super::WarmupTableRequest),
     }
 }
 #[allow(clippy::all)]
