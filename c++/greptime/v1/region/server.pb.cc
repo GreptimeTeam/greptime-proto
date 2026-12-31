@@ -801,9 +801,10 @@ PROTOBUF_CONSTEXPR BatchScanBoundsRequest::BatchScanBoundsRequest(
   , /*decltype(_impl_.filter_exprs_proto_)*/{}
   , /*decltype(_impl_.expected_schema_ipc_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.header_)*/nullptr
+  , /*decltype(_impl_.table_id_)*/0u
+  , /*decltype(_impl_.first_key_column_id_)*/0u
   , /*decltype(_impl_.timeout_micros_)*/uint64_t{0u}
-  , /*decltype(_impl_.max_work_units_)*/uint64_t{0u}
-  , /*decltype(_impl_.table_id_)*/0u} {}
+  , /*decltype(_impl_.max_work_units_)*/uint64_t{0u}} {}
 struct BatchScanBoundsRequestDefaultTypeInternal {
   PROTOBUF_CONSTEXPR BatchScanBoundsRequestDefaultTypeInternal()
       : _instance(::_pbi::ConstantInitialized{}) {}
@@ -847,6 +848,7 @@ PROTOBUF_CONSTEXPR RegionScanBoundsEntry::RegionScanBoundsEntry(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
   , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.first_key_range_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.bounds_)*/nullptr
   , /*decltype(_impl_.region_id_)*/uint64_t{0u}} {}
 struct RegionScanBoundsEntryDefaultTypeInternal {
@@ -858,6 +860,20 @@ struct RegionScanBoundsEntryDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 RegionScanBoundsEntryDefaultTypeInternal _RegionScanBoundsEntry_default_instance_;
+PROTOBUF_CONSTEXPR ScanBoundsFirstKeyRange::ScanBoundsFirstKeyRange(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.min_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.max_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct ScanBoundsFirstKeyRangeDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR ScanBoundsFirstKeyRangeDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~ScanBoundsFirstKeyRangeDefaultTypeInternal() {}
+  union {
+    ScanBoundsFirstKeyRange _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ScanBoundsFirstKeyRangeDefaultTypeInternal _ScanBoundsFirstKeyRange_default_instance_;
 PROTOBUF_CONSTEXPR RegionScanBounds::RegionScanBounds(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
@@ -876,7 +892,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace region
 }  // namespace v1
 }  // namespace greptime
-static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[60];
+static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[61];
 static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_greptime_2fv1_2fregion_2fserver_2eproto = nullptr;
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_greptime_2fv1_2fregion_2fserver_2eproto = nullptr;
 
@@ -1400,13 +1416,15 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fserver_2eproto::offsets[] PR
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::BatchScanBoundsRequest, _impl_.filter_exprs_proto_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::BatchScanBoundsRequest, _impl_.timeout_micros_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::BatchScanBoundsRequest, _impl_.max_work_units_),
-  ~0u,
-  2,
-  ~0u,
-  ~0u,
-  ~0u,
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::BatchScanBoundsRequest, _impl_.first_key_column_id_),
   ~0u,
   0,
+  ~0u,
+  ~0u,
+  ~0u,
+  ~0u,
+  2,
+  3,
   1,
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ScanBoundsColumnBinding, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ScanBoundsColumnBinding, _internal_metadata_),
@@ -1436,8 +1454,18 @@ const uint32_t TableStruct_greptime_2fv1_2fregion_2fserver_2eproto::offsets[] PR
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionScanBoundsEntry, _impl_.region_id_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionScanBoundsEntry, _impl_.bounds_),
-  0,
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionScanBoundsEntry, _impl_.first_key_range_),
+  1,
   ~0u,
+  0,
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ScanBoundsFirstKeyRange, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ScanBoundsFirstKeyRange, _impl_.min_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::region::ScanBoundsFirstKeyRange, _impl_.max_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionScanBounds, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::region::RegionScanBounds, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1505,11 +1533,12 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 480, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterUpdate)},
   { 490, -1, -1, sizeof(::greptime::v1::region::RemoteDynFilterUnregister)},
   { 497, -1, -1, sizeof(::greptime::v1::region::ScanBoundsEnvelope)},
-  { 505, 519, -1, sizeof(::greptime::v1::region::BatchScanBoundsRequest)},
-  { 527, 535, -1, sizeof(::greptime::v1::region::ScanBoundsColumnBinding)},
-  { 537, 545, -1, sizeof(::greptime::v1::region::BatchScanBoundsResponse)},
-  { 547, 555, -1, sizeof(::greptime::v1::region::RegionScanBoundsEntry)},
-  { 557, 565, -1, sizeof(::greptime::v1::region::RegionScanBounds)},
+  { 505, 520, -1, sizeof(::greptime::v1::region::BatchScanBoundsRequest)},
+  { 529, 537, -1, sizeof(::greptime::v1::region::ScanBoundsColumnBinding)},
+  { 539, 547, -1, sizeof(::greptime::v1::region::BatchScanBoundsResponse)},
+  { 549, 558, -1, sizeof(::greptime::v1::region::RegionScanBoundsEntry)},
+  { 561, -1, -1, sizeof(::greptime::v1::region::ScanBoundsFirstKeyRange)},
+  { 569, 577, -1, sizeof(::greptime::v1::region::RegionScanBounds)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1572,6 +1601,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::greptime::v1::region::_ScanBoundsColumnBinding_default_instance_._instance,
   &::greptime::v1::region::_BatchScanBoundsResponse_default_instance_._instance,
   &::greptime::v1::region::_RegionScanBoundsEntry_default_instance_._instance,
+  &::greptime::v1::region::_ScanBoundsFirstKeyRange_default_instance_._instance,
   &::greptime::v1::region::_RegionScanBounds_default_instance_._instance,
 };
 
@@ -1761,7 +1791,7 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fserver_2eproto[] P
   "\ngeneration\030\003 \001(\004\022\023\n\013is_complete\030\004 \001(\010\"."
   "\n\031RemoteDynFilterUnregister\022\021\n\tfilter_id"
   "\030\001 \001(\t\"6\n\022ScanBoundsEnvelope\022\017\n\007version\030"
-  "\001 \001(\r\022\017\n\007payload\030\002 \001(\014\"\354\002\n\026BatchScanBoun"
+  "\001 \001(\r\022\017\n\007payload\030\002 \001(\014\"\246\003\n\026BatchScanBoun"
   "dsRequest\0227\n\006header\030\001 \001(\0132\'.greptime.v1."
   "region.RegionRequestHeader\022\025\n\010table_id\030\002"
   " \001(\rH\000\210\001\001\022\026\n\nregion_ids\030\003 \003(\004B\002\020\001\022\033\n\023exp"
@@ -1769,26 +1799,30 @@ const char descriptor_table_protodef_greptime_2fv1_2fregion_2fserver_2eproto[] P
   "s\030\005 \003(\0132+.greptime.v1.region.ScanBoundsC"
   "olumnBinding\022\032\n\022filter_exprs_proto\030\006 \003(\014"
   "\022\033\n\016timeout_micros\030\007 \001(\004H\001\210\001\001\022\033\n\016max_wor"
-  "k_units\030\010 \001(\004H\002\210\001\001B\013\n\t_table_idB\021\n\017_time"
-  "out_microsB\021\n\017_max_work_units\"\210\001\n\027ScanBo"
-  "undsColumnBinding\022\026\n\tcolumn_id\030\001 \001(\rH\000\210\001"
-  "\001\0225\n\rsemantic_type\030\002 \001(\0162\031.greptime.v1.S"
-  "emanticTypeH\001\210\001\001B\014\n\n_column_idB\020\n\016_seman"
-  "tic_type\"\217\001\n\027BatchScanBoundsResponse\022:\n\007"
-  "regions\030\001 \003(\0132).greptime.v1.region.Regio"
-  "nScanBoundsEntry\022 \n\023consumed_work_units\030"
-  "\002 \001(\004H\000\210\001\001B\026\n\024_consumed_work_units\"s\n\025Re"
-  "gionScanBoundsEntry\022\026\n\tregion_id\030\001 \001(\004H\000"
-  "\210\001\001\0224\n\006bounds\030\002 \001(\0132$.greptime.v1.region"
-  ".RegionScanBoundsB\014\n\n_region_id\"h\n\020Regio"
-  "nScanBounds\022\025\n\010max_rows\030\001 \001(\004H\000\210\001\001\022\034\n\017sc"
-  "an_cost_bytes\030\002 \001(\004H\001\210\001\001B\013\n\t_max_rowsB\022\n"
-  "\020_scan_cost_bytes2Y\n\006Region\022O\n\006Handle\022!."
-  "greptime.v1.region.RegionRequest\032\".grept"
-  "ime.v1.region.RegionResponseB]\n\025io.grept"
-  "ime.v1.regionB\006ServerZ<github.com/Grepti"
-  "meTeam/greptime-proto/go/greptime/v1/reg"
-  "ionb\006proto3"
+  "k_units\030\010 \001(\004H\002\210\001\001\022 \n\023first_key_column_i"
+  "d\030\t \001(\rH\003\210\001\001B\013\n\t_table_idB\021\n\017_timeout_mi"
+  "crosB\021\n\017_max_work_unitsB\026\n\024_first_key_co"
+  "lumn_id\"\210\001\n\027ScanBoundsColumnBinding\022\026\n\tc"
+  "olumn_id\030\001 \001(\rH\000\210\001\001\0225\n\rsemantic_type\030\002 \001"
+  "(\0162\031.greptime.v1.SemanticTypeH\001\210\001\001B\014\n\n_c"
+  "olumn_idB\020\n\016_semantic_type\"\217\001\n\027BatchScan"
+  "BoundsResponse\022:\n\007regions\030\001 \003(\0132).grepti"
+  "me.v1.region.RegionScanBoundsEntry\022 \n\023co"
+  "nsumed_work_units\030\002 \001(\004H\000\210\001\001B\026\n\024_consume"
+  "d_work_units\"\245\001\n\025RegionScanBoundsEntry\022\026"
+  "\n\tregion_id\030\001 \001(\004H\000\210\001\001\0224\n\006bounds\030\002 \001(\0132$"
+  ".greptime.v1.region.RegionScanBounds\022\034\n\017"
+  "first_key_range\030\003 \001(\014H\001\210\001\001B\014\n\n_region_id"
+  "B\022\n\020_first_key_range\"3\n\027ScanBoundsFirstK"
+  "eyRange\022\013\n\003min\030\001 \001(\014\022\013\n\003max\030\002 \001(\014\"h\n\020Reg"
+  "ionScanBounds\022\025\n\010max_rows\030\001 \001(\004H\000\210\001\001\022\034\n\017"
+  "scan_cost_bytes\030\002 \001(\004H\001\210\001\001B\013\n\t_max_rowsB"
+  "\022\n\020_scan_cost_bytes2Y\n\006Region\022O\n\006Handle\022"
+  "!.greptime.v1.region.RegionRequest\032\".gre"
+  "ptime.v1.region.RegionResponseB]\n\025io.gre"
+  "ptime.v1.regionB\006ServerZ<github.com/Grep"
+  "timeTeam/greptime-proto/go/greptime/v1/r"
+  "egionb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_deps[5] = {
   &::descriptor_table_greptime_2fv1_2fcommon_2eproto,
@@ -1799,9 +1833,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2freg
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto = {
-    false, false, 8491, descriptor_table_protodef_greptime_2fv1_2fregion_2fserver_2eproto,
+    false, false, 8653, descriptor_table_protodef_greptime_2fv1_2fregion_2fserver_2eproto,
     "greptime/v1/region/server.proto",
-    &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_deps, 5, 60,
+    &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once, descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_deps, 5, 61,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fregion_2fserver_2eproto::offsets,
     file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto, file_level_enum_descriptors_greptime_2fv1_2fregion_2fserver_2eproto,
     file_level_service_descriptors_greptime_2fv1_2fregion_2fserver_2eproto,
@@ -15941,12 +15975,15 @@ class BatchScanBoundsRequest::_Internal {
   using HasBits = decltype(std::declval<BatchScanBoundsRequest>()._impl_._has_bits_);
   static const ::greptime::v1::region::RegionRequestHeader& header(const BatchScanBoundsRequest* msg);
   static void set_has_table_id(HasBits* has_bits) {
-    (*has_bits)[0] |= 4u;
-  }
-  static void set_has_timeout_micros(HasBits* has_bits) {
     (*has_bits)[0] |= 1u;
   }
+  static void set_has_timeout_micros(HasBits* has_bits) {
+    (*has_bits)[0] |= 4u;
+  }
   static void set_has_max_work_units(HasBits* has_bits) {
+    (*has_bits)[0] |= 8u;
+  }
+  static void set_has_first_key_column_id(HasBits* has_bits) {
     (*has_bits)[0] |= 2u;
   }
 };
@@ -15973,9 +16010,10 @@ BatchScanBoundsRequest::BatchScanBoundsRequest(const BatchScanBoundsRequest& fro
     , decltype(_impl_.filter_exprs_proto_){from._impl_.filter_exprs_proto_}
     , decltype(_impl_.expected_schema_ipc_){}
     , decltype(_impl_.header_){nullptr}
+    , decltype(_impl_.table_id_){}
+    , decltype(_impl_.first_key_column_id_){}
     , decltype(_impl_.timeout_micros_){}
-    , decltype(_impl_.max_work_units_){}
-    , decltype(_impl_.table_id_){}};
+    , decltype(_impl_.max_work_units_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _impl_.expected_schema_ipc_.InitDefault();
@@ -15989,9 +16027,9 @@ BatchScanBoundsRequest::BatchScanBoundsRequest(const BatchScanBoundsRequest& fro
   if (from._internal_has_header()) {
     _this->_impl_.header_ = new ::greptime::v1::region::RegionRequestHeader(*from._impl_.header_);
   }
-  ::memcpy(&_impl_.timeout_micros_, &from._impl_.timeout_micros_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.table_id_) -
-    reinterpret_cast<char*>(&_impl_.timeout_micros_)) + sizeof(_impl_.table_id_));
+  ::memcpy(&_impl_.table_id_, &from._impl_.table_id_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.max_work_units_) -
+    reinterpret_cast<char*>(&_impl_.table_id_)) + sizeof(_impl_.max_work_units_));
   // @@protoc_insertion_point(copy_constructor:greptime.v1.region.BatchScanBoundsRequest)
 }
 
@@ -16008,9 +16046,10 @@ inline void BatchScanBoundsRequest::SharedCtor(
     , decltype(_impl_.filter_exprs_proto_){arena}
     , decltype(_impl_.expected_schema_ipc_){}
     , decltype(_impl_.header_){nullptr}
+    , decltype(_impl_.table_id_){0u}
+    , decltype(_impl_.first_key_column_id_){0u}
     , decltype(_impl_.timeout_micros_){uint64_t{0u}}
     , decltype(_impl_.max_work_units_){uint64_t{0u}}
-    , decltype(_impl_.table_id_){0u}
   };
   _impl_.expected_schema_ipc_.InitDefault();
   #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -16055,10 +16094,10 @@ void BatchScanBoundsRequest::Clear() {
   }
   _impl_.header_ = nullptr;
   cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000007u) {
-    ::memset(&_impl_.timeout_micros_, 0, static_cast<size_t>(
-        reinterpret_cast<char*>(&_impl_.table_id_) -
-        reinterpret_cast<char*>(&_impl_.timeout_micros_)) + sizeof(_impl_.table_id_));
+  if (cached_has_bits & 0x0000000fu) {
+    ::memset(&_impl_.table_id_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.max_work_units_) -
+        reinterpret_cast<char*>(&_impl_.table_id_)) + sizeof(_impl_.max_work_units_));
   }
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
@@ -16153,6 +16192,15 @@ const char* BatchScanBoundsRequest::_InternalParse(const char* ptr, ::_pbi::Pars
         } else
           goto handle_unusual;
         continue;
+      // optional uint32 first_key_column_id = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
+          _Internal::set_has_first_key_column_id(&has_bits);
+          _impl_.first_key_column_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -16237,6 +16285,12 @@ uint8_t* BatchScanBoundsRequest::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt64ToArray(8, this->_internal_max_work_units(), target);
   }
 
+  // optional uint32 first_key_column_id = 9;
+  if (_internal_has_first_key_column_id()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(9, this->_internal_first_key_column_id(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -16297,20 +16351,25 @@ size_t BatchScanBoundsRequest::ByteSizeLong() const {
   }
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000007u) {
-    // optional uint64 timeout_micros = 7;
+  if (cached_has_bits & 0x0000000fu) {
+    // optional uint32 table_id = 2;
     if (cached_has_bits & 0x00000001u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_table_id());
+    }
+
+    // optional uint32 first_key_column_id = 9;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_first_key_column_id());
+    }
+
+    // optional uint64 timeout_micros = 7;
+    if (cached_has_bits & 0x00000004u) {
       total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_timeout_micros());
     }
 
     // optional uint64 max_work_units = 8;
-    if (cached_has_bits & 0x00000002u) {
+    if (cached_has_bits & 0x00000008u) {
       total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_max_work_units());
-    }
-
-    // optional uint32 table_id = 2;
-    if (cached_has_bits & 0x00000004u) {
-      total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_table_id());
     }
 
   }
@@ -16343,15 +16402,18 @@ void BatchScanBoundsRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg,
         from._internal_header());
   }
   cached_has_bits = from._impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000007u) {
+  if (cached_has_bits & 0x0000000fu) {
     if (cached_has_bits & 0x00000001u) {
-      _this->_impl_.timeout_micros_ = from._impl_.timeout_micros_;
+      _this->_impl_.table_id_ = from._impl_.table_id_;
     }
     if (cached_has_bits & 0x00000002u) {
-      _this->_impl_.max_work_units_ = from._impl_.max_work_units_;
+      _this->_impl_.first_key_column_id_ = from._impl_.first_key_column_id_;
     }
     if (cached_has_bits & 0x00000004u) {
-      _this->_impl_.table_id_ = from._impl_.table_id_;
+      _this->_impl_.timeout_micros_ = from._impl_.timeout_micros_;
+    }
+    if (cached_has_bits & 0x00000008u) {
+      _this->_impl_.max_work_units_ = from._impl_.max_work_units_;
     }
     _this->_impl_._has_bits_[0] |= cached_has_bits;
   }
@@ -16383,8 +16445,8 @@ void BatchScanBoundsRequest::InternalSwap(BatchScanBoundsRequest* other) {
       &other->_impl_.expected_schema_ipc_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(BatchScanBoundsRequest, _impl_.table_id_)
-      + sizeof(BatchScanBoundsRequest::_impl_.table_id_)
+      PROTOBUF_FIELD_OFFSET(BatchScanBoundsRequest, _impl_.max_work_units_)
+      + sizeof(BatchScanBoundsRequest::_impl_.max_work_units_)
       - PROTOBUF_FIELD_OFFSET(BatchScanBoundsRequest, _impl_.header_)>(
           reinterpret_cast<char*>(&_impl_.header_),
           reinterpret_cast<char*>(&other->_impl_.header_));
@@ -16864,9 +16926,12 @@ class RegionScanBoundsEntry::_Internal {
  public:
   using HasBits = decltype(std::declval<RegionScanBoundsEntry>()._impl_._has_bits_);
   static void set_has_region_id(HasBits* has_bits) {
-    (*has_bits)[0] |= 1u;
+    (*has_bits)[0] |= 2u;
   }
   static const ::greptime::v1::region::RegionScanBounds& bounds(const RegionScanBoundsEntry* msg);
+  static void set_has_first_key_range(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
 };
 
 const ::greptime::v1::region::RegionScanBounds&
@@ -16885,10 +16950,19 @@ RegionScanBoundsEntry::RegionScanBoundsEntry(const RegionScanBoundsEntry& from)
   new (&_impl_) Impl_{
       decltype(_impl_._has_bits_){from._impl_._has_bits_}
     , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.first_key_range_){}
     , decltype(_impl_.bounds_){nullptr}
     , decltype(_impl_.region_id_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.first_key_range_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.first_key_range_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (from._internal_has_first_key_range()) {
+    _this->_impl_.first_key_range_.Set(from._internal_first_key_range(), 
+      _this->GetArenaForAllocation());
+  }
   if (from._internal_has_bounds()) {
     _this->_impl_.bounds_ = new ::greptime::v1::region::RegionScanBounds(*from._impl_.bounds_);
   }
@@ -16903,9 +16977,14 @@ inline void RegionScanBoundsEntry::SharedCtor(
   new (&_impl_) Impl_{
       decltype(_impl_._has_bits_){}
     , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.first_key_range_){}
     , decltype(_impl_.bounds_){nullptr}
     , decltype(_impl_.region_id_){uint64_t{0u}}
   };
+  _impl_.first_key_range_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.first_key_range_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
 }
 
 RegionScanBoundsEntry::~RegionScanBoundsEntry() {
@@ -16919,6 +16998,7 @@ RegionScanBoundsEntry::~RegionScanBoundsEntry() {
 
 inline void RegionScanBoundsEntry::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.first_key_range_.Destroy();
   if (this != internal_default_instance()) delete _impl_.bounds_;
 }
 
@@ -16932,6 +17012,10 @@ void RegionScanBoundsEntry::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    _impl_.first_key_range_.ClearNonDefaultToEmpty();
+  }
   if (GetArenaForAllocation() == nullptr && _impl_.bounds_ != nullptr) {
     delete _impl_.bounds_;
   }
@@ -16961,6 +17045,15 @@ const char* RegionScanBoundsEntry::_InternalParse(const char* ptr, ::_pbi::Parse
       case 2:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
           ptr = ctx->ParseMessage(_internal_mutable_bounds(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional bytes first_key_range = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          auto str = _internal_mutable_first_key_range();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -17008,6 +17101,12 @@ uint8_t* RegionScanBoundsEntry::_InternalSerialize(
         _Internal::bounds(this).GetCachedSize(), target, stream);
   }
 
+  // optional bytes first_key_range = 3;
+  if (_internal_has_first_key_range()) {
+    target = stream->WriteBytesMaybeAliased(
+        3, this->_internal_first_key_range(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -17024,6 +17123,14 @@ size_t RegionScanBoundsEntry::ByteSizeLong() const {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  // optional bytes first_key_range = 3;
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000001u) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_first_key_range());
+  }
+
   // .greptime.v1.region.RegionScanBounds bounds = 2;
   if (this->_internal_has_bounds()) {
     total_size += 1 +
@@ -17032,8 +17139,7 @@ size_t RegionScanBoundsEntry::ByteSizeLong() const {
   }
 
   // optional uint64 region_id = 1;
-  cached_has_bits = _impl_._has_bits_[0];
-  if (cached_has_bits & 0x00000001u) {
+  if (cached_has_bits & 0x00000002u) {
     total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_region_id());
   }
 
@@ -17055,6 +17161,9 @@ void RegionScanBoundsEntry::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, 
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  if (from._internal_has_first_key_range()) {
+    _this->_internal_set_first_key_range(from._internal_first_key_range());
+  }
   if (from._internal_has_bounds()) {
     _this->_internal_mutable_bounds()->::greptime::v1::region::RegionScanBounds::MergeFrom(
         from._internal_bounds());
@@ -17078,8 +17187,14 @@ bool RegionScanBoundsEntry::IsInitialized() const {
 
 void RegionScanBoundsEntry::InternalSwap(RegionScanBoundsEntry* other) {
   using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.first_key_range_, lhs_arena,
+      &other->_impl_.first_key_range_, rhs_arena
+  );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(RegionScanBoundsEntry, _impl_.region_id_)
       + sizeof(RegionScanBoundsEntry::_impl_.region_id_)
@@ -17092,6 +17207,249 @@ void RegionScanBoundsEntry::InternalSwap(RegionScanBoundsEntry* other) {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
       file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[58]);
+}
+
+// ===================================================================
+
+class ScanBoundsFirstKeyRange::_Internal {
+ public:
+};
+
+ScanBoundsFirstKeyRange::ScanBoundsFirstKeyRange(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:greptime.v1.region.ScanBoundsFirstKeyRange)
+}
+ScanBoundsFirstKeyRange::ScanBoundsFirstKeyRange(const ScanBoundsFirstKeyRange& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  ScanBoundsFirstKeyRange* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.min_){}
+    , decltype(_impl_.max_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.min_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.min_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_min().empty()) {
+    _this->_impl_.min_.Set(from._internal_min(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.max_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.max_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_max().empty()) {
+    _this->_impl_.max_.Set(from._internal_max(), 
+      _this->GetArenaForAllocation());
+  }
+  // @@protoc_insertion_point(copy_constructor:greptime.v1.region.ScanBoundsFirstKeyRange)
+}
+
+inline void ScanBoundsFirstKeyRange::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.min_){}
+    , decltype(_impl_.max_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.min_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.min_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.max_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.max_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+ScanBoundsFirstKeyRange::~ScanBoundsFirstKeyRange() {
+  // @@protoc_insertion_point(destructor:greptime.v1.region.ScanBoundsFirstKeyRange)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void ScanBoundsFirstKeyRange::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.min_.Destroy();
+  _impl_.max_.Destroy();
+}
+
+void ScanBoundsFirstKeyRange::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void ScanBoundsFirstKeyRange::Clear() {
+// @@protoc_insertion_point(message_clear_start:greptime.v1.region.ScanBoundsFirstKeyRange)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.min_.ClearToEmpty();
+  _impl_.max_.ClearToEmpty();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* ScanBoundsFirstKeyRange::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // bytes min = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_min();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bytes max = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_max();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* ScanBoundsFirstKeyRange::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:greptime.v1.region.ScanBoundsFirstKeyRange)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // bytes min = 1;
+  if (!this->_internal_min().empty()) {
+    target = stream->WriteBytesMaybeAliased(
+        1, this->_internal_min(), target);
+  }
+
+  // bytes max = 2;
+  if (!this->_internal_max().empty()) {
+    target = stream->WriteBytesMaybeAliased(
+        2, this->_internal_max(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:greptime.v1.region.ScanBoundsFirstKeyRange)
+  return target;
+}
+
+size_t ScanBoundsFirstKeyRange::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:greptime.v1.region.ScanBoundsFirstKeyRange)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // bytes min = 1;
+  if (!this->_internal_min().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_min());
+  }
+
+  // bytes max = 2;
+  if (!this->_internal_max().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_max());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData ScanBoundsFirstKeyRange::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    ScanBoundsFirstKeyRange::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*ScanBoundsFirstKeyRange::GetClassData() const { return &_class_data_; }
+
+
+void ScanBoundsFirstKeyRange::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<ScanBoundsFirstKeyRange*>(&to_msg);
+  auto& from = static_cast<const ScanBoundsFirstKeyRange&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:greptime.v1.region.ScanBoundsFirstKeyRange)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_min().empty()) {
+    _this->_internal_set_min(from._internal_min());
+  }
+  if (!from._internal_max().empty()) {
+    _this->_internal_set_max(from._internal_max());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void ScanBoundsFirstKeyRange::CopyFrom(const ScanBoundsFirstKeyRange& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:greptime.v1.region.ScanBoundsFirstKeyRange)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool ScanBoundsFirstKeyRange::IsInitialized() const {
+  return true;
+}
+
+void ScanBoundsFirstKeyRange::InternalSwap(ScanBoundsFirstKeyRange* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.min_, lhs_arena,
+      &other->_impl_.min_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.max_, lhs_arena,
+      &other->_impl_.max_, rhs_arena
+  );
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata ScanBoundsFirstKeyRange::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[59]);
 }
 
 // ===================================================================
@@ -17327,7 +17685,7 @@ void RegionScanBounds::InternalSwap(RegionScanBounds* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionScanBounds::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_getter, &descriptor_table_greptime_2fv1_2fregion_2fserver_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[59]);
+      file_level_metadata_greptime_2fv1_2fregion_2fserver_2eproto[60]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -17570,6 +17928,10 @@ Arena::CreateMaybeMessage< ::greptime::v1::region::BatchScanBoundsResponse >(Are
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::RegionScanBoundsEntry*
 Arena::CreateMaybeMessage< ::greptime::v1::region::RegionScanBoundsEntry >(Arena* arena) {
   return Arena::CreateMessageInternal< ::greptime::v1::region::RegionScanBoundsEntry >(arena);
+}
+template<> PROTOBUF_NOINLINE ::greptime::v1::region::ScanBoundsFirstKeyRange*
+Arena::CreateMaybeMessage< ::greptime::v1::region::ScanBoundsFirstKeyRange >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::greptime::v1::region::ScanBoundsFirstKeyRange >(arena);
 }
 template<> PROTOBUF_NOINLINE ::greptime::v1::region::RegionScanBounds*
 Arena::CreateMaybeMessage< ::greptime::v1::region::RegionScanBounds >(Arena* arena) {

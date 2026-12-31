@@ -439,6 +439,8 @@ message BatchScanBoundsRequest {
   optional uint64 timeout_micros = 7;
   // Absent means no work limit for this batch.
   optional uint64 max_work_units = 8;
+  // Request a planning hint for the leading primary key column. Zero is a valid ID.
+  optional uint32 first_key_column_id = 9;
 }
 
 // Both fields are required in v1, including a zero-valued TAG.
@@ -458,6 +460,18 @@ message RegionScanBoundsEntry {
   optional uint64 region_id = 1;
   // Absent when scan bounds are unavailable.
   RegionScanBounds bounds = 2;
+  // Optional serialized ScanBoundsFirstKeyRange. Decode separately so a malformed
+  // hint cannot invalidate the region bounds or the batch work count.
+  optional bytes first_key_range = 3;
+}
+
+// A non-exhaustive planning hint, never a predicate for pruning rows.
+// Both endpoints must be present and have the requested column's type.
+message ScanBoundsFirstKeyRange {
+  // Serialized DataFusion ScalarValue (integer or UTF-8).
+  bytes min = 1;
+  // Serialized DataFusion ScalarValue of the same type as min.
+  bytes max = 2;
 }
 
 // Both fields are required in v1. Explicit zeros describe an empty scan.
