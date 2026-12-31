@@ -78,6 +78,7 @@ mod test {
         );
         assert_eq!(request.timeout_micros, Some(0));
         assert_eq!(request.max_work_units, None);
+        assert_eq!(request.first_key_column_id, None);
         assert_eq!(request.encode_to_vec(), envelope.payload);
         assert_eq!(envelope.encode_to_vec(), cmd);
 
@@ -91,8 +92,29 @@ mod test {
         assert_eq!(bounds.max_rows, Some(0));
         assert_eq!(bounds.scan_cost_bytes, Some(0));
         assert_eq!(response.regions[1].bounds, None);
+        assert_eq!(response.regions[0].first_key_range, None);
         assert_eq!(response.consumed_work_units, Some(0));
         assert_eq!(response.encode_to_vec(), payload);
+    }
+
+    #[test]
+    fn test_scan_bounds_first_key_hint_wire_tags() {
+        use crate::v1::region::{
+            BatchScanBoundsRequest, RegionScanBoundsEntry, ScanBoundsFirstKeyRange,
+        };
+
+        let request = BatchScanBoundsRequest::decode(&[0x48, 0][..]).unwrap();
+        assert_eq!(request.first_key_column_id, Some(0));
+
+        // Region 1, with UTF-8 endpoints "a" and "m" in field 3.
+        let entry = [
+            0x08, 1, 0x1a, 10, 0x0a, 3, 0x12, 1, b'a', 0x12, 3, 0x12, 1, b'm',
+        ];
+        let region = RegionScanBoundsEntry::decode(&entry[..]).unwrap();
+        assert_eq!(region.encode_to_vec(), entry);
+        let range = ScanBoundsFirstKeyRange::decode(region.first_key_range.unwrap()).unwrap();
+        assert_eq!(range.min.as_ref(), &[0x12, 1, b'a']);
+        assert_eq!(range.max.as_ref(), &[0x12, 1, b'm']);
     }
 
     #[test]

@@ -1178,6 +1178,9 @@ pub struct BatchScanBoundsRequest {
     /// Absent means no work limit for this batch.
     #[prost(uint64, optional, tag = "8")]
     pub max_work_units: ::core::option::Option<u64>,
+    /// Request a planning hint for the leading primary key column. Zero is a valid ID.
+    #[prost(uint32, optional, tag = "9")]
+    pub first_key_column_id: ::core::option::Option<u32>,
 }
 /// Both fields are required in v1, including a zero-valued TAG.
 #[allow(clippy::all)]
@@ -1198,7 +1201,7 @@ pub struct BatchScanBoundsResponse {
     pub consumed_work_units: ::core::option::Option<u64>,
 }
 #[allow(clippy::all)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct RegionScanBoundsEntry {
     /// Required in v1.
     #[prost(uint64, optional, tag = "1")]
@@ -1206,6 +1209,22 @@ pub struct RegionScanBoundsEntry {
     /// Absent when scan bounds are unavailable.
     #[prost(message, optional, tag = "2")]
     pub bounds: ::core::option::Option<RegionScanBounds>,
+    /// Optional serialized ScanBoundsFirstKeyRange. Decode separately so a malformed
+    /// hint cannot invalidate the region bounds or the batch work count.
+    #[prost(bytes = "bytes", optional, tag = "3")]
+    pub first_key_range: ::core::option::Option<::prost::bytes::Bytes>,
+}
+/// A non-exhaustive planning hint, never a predicate for pruning rows.
+/// Both endpoints must be present and have the requested column's type.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ScanBoundsFirstKeyRange {
+    /// Serialized DataFusion ScalarValue (integer or UTF-8).
+    #[prost(bytes = "bytes", tag = "1")]
+    pub min: ::prost::bytes::Bytes,
+    /// Serialized DataFusion ScalarValue of the same type as min.
+    #[prost(bytes = "bytes", tag = "2")]
+    pub max: ::prost::bytes::Bytes,
 }
 /// Both fields are required in v1. Explicit zeros describe an empty scan.
 /// max_rows is an upper bound on physical rows.

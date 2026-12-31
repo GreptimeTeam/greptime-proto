@@ -143,6 +143,8 @@ fn generate_rust() -> Result<(), Box<dyn Error>> {
         .bytes(".greptime.v1.ArrowIpc")
         .bytes(".greptime.v1.region.ScanBoundsEnvelope")
         .bytes(".greptime.v1.region.BatchScanBoundsRequest")
+        .bytes(".greptime.v1.region.RegionScanBoundsEntry")
+        .bytes(".greptime.v1.region.ScanBoundsFirstKeyRange")
         .compile_protos(&proto_files, &include_dirs)?;
 
     for generated_file in GENERATED_FILES {
