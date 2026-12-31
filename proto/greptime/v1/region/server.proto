@@ -56,6 +56,13 @@ message DiscardPendingTailsRequest {
   uint64 datanode_id = 2;
 }
 
+// Warms the local file cache for one table's leaders on a datanode.
+message WarmupTableRequest {
+  repeated uint64 region_ids = 1;
+  // Optional half-open interval in nanoseconds since the Unix epoch.
+  greptime.v1.TimeRange time_range = 2;
+}
+
 message RegionRequest {
   RegionRequestHeader header = 1;
   // query request is handled in flight services.
@@ -83,6 +90,7 @@ message RegionRequest {
     CancelCompactionRequest cancel_compaction = 23;
     DiscardPendingTailsRequest discard_pending_tails = 24;
     SketchRequest sketch_query = 25;
+    WarmupTableRequest warmup_table = 27;
   }
 }
 

@@ -236,6 +236,9 @@ extern TruncateRequestDefaultTypeInternal _TruncateRequest_default_instance_;
 class Unflushed;
 struct UnflushedDefaultTypeInternal;
 extern UnflushedDefaultTypeInternal _Unflushed_default_instance_;
+class WarmupTableRequest;
+struct WarmupTableRequestDefaultTypeInternal;
+extern WarmupTableRequestDefaultTypeInternal _WarmupTableRequest_default_instance_;
 }  // namespace region
 }  // namespace v1
 }  // namespace greptime
@@ -300,6 +303,7 @@ template<> ::greptime::v1::region::SyncColumns* Arena::CreateMaybeMessage<::grep
 template<> ::greptime::v1::region::SyncRequest* Arena::CreateMaybeMessage<::greptime::v1::region::SyncRequest>(Arena*);
 template<> ::greptime::v1::region::TruncateRequest* Arena::CreateMaybeMessage<::greptime::v1::region::TruncateRequest>(Arena*);
 template<> ::greptime::v1::region::Unflushed* Arena::CreateMaybeMessage<::greptime::v1::region::Unflushed>(Arena*);
+template<> ::greptime::v1::region::WarmupTableRequest* Arena::CreateMaybeMessage<::greptime::v1::region::WarmupTableRequest>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace greptime {
 namespace v1 {
@@ -857,6 +861,188 @@ class DiscardPendingTailsRequest final :
 };
 // -------------------------------------------------------------------
 
+class WarmupTableRequest final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.WarmupTableRequest) */ {
+ public:
+  inline WarmupTableRequest() : WarmupTableRequest(nullptr) {}
+  ~WarmupTableRequest() override;
+  explicit PROTOBUF_CONSTEXPR WarmupTableRequest(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  WarmupTableRequest(const WarmupTableRequest& from);
+  WarmupTableRequest(WarmupTableRequest&& from) noexcept
+    : WarmupTableRequest() {
+    *this = ::std::move(from);
+  }
+
+  inline WarmupTableRequest& operator=(const WarmupTableRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline WarmupTableRequest& operator=(WarmupTableRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const WarmupTableRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const WarmupTableRequest* internal_default_instance() {
+    return reinterpret_cast<const WarmupTableRequest*>(
+               &_WarmupTableRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    4;
+
+  friend void swap(WarmupTableRequest& a, WarmupTableRequest& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(WarmupTableRequest* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(WarmupTableRequest* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  WarmupTableRequest* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<WarmupTableRequest>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const WarmupTableRequest& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const WarmupTableRequest& from) {
+    WarmupTableRequest::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(WarmupTableRequest* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.region.WarmupTableRequest";
+  }
+  protected:
+  explicit WarmupTableRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kRegionIdsFieldNumber = 1,
+    kTimeRangeFieldNumber = 2,
+  };
+  // repeated uint64 region_ids = 1;
+  int region_ids_size() const;
+  private:
+  int _internal_region_ids_size() const;
+  public:
+  void clear_region_ids();
+  private:
+  uint64_t _internal_region_ids(int index) const;
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+      _internal_region_ids() const;
+  void _internal_add_region_ids(uint64_t value);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+      _internal_mutable_region_ids();
+  public:
+  uint64_t region_ids(int index) const;
+  void set_region_ids(int index, uint64_t value);
+  void add_region_ids(uint64_t value);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+      region_ids() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+      mutable_region_ids();
+
+  // .greptime.v1.TimeRange time_range = 2;
+  bool has_time_range() const;
+  private:
+  bool _internal_has_time_range() const;
+  public:
+  void clear_time_range();
+  const ::greptime::v1::TimeRange& time_range() const;
+  PROTOBUF_NODISCARD ::greptime::v1::TimeRange* release_time_range();
+  ::greptime::v1::TimeRange* mutable_time_range();
+  void set_allocated_time_range(::greptime::v1::TimeRange* time_range);
+  private:
+  const ::greptime::v1::TimeRange& _internal_time_range() const;
+  ::greptime::v1::TimeRange* _internal_mutable_time_range();
+  public:
+  void unsafe_arena_set_allocated_time_range(
+      ::greptime::v1::TimeRange* time_range);
+  ::greptime::v1::TimeRange* unsafe_arena_release_time_range();
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.region.WarmupTableRequest)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t > region_ids_;
+    mutable std::atomic<int> _region_ids_cached_byte_size_;
+    ::greptime::v1::TimeRange* time_range_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fregion_2fserver_2eproto;
+};
+// -------------------------------------------------------------------
+
 class RegionRequest final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.region.RegionRequest) */ {
  public:
@@ -924,6 +1110,7 @@ class RegionRequest final :
     kCancelCompaction = 23,
     kDiscardPendingTails = 24,
     kSketchQuery = 25,
+    kWarmupTable = 27,
     BODY_NOT_SET = 0,
   };
 
@@ -932,7 +1119,7 @@ class RegionRequest final :
                &_RegionRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(RegionRequest& a, RegionRequest& b) {
     a.Swap(&b);
@@ -1029,6 +1216,7 @@ class RegionRequest final :
     kCancelCompactionFieldNumber = 23,
     kDiscardPendingTailsFieldNumber = 24,
     kSketchQueryFieldNumber = 25,
+    kWarmupTableFieldNumber = 27,
   };
   // .greptime.v1.region.RegionRequestHeader header = 1;
   bool has_header() const;
@@ -1462,6 +1650,24 @@ class RegionRequest final :
       ::greptime::v1::region::SketchRequest* sketch_query);
   ::greptime::v1::region::SketchRequest* unsafe_arena_release_sketch_query();
 
+  // .greptime.v1.region.WarmupTableRequest warmup_table = 27;
+  bool has_warmup_table() const;
+  private:
+  bool _internal_has_warmup_table() const;
+  public:
+  void clear_warmup_table();
+  const ::greptime::v1::region::WarmupTableRequest& warmup_table() const;
+  PROTOBUF_NODISCARD ::greptime::v1::region::WarmupTableRequest* release_warmup_table();
+  ::greptime::v1::region::WarmupTableRequest* mutable_warmup_table();
+  void set_allocated_warmup_table(::greptime::v1::region::WarmupTableRequest* warmup_table);
+  private:
+  const ::greptime::v1::region::WarmupTableRequest& _internal_warmup_table() const;
+  ::greptime::v1::region::WarmupTableRequest* _internal_mutable_warmup_table();
+  public:
+  void unsafe_arena_set_allocated_warmup_table(
+      ::greptime::v1::region::WarmupTableRequest* warmup_table);
+  ::greptime::v1::region::WarmupTableRequest* unsafe_arena_release_warmup_table();
+
   void clear_body();
   BodyCase body_case() const;
   // @@protoc_insertion_point(class_scope:greptime.v1.region.RegionRequest)
@@ -1490,6 +1696,7 @@ class RegionRequest final :
   void set_has_cancel_compaction();
   void set_has_discard_pending_tails();
   void set_has_sketch_query();
+  void set_has_warmup_table();
 
   inline bool has_body() const;
   inline void clear_has_body();
@@ -1525,6 +1732,7 @@ class RegionRequest final :
       ::greptime::v1::region::CancelCompactionRequest* cancel_compaction_;
       ::greptime::v1::region::DiscardPendingTailsRequest* discard_pending_tails_;
       ::greptime::v1::region::SketchRequest* sketch_query_;
+      ::greptime::v1::region::WarmupTableRequest* warmup_table_;
     } body_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t _oneof_case_[1];
@@ -1609,7 +1817,7 @@ class RegionResponse final :
                &_RegionResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(RegionResponse& a, RegionResponse& b) {
     a.Swap(&b);
@@ -1859,7 +2067,7 @@ class RegionRequestFailure final :
                &_RegionRequestFailure_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(RegionRequestFailure& a, RegionRequestFailure& b) {
     a.Swap(&b);
@@ -2027,7 +2235,7 @@ class InsertRequests final :
                &_InsertRequests_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(InsertRequests& a, InsertRequests& b) {
     a.Swap(&b);
@@ -2184,7 +2392,7 @@ class DeleteRequests final :
                &_DeleteRequests_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(DeleteRequests& a, DeleteRequests& b) {
     a.Swap(&b);
@@ -2341,7 +2549,7 @@ class InsertRequest final :
                &_InsertRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(InsertRequest& a, InsertRequest& b) {
     a.Swap(&b);
@@ -2540,7 +2748,7 @@ class DeleteRequest final :
                &_DeleteRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(DeleteRequest& a, DeleteRequest& b) {
     a.Swap(&b);
@@ -2728,7 +2936,7 @@ class QueryRequest final :
                &_QueryRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(QueryRequest& a, QueryRequest& b) {
     a.Swap(&b);
@@ -2912,7 +3120,7 @@ class CreateRequests final :
                &_CreateRequests_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(CreateRequests& a, CreateRequests& b) {
     a.Swap(&b);
@@ -3097,7 +3305,7 @@ class CreateRequest final :
                &_CreateRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(CreateRequest& a, CreateRequest& b) {
     a.Swap(&b);
@@ -3388,7 +3596,7 @@ class RegionRequirements final :
                &_RegionRequirements_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(RegionRequirements& a, RegionRequirements& b) {
     a.Swap(&b);
@@ -3536,7 +3744,7 @@ class DropRequests final :
                &_DropRequests_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(DropRequests& a, DropRequests& b) {
     a.Swap(&b);
@@ -3693,7 +3901,7 @@ class DropRequest final :
                &_DropRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(DropRequest& a, DropRequest& b) {
     a.Swap(&b);
@@ -3913,7 +4121,7 @@ class OpenRequest final :
                &_OpenRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(OpenRequest& a, OpenRequest& b) {
     a.Swap(&b);
@@ -4147,7 +4355,7 @@ class CleanUpRequest final :
                &_CleanUpRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(CleanUpRequest& a, CleanUpRequest& b) {
     a.Swap(&b);
@@ -4353,7 +4561,7 @@ class CloseRequest final :
                &_CloseRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(CloseRequest& a, CloseRequest& b) {
     a.Swap(&b);
@@ -4512,7 +4720,7 @@ class AlterRequests final :
                &_AlterRequests_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    25;
 
   friend void swap(AlterRequests& a, AlterRequests& b) {
     a.Swap(&b);
@@ -4686,7 +4894,7 @@ class AlterRequest final :
                &_AlterRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    26;
 
   friend void swap(AlterRequest& a, AlterRequest& b) {
     a.Swap(&b);
@@ -5129,7 +5337,7 @@ class SyncColumns final :
                &_SyncColumns_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    27;
 
   friend void swap(SyncColumns& a, SyncColumns& b) {
     a.Swap(&b);
@@ -5311,7 +5519,7 @@ class AddColumns final :
                &_AddColumns_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    28;
 
   friend void swap(AddColumns& a, AddColumns& b) {
     a.Swap(&b);
@@ -5468,7 +5676,7 @@ class DropColumns final :
                &_DropColumns_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    29;
 
   friend void swap(DropColumns& a, DropColumns& b) {
     a.Swap(&b);
@@ -5625,7 +5833,7 @@ class AddColumn final :
                &_AddColumn_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    30;
 
   friend void swap(AddColumn& a, AddColumn& b) {
     a.Swap(&b);
@@ -5802,7 +6010,7 @@ class DropColumn final :
                &_DropColumn_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    31;
 
   friend void swap(DropColumn& a, DropColumn& b) {
     a.Swap(&b);
@@ -5955,7 +6163,7 @@ class FlushRequest final :
                &_FlushRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    32;
 
   friend void swap(FlushRequest& a, FlushRequest& b) {
     a.Swap(&b);
@@ -6102,7 +6310,7 @@ class Regular final :
                &_Regular_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    33;
 
   friend void swap(Regular& a, Regular& b) {
     a.Swap(&b);
@@ -6221,7 +6429,7 @@ class StrictWindow final :
                &_StrictWindow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    34;
 
   friend void swap(StrictWindow& a, StrictWindow& b) {
     a.Swap(&b);
@@ -6369,7 +6577,7 @@ class CompactionTimeRange final :
                &_CompactionTimeRange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    35;
 
   friend void swap(CompactionTimeRange& a, CompactionTimeRange& b) {
     a.Swap(&b);
@@ -6545,7 +6753,7 @@ class CompactRequest final :
                &_CompactRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    36;
 
   friend void swap(CompactRequest& a, CompactRequest& b) {
     a.Swap(&b);
@@ -6784,7 +6992,7 @@ class TruncateRequest final :
                &_TruncateRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    37;
 
   friend void swap(TruncateRequest& a, TruncateRequest& b) {
     a.Swap(&b);
@@ -7005,7 +7213,7 @@ class All final :
                &_All_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    38;
 
   friend void swap(All& a, All& b) {
     a.Swap(&b);
@@ -7123,7 +7331,7 @@ class Unflushed final :
                &_Unflushed_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    39;
 
   friend void swap(Unflushed& a, Unflushed& b) {
     a.Swap(&b);
@@ -7242,7 +7450,7 @@ class RegionColumnDef final :
                &_RegionColumnDef_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    40;
 
   friend void swap(RegionColumnDef& a, RegionColumnDef& b) {
     a.Swap(&b);
@@ -7415,7 +7623,7 @@ class BulkInsertRequest final :
                &_BulkInsertRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    41;
 
   friend void swap(BulkInsertRequest& a, BulkInsertRequest& b) {
     a.Swap(&b);
@@ -7646,7 +7854,7 @@ class AlignedSchemaVersion final :
                &_AlignedSchemaVersion_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    42;
 
   friend void swap(AlignedSchemaVersion& a, AlignedSchemaVersion& b) {
     a.Swap(&b);
@@ -7794,7 +8002,7 @@ class MitoManifestInfo final :
                &_MitoManifestInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    43;
 
   friend void swap(MitoManifestInfo& a, MitoManifestInfo& b) {
     a.Swap(&b);
@@ -7942,7 +8150,7 @@ class MetricManifestInfo final :
                &_MetricManifestInfo_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    44;
 
   friend void swap(MetricManifestInfo& a, MetricManifestInfo& b) {
     a.Swap(&b);
@@ -8107,7 +8315,7 @@ class SyncRequest final :
                &_SyncRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    45;
 
   friend void swap(SyncRequest& a, SyncRequest& b) {
     a.Swap(&b);
@@ -8308,7 +8516,7 @@ class ListMetadataRequest final :
                &_ListMetadataRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    46;
 
   friend void swap(ListMetadataRequest& a, ListMetadataRequest& b) {
     a.Swap(&b);
@@ -8469,7 +8677,7 @@ class BuildIndexRequest_SstIndexOptions final :
                &_BuildIndexRequest_SstIndexOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    47;
 
   friend void swap(BuildIndexRequest_SstIndexOptions& a, BuildIndexRequest_SstIndexOptions& b) {
     a.Swap(&b);
@@ -8587,7 +8795,7 @@ class BuildIndexRequest_SeriesIndexOptions final :
                &_BuildIndexRequest_SeriesIndexOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    48;
 
   friend void swap(BuildIndexRequest_SeriesIndexOptions& a, BuildIndexRequest_SeriesIndexOptions& b) {
     a.Swap(&b);
@@ -8712,7 +8920,7 @@ class BuildIndexRequest final :
                &_BuildIndexRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    49;
 
   friend void swap(BuildIndexRequest& a, BuildIndexRequest& b) {
     a.Swap(&b);
@@ -8916,7 +9124,7 @@ class FileMetas final :
                &_FileMetas_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    50;
 
   friend void swap(FileMetas& a, FileMetas& b) {
     a.Swap(&b);
@@ -9069,7 +9277,7 @@ class ApplyStagingManifestRequest final :
                &_ApplyStagingManifestRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    51;
 
   friend void swap(ApplyStagingManifestRequest& a, ApplyStagingManifestRequest& b) {
     a.Swap(&b);
@@ -9266,7 +9474,7 @@ class RemoteDynFilterRequest final :
                &_RemoteDynFilterRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    52;
 
   friend void swap(RemoteDynFilterRequest& a, RemoteDynFilterRequest& b) {
     a.Swap(&b);
@@ -9472,7 +9680,7 @@ class RemoteDynFilterUpdate final :
                &_RemoteDynFilterUpdate_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    53;
 
   friend void swap(RemoteDynFilterUpdate& a, RemoteDynFilterUpdate& b) {
     a.Swap(&b);
@@ -9663,7 +9871,7 @@ class RemoteDynFilterUnregister final :
                &_RemoteDynFilterUnregister_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    54;
 
   friend void swap(RemoteDynFilterUnregister& a, RemoteDynFilterUnregister& b) {
     a.Swap(&b);
@@ -9816,7 +10024,7 @@ class ScanBoundsEnvelope final :
                &_ScanBoundsEnvelope_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    54;
+    55;
 
   friend void swap(ScanBoundsEnvelope& a, ScanBoundsEnvelope& b) {
     a.Swap(&b);
@@ -9980,7 +10188,7 @@ class BatchScanBoundsRequest final :
                &_BatchScanBoundsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    56;
 
   friend void swap(BatchScanBoundsRequest& a, BatchScanBoundsRequest& b) {
     a.Swap(&b);
@@ -10270,7 +10478,7 @@ class ScanBoundsColumnBinding final :
                &_ScanBoundsColumnBinding_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    57;
 
   friend void swap(ScanBoundsColumnBinding& a, ScanBoundsColumnBinding& b) {
     a.Swap(&b);
@@ -10438,7 +10646,7 @@ class BatchScanBoundsResponse final :
                &_BatchScanBoundsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    58;
 
   friend void swap(BatchScanBoundsResponse& a, BatchScanBoundsResponse& b) {
     a.Swap(&b);
@@ -10611,7 +10819,7 @@ class RegionScanBoundsEntry final :
                &_RegionScanBoundsEntry_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    59;
 
   friend void swap(RegionScanBoundsEntry& a, RegionScanBoundsEntry& b) {
     a.Swap(&b);
@@ -10784,7 +10992,7 @@ class RegionScanBounds final :
                &_RegionScanBounds_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    60;
 
   friend void swap(RegionScanBounds& a, RegionScanBounds& b) {
     a.Swap(&b);
@@ -11195,6 +11403,142 @@ inline void DiscardPendingTailsRequest::_internal_set_datanode_id(uint64_t value
 inline void DiscardPendingTailsRequest::set_datanode_id(uint64_t value) {
   _internal_set_datanode_id(value);
   // @@protoc_insertion_point(field_set:greptime.v1.region.DiscardPendingTailsRequest.datanode_id)
+}
+
+// -------------------------------------------------------------------
+
+// WarmupTableRequest
+
+// repeated uint64 region_ids = 1;
+inline int WarmupTableRequest::_internal_region_ids_size() const {
+  return _impl_.region_ids_.size();
+}
+inline int WarmupTableRequest::region_ids_size() const {
+  return _internal_region_ids_size();
+}
+inline void WarmupTableRequest::clear_region_ids() {
+  _impl_.region_ids_.Clear();
+}
+inline uint64_t WarmupTableRequest::_internal_region_ids(int index) const {
+  return _impl_.region_ids_.Get(index);
+}
+inline uint64_t WarmupTableRequest::region_ids(int index) const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.WarmupTableRequest.region_ids)
+  return _internal_region_ids(index);
+}
+inline void WarmupTableRequest::set_region_ids(int index, uint64_t value) {
+  _impl_.region_ids_.Set(index, value);
+  // @@protoc_insertion_point(field_set:greptime.v1.region.WarmupTableRequest.region_ids)
+}
+inline void WarmupTableRequest::_internal_add_region_ids(uint64_t value) {
+  _impl_.region_ids_.Add(value);
+}
+inline void WarmupTableRequest::add_region_ids(uint64_t value) {
+  _internal_add_region_ids(value);
+  // @@protoc_insertion_point(field_add:greptime.v1.region.WarmupTableRequest.region_ids)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+WarmupTableRequest::_internal_region_ids() const {
+  return _impl_.region_ids_;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >&
+WarmupTableRequest::region_ids() const {
+  // @@protoc_insertion_point(field_list:greptime.v1.region.WarmupTableRequest.region_ids)
+  return _internal_region_ids();
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+WarmupTableRequest::_internal_mutable_region_ids() {
+  return &_impl_.region_ids_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t >*
+WarmupTableRequest::mutable_region_ids() {
+  // @@protoc_insertion_point(field_mutable_list:greptime.v1.region.WarmupTableRequest.region_ids)
+  return _internal_mutable_region_ids();
+}
+
+// .greptime.v1.TimeRange time_range = 2;
+inline bool WarmupTableRequest::_internal_has_time_range() const {
+  return this != internal_default_instance() && _impl_.time_range_ != nullptr;
+}
+inline bool WarmupTableRequest::has_time_range() const {
+  return _internal_has_time_range();
+}
+inline const ::greptime::v1::TimeRange& WarmupTableRequest::_internal_time_range() const {
+  const ::greptime::v1::TimeRange* p = _impl_.time_range_;
+  return p != nullptr ? *p : reinterpret_cast<const ::greptime::v1::TimeRange&>(
+      ::greptime::v1::_TimeRange_default_instance_);
+}
+inline const ::greptime::v1::TimeRange& WarmupTableRequest::time_range() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.WarmupTableRequest.time_range)
+  return _internal_time_range();
+}
+inline void WarmupTableRequest::unsafe_arena_set_allocated_time_range(
+    ::greptime::v1::TimeRange* time_range) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.time_range_);
+  }
+  _impl_.time_range_ = time_range;
+  if (time_range) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.WarmupTableRequest.time_range)
+}
+inline ::greptime::v1::TimeRange* WarmupTableRequest::release_time_range() {
+  
+  ::greptime::v1::TimeRange* temp = _impl_.time_range_;
+  _impl_.time_range_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::greptime::v1::TimeRange* WarmupTableRequest::unsafe_arena_release_time_range() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.WarmupTableRequest.time_range)
+  
+  ::greptime::v1::TimeRange* temp = _impl_.time_range_;
+  _impl_.time_range_ = nullptr;
+  return temp;
+}
+inline ::greptime::v1::TimeRange* WarmupTableRequest::_internal_mutable_time_range() {
+  
+  if (_impl_.time_range_ == nullptr) {
+    auto* p = CreateMaybeMessage<::greptime::v1::TimeRange>(GetArenaForAllocation());
+    _impl_.time_range_ = p;
+  }
+  return _impl_.time_range_;
+}
+inline ::greptime::v1::TimeRange* WarmupTableRequest::mutable_time_range() {
+  ::greptime::v1::TimeRange* _msg = _internal_mutable_time_range();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.WarmupTableRequest.time_range)
+  return _msg;
+}
+inline void WarmupTableRequest::set_allocated_time_range(::greptime::v1::TimeRange* time_range) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete reinterpret_cast< ::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.time_range_);
+  }
+  if (time_range) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(
+                reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(time_range));
+    if (message_arena != submessage_arena) {
+      time_range = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, time_range, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.time_range_ = time_range;
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.region.WarmupTableRequest.time_range)
 }
 
 // -------------------------------------------------------------------
@@ -12982,6 +13326,80 @@ inline ::greptime::v1::region::SketchRequest* RegionRequest::_internal_mutable_s
 inline ::greptime::v1::region::SketchRequest* RegionRequest::mutable_sketch_query() {
   ::greptime::v1::region::SketchRequest* _msg = _internal_mutable_sketch_query();
   // @@protoc_insertion_point(field_mutable:greptime.v1.region.RegionRequest.sketch_query)
+  return _msg;
+}
+
+// .greptime.v1.region.WarmupTableRequest warmup_table = 27;
+inline bool RegionRequest::_internal_has_warmup_table() const {
+  return body_case() == kWarmupTable;
+}
+inline bool RegionRequest::has_warmup_table() const {
+  return _internal_has_warmup_table();
+}
+inline void RegionRequest::set_has_warmup_table() {
+  _impl_._oneof_case_[0] = kWarmupTable;
+}
+inline void RegionRequest::clear_warmup_table() {
+  if (_internal_has_warmup_table()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.body_.warmup_table_;
+    }
+    clear_has_body();
+  }
+}
+inline ::greptime::v1::region::WarmupTableRequest* RegionRequest::release_warmup_table() {
+  // @@protoc_insertion_point(field_release:greptime.v1.region.RegionRequest.warmup_table)
+  if (_internal_has_warmup_table()) {
+    clear_has_body();
+    ::greptime::v1::region::WarmupTableRequest* temp = _impl_.body_.warmup_table_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.body_.warmup_table_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::greptime::v1::region::WarmupTableRequest& RegionRequest::_internal_warmup_table() const {
+  return _internal_has_warmup_table()
+      ? *_impl_.body_.warmup_table_
+      : reinterpret_cast< ::greptime::v1::region::WarmupTableRequest&>(::greptime::v1::region::_WarmupTableRequest_default_instance_);
+}
+inline const ::greptime::v1::region::WarmupTableRequest& RegionRequest::warmup_table() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.region.RegionRequest.warmup_table)
+  return _internal_warmup_table();
+}
+inline ::greptime::v1::region::WarmupTableRequest* RegionRequest::unsafe_arena_release_warmup_table() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:greptime.v1.region.RegionRequest.warmup_table)
+  if (_internal_has_warmup_table()) {
+    clear_has_body();
+    ::greptime::v1::region::WarmupTableRequest* temp = _impl_.body_.warmup_table_;
+    _impl_.body_.warmup_table_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void RegionRequest::unsafe_arena_set_allocated_warmup_table(::greptime::v1::region::WarmupTableRequest* warmup_table) {
+  clear_body();
+  if (warmup_table) {
+    set_has_warmup_table();
+    _impl_.body_.warmup_table_ = warmup_table;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.region.RegionRequest.warmup_table)
+}
+inline ::greptime::v1::region::WarmupTableRequest* RegionRequest::_internal_mutable_warmup_table() {
+  if (!_internal_has_warmup_table()) {
+    clear_body();
+    set_has_warmup_table();
+    _impl_.body_.warmup_table_ = CreateMaybeMessage< ::greptime::v1::region::WarmupTableRequest >(GetArenaForAllocation());
+  }
+  return _impl_.body_.warmup_table_;
+}
+inline ::greptime::v1::region::WarmupTableRequest* RegionRequest::mutable_warmup_table() {
+  ::greptime::v1::region::WarmupTableRequest* _msg = _internal_mutable_warmup_table();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.region.RegionRequest.warmup_table)
   return _msg;
 }
 
@@ -19422,6 +19840,8 @@ inline void RegionScanBounds::set_scan_cost_bytes(uint64_t value) {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

@@ -522,6 +522,16 @@ pub struct DiscardPendingTailsRequest {
     #[prost(uint64, tag = "2")]
     pub datanode_id: u64,
 }
+/// Warms the local file cache for one table's leaders on a datanode.
+#[allow(clippy::all)]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct WarmupTableRequest {
+    #[prost(uint64, repeated, tag = "1")]
+    pub region_ids: ::prost::alloc::vec::Vec<u64>,
+    /// Optional half-open interval in nanoseconds since the Unix epoch.
+    #[prost(message, optional, tag = "2")]
+    pub time_range: ::core::option::Option<super::TimeRange>,
+}
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct RegionRequest {
@@ -530,7 +540,7 @@ pub struct RegionRequest {
     /// query request is handled in flight services.
     #[prost(
         oneof = "region_request::Body",
-        tags = "3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25"
+        tags = "3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27"
     )]
     pub body: ::core::option::Option<region_request::Body>,
 }
@@ -587,6 +597,8 @@ pub mod region_request {
         DiscardPendingTails(super::DiscardPendingTailsRequest),
         #[prost(message, tag = "25")]
         SketchQuery(super::SketchRequest),
+        #[prost(message, tag = "27")]
+        WarmupTable(super::WarmupTableRequest),
     }
 }
 #[allow(clippy::all)]
