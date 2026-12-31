@@ -262,6 +262,20 @@ struct HeartbeatConfigDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 HeartbeatConfigDefaultTypeInternal _HeartbeatConfig_default_instance_;
+PROTOBUF_CONSTEXPR RegionOwnership::RegionOwnership(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.owner_term_)*/uint64_t{0u}
+  , /*decltype(_impl_.leader_start_term_)*/uint64_t{0u}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct RegionOwnershipDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR RegionOwnershipDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~RegionOwnershipDefaultTypeInternal() {}
+  union {
+    RegionOwnership _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 RegionOwnershipDefaultTypeInternal _RegionOwnership_default_instance_;
 PROTOBUF_CONSTEXPR GrantedRegion_ExtensionsEntry_DoNotUse::GrantedRegion_ExtensionsEntry_DoNotUse(
     ::_pbi::ConstantInitialized) {}
 struct GrantedRegion_ExtensionsEntry_DoNotUseDefaultTypeInternal {
@@ -276,6 +290,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 PROTOBUF_CONSTEXPR GrantedRegion::GrantedRegion(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.extensions_)*/{::_pbi::ConstantInitialized()}
+  , /*decltype(_impl_.ownership_)*/nullptr
   , /*decltype(_impl_.region_id_)*/uint64_t{0u}
   , /*decltype(_impl_.candidate_lease_id_)*/uint64_t{0u}
   , /*decltype(_impl_.role_)*/0
@@ -380,7 +395,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 }  // namespace meta
 }  // namespace v1
 }  // namespace greptime
-static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[24];
+static ::_pb::Metadata file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[25];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_greptime_2fv1_2fmeta_2fheartbeat_2eproto[1];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_greptime_2fv1_2fmeta_2fheartbeat_2eproto = nullptr;
 
@@ -552,6 +567,14 @@ const uint32_t TableStruct_greptime_2fv1_2fmeta_2fheartbeat_2eproto::offsets[] P
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::HeartbeatConfig, _impl_.heartbeat_interval_ms_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::HeartbeatConfig, _impl_.retry_interval_ms_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::HeartbeatConfig, _impl_.gc_enabled_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::RegionOwnership, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::RegionOwnership, _impl_.owner_term_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::RegionOwnership, _impl_.leader_start_term_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::GrantedRegion_ExtensionsEntry_DoNotUse, _has_bits_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::GrantedRegion_ExtensionsEntry_DoNotUse, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -571,6 +594,7 @@ const uint32_t TableStruct_greptime_2fv1_2fmeta_2fheartbeat_2eproto::offsets[] P
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::GrantedRegion, _impl_.region_id_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::GrantedRegion, _impl_.role_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::GrantedRegion, _impl_.candidate_lease_id_),
+  PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::GrantedRegion, _impl_.ownership_),
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::GrantedRegion, _impl_.extensions_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::greptime::v1::meta::RegionLease, _internal_metadata_),
@@ -646,14 +670,15 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 137, 145, -1, sizeof(::greptime::v1::meta::HeartbeatResponse_ExtensionsEntry_DoNotUse)},
   { 147, -1, -1, sizeof(::greptime::v1::meta::HeartbeatResponse)},
   { 158, -1, -1, sizeof(::greptime::v1::meta::HeartbeatConfig)},
-  { 167, 175, -1, sizeof(::greptime::v1::meta::GrantedRegion_ExtensionsEntry_DoNotUse)},
-  { 177, -1, -1, sizeof(::greptime::v1::meta::GrantedRegion)},
-  { 187, -1, -1, sizeof(::greptime::v1::meta::RegionLease)},
-  { 197, -1, -1, sizeof(::greptime::v1::meta::AskLeaderRequest)},
-  { 204, -1, -1, sizeof(::greptime::v1::meta::AskLeaderResponse)},
-  { 212, 220, -1, sizeof(::greptime::v1::meta::MailboxMessageHeader_TracingContextEntry_DoNotUse)},
-  { 222, -1, -1, sizeof(::greptime::v1::meta::MailboxMessageHeader)},
-  { 229, -1, -1, sizeof(::greptime::v1::meta::MailboxMessage)},
+  { 167, -1, -1, sizeof(::greptime::v1::meta::RegionOwnership)},
+  { 175, 183, -1, sizeof(::greptime::v1::meta::GrantedRegion_ExtensionsEntry_DoNotUse)},
+  { 185, -1, -1, sizeof(::greptime::v1::meta::GrantedRegion)},
+  { 196, -1, -1, sizeof(::greptime::v1::meta::RegionLease)},
+  { 206, -1, -1, sizeof(::greptime::v1::meta::AskLeaderRequest)},
+  { 213, -1, -1, sizeof(::greptime::v1::meta::AskLeaderResponse)},
+  { 221, 229, -1, sizeof(::greptime::v1::meta::MailboxMessageHeader_TracingContextEntry_DoNotUse)},
+  { 231, -1, -1, sizeof(::greptime::v1::meta::MailboxMessageHeader)},
+  { 238, -1, -1, sizeof(::greptime::v1::meta::MailboxMessage)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -673,6 +698,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::greptime::v1::meta::_HeartbeatResponse_ExtensionsEntry_DoNotUse_default_instance_._instance,
   &::greptime::v1::meta::_HeartbeatResponse_default_instance_._instance,
   &::greptime::v1::meta::_HeartbeatConfig_default_instance_._instance,
+  &::greptime::v1::meta::_RegionOwnership_default_instance_._instance,
   &::greptime::v1::meta::_GrantedRegion_ExtensionsEntry_DoNotUse_default_instance_._instance,
   &::greptime::v1::meta::_GrantedRegion_default_instance_._instance,
   &::greptime::v1::meta::_RegionLease_default_instance_._instance,
@@ -744,10 +770,13 @@ const char descriptor_table_protodef_greptime_2fv1_2fmeta_2fheartbeat_2eproto[] 
   "\n\017ExtensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030"
   "\002 \001(\014:\0028\001\"_\n\017HeartbeatConfig\022\035\n\025heartbea"
   "t_interval_ms\030\001 \001(\004\022\031\n\021retry_interval_ms"
-  "\030\002 \001(\004\022\022\n\ngc_enabled\030\003 \001(\010\"\342\001\n\rGrantedRe"
-  "gion\022\021\n\tregion_id\030\001 \001(\004\022*\n\004role\030\002 \001(\0162\034."
-  "greptime.v1.meta.RegionRole\022\032\n\022candidate"
-  "_lease_id\030\003 \001(\004\022C\n\nextensions\030c \003(\0132/.gr"
+  "\030\002 \001(\004\022\022\n\ngc_enabled\030\003 \001(\010\"@\n\017RegionOwne"
+  "rship\022\022\n\nowner_term\030\001 \001(\004\022\031\n\021leader_star"
+  "t_term\030\002 \001(\004\"\230\002\n\rGrantedRegion\022\021\n\tregion"
+  "_id\030\001 \001(\004\022*\n\004role\030\002 \001(\0162\034.greptime.v1.me"
+  "ta.RegionRole\022\032\n\022candidate_lease_id\030\003 \001("
+  "\004\0224\n\townership\030\004 \001(\0132!.greptime.v1.meta."
+  "RegionOwnership\022C\n\nextensions\030c \003(\0132/.gr"
   "eptime.v1.meta.GrantedRegion.ExtensionsE"
   "ntry\0321\n\017ExtensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005"
   "value\030\002 \001(\014:\0028\001\"\222\001\n\013RegionLease\0220\n\007regio"
@@ -782,9 +811,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_greptime_2fv1_2fmet
 };
 static ::_pbi::once_flag descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto = {
-    false, false, 3678, descriptor_table_protodef_greptime_2fv1_2fmeta_2fheartbeat_2eproto,
+    false, false, 3798, descriptor_table_protodef_greptime_2fv1_2fmeta_2fheartbeat_2eproto,
     "greptime/v1/meta/heartbeat.proto",
-    &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once, descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_deps, 1, 24,
+    &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once, descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_deps, 1, 25,
     schemas, file_default_instances, TableStruct_greptime_2fv1_2fmeta_2fheartbeat_2eproto::offsets,
     file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto, file_level_enum_descriptors_greptime_2fv1_2fmeta_2fheartbeat_2eproto,
     file_level_service_descriptors_greptime_2fv1_2fmeta_2fheartbeat_2eproto,
@@ -4549,6 +4578,217 @@ void HeartbeatConfig::InternalSwap(HeartbeatConfig* other) {
 
 // ===================================================================
 
+class RegionOwnership::_Internal {
+ public:
+};
+
+RegionOwnership::RegionOwnership(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:greptime.v1.meta.RegionOwnership)
+}
+RegionOwnership::RegionOwnership(const RegionOwnership& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  RegionOwnership* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.owner_term_){}
+    , decltype(_impl_.leader_start_term_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.owner_term_, &from._impl_.owner_term_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.leader_start_term_) -
+    reinterpret_cast<char*>(&_impl_.owner_term_)) + sizeof(_impl_.leader_start_term_));
+  // @@protoc_insertion_point(copy_constructor:greptime.v1.meta.RegionOwnership)
+}
+
+inline void RegionOwnership::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.owner_term_){uint64_t{0u}}
+    , decltype(_impl_.leader_start_term_){uint64_t{0u}}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+RegionOwnership::~RegionOwnership() {
+  // @@protoc_insertion_point(destructor:greptime.v1.meta.RegionOwnership)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void RegionOwnership::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void RegionOwnership::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void RegionOwnership::Clear() {
+// @@protoc_insertion_point(message_clear_start:greptime.v1.meta.RegionOwnership)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.owner_term_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.leader_start_term_) -
+      reinterpret_cast<char*>(&_impl_.owner_term_)) + sizeof(_impl_.leader_start_term_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* RegionOwnership::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 owner_term = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.owner_term_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 leader_start_term = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.leader_start_term_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* RegionOwnership::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:greptime.v1.meta.RegionOwnership)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 owner_term = 1;
+  if (this->_internal_owner_term() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(1, this->_internal_owner_term(), target);
+  }
+
+  // uint64 leader_start_term = 2;
+  if (this->_internal_leader_start_term() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(2, this->_internal_leader_start_term(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:greptime.v1.meta.RegionOwnership)
+  return target;
+}
+
+size_t RegionOwnership::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:greptime.v1.meta.RegionOwnership)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // uint64 owner_term = 1;
+  if (this->_internal_owner_term() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_owner_term());
+  }
+
+  // uint64 leader_start_term = 2;
+  if (this->_internal_leader_start_term() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_leader_start_term());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData RegionOwnership::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    RegionOwnership::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*RegionOwnership::GetClassData() const { return &_class_data_; }
+
+
+void RegionOwnership::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<RegionOwnership*>(&to_msg);
+  auto& from = static_cast<const RegionOwnership&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:greptime.v1.meta.RegionOwnership)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_owner_term() != 0) {
+    _this->_internal_set_owner_term(from._internal_owner_term());
+  }
+  if (from._internal_leader_start_term() != 0) {
+    _this->_internal_set_leader_start_term(from._internal_leader_start_term());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void RegionOwnership::CopyFrom(const RegionOwnership& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:greptime.v1.meta.RegionOwnership)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool RegionOwnership::IsInitialized() const {
+  return true;
+}
+
+void RegionOwnership::InternalSwap(RegionOwnership* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(RegionOwnership, _impl_.leader_start_term_)
+      + sizeof(RegionOwnership::_impl_.leader_start_term_)
+      - PROTOBUF_FIELD_OFFSET(RegionOwnership, _impl_.owner_term_)>(
+          reinterpret_cast<char*>(&_impl_.owner_term_),
+          reinterpret_cast<char*>(&other->_impl_.owner_term_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata RegionOwnership::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[16]);
+}
+
+// ===================================================================
+
 GrantedRegion_ExtensionsEntry_DoNotUse::GrantedRegion_ExtensionsEntry_DoNotUse() {}
 GrantedRegion_ExtensionsEntry_DoNotUse::GrantedRegion_ExtensionsEntry_DoNotUse(::PROTOBUF_NAMESPACE_ID::Arena* arena)
     : SuperType(arena) {}
@@ -4558,15 +4798,20 @@ void GrantedRegion_ExtensionsEntry_DoNotUse::MergeFrom(const GrantedRegion_Exten
 ::PROTOBUF_NAMESPACE_ID::Metadata GrantedRegion_ExtensionsEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[16]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[17]);
 }
 
 // ===================================================================
 
 class GrantedRegion::_Internal {
  public:
+  static const ::greptime::v1::meta::RegionOwnership& ownership(const GrantedRegion* msg);
 };
 
+const ::greptime::v1::meta::RegionOwnership&
+GrantedRegion::_Internal::ownership(const GrantedRegion* msg) {
+  return *msg->_impl_.ownership_;
+}
 GrantedRegion::GrantedRegion(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -4581,6 +4826,7 @@ GrantedRegion::GrantedRegion(const GrantedRegion& from)
   GrantedRegion* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       /*decltype(_impl_.extensions_)*/{}
+    , decltype(_impl_.ownership_){nullptr}
     , decltype(_impl_.region_id_){}
     , decltype(_impl_.candidate_lease_id_){}
     , decltype(_impl_.role_){}
@@ -4588,6 +4834,9 @@ GrantedRegion::GrantedRegion(const GrantedRegion& from)
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   _this->_impl_.extensions_.MergeFrom(from._impl_.extensions_);
+  if (from._internal_has_ownership()) {
+    _this->_impl_.ownership_ = new ::greptime::v1::meta::RegionOwnership(*from._impl_.ownership_);
+  }
   ::memcpy(&_impl_.region_id_, &from._impl_.region_id_,
     static_cast<size_t>(reinterpret_cast<char*>(&_impl_.role_) -
     reinterpret_cast<char*>(&_impl_.region_id_)) + sizeof(_impl_.role_));
@@ -4600,6 +4849,7 @@ inline void GrantedRegion::SharedCtor(
   (void)is_message_owned;
   new (&_impl_) Impl_{
       /*decltype(_impl_.extensions_)*/{::_pbi::ArenaInitialized(), arena}
+    , decltype(_impl_.ownership_){nullptr}
     , decltype(_impl_.region_id_){uint64_t{0u}}
     , decltype(_impl_.candidate_lease_id_){uint64_t{0u}}
     , decltype(_impl_.role_){0}
@@ -4621,6 +4871,7 @@ inline void GrantedRegion::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.extensions_.Destruct();
   _impl_.extensions_.~MapField();
+  if (this != internal_default_instance()) delete _impl_.ownership_;
 }
 
 void GrantedRegion::ArenaDtor(void* object) {
@@ -4638,6 +4889,10 @@ void GrantedRegion::Clear() {
   (void) cached_has_bits;
 
   _impl_.extensions_.Clear();
+  if (GetArenaForAllocation() == nullptr && _impl_.ownership_ != nullptr) {
+    delete _impl_.ownership_;
+  }
+  _impl_.ownership_ = nullptr;
   ::memset(&_impl_.region_id_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&_impl_.role_) -
       reinterpret_cast<char*>(&_impl_.region_id_)) + sizeof(_impl_.role_));
@@ -4671,6 +4926,14 @@ const char* GrantedRegion::_InternalParse(const char* ptr, ::_pbi::ParseContext*
       case 3:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
           _impl_.candidate_lease_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .greptime.v1.meta.RegionOwnership ownership = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          ptr = ctx->ParseMessage(_internal_mutable_ownership(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -4736,6 +4999,13 @@ uint8_t* GrantedRegion::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt64ToArray(3, this->_internal_candidate_lease_id(), target);
   }
 
+  // .greptime.v1.meta.RegionOwnership ownership = 4;
+  if (this->_internal_has_ownership()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(4, _Internal::ownership(this),
+        _Internal::ownership(this).GetCachedSize(), target, stream);
+  }
+
   // map<string, bytes> extensions = 99;
   if (!this->_internal_extensions().empty()) {
     using MapType = ::_pb::Map<std::string, std::string>;
@@ -4787,6 +5057,13 @@ size_t GrantedRegion::ByteSizeLong() const {
     total_size += GrantedRegion_ExtensionsEntry_DoNotUse::Funcs::ByteSizeLong(it->first, it->second);
   }
 
+  // .greptime.v1.meta.RegionOwnership ownership = 4;
+  if (this->_internal_has_ownership()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.ownership_);
+  }
+
   // uint64 region_id = 1;
   if (this->_internal_region_id() != 0) {
     total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_region_id());
@@ -4822,6 +5099,10 @@ void GrantedRegion::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::
   (void) cached_has_bits;
 
   _this->_impl_.extensions_.MergeFrom(from._impl_.extensions_);
+  if (from._internal_has_ownership()) {
+    _this->_internal_mutable_ownership()->::greptime::v1::meta::RegionOwnership::MergeFrom(
+        from._internal_ownership());
+  }
   if (from._internal_region_id() != 0) {
     _this->_internal_set_region_id(from._internal_region_id());
   }
@@ -4852,15 +5133,15 @@ void GrantedRegion::InternalSwap(GrantedRegion* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(GrantedRegion, _impl_.role_)
       + sizeof(GrantedRegion::_impl_.role_)
-      - PROTOBUF_FIELD_OFFSET(GrantedRegion, _impl_.region_id_)>(
-          reinterpret_cast<char*>(&_impl_.region_id_),
-          reinterpret_cast<char*>(&other->_impl_.region_id_));
+      - PROTOBUF_FIELD_OFFSET(GrantedRegion, _impl_.ownership_)>(
+          reinterpret_cast<char*>(&_impl_.ownership_),
+          reinterpret_cast<char*>(&other->_impl_.ownership_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata GrantedRegion::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[17]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[18]);
 }
 
 // ===================================================================
@@ -5147,7 +5428,7 @@ void RegionLease::InternalSwap(RegionLease* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata RegionLease::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[18]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[19]);
 }
 
 // ===================================================================
@@ -5346,7 +5627,7 @@ void AskLeaderRequest::InternalSwap(AskLeaderRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AskLeaderRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[19]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[20]);
 }
 
 // ===================================================================
@@ -5597,7 +5878,7 @@ void AskLeaderResponse::InternalSwap(AskLeaderResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AskLeaderResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[20]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[21]);
 }
 
 // ===================================================================
@@ -5611,7 +5892,7 @@ void MailboxMessageHeader_TracingContextEntry_DoNotUse::MergeFrom(const MailboxM
 ::PROTOBUF_NAMESPACE_ID::Metadata MailboxMessageHeader_TracingContextEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[21]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[22]);
 }
 
 // ===================================================================
@@ -5830,7 +6111,7 @@ void MailboxMessageHeader::InternalSwap(MailboxMessageHeader* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata MailboxMessageHeader::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[22]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[23]);
 }
 
 // ===================================================================
@@ -6311,7 +6592,7 @@ void MailboxMessage::InternalSwap(MailboxMessage* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata MailboxMessage::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_getter, &descriptor_table_greptime_2fv1_2fmeta_2fheartbeat_2eproto_once,
-      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[23]);
+      file_level_metadata_greptime_2fv1_2fmeta_2fheartbeat_2eproto[24]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -6382,6 +6663,10 @@ Arena::CreateMaybeMessage< ::greptime::v1::meta::HeartbeatResponse >(Arena* aren
 template<> PROTOBUF_NOINLINE ::greptime::v1::meta::HeartbeatConfig*
 Arena::CreateMaybeMessage< ::greptime::v1::meta::HeartbeatConfig >(Arena* arena) {
   return Arena::CreateMessageInternal< ::greptime::v1::meta::HeartbeatConfig >(arena);
+}
+template<> PROTOBUF_NOINLINE ::greptime::v1::meta::RegionOwnership*
+Arena::CreateMaybeMessage< ::greptime::v1::meta::RegionOwnership >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::greptime::v1::meta::RegionOwnership >(arena);
 }
 template<> PROTOBUF_NOINLINE ::greptime::v1::meta::GrantedRegion_ExtensionsEntry_DoNotUse*
 Arena::CreateMaybeMessage< ::greptime::v1::meta::GrantedRegion_ExtensionsEntry_DoNotUse >(Arena* arena) {

@@ -115,6 +115,9 @@ extern OpeningRegionDefaultTypeInternal _OpeningRegion_default_instance_;
 class RegionLease;
 struct RegionLeaseDefaultTypeInternal;
 extern RegionLeaseDefaultTypeInternal _RegionLease_default_instance_;
+class RegionOwnership;
+struct RegionOwnershipDefaultTypeInternal;
+extern RegionOwnershipDefaultTypeInternal _RegionOwnership_default_instance_;
 class RegionStat;
 struct RegionStatDefaultTypeInternal;
 extern RegionStatDefaultTypeInternal _RegionStat_default_instance_;
@@ -149,6 +152,7 @@ template<> ::greptime::v1::meta::MailboxMessageHeader_TracingContextEntry_DoNotU
 template<> ::greptime::v1::meta::NodeInfo* Arena::CreateMaybeMessage<::greptime::v1::meta::NodeInfo>(Arena*);
 template<> ::greptime::v1::meta::OpeningRegion* Arena::CreateMaybeMessage<::greptime::v1::meta::OpeningRegion>(Arena*);
 template<> ::greptime::v1::meta::RegionLease* Arena::CreateMaybeMessage<::greptime::v1::meta::RegionLease>(Arena*);
+template<> ::greptime::v1::meta::RegionOwnership* Arena::CreateMaybeMessage<::greptime::v1::meta::RegionOwnership>(Arena*);
 template<> ::greptime::v1::meta::RegionStat* Arena::CreateMaybeMessage<::greptime::v1::meta::RegionStat>(Arena*);
 template<> ::greptime::v1::meta::RegionStat_ExtensionsEntry_DoNotUse* Arena::CreateMaybeMessage<::greptime::v1::meta::RegionStat_ExtensionsEntry_DoNotUse>(Arena*);
 template<> ::greptime::v1::meta::TopicStat* Arena::CreateMaybeMessage<::greptime::v1::meta::TopicStat>(Arena*);
@@ -2673,6 +2677,165 @@ class HeartbeatConfig final :
 };
 // -------------------------------------------------------------------
 
+class RegionOwnership final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:greptime.v1.meta.RegionOwnership) */ {
+ public:
+  inline RegionOwnership() : RegionOwnership(nullptr) {}
+  ~RegionOwnership() override;
+  explicit PROTOBUF_CONSTEXPR RegionOwnership(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  RegionOwnership(const RegionOwnership& from);
+  RegionOwnership(RegionOwnership&& from) noexcept
+    : RegionOwnership() {
+    *this = ::std::move(from);
+  }
+
+  inline RegionOwnership& operator=(const RegionOwnership& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline RegionOwnership& operator=(RegionOwnership&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const RegionOwnership& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const RegionOwnership* internal_default_instance() {
+    return reinterpret_cast<const RegionOwnership*>(
+               &_RegionOwnership_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    16;
+
+  friend void swap(RegionOwnership& a, RegionOwnership& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(RegionOwnership* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(RegionOwnership* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  RegionOwnership* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<RegionOwnership>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const RegionOwnership& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const RegionOwnership& from) {
+    RegionOwnership::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(RegionOwnership* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "greptime.v1.meta.RegionOwnership";
+  }
+  protected:
+  explicit RegionOwnership(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kOwnerTermFieldNumber = 1,
+    kLeaderStartTermFieldNumber = 2,
+  };
+  // uint64 owner_term = 1;
+  void clear_owner_term();
+  uint64_t owner_term() const;
+  void set_owner_term(uint64_t value);
+  private:
+  uint64_t _internal_owner_term() const;
+  void _internal_set_owner_term(uint64_t value);
+  public:
+
+  // uint64 leader_start_term = 2;
+  void clear_leader_start_term();
+  uint64_t leader_start_term() const;
+  void set_leader_start_term(uint64_t value);
+  private:
+  uint64_t _internal_leader_start_term() const;
+  void _internal_set_leader_start_term(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:greptime.v1.meta.RegionOwnership)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint64_t owner_term_;
+    uint64_t leader_start_term_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_greptime_2fv1_2fmeta_2fheartbeat_2eproto;
+};
+// -------------------------------------------------------------------
+
 class GrantedRegion_ExtensionsEntry_DoNotUse : public ::PROTOBUF_NAMESPACE_ID::internal::MapEntry<GrantedRegion_ExtensionsEntry_DoNotUse, 
     std::string, std::string,
     ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING,
@@ -2747,7 +2910,7 @@ class GrantedRegion final :
                &_GrantedRegion_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(GrantedRegion& a, GrantedRegion& b) {
     a.Swap(&b);
@@ -2824,6 +2987,7 @@ class GrantedRegion final :
 
   enum : int {
     kExtensionsFieldNumber = 99,
+    kOwnershipFieldNumber = 4,
     kRegionIdFieldNumber = 1,
     kCandidateLeaseIdFieldNumber = 3,
     kRoleFieldNumber = 2,
@@ -2844,6 +3008,24 @@ class GrantedRegion final :
       extensions() const;
   ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >*
       mutable_extensions();
+
+  // .greptime.v1.meta.RegionOwnership ownership = 4;
+  bool has_ownership() const;
+  private:
+  bool _internal_has_ownership() const;
+  public:
+  void clear_ownership();
+  const ::greptime::v1::meta::RegionOwnership& ownership() const;
+  PROTOBUF_NODISCARD ::greptime::v1::meta::RegionOwnership* release_ownership();
+  ::greptime::v1::meta::RegionOwnership* mutable_ownership();
+  void set_allocated_ownership(::greptime::v1::meta::RegionOwnership* ownership);
+  private:
+  const ::greptime::v1::meta::RegionOwnership& _internal_ownership() const;
+  ::greptime::v1::meta::RegionOwnership* _internal_mutable_ownership();
+  public:
+  void unsafe_arena_set_allocated_ownership(
+      ::greptime::v1::meta::RegionOwnership* ownership);
+  ::greptime::v1::meta::RegionOwnership* unsafe_arena_release_ownership();
 
   // uint64 region_id = 1;
   void clear_region_id();
@@ -2885,6 +3067,7 @@ class GrantedRegion final :
         std::string, std::string,
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING,
         ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_BYTES> extensions_;
+    ::greptime::v1::meta::RegionOwnership* ownership_;
     uint64_t region_id_;
     uint64_t candidate_lease_id_;
     int role_;
@@ -2943,7 +3126,7 @@ class RegionLease final :
                &_RegionLease_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(RegionLease& a, RegionLease& b) {
     a.Swap(&b);
@@ -3147,7 +3330,7 @@ class AskLeaderRequest final :
                &_AskLeaderRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(AskLeaderRequest& a, AskLeaderRequest& b) {
     a.Swap(&b);
@@ -3304,7 +3487,7 @@ class AskLeaderResponse final :
                &_AskLeaderResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(AskLeaderResponse& a, AskLeaderResponse& b) {
     a.Swap(&b);
@@ -3509,7 +3692,7 @@ class MailboxMessageHeader final :
                &_MailboxMessageHeader_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(MailboxMessageHeader& a, MailboxMessageHeader& b) {
     a.Swap(&b);
@@ -3677,7 +3860,7 @@ class MailboxMessage final :
                &_MailboxMessage_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(MailboxMessage& a, MailboxMessage& b) {
     a.Swap(&b);
@@ -6136,6 +6319,50 @@ inline void HeartbeatConfig::set_gc_enabled(bool value) {
 
 // -------------------------------------------------------------------
 
+// RegionOwnership
+
+// uint64 owner_term = 1;
+inline void RegionOwnership::clear_owner_term() {
+  _impl_.owner_term_ = uint64_t{0u};
+}
+inline uint64_t RegionOwnership::_internal_owner_term() const {
+  return _impl_.owner_term_;
+}
+inline uint64_t RegionOwnership::owner_term() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.meta.RegionOwnership.owner_term)
+  return _internal_owner_term();
+}
+inline void RegionOwnership::_internal_set_owner_term(uint64_t value) {
+  
+  _impl_.owner_term_ = value;
+}
+inline void RegionOwnership::set_owner_term(uint64_t value) {
+  _internal_set_owner_term(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.meta.RegionOwnership.owner_term)
+}
+
+// uint64 leader_start_term = 2;
+inline void RegionOwnership::clear_leader_start_term() {
+  _impl_.leader_start_term_ = uint64_t{0u};
+}
+inline uint64_t RegionOwnership::_internal_leader_start_term() const {
+  return _impl_.leader_start_term_;
+}
+inline uint64_t RegionOwnership::leader_start_term() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.meta.RegionOwnership.leader_start_term)
+  return _internal_leader_start_term();
+}
+inline void RegionOwnership::_internal_set_leader_start_term(uint64_t value) {
+  
+  _impl_.leader_start_term_ = value;
+}
+inline void RegionOwnership::set_leader_start_term(uint64_t value) {
+  _internal_set_leader_start_term(value);
+  // @@protoc_insertion_point(field_set:greptime.v1.meta.RegionOwnership.leader_start_term)
+}
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // GrantedRegion
@@ -6198,6 +6425,96 @@ inline void GrantedRegion::_internal_set_candidate_lease_id(uint64_t value) {
 inline void GrantedRegion::set_candidate_lease_id(uint64_t value) {
   _internal_set_candidate_lease_id(value);
   // @@protoc_insertion_point(field_set:greptime.v1.meta.GrantedRegion.candidate_lease_id)
+}
+
+// .greptime.v1.meta.RegionOwnership ownership = 4;
+inline bool GrantedRegion::_internal_has_ownership() const {
+  return this != internal_default_instance() && _impl_.ownership_ != nullptr;
+}
+inline bool GrantedRegion::has_ownership() const {
+  return _internal_has_ownership();
+}
+inline void GrantedRegion::clear_ownership() {
+  if (GetArenaForAllocation() == nullptr && _impl_.ownership_ != nullptr) {
+    delete _impl_.ownership_;
+  }
+  _impl_.ownership_ = nullptr;
+}
+inline const ::greptime::v1::meta::RegionOwnership& GrantedRegion::_internal_ownership() const {
+  const ::greptime::v1::meta::RegionOwnership* p = _impl_.ownership_;
+  return p != nullptr ? *p : reinterpret_cast<const ::greptime::v1::meta::RegionOwnership&>(
+      ::greptime::v1::meta::_RegionOwnership_default_instance_);
+}
+inline const ::greptime::v1::meta::RegionOwnership& GrantedRegion::ownership() const {
+  // @@protoc_insertion_point(field_get:greptime.v1.meta.GrantedRegion.ownership)
+  return _internal_ownership();
+}
+inline void GrantedRegion::unsafe_arena_set_allocated_ownership(
+    ::greptime::v1::meta::RegionOwnership* ownership) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.ownership_);
+  }
+  _impl_.ownership_ = ownership;
+  if (ownership) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:greptime.v1.meta.GrantedRegion.ownership)
+}
+inline ::greptime::v1::meta::RegionOwnership* GrantedRegion::release_ownership() {
+  
+  ::greptime::v1::meta::RegionOwnership* temp = _impl_.ownership_;
+  _impl_.ownership_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::greptime::v1::meta::RegionOwnership* GrantedRegion::unsafe_arena_release_ownership() {
+  // @@protoc_insertion_point(field_release:greptime.v1.meta.GrantedRegion.ownership)
+  
+  ::greptime::v1::meta::RegionOwnership* temp = _impl_.ownership_;
+  _impl_.ownership_ = nullptr;
+  return temp;
+}
+inline ::greptime::v1::meta::RegionOwnership* GrantedRegion::_internal_mutable_ownership() {
+  
+  if (_impl_.ownership_ == nullptr) {
+    auto* p = CreateMaybeMessage<::greptime::v1::meta::RegionOwnership>(GetArenaForAllocation());
+    _impl_.ownership_ = p;
+  }
+  return _impl_.ownership_;
+}
+inline ::greptime::v1::meta::RegionOwnership* GrantedRegion::mutable_ownership() {
+  ::greptime::v1::meta::RegionOwnership* _msg = _internal_mutable_ownership();
+  // @@protoc_insertion_point(field_mutable:greptime.v1.meta.GrantedRegion.ownership)
+  return _msg;
+}
+inline void GrantedRegion::set_allocated_ownership(::greptime::v1::meta::RegionOwnership* ownership) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.ownership_;
+  }
+  if (ownership) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(ownership);
+    if (message_arena != submessage_arena) {
+      ownership = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, ownership, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.ownership_ = ownership;
+  // @@protoc_insertion_point(field_set_allocated:greptime.v1.meta.GrantedRegion.ownership)
 }
 
 // map<string, bytes> extensions = 99;
@@ -7031,6 +7348,8 @@ inline MailboxMessage::PayloadCase MailboxMessage::payload_case() const {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

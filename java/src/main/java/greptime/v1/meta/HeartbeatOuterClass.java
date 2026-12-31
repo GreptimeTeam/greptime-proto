@@ -14431,6 +14431,613 @@ com.google.protobuf.ByteString defaultValue);
 
   }
 
+  public interface RegionOwnershipOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:greptime.v1.meta.RegionOwnership)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * The last term issued for the region. While the leader is downgrading, it
+     * belongs to the migration target and not to the leader.
+     * </pre>
+     *
+     * <code>uint64 owner_term = 1;</code>
+     * @return The ownerTerm.
+     */
+    long getOwnerTerm();
+
+    /**
+     * <pre>
+     * The term from which the current leader has led without a break.
+     * </pre>
+     *
+     * <code>uint64 leader_start_term = 2;</code>
+     * @return The leaderStartTerm.
+     */
+    long getLeaderStartTerm();
+  }
+  /**
+   * Protobuf type {@code greptime.v1.meta.RegionOwnership}
+   */
+  public static final class RegionOwnership extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:greptime.v1.meta.RegionOwnership)
+      RegionOwnershipOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use RegionOwnership.newBuilder() to construct.
+    private RegionOwnership(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private RegionOwnership() {
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new RegionOwnership();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    private RegionOwnership(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      this();
+      if (extensionRegistry == null) {
+        throw new java.lang.NullPointerException();
+      }
+      com.google.protobuf.UnknownFieldSet.Builder unknownFields =
+          com.google.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            case 8: {
+
+              ownerTerm_ = input.readUInt64();
+              break;
+            }
+            case 16: {
+
+              leaderStartTerm_ = input.readUInt64();
+              break;
+            }
+            default: {
+              if (!parseUnknownField(
+                  input, unknownFields, extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+          }
+        }
+      } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (com.google.protobuf.UninitializedMessageException e) {
+        throw e.asInvalidProtocolBufferException().setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new com.google.protobuf.InvalidProtocolBufferException(
+            e).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return greptime.v1.meta.HeartbeatOuterClass.internal_static_greptime_v1_meta_RegionOwnership_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return greptime.v1.meta.HeartbeatOuterClass.internal_static_greptime_v1_meta_RegionOwnership_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.class, greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder.class);
+    }
+
+    public static final int OWNER_TERM_FIELD_NUMBER = 1;
+    private long ownerTerm_;
+    /**
+     * <pre>
+     * The last term issued for the region. While the leader is downgrading, it
+     * belongs to the migration target and not to the leader.
+     * </pre>
+     *
+     * <code>uint64 owner_term = 1;</code>
+     * @return The ownerTerm.
+     */
+    @java.lang.Override
+    public long getOwnerTerm() {
+      return ownerTerm_;
+    }
+
+    public static final int LEADER_START_TERM_FIELD_NUMBER = 2;
+    private long leaderStartTerm_;
+    /**
+     * <pre>
+     * The term from which the current leader has led without a break.
+     * </pre>
+     *
+     * <code>uint64 leader_start_term = 2;</code>
+     * @return The leaderStartTerm.
+     */
+    @java.lang.Override
+    public long getLeaderStartTerm() {
+      return leaderStartTerm_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (ownerTerm_ != 0L) {
+        output.writeUInt64(1, ownerTerm_);
+      }
+      if (leaderStartTerm_ != 0L) {
+        output.writeUInt64(2, leaderStartTerm_);
+      }
+      unknownFields.writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (ownerTerm_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(1, ownerTerm_);
+      }
+      if (leaderStartTerm_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, leaderStartTerm_);
+      }
+      size += unknownFields.getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof greptime.v1.meta.HeartbeatOuterClass.RegionOwnership)) {
+        return super.equals(obj);
+      }
+      greptime.v1.meta.HeartbeatOuterClass.RegionOwnership other = (greptime.v1.meta.HeartbeatOuterClass.RegionOwnership) obj;
+
+      if (getOwnerTerm()
+          != other.getOwnerTerm()) return false;
+      if (getLeaderStartTerm()
+          != other.getLeaderStartTerm()) return false;
+      if (!unknownFields.equals(other.unknownFields)) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + OWNER_TERM_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getOwnerTerm());
+      hash = (37 * hash) + LEADER_START_TERM_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getLeaderStartTerm());
+      hash = (29 * hash) + unknownFields.hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(greptime.v1.meta.HeartbeatOuterClass.RegionOwnership prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code greptime.v1.meta.RegionOwnership}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:greptime.v1.meta.RegionOwnership)
+        greptime.v1.meta.HeartbeatOuterClass.RegionOwnershipOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return greptime.v1.meta.HeartbeatOuterClass.internal_static_greptime_v1_meta_RegionOwnership_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return greptime.v1.meta.HeartbeatOuterClass.internal_static_greptime_v1_meta_RegionOwnership_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.class, greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder.class);
+      }
+
+      // Construct using greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessageV3
+                .alwaysUseFieldBuilders) {
+        }
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        ownerTerm_ = 0L;
+
+        leaderStartTerm_ = 0L;
+
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return greptime.v1.meta.HeartbeatOuterClass.internal_static_greptime_v1_meta_RegionOwnership_descriptor;
+      }
+
+      @java.lang.Override
+      public greptime.v1.meta.HeartbeatOuterClass.RegionOwnership getDefaultInstanceForType() {
+        return greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public greptime.v1.meta.HeartbeatOuterClass.RegionOwnership build() {
+        greptime.v1.meta.HeartbeatOuterClass.RegionOwnership result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public greptime.v1.meta.HeartbeatOuterClass.RegionOwnership buildPartial() {
+        greptime.v1.meta.HeartbeatOuterClass.RegionOwnership result = new greptime.v1.meta.HeartbeatOuterClass.RegionOwnership(this);
+        result.ownerTerm_ = ownerTerm_;
+        result.leaderStartTerm_ = leaderStartTerm_;
+        onBuilt();
+        return result;
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof greptime.v1.meta.HeartbeatOuterClass.RegionOwnership) {
+          return mergeFrom((greptime.v1.meta.HeartbeatOuterClass.RegionOwnership)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(greptime.v1.meta.HeartbeatOuterClass.RegionOwnership other) {
+        if (other == greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.getDefaultInstance()) return this;
+        if (other.getOwnerTerm() != 0L) {
+          setOwnerTerm(other.getOwnerTerm());
+        }
+        if (other.getLeaderStartTerm() != 0L) {
+          setLeaderStartTerm(other.getLeaderStartTerm());
+        }
+        this.mergeUnknownFields(other.unknownFields);
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        greptime.v1.meta.HeartbeatOuterClass.RegionOwnership parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (greptime.v1.meta.HeartbeatOuterClass.RegionOwnership) e.getUnfinishedMessage();
+          throw e.unwrapIOException();
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+
+      private long ownerTerm_ ;
+      /**
+       * <pre>
+       * The last term issued for the region. While the leader is downgrading, it
+       * belongs to the migration target and not to the leader.
+       * </pre>
+       *
+       * <code>uint64 owner_term = 1;</code>
+       * @return The ownerTerm.
+       */
+      @java.lang.Override
+      public long getOwnerTerm() {
+        return ownerTerm_;
+      }
+      /**
+       * <pre>
+       * The last term issued for the region. While the leader is downgrading, it
+       * belongs to the migration target and not to the leader.
+       * </pre>
+       *
+       * <code>uint64 owner_term = 1;</code>
+       * @param value The ownerTerm to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOwnerTerm(long value) {
+        
+        ownerTerm_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The last term issued for the region. While the leader is downgrading, it
+       * belongs to the migration target and not to the leader.
+       * </pre>
+       *
+       * <code>uint64 owner_term = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOwnerTerm() {
+        
+        ownerTerm_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private long leaderStartTerm_ ;
+      /**
+       * <pre>
+       * The term from which the current leader has led without a break.
+       * </pre>
+       *
+       * <code>uint64 leader_start_term = 2;</code>
+       * @return The leaderStartTerm.
+       */
+      @java.lang.Override
+      public long getLeaderStartTerm() {
+        return leaderStartTerm_;
+      }
+      /**
+       * <pre>
+       * The term from which the current leader has led without a break.
+       * </pre>
+       *
+       * <code>uint64 leader_start_term = 2;</code>
+       * @param value The leaderStartTerm to set.
+       * @return This builder for chaining.
+       */
+      public Builder setLeaderStartTerm(long value) {
+        
+        leaderStartTerm_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * The term from which the current leader has led without a break.
+       * </pre>
+       *
+       * <code>uint64 leader_start_term = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearLeaderStartTerm() {
+        
+        leaderStartTerm_ = 0L;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:greptime.v1.meta.RegionOwnership)
+    }
+
+    // @@protoc_insertion_point(class_scope:greptime.v1.meta.RegionOwnership)
+    private static final greptime.v1.meta.HeartbeatOuterClass.RegionOwnership DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new greptime.v1.meta.HeartbeatOuterClass.RegionOwnership();
+    }
+
+    public static greptime.v1.meta.HeartbeatOuterClass.RegionOwnership getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<RegionOwnership>
+        PARSER = new com.google.protobuf.AbstractParser<RegionOwnership>() {
+      @java.lang.Override
+      public RegionOwnership parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        return new RegionOwnership(input, extensionRegistry);
+      }
+    };
+
+    public static com.google.protobuf.Parser<RegionOwnership> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<RegionOwnership> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public greptime.v1.meta.HeartbeatOuterClass.RegionOwnership getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface GrantedRegionOrBuilder extends
       // @@protoc_insertion_point(interface_extends:greptime.v1.meta.GrantedRegion)
       com.google.protobuf.MessageOrBuilder {
@@ -14463,6 +15070,36 @@ com.google.protobuf.ByteString defaultValue);
      * @return The candidateLeaseId.
      */
     long getCandidateLeaseId();
+
+    /**
+     * <pre>
+     * Set on a lease for any role if the region route stores it. Missing means
+     * that the terms are unknown, not that they are 0.
+     * </pre>
+     *
+     * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+     * @return Whether the ownership field is set.
+     */
+    boolean hasOwnership();
+    /**
+     * <pre>
+     * Set on a lease for any role if the region route stores it. Missing means
+     * that the terms are unknown, not that they are 0.
+     * </pre>
+     *
+     * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+     * @return The ownership.
+     */
+    greptime.v1.meta.HeartbeatOuterClass.RegionOwnership getOwnership();
+    /**
+     * <pre>
+     * Set on a lease for any role if the region route stores it. Missing means
+     * that the terms are unknown, not that they are 0.
+     * </pre>
+     *
+     * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+     */
+    greptime.v1.meta.HeartbeatOuterClass.RegionOwnershipOrBuilder getOwnershipOrBuilder();
 
     /**
      * <code>map&lt;string, bytes&gt; extensions = 99;</code>
@@ -14565,6 +15202,19 @@ com.google.protobuf.ByteString defaultValue);
             case 24: {
 
               candidateLeaseId_ = input.readUInt64();
+              break;
+            }
+            case 34: {
+              greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder subBuilder = null;
+              if (ownership_ != null) {
+                subBuilder = ownership_.toBuilder();
+              }
+              ownership_ = input.readMessage(greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.parser(), extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(ownership_);
+                ownership_ = subBuilder.buildPartial();
+              }
+
               break;
             }
             case 794: {
@@ -14673,6 +15323,47 @@ com.google.protobuf.ByteString defaultValue);
       return candidateLeaseId_;
     }
 
+    public static final int OWNERSHIP_FIELD_NUMBER = 4;
+    private greptime.v1.meta.HeartbeatOuterClass.RegionOwnership ownership_;
+    /**
+     * <pre>
+     * Set on a lease for any role if the region route stores it. Missing means
+     * that the terms are unknown, not that they are 0.
+     * </pre>
+     *
+     * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+     * @return Whether the ownership field is set.
+     */
+    @java.lang.Override
+    public boolean hasOwnership() {
+      return ownership_ != null;
+    }
+    /**
+     * <pre>
+     * Set on a lease for any role if the region route stores it. Missing means
+     * that the terms are unknown, not that they are 0.
+     * </pre>
+     *
+     * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+     * @return The ownership.
+     */
+    @java.lang.Override
+    public greptime.v1.meta.HeartbeatOuterClass.RegionOwnership getOwnership() {
+      return ownership_ == null ? greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.getDefaultInstance() : ownership_;
+    }
+    /**
+     * <pre>
+     * Set on a lease for any role if the region route stores it. Missing means
+     * that the terms are unknown, not that they are 0.
+     * </pre>
+     *
+     * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+     */
+    @java.lang.Override
+    public greptime.v1.meta.HeartbeatOuterClass.RegionOwnershipOrBuilder getOwnershipOrBuilder() {
+      return getOwnership();
+    }
+
     public static final int EXTENSIONS_FIELD_NUMBER = 99;
     private static final class ExtensionsDefaultEntryHolder {
       static final com.google.protobuf.MapEntry<
@@ -14777,6 +15468,9 @@ com.google.protobuf.ByteString defaultValue);
       if (candidateLeaseId_ != 0L) {
         output.writeUInt64(3, candidateLeaseId_);
       }
+      if (ownership_ != null) {
+        output.writeMessage(4, getOwnership());
+      }
       com.google.protobuf.GeneratedMessageV3
         .serializeStringMapTo(
           output,
@@ -14803,6 +15497,10 @@ com.google.protobuf.ByteString defaultValue);
       if (candidateLeaseId_ != 0L) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(3, candidateLeaseId_);
+      }
+      if (ownership_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(4, getOwnership());
       }
       for (java.util.Map.Entry<java.lang.String, com.google.protobuf.ByteString> entry
            : internalGetExtensions().getMap().entrySet()) {
@@ -14834,6 +15532,11 @@ com.google.protobuf.ByteString defaultValue);
       if (role_ != other.role_) return false;
       if (getCandidateLeaseId()
           != other.getCandidateLeaseId()) return false;
+      if (hasOwnership() != other.hasOwnership()) return false;
+      if (hasOwnership()) {
+        if (!getOwnership()
+            .equals(other.getOwnership())) return false;
+      }
       if (!internalGetExtensions().equals(
           other.internalGetExtensions())) return false;
       if (!unknownFields.equals(other.unknownFields)) return false;
@@ -14855,6 +15558,10 @@ com.google.protobuf.ByteString defaultValue);
       hash = (37 * hash) + CANDIDATE_LEASE_ID_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getCandidateLeaseId());
+      if (hasOwnership()) {
+        hash = (37 * hash) + OWNERSHIP_FIELD_NUMBER;
+        hash = (53 * hash) + getOwnership().hashCode();
+      }
       if (!internalGetExtensions().getMap().isEmpty()) {
         hash = (37 * hash) + EXTENSIONS_FIELD_NUMBER;
         hash = (53 * hash) + internalGetExtensions().hashCode();
@@ -15024,6 +15731,12 @@ com.google.protobuf.ByteString defaultValue);
 
         candidateLeaseId_ = 0L;
 
+        if (ownershipBuilder_ == null) {
+          ownership_ = null;
+        } else {
+          ownership_ = null;
+          ownershipBuilder_ = null;
+        }
         internalGetMutableExtensions().clear();
         return this;
       }
@@ -15055,6 +15768,11 @@ com.google.protobuf.ByteString defaultValue);
         result.regionId_ = regionId_;
         result.role_ = role_;
         result.candidateLeaseId_ = candidateLeaseId_;
+        if (ownershipBuilder_ == null) {
+          result.ownership_ = ownership_;
+        } else {
+          result.ownership_ = ownershipBuilder_.build();
+        }
         result.extensions_ = internalGetExtensions();
         result.extensions_.makeImmutable();
         onBuilt();
@@ -15113,6 +15831,9 @@ com.google.protobuf.ByteString defaultValue);
         }
         if (other.getCandidateLeaseId() != 0L) {
           setCandidateLeaseId(other.getCandidateLeaseId());
+        }
+        if (other.hasOwnership()) {
+          mergeOwnership(other.getOwnership());
         }
         internalGetMutableExtensions().mergeFrom(
             other.internalGetExtensions());
@@ -15278,6 +15999,170 @@ com.google.protobuf.ByteString defaultValue);
         candidateLeaseId_ = 0L;
         onChanged();
         return this;
+      }
+
+      private greptime.v1.meta.HeartbeatOuterClass.RegionOwnership ownership_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          greptime.v1.meta.HeartbeatOuterClass.RegionOwnership, greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder, greptime.v1.meta.HeartbeatOuterClass.RegionOwnershipOrBuilder> ownershipBuilder_;
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       * @return Whether the ownership field is set.
+       */
+      public boolean hasOwnership() {
+        return ownershipBuilder_ != null || ownership_ != null;
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       * @return The ownership.
+       */
+      public greptime.v1.meta.HeartbeatOuterClass.RegionOwnership getOwnership() {
+        if (ownershipBuilder_ == null) {
+          return ownership_ == null ? greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.getDefaultInstance() : ownership_;
+        } else {
+          return ownershipBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       */
+      public Builder setOwnership(greptime.v1.meta.HeartbeatOuterClass.RegionOwnership value) {
+        if (ownershipBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ownership_ = value;
+          onChanged();
+        } else {
+          ownershipBuilder_.setMessage(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       */
+      public Builder setOwnership(
+          greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder builderForValue) {
+        if (ownershipBuilder_ == null) {
+          ownership_ = builderForValue.build();
+          onChanged();
+        } else {
+          ownershipBuilder_.setMessage(builderForValue.build());
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       */
+      public Builder mergeOwnership(greptime.v1.meta.HeartbeatOuterClass.RegionOwnership value) {
+        if (ownershipBuilder_ == null) {
+          if (ownership_ != null) {
+            ownership_ =
+              greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.newBuilder(ownership_).mergeFrom(value).buildPartial();
+          } else {
+            ownership_ = value;
+          }
+          onChanged();
+        } else {
+          ownershipBuilder_.mergeFrom(value);
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       */
+      public Builder clearOwnership() {
+        if (ownershipBuilder_ == null) {
+          ownership_ = null;
+          onChanged();
+        } else {
+          ownership_ = null;
+          ownershipBuilder_ = null;
+        }
+
+        return this;
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       */
+      public greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder getOwnershipBuilder() {
+        
+        onChanged();
+        return getOwnershipFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       */
+      public greptime.v1.meta.HeartbeatOuterClass.RegionOwnershipOrBuilder getOwnershipOrBuilder() {
+        if (ownershipBuilder_ != null) {
+          return ownershipBuilder_.getMessageOrBuilder();
+        } else {
+          return ownership_ == null ?
+              greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.getDefaultInstance() : ownership_;
+        }
+      }
+      /**
+       * <pre>
+       * Set on a lease for any role if the region route stores it. Missing means
+       * that the terms are unknown, not that they are 0.
+       * </pre>
+       *
+       * <code>.greptime.v1.meta.RegionOwnership ownership = 4;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          greptime.v1.meta.HeartbeatOuterClass.RegionOwnership, greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder, greptime.v1.meta.HeartbeatOuterClass.RegionOwnershipOrBuilder> 
+          getOwnershipFieldBuilder() {
+        if (ownershipBuilder_ == null) {
+          ownershipBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              greptime.v1.meta.HeartbeatOuterClass.RegionOwnership, greptime.v1.meta.HeartbeatOuterClass.RegionOwnership.Builder, greptime.v1.meta.HeartbeatOuterClass.RegionOwnershipOrBuilder>(
+                  getOwnership(),
+                  getParentForChildren(),
+                  isClean());
+          ownership_ = null;
+        }
+        return ownershipBuilder_;
       }
 
       private com.google.protobuf.MapField<
@@ -20577,6 +21462,11 @@ java.lang.String defaultValue);
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_greptime_v1_meta_HeartbeatConfig_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_greptime_v1_meta_RegionOwnership_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_greptime_v1_meta_RegionOwnership_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_greptime_v1_meta_GrantedRegion_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -20685,10 +21575,13 @@ java.lang.String defaultValue);
       "\n\017ExtensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030" +
       "\002 \001(\014:\0028\001\"_\n\017HeartbeatConfig\022\035\n\025heartbea" +
       "t_interval_ms\030\001 \001(\004\022\031\n\021retry_interval_ms" +
-      "\030\002 \001(\004\022\022\n\ngc_enabled\030\003 \001(\010\"\342\001\n\rGrantedRe" +
-      "gion\022\021\n\tregion_id\030\001 \001(\004\022*\n\004role\030\002 \001(\0162\034." +
-      "greptime.v1.meta.RegionRole\022\032\n\022candidate" +
-      "_lease_id\030\003 \001(\004\022C\n\nextensions\030c \003(\0132/.gr" +
+      "\030\002 \001(\004\022\022\n\ngc_enabled\030\003 \001(\010\"@\n\017RegionOwne" +
+      "rship\022\022\n\nowner_term\030\001 \001(\004\022\031\n\021leader_star" +
+      "t_term\030\002 \001(\004\"\230\002\n\rGrantedRegion\022\021\n\tregion" +
+      "_id\030\001 \001(\004\022*\n\004role\030\002 \001(\0162\034.greptime.v1.me" +
+      "ta.RegionRole\022\032\n\022candidate_lease_id\030\003 \001(" +
+      "\004\0224\n\townership\030\004 \001(\0132!.greptime.v1.meta." +
+      "RegionOwnership\022C\n\nextensions\030c \003(\0132/.gr" +
       "eptime.v1.meta.GrantedRegion.ExtensionsE" +
       "ntry\0321\n\017ExtensionsEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005" +
       "value\030\002 \001(\014:\0028\001\"\222\001\n\013RegionLease\0220\n\007regio" +
@@ -20819,12 +21712,18 @@ java.lang.String defaultValue);
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_meta_HeartbeatConfig_descriptor,
         new java.lang.String[] { "HeartbeatIntervalMs", "RetryIntervalMs", "GcEnabled", });
-    internal_static_greptime_v1_meta_GrantedRegion_descriptor =
+    internal_static_greptime_v1_meta_RegionOwnership_descriptor =
       getDescriptor().getMessageTypes().get(11);
+    internal_static_greptime_v1_meta_RegionOwnership_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_greptime_v1_meta_RegionOwnership_descriptor,
+        new java.lang.String[] { "OwnerTerm", "LeaderStartTerm", });
+    internal_static_greptime_v1_meta_GrantedRegion_descriptor =
+      getDescriptor().getMessageTypes().get(12);
     internal_static_greptime_v1_meta_GrantedRegion_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_meta_GrantedRegion_descriptor,
-        new java.lang.String[] { "RegionId", "Role", "CandidateLeaseId", "Extensions", });
+        new java.lang.String[] { "RegionId", "Role", "CandidateLeaseId", "Ownership", "Extensions", });
     internal_static_greptime_v1_meta_GrantedRegion_ExtensionsEntry_descriptor =
       internal_static_greptime_v1_meta_GrantedRegion_descriptor.getNestedTypes().get(0);
     internal_static_greptime_v1_meta_GrantedRegion_ExtensionsEntry_fieldAccessorTable = new
@@ -20832,25 +21731,25 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_meta_GrantedRegion_ExtensionsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_meta_RegionLease_descriptor =
-      getDescriptor().getMessageTypes().get(12);
+      getDescriptor().getMessageTypes().get(13);
     internal_static_greptime_v1_meta_RegionLease_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_meta_RegionLease_descriptor,
         new java.lang.String[] { "Regions", "DurationSinceEpoch", "LeaseSeconds", "CloseableRegionIds", });
     internal_static_greptime_v1_meta_AskLeaderRequest_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_greptime_v1_meta_AskLeaderRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_meta_AskLeaderRequest_descriptor,
         new java.lang.String[] { "Header", });
     internal_static_greptime_v1_meta_AskLeaderResponse_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_greptime_v1_meta_AskLeaderResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_meta_AskLeaderResponse_descriptor,
         new java.lang.String[] { "Header", "Leader", });
     internal_static_greptime_v1_meta_MailboxMessageHeader_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_greptime_v1_meta_MailboxMessageHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_meta_MailboxMessageHeader_descriptor,
@@ -20862,7 +21761,7 @@ java.lang.String defaultValue);
         internal_static_greptime_v1_meta_MailboxMessageHeader_TracingContextEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_greptime_v1_meta_MailboxMessage_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_greptime_v1_meta_MailboxMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_greptime_v1_meta_MailboxMessage_descriptor,

@@ -345,6 +345,17 @@ pub struct HeartbeatConfig {
     #[prost(bool, tag = "3")]
     pub gc_enabled: bool,
 }
+#[allow(clippy::all)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RegionOwnership {
+    /// The last term issued for the region. While the leader is downgrading, it
+    /// belongs to the migration target and not to the leader.
+    #[prost(uint64, tag = "1")]
+    pub owner_term: u64,
+    /// The term from which the current leader has led without a break.
+    #[prost(uint64, tag = "2")]
+    pub leader_start_term: u64,
+}
 /// The granted region is the region that the meta server granted leases.
 #[allow(clippy::all)]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -358,6 +369,10 @@ pub struct GrantedRegion {
     /// new non-zero value; 0 means the field is not set.
     #[prost(uint64, tag = "3")]
     pub candidate_lease_id: u64,
+    /// Set on a lease for any role if the region route stores it. Missing means
+    /// that the terms are unknown, not that they are 0.
+    #[prost(message, optional, tag = "4")]
+    pub ownership: ::core::option::Option<RegionOwnership>,
     #[prost(map = "string, bytes", tag = "99")]
     pub extensions: ::std::collections::HashMap<
         ::prost::alloc::string::String,

@@ -217,6 +217,18 @@ mod tests {
         extensions: HashMap<String, Vec<u8>>,
     }
 
+    #[derive(Clone, PartialEq, Message)]
+    struct GrantedRegionWithoutOwnership {
+        #[prost(uint64, tag = "1")]
+        region_id: u64,
+        #[prost(enumeration = "RegionRole", tag = "2")]
+        role: i32,
+        #[prost(uint64, tag = "3")]
+        candidate_lease_id: u64,
+        #[prost(map = "string, bytes", tag = "99")]
+        extensions: HashMap<String, Vec<u8>>,
+    }
+
     #[test]
     fn test_heartbeat_response_extensions_round_trip() {
         let response = HeartbeatResponse {
@@ -358,6 +370,7 @@ mod tests {
             region_id: legacy_region.region_id,
             role: legacy_region.role,
             candidate_lease_id: 0,
+            ownership: None,
             extensions: legacy_region.extensions.clone(),
         };
         let legacy_encoded = legacy_region.encode_to_vec();
@@ -384,6 +397,51 @@ mod tests {
             legacy_region,
             LegacyGrantedRegion::decode(encoded.as_slice()).unwrap()
         );
+    }
+
+    #[test]
+    fn test_granted_region_ownership_wire_compatibility() {
+        let old_region = GrantedRegionWithoutOwnership {
+            region_id: 42,
+            role: RegionRole::Follower as i32,
+            candidate_lease_id: 7,
+            extensions: HashMap::from([("test.extension".to_string(), vec![1, 2, 3])]),
+        };
+        let old_encoded = old_region.encode_to_vec();
+        let unset_region = GrantedRegion::decode(old_encoded.as_slice()).unwrap();
+        assert_eq!(unset_region.candidate_lease_id, 7);
+        assert_eq!(unset_region.ownership, None);
+        assert_eq!(old_encoded, unset_region.encode_to_vec());
+
+        // Terms of 0 stay distinct from missing terms.
+        for (owner_term, leader_start_term, expected) in [
+            (7, 5, &[0x22, 0x04, 0x08, 0x07, 0x10, 0x05][..]),
+            (0, 0, &[0x22, 0x00][..]),
+        ] {
+            let ownership = Some(RegionOwnership {
+                owner_term,
+                leader_start_term,
+            });
+            let ownership_only = GrantedRegion {
+                ownership,
+                ..Default::default()
+            };
+            assert_eq!(expected, ownership_only.encode_to_vec());
+
+            let set_region = GrantedRegion {
+                ownership,
+                ..unset_region.clone()
+            };
+            let encoded = set_region.encode_to_vec();
+            assert_eq!(
+                set_region,
+                GrantedRegion::decode(encoded.as_slice()).unwrap()
+            );
+            assert_eq!(
+                old_region,
+                GrantedRegionWithoutOwnership::decode(encoded.as_slice()).unwrap()
+            );
+        }
     }
 
     #[test]
